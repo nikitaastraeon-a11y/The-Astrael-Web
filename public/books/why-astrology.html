@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astraeon: What is Astrology? (The Visual Field Guide &amp; Life Cheat Code)</title>
+  <meta name="description" content="A clear, modern, beginner-friendly guide to how astrology works, why patterns repeat, Western vs Vedic differences, and the practical life cheat code.">
+  
+  <!-- Google Fonts: Editorial Serif, Clean Sans & Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       ASTRAEON MINIMALIST EDITORIAL DESIGN SYSTEM
+       ========================================================================== */
+    :root {
+      --bg-page: #FBFBFA;
+      --bg-surface: #F3F3F0;
+      --bg-card: #FFFFFF;
+      --bg-highlight: #EAEAE6;
+      
+      --text-primary: #121214;
+      --text-secondary: #4A4A52;
+      --text-tertiary: #848490;
+      
+      --border-main: #121214;
+      --border-hairline: rgba(18, 18, 20, 0.12);
+      
+      --accent-black: #121214;
+      --accent-white: #FBFBFA;
+      
+      --diagram-bg: #F5F5F2;
+      --diagram-line: #121214;
+      --diagram-accent: #2563EB;
+      --diagram-gold: #B88E3E;
+      --diagram-tilt: #9E2A2B;
+      --diagram-vedic: #7C3AED;
+      
+      --font-display: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-mono: 'Space Mono', monospace;
+      
+      --sidebar-width: 280px;
+      --content-max-width: 800px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0D0E12;
+      --bg-surface: #14161E;
+      --bg-card: #1A1D28;
+      --bg-highlight: #222634;
+      
+      --text-primary: #F4F4F8;
+      --text-secondary: #B2B5C6;
+      --text-tertiary: #6E7288;
+      
+      --border-main: #F4F4F8;
+      --border-hairline: rgba(244, 244, 248, 0.14);
+      
+      --accent-black: #F4F4F8;
+      --accent-white: #0D0E12;
+      
+      --diagram-bg: #10121A;
+      --diagram-line: #F4F4F8;
+      --diagram-accent: #60A5FA;
+      --diagram-gold: #D4AF37;
+      --diagram-tilt: #F87171;
+      --diagram-vedic: #A78BFA;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    ::selection {
+      background: var(--text-primary);
+      color: var(--bg-page);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Top Sticky Header */
+    .astra-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-page);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 1.1rem 2.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      border-left: 1px solid var(--border-hairline);
+      padding-left: 1.25rem;
+    }
+
+    @media (max-width: 640px) {
+      .brand-sub { display: none; }
+      .astra-navbar { padding: 1rem; }
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .astra-btn-nav {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: transparent;
+      border: 1px solid var(--border-main);
+      color: var(--text-primary);
+      padding: 0.4rem 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s ease;
+    }
+
+    .astra-btn-nav.primary {
+      background: var(--accent-black);
+      color: var(--accent-white);
+    }
+
+    .astra-btn-nav:hover {
+      background: var(--accent-black);
+      color: var(--accent-white);
+    }
+
+    /* Layout Wrapper */
+    .layout-grid {
+      display: flex;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar-toc {
+      width: var(--sidebar-width);
+      position: sticky;
+      top: 60px;
+      height: calc(100vh - 60px);
+      overflow-y: auto;
+      padding: 3.5rem 2rem;
+      border-right: 1px solid var(--border-hairline);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 960px) {
+      .sidebar-toc { display: none; }
+    }
+
+    .toc-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 1.8rem;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .toc-item a {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      display: block;
+      transition: color 0.15s ease;
+      line-height: 1.45;
+    }
+
+    .toc-item a:hover, .toc-item a.active {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .toc-item a.active::before {
+      content: '— ';
+      color: var(--text-primary);
+    }
+
+    /* Main Editorial Content Column */
+    .editorial-main {
+      flex: 1;
+      max-width: var(--content-max-width);
+      padding: 4.5rem 3.5rem 8rem;
+    }
+
+    @media (max-width: 768px) {
+      .editorial-main { padding: 2.5rem 1.25rem 5rem; }
+    }
+
+    /* Section Styling */
+    .editorial-section {
+      margin-bottom: 5.5rem;
+      scroll-margin-top: 80px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .chapter-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .editorial-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 1.75rem;
+    }
+
+    .manifesto-lead {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      line-height: 1.55;
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border-main);
+      padding-bottom: 2.2rem;
+      margin-bottom: 3.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .manifesto-lead { font-size: 1.25rem; }
+    }
+
+    .editorial-p {
+      font-size: 1.12rem;
+      line-height: 1.8;
+      color: var(--text-secondary);
+      margin-bottom: 1.4rem;
+    }
+
+    .editorial-p strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    /* Core Insight Callout Box */
+    .insight-card {
+      border: 1px solid var(--border-main);
+      background: var(--bg-surface);
+      padding: 1.8rem 2rem;
+      margin: 2rem 0;
+      position: relative;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .insight-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.6rem;
+    }
+
+    .insight-card p {
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* Side-by-side Dual Cards */
+    .dual-deck {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 2rem 0;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    @media (max-width: 720px) {
+      .dual-deck { grid-template-columns: 1fr; }
+    }
+
+    .deck-card {
+      border: 1px solid var(--border-hairline);
+      padding: 1.6rem;
+      background: var(--bg-surface);
+    }
+
+    .deck-card.highlight {
+      border: 1px solid var(--border-main);
+      background: var(--bg-card);
+    }
+
+    .deck-tag {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+
+    .deck-card h4 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .deck-card p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Minimalist Interactive Frame */
+    .interactive-frame {
+      border: 1px solid var(--border-main);
+      background: var(--bg-card);
+      margin: 2.5rem 0;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .interactive-bar {
+      padding: 0.8rem 1.2rem;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-surface);
+    }
+
+    .interactive-title {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .interactive-coord {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--text-tertiary);
+    }
+
+    .interactive-body {
+      padding: 2rem;
+    }
+
+    @media (max-width: 600px) {
+      .interactive-body { padding: 1.2rem; }
+    }
+
+    /* Action Buttons */
+    .btn-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-hairline);
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-pill:hover {
+      border-color: var(--border-main);
+    }
+
+    .btn-pill.active {
+      background: var(--accent-black);
+      color: var(--accent-white);
+      border-color: var(--accent-black);
+      font-weight: 700;
+    }
+
+    /* Sliders */
+    .slider-wrap {
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 1.2rem;
+    }
+
+    .slider-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .custom-range {
+      width: 100%;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 2px;
+      background: var(--border-main);
+      outline: none;
+      cursor: pointer;
+      margin: 0.8rem 0;
+    }
+
+    .custom-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      background: var(--accent-black);
+      border: 2px solid var(--bg-page);
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 0 0 1px var(--border-main);
+      transition: transform 0.1s ease;
+    }
+
+    .custom-range::-webkit-slider-thumb:hover {
+      transform: scale(1.25);
+    }
+
+    /* 3-Column Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border-hairline);
+      margin-top: 1.5rem;
+      background: var(--bg-surface);
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    @media (max-width: 650px) {
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+
+    .stats-cell {
+      padding: 1.2rem 1rem;
+      border-right: 1px solid var(--border-hairline);
+    }
+
+    .stats-cell:last-child {
+      border-right: none;
+    }
+
+    @media (max-width: 650px) {
+      .stats-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+      .stats-cell:last-child { border-bottom: none; }
+    }
+
+    .stats-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .stats-val {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .stats-sub {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Waitlist Signup Section */
+    .waitlist-section {
+      border: 2px solid var(--border-main);
+      background: var(--bg-card);
+      padding: 3rem 2.5rem;
+      margin: 4rem 0 2rem;
+      text-align: center;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .waitlist-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--diagram-gold);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .waitlist-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.8rem;
+    }
+
+    .waitlist-p {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin: 0 auto 1.8rem;
+    }
+
+    .waitlist-form {
+      display: flex;
+      max-width: 480px;
+      margin: 0 auto;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .waitlist-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 0.75rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      border: 1px solid var(--border-main);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .waitlist-btn {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 700;
+      background: var(--accent-black);
+      color: var(--accent-white);
+      border: 1px solid var(--border-main);
+      padding: 0.75rem 1.4rem;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .waitlist-btn:hover {
+      opacity: 0.85;
+    }
+
+    .waitlist-success {
+      display: none;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--diagram-accent);
+      margin-top: 1rem;
+    }
+
+    /* Footer */
+    .editorial-footer {
+      border-top: 1px solid var(--border-main);
+      padding-top: 3rem;
+      margin-top: 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.2rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+    }
+
+    .footer-tagline {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       PRINT & PDF OPTIMIZATIONS (A4 / LETTER SIZING)
+       ========================================================================== */
+    @media print {
+      @page {
+        size: A4;
+        margin: 1.5cm 1.5cm 1.5cm 1.5cm;
+      }
+
+      body {
+        background-color: #FFFFFF !important;
+        color: #121214 !important;
+        font-size: 10.5pt;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .astra-navbar,
+      .sidebar-toc,
+      .nav-actions,
+      .btn-row,
+      .slider-wrap,
+      .waitlist-form {
+        display: none !important;
+      }
+
+      .layout-grid {
+        display: block !important;
+        max-width: 100% !important;
+      }
+
+      .editorial-main {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+
+      .editorial-section {
+        margin-bottom: 2.5rem !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      .insight-card,
+      .deck-card,
+      .interactive-frame,
+      .stats-grid,
+      .waitlist-section {
+        background: #FAFAFA !important;
+        border: 1px solid #121214 !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      .manifesto-lead {
+        margin-bottom: 2rem !important;
+        padding-bottom: 1.5rem !important;
+      }
+
+      .interactive-bar {
+        background: #EEEEEE !important;
+      }
+
+      svg {
+        max-height: 280px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Global Astraeon Header -->
+  <header class="astra-navbar">
+    <div class="brand-group">
+      <a href="#" class="brand-wordmark">ASTRAEON</a>
+      <span class="brand-sub">The Visual Field Guide / Why Astrology Works</span>
+    </div>
+    <div class="nav-actions">
+      <button class="astra-btn-nav" onclick="toggleTheme()">
+        <span id="themeSymbol">☾</span> <span id="themeText">Dark Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout-grid">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar-toc">
+      <div class="toc-label">The Field Guide Map</div>
+      <ul class="toc-list">
+        <li class="toc-item"><a href="#c1" class="active" id="t-c1">01 / Pattern Recognition</a></li>
+        <li class="toc-item"><a href="#c2" id="t-c2">02 / What is a Birth Chart?</a></li>
+        <li class="toc-item"><a href="#c3" id="t-c3">03 / Why Birth Time Matters</a></li>
+        <li class="toc-item"><a href="#c4" id="t-c4">04 / Nature vs. Current Weather</a></li>
+        <li class="toc-item"><a href="#c5" id="t-c5">05 / Western vs. Vedic (The 23.5° Wobble)</a></li>
+        <li class="toc-item"><a href="#c6" id="t-c6">06 / The Life Cheat Code</a></li>
+        <li class="toc-item"><a href="#c7" id="t-c7">07 / The 3-Step Reading Formula</a></li>
+        <li class="toc-item"><a href="#c8" id="t-c8">08 / Self-Knowledge vs. Superstition</a></li>
+        <li class="toc-item"><a href="#c9" id="t-c9">09 / The 12 Houses (Rooms of Life)</a></li>
+        <li class="toc-item"><a href="#c10" id="t-c10">10 / The Science of Mantras &amp; Sound</a></li>
+        <li class="toc-item"><a href="#c11" id="t-c11">11 / The Mystic's Gate (8th House &amp; Ketu)</a></li>
+        <li class="toc-item"><a href="#c12" id="t-c12">12 / Walking Between Two Worlds</a></li>
+        <li class="toc-item"><a href="#c13" id="t-c13">13 / The Timing Code (Spotting Lucky Days)</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Editorial Content Stream -->
+    <main class="editorial-main">
+
+      <!-- Hero Header -->
+      <section class="editorial-section">
+        <span class="chapter-eyebrow">Astraeon Field Guide · Foundation</span>
+        <h1 class="editorial-headline">What is Astrology?</h1>
+        <div class="manifesto-lead">
+          Astrology is not superstition, crystal-gazing, or fate carved in stone. It is humanity’s oldest pattern recognition system: a visual language that maps how cycles in nature mirror cycles in human psychology.
+        </div>
+      </section>
+
+      <!-- CHAPTER 1: PATTERN RECOGNITION -->
+      <section class="editorial-section" id="c1">
+        <span class="chapter-eyebrow">Chapter 01 · First Principles</span>
+        <h2 class="editorial-headline">Pattern Recognition Across Time</h2>
+        
+        <p class="editorial-p">
+          Before modern clocks, smartphones, or meteorology existed, ancient observers across Babylon, Egypt, India, and Greece looked at the sky to survive.
+        </p>
+
+        <p class="editorial-p">
+          They noticed two clear, undeniable patterns that repeated every single year:
+        </p>
+
+        <div class="dual-deck">
+          <div class="deck-card">
+            <span class="deck-tag">Pattern 01 · Physical Reality</span>
+            <h4>The Lunar & Solar Cycles</h4>
+            <p>
+              When the Moon is full, ocean waters surge into high tides. When the Sun climbs north in the summer, plant life blooms; when it dips low in winter, nature goes dormant.
+            </p>
+          </div>
+
+          <div class="deck-card">
+            <span class="deck-tag">Pattern 02 · Human Observation</span>
+            <h4>Biological & Psychological Rhythms</h4>
+            <p>
+              Human beings are biological creatures made of 70% water. Ancient observers began logging how shifts in planetary seasons coincided with repeatable shifts in mood, harvest, and social temperament.
+            </p>
+          </div>
+        </div>
+
+        <div class="insight-card">
+          <h3>The Core Realization</h3>
+          <p>
+            Astrology was born from <strong>data collection and pattern recognition</strong>. The planets do not pull physical strings on your hands; rather, the sky acts like a <strong>giant cosmic clock on the wall</strong>. When clock hands strike 8:00 AM, the clock doesn't <em>force</em> you to eat breakfast; it simply tells you what time it is.
+          </p>
+        </div>
+
+        <!-- Interactive Diagram 1: Lunar Phase & Tidal Resonance -->
+        <div class="interactive-frame">
+          <div class="interactive-bar">
+            <span class="interactive-title">Diagram 01 · Lunar Orbit & Natural Rhythms</span>
+            <span class="interactive-coord">MACROSCOPIC RESONANCE</span>
+          </div>
+          <div class="interactive-body">
+            <div class="btn-row">
+              <button class="btn-pill active" onclick="setMoonPhase('new')">🌑 New Moon</button>
+              <button class="btn-pill" onclick="setMoonPhase('quarter')">🌓 Quarter Moon</button>
+              <button class="btn-pill" onclick="setMoonPhase('full')">🌕 Full Moon</button>
+            </div>
+
+            <svg viewBox="0 0 600 180" width="100%" height="160" style="background: var(--diagram-bg); border: 1px solid var(--border-hairline);">
+              <!-- Earth Center -->
+              <circle cx="280" cy="90" r="34" fill="var(--bg-card)" stroke="var(--diagram-line)" stroke-width="1.5"/>
+              <text x="280" y="94" font-family="Space Mono" font-size="9" font-weight="bold" text-anchor="middle" fill="var(--text-primary)">EARTH</text>
+
+              <!-- Water Bulge -->
+              <ellipse id="waterBulge" cx="280" cy="90" rx="60" ry="38" fill="none" stroke="var(--diagram-accent)" stroke-width="2" stroke-dasharray="4 2"/>
+              <text x="280" y="145" font-family="Space Mono" font-size="8" text-anchor="middle" fill="var(--diagram-accent)">TIDAL GRAVITATIONAL PULL</text>
+
+              <!-- Sun Position -->
+              <circle cx="530" cy="90" r="14" fill="var(--diagram-gold)"/>
+              <text x="530" y="120" font-family="Space Mono" font-size="8" text-anchor="middle" fill="var(--text-primary)">SUN</text>
+
+              <!-- Orbiting Moon Group -->
+              <g id="moonNode" transform="translate(110, 90)" style="transition: transform 0.4s ease;">
+                <circle cx="0" cy="0" r="12" fill="var(--bg-card)" stroke="var(--diagram-line)" stroke-width="1.5"/>
+                <circle cx="0" cy="0" r="4" fill="var(--diagram-line)"/>
+                <text x="0" y="-18" font-family="Space Mono" font-size="8" font-weight="bold" text-anchor="middle" fill="var(--text-primary)" id="moonText">NEW MOON 🌑</text>
+              </g>
+            </svg>
+
+            <div class="stats-grid">
+              <div class="stats-cell">
+                <span class="stats-kicker">Ocean Water</span>
+                <div class="stats-val" id="statTide">Maximum Spring Tide</div>
+                <div class="stats-sub">Sun and Moon align gravities</div>
+              </div>
+              <div class="stats-cell">
+                <span class="stats-kicker">Human Circadian Rhythm</span>
+                <div class="stats-val" id="statHuman">Heightened Internal Focus</div>
+                <div class="stats-sub">Natural time to reset and plan</div>
+              </div>
+              <div class="stats-cell">
+                <span class="stats-kicker">Principle</span>
+                <div class="stats-val">As Above, So Below</div>
+                <div class="stats-sub">Macroscopic cycles reflect in micro-systems</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 2: WHAT IS A BIRTH CHART? -->
+      <section class="editorial-section" id="c2">
+        <span class="chapter-eyebrow">Chapter 02 · The Personal Blueprint</span>
+        <h2 class="editorial-headline">What Exactly is a Birth Chart?</h2>
+        
+        <p class="editorial-p">
+          At the exact second you were born and took your first breath, the solar system had a specific geometrical arrangement in the 360° sphere around Earth.
+        </p>
+
+        <p class="editorial-p">
+          A <strong>Birth Chart (Natal Chart)</strong> is simply a <strong>snapshot of the sky</strong> calculated for your exact location, date, and minute of birth.
+        </p>
+
+        <div class="dual-deck">
+          <div class="deck-card">
+            <span class="deck-tag">What It Is</span>
+            <h4>Your Psychological Blueprint</h4>
+            <p>
+              It maps your innate strengths, your natural communication style, what makes you feel emotionally secure, and your recurring internal tensions.
+            </p>
+          </div>
+
+          <div class="deck-card">
+            <span class="deck-tag">What It Is NOT</span>
+            <h4>A Fixed Destiny or Prison</h4>
+            <p>
+              It does not predict when you will die, force you to marry someone, or excuse bad behavior. It provides self-awareness so you can make conscious choices instead of reacting on autopilot.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 3: WHY BIRTH TIME MATTERS (RISING SIGN) -->
+      <section class="editorial-section" id="c3">
+        <span class="chapter-eyebrow">Chapter 03 · The 24-Hour Rotation</span>
+        <h2 class="editorial-headline">Why Your Exact Birth Time Matters</h2>
+        
+        <p class="editorial-p">
+          Many people only know their <strong>Sun Sign</strong> (based on their birthday). But because Earth completes a full 360° spin every 24 hours, the view of the sky from any location changes completely every <strong>two hours</strong>.
+        </p>
+
+        <p class="editorial-p">
+          The constellation that was rising over the Eastern horizon at the minute you were born is your <strong>Rising Sign (Ascendant)</strong>.
+        </p>
+
+        <div class="insight-card">
+          <h3>The Rising Sign: Your Lens on Reality</h3>
+          <p>
+            While your <strong>Sun</strong> describes your core identity and willpower, your <strong>Rising Sign</strong> determines how you enter a room, how you initiate projects, and how other people perceive your energy upon first meeting.
+          </p>
+        </div>
+
+        <!-- Interactive Diagram 2: 24-Hour Horizon Wheel -->
+        <div class="interactive-frame">
+          <div class="interactive-bar">
+            <span class="interactive-title">Diagram 02 · 24-Hour Birth Horizon Simulator</span>
+            <span class="interactive-coord" id="clockCoord">TIME: 06:00 (SUNRISE)</span>
+          </div>
+          <div class="interactive-body">
+            <svg viewBox="0 0 600 200" width="100%" height="170" style="background: var(--diagram-bg); border: 1px solid var(--border-hairline);">
+              <!-- Horizon Line -->
+              <line x1="30" y1="125" x2="570" y2="125" stroke="var(--diagram-line)" stroke-width="1.5"/>
+              <text x="40" y="115" font-family="Space Mono" font-size="8" font-weight="bold" fill="var(--text-primary)">EAST (RISING SIGN / ASCENDANT)</text>
+              <text x="470" y="115" font-family="Space Mono" font-size="8" fill="var(--text-tertiary)">WEST (DESCENDANT)</text>
+
+              <!-- Sky Arc -->
+              <path d="M 30 125 Q 300 20 570 125" fill="none" stroke="var(--diagram-line)" stroke-width="1" stroke-dasharray="3 3" opacity="0.4"/>
+              
+              <!-- Observer Center -->
+              <circle cx="300" cy="125" r="8" fill="var(--bg-card)" stroke="var(--diagram-line)" stroke-width="2"/>
+              <text x="300" y="155" font-family="Space Mono" font-size="8" font-weight="bold" text-anchor="middle" fill="var(--text-primary)">YOU (OBSERVER)</text>
+
+              <!-- Rising Sign Node -->
+              <g id="ascNode" transform="translate(80, 95)">
+                <circle cx="0" cy="0" r="16" fill="var(--bg-card)" stroke="var(--diagram-line)" stroke-width="1.5"/>
+                <text x="0" y="4" font-family="Space Mono" font-size="10" font-weight="bold" text-anchor="middle" fill="var(--text-primary)" id="glyphVal">♈</text>
+                <text x="0" y="-22" font-family="Space Mono" font-size="8" font-weight="bold" text-anchor="middle" fill="var(--text-primary)" id="signVal">ARIES</text>
+              </g>
+
+              <!-- Moving Sun -->
+              <g id="sunArcNode" transform="translate(90, 120)">
+                <circle cx="0" cy="0" r="9" fill="var(--diagram-gold)"/>
+                <text x="0" y="-14" font-family="Space Mono" font-size="7" font-weight="bold" text-anchor="middle" fill="var(--text-primary)">SUN</text>
+              </g>
+            </svg>
+
+            <div class="slider-wrap">
+              <div class="slider-meta">
+                <span>Drag Birth Hour (00:00 to 23:59):</span>
+                <span id="sliderTimeLabel">06:00 (Sunrise)</span>
+              </div>
+              <input type="range" class="custom-range" min="0" max="23.9" step="0.1" value="6" oninput="updateTimeSlider(this.value)">
+            </div>
+
+            <div class="stats-grid">
+              <div class="stats-cell">
+                <span class="stats-kicker">Rising Sign (Ascendant)</span>
+                <div class="stats-val" id="statAscTitle">Aries Rising ♈</div>
+                <div class="stats-sub">Your outer lens and initial instinct</div>
+              </div>
+              <div class="stats-cell">
+                <span class="stats-kicker">Solar Position in Sky</span>
+                <div class="stats-val" id="statSunHouse">1st House (Morning Sun)</div>
+                <div class="stats-sub">The area of life where you recharge</div>
+              </div>
+              <div class="stats-cell">
+                <span class="stats-kicker">Primary Quality</span>
+                <div class="stats-val" id="statQuality">Direct, Action-Oriented</div>
+                <div class="stats-sub">How you approach unfamiliar situations</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 4: NATURE VS CURRENT WEATHER -->
+      <section class="editorial-section" id="c4">
+        <span class="chapter-eyebrow">Chapter 04 · Internal vs. External</span>
+        <h2 class="editorial-headline">Your Blueprint vs. Current Weather</h2>
+        
+        <p class="editorial-p">
+          To read astrology without getting confused, always remember that astrology consists of only two layers:
+        </p>
+
+        <div class="dual-deck">
+          <div class="deck-card highlight">
+            <span class="deck-tag">Layer 01 · Internal Architecture</span>
+            <h4>Your Natal Chart (Your Vehicle)</h4>
+            <p>
+              Your baseline personality, strengths, and sensitivities. Whether you are built like a high-speed sports car or a sturdy all-terrain jeep, your chart describes how your system is naturally engineered.
+            </p>
+          </div>
+
+          <div class="deck-card highlight">
+            <span class="deck-tag">Layer 02 · External Environment</span>
+            <h4>Transits (The Sky Weather Today)</h4>
+            <p>
+              Where the planets are traveling today. Just like outdoor weather has sunny days, stormy cold fronts, and heat waves, planetary transits create collective emotional seasons.
+            </p>
+          </div>
+        </div>
+
+        <div class="insight-card">
+          <h3>Why This Matters</h3>
+          <p>
+            When a demanding transit occurs (for example, Saturn making a stressful angle), it simply means it is raining outside. <strong>You are not broken; it’s just rain.</strong> You don’t try to run in flip-flops during a thunderstorm—you put on a raincoat, slow down, and focus on practical tasks.
+          </p>
+        </div>
+      </section>
+
+      <!-- CHAPTER 5: WESTERN VS VEDIC (THE 23.5° EARTH WOBBLE) -->
+      <section class="editorial-section" id="c5">
+        <span class="chapter-eyebrow">Chapter 05 · The Astronomical Shift</span>
+        <h2 class="editorial-headline">Why Western and Vedic Astrology Differ</h2>
+        
+        <p class="editorial-p">
+          A common point of confusion for beginners: <em>“Why does Western astrology say I am an Aries, but Indian Vedic astrology says I am a Pisces? Are they contradicting each other?”</em>
+        </p>
+
+        <p class="editorial-p">
+          The answer is grounded in astronomy: <strong>Both systems are measuring reality, but from two different reference points because of Earth's 23.5° axial wobble.</strong>
+        </p>
+
+        <!-- Clean Precession Diagram -->
+        <div class="interactive-frame">
+          <div class="interactive-bar">
+            <span class="interactive-title">Diagram 05 · Earth's 23.5° Axial Precession</span>
+            <span class="interactive-coord">PRECESSION CYCLE: 25,772 YEARS</span>
+          </div>
+          <div class="interactive-body" style="text-align: center;">
+            <svg viewBox="0 0 540 450" width="100%" height="370" style="background: var(--diagram-bg); border: 1px solid var(--border-hairline); max-width: 500px; margin: 0 auto; display: block;">
+              <!-- Header -->
+              <text x="270" y="45" font-family="Space Mono" font-size="11" font-weight="bold" letter-spacing="0.1em" text-anchor="middle" fill="var(--diagram-gold)">ONE FULL WOBBLE · 25,772 YEARS</text>
+              <text x="270" y="65" font-family="Inter" font-size="9.5" text-anchor="middle" fill="var(--text-secondary)">the pole traces this circle across the stars</text>
+
+              <!-- Wobble Ellipse -->
+              <ellipse cx="270" cy="115" rx="75" ry="18" fill="none" stroke="var(--diagram-gold)" stroke-width="1.6" stroke-dasharray="4 3"/>
+              
+              <!-- Directional Curved Arrow -->
+              <path d="M 225 102 Q 200 115 240 128" fill="none" stroke="var(--diagram-gold)" stroke-width="1.8"/>
+              <polygon points="245,128 238,124 239,132" fill="var(--diagram-gold)"/>
+
+              <!-- Vertical Axis -->
+              <line x1="270" y1="85" x2="270" y2="340" stroke="var(--text-tertiary)" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <text x="258" y="165" font-family="Inter" font-size="8.5" text-anchor="end" fill="var(--text-tertiary)">straight up</text>
+
+              <!-- Tilted Physical Axis Line -->
+              <line x1="225" y1="385" x2="335" y2="115" stroke="var(--diagram-gold)" stroke-width="2.5"/>
+              <circle cx="335" cy="115" r="4" fill="var(--diagram-gold)"/>
+              <circle cx="225" cy="385" r="4" fill="var(--diagram-gold)"/>
+
+              <!-- 23.5° Angle Arc -->
+              <path d="M 270 145 Q 290 148 312 156" fill="none" stroke="var(--diagram-tilt)" stroke-width="2"/>
+              <text x="332" y="152" font-family="Space Mono" font-size="11" font-weight="bold" fill="var(--diagram-tilt)">23.5° tilt</text>
+
+              <!-- Earth Sphere -->
+              <circle cx="270" cy="270" r="75" fill="none" stroke="var(--text-primary)" stroke-width="1.6"/>
+              <ellipse cx="270" cy="270" rx="75" ry="24" fill="none" stroke="var(--text-tertiary)" stroke-width="1" transform="rotate(-23.5 270 270)" opacity="0.6"/>
+              <ellipse cx="270" cy="270" rx="28" ry="75" fill="none" stroke="var(--text-tertiary)" stroke-width="1" transform="rotate(-23.5 270 270)" opacity="0.6"/>
+
+              <!-- Labels -->
+              <text x="135" y="270" font-family="Space Mono" font-size="10" font-weight="bold" text-anchor="middle" fill="var(--text-primary)">EARTH</text>
+              <text x="135" y="286" font-family="Inter" font-size="8.5" text-anchor="middle" fill="var(--text-secondary)">spinning, and leaning</text>
+
+              <text x="405" y="230" font-family="Space Mono" font-size="10" font-weight="bold" fill="var(--diagram-gold)">THE AXIS</text>
+              <text x="270" y="425" font-family="Space Mono" font-size="9.5" font-weight="bold" text-anchor="middle" fill="var(--text-secondary)">1 degree of slip every 72 years (~24° total drift today)</text>
+            </svg>
+
+            <div class="dual-deck" style="text-align: left; margin-top: 1.5rem;">
+              <div class="deck-card" style="border-top: 4px solid var(--diagram-accent);">
+                <span class="deck-tag" style="color: var(--diagram-accent);">Western (Tropical System)</span>
+                <h4>The Earth Seasons Calibration</h4>
+                <p>
+                  Anchored directly to Earth's <strong>4 Seasons</strong>. March 21 (first day of Spring) is fixed as <strong>0° Aries</strong>.<br><br>
+                  <strong>Best For:</strong> Psychological architecture, ego drive, personal motivations, and emotional processing styles.
+                </p>
+              </div>
+
+              <div class="deck-card" style="border-top: 4px solid var(--diagram-vedic);">
+                <span class="deck-tag" style="color: var(--diagram-vedic);">Vedic (Sidereal System)</span>
+                <h4>The Fixed Star Calibration</h4>
+                <p>
+                  Accounts for the 23.8° wobble and tracks the <strong>physical constellations in deep space</strong> (where the Sun is in Pisces on March 21).<br><br>
+                  <strong>Best For:</strong> Life timing cycles (Dashas), career milestones, destiny paths, and karmic timing windows.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 6: THE LIFE CHEAT CODE -->
+      <section class="editorial-section" id="c6">
+        <span class="chapter-eyebrow">Chapter 06 · Practical Application</span>
+        <h2 class="editorial-headline">The Life Cheat Code: Playing Your Natural Game 🎮</h2>
+        
+        <p class="editorial-p">
+          Most people spend their entire lives trying to force themselves into someone else’s personality build.
+        </p>
+
+        <p class="editorial-p">
+          If someone is naturally wired for deep, independent creative problem-solving, trying to force them into a high-chatter, chaotic corporate desk job will only lead to exhaustion. 
+        </p>
+
+        <p class="editorial-p">
+          Astrology is the ultimate <strong>life cheat code</strong> because it replaces blind guessing with clear self-awareness:
+        </p>
+
+        <!-- Interactive Cheat Code Matrix -->
+        <div class="interactive-frame">
+          <div class="interactive-bar">
+            <span class="interactive-title">Diagram 06 · Blind Guessing vs. Cheat Code ON</span>
+            <span class="interactive-coord">SELECT LIFE DOMAIN</span>
+          </div>
+          <div class="interactive-body">
+            <div class="btn-row">
+              <button class="btn-pill active" onclick="setCheatMatrix('career')">💼 Career & Work</button>
+              <button class="btn-pill" onclick="setCheatMatrix('love')">💬 Relationships</button>
+              <button class="btn-pill" onclick="setCheatMatrix('energy')">⚡ Energy & Burnout</button>
+              <button class="btn-pill" onclick="setCheatMatrix('crisis')">🌧️ Life Storms</button>
+            </div>
+
+            <div class="dual-deck">
+              <div class="deck-card">
+                <span class="deck-tag" style="color: #A03030;">Without Astrology (Blind Guessing 🙈)</span>
+                <h4 id="cheatBlindHead">Copying What Other People Do</h4>
+                <p id="cheatBlindDesc">
+                  You force yourself to work in whatever style is trending on social media. When it doesn't feel natural, you assume something is wrong with you and burn out.
+                </p>
+              </div>
+
+              <div class="deck-card highlight">
+                <span class="deck-tag" style="color: var(--diagram-accent);">With Astrology (Cheat Code ON! 🚀)</span>
+                <h4 id="cheatOnHead">Leveraging Your Natural Strengths</h4>
+                <p id="cheatOnDesc">
+                  You know whether your mind thrives on quick ideation (Air), deep emotional focus (Water), steady execution (Earth), or bold initiatives (Fire). You design your work around your actual wiring.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 7: THE 3-STEP READING FORMULA -->
+      <section class="editorial-section" id="c7">
+        <span class="chapter-eyebrow">Chapter 07 · The Universal Grammar</span>
+        <h2 class="editorial-headline">The 3-Step Formula to Read Any Astrological Situation</h2>
+        
+        <p class="editorial-p">
+          Astrology operates like a simple, elegant 3-part sentence. Whenever you look at a planetary placement, use this formula:
+        </p>
+
+        <div class="insight-card">
+          <h3>The Universal Astrological Sentence</h3>
+          <p style="font-family: var(--font-mono); font-size: 1.15rem; font-weight: bold; margin: 0.8rem 0; color: var(--diagram-accent);">
+            [ACTOR / Planet] &nbsp;+&nbsp; [COSTUME / Sign] &nbsp;+&nbsp; [ROOM / House]
+          </p>
+          <p style="margin-top: 0.8rem; line-height: 1.7;">
+            <strong>1. The Actor (Planet):</strong> <em>WHAT</em> is doing the action? (e.g. Mars = Drive, Energy & Courage)<br>
+            <strong>2. The Costume (Sign):</strong> <em>HOW</em> does it express itself? (e.g. Taurus = Patiently, Steadily, Grounded)<br>
+            <strong>3. The Room (House):</strong> <em>WHERE</em> in your life does this show up? (e.g. 10th House = Career, Public Work)
+          </p>
+          <div style="border-top: 1px solid var(--border-hairline); margin-top: 1rem; padding-top: 0.8rem;">
+            <strong>Real-Life Translation:</strong> <em>“You build your career with calm, unstoppable persistence and master your craft through steady consistency.”</em>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 8: SELF-KNOWLEDGE OVER SUPERSTITION -->
+      <section class="editorial-section" id="c8">
+        <span class="chapter-eyebrow">Chapter 08 · The Astraeon Standard</span>
+        <h2 class="editorial-headline">Self-Knowledge Over Superstition</h2>
+        
+        <p class="editorial-p">
+          Astrology is most powerful when used not to evade personal responsibility, but to cultivate <strong>radical self-acceptance</strong>.
+        </p>
+
+        <p class="editorial-p">
+          It removes the shame of comparing yourself to others. It helps you time your efforts, honor your natural rhythms, and navigate challenges with calm perspective.
+        </p>
+
+        <div class="insight-card">
+          <h3>Awareness Creates Freedom</h3>
+          <p>
+            Your birth chart provides the map of your psychological landscape; you remain the conscious, sovereign driver who chooses the destination.
+          </p>
+        </div>
+      </section>
+
+      <!-- CHAPTER 9: THE 12 HOUSES (THE ROOMS OF LIFE) -->
+      <section class="editorial-section" id="c9">
+        <span class="chapter-eyebrow">Chapter 09 · Life Architecture</span>
+        <h2 class="editorial-headline">The 12 Houses (The Rooms of Your Life)</h2>
+        
+        <p class="editorial-p">
+          If planets are the <strong>actors</strong> and zodiac signs are their <strong>costumes</strong>, the 12 houses are the <strong>rooms in the house of your life</strong> where their actions actually take place.
+        </p>
+
+        <p class="editorial-p">
+          The moment you took your first breath, the eastern horizon was pointing toward a specific zodiac constellation, your <strong>Ascendant (1st House)</strong>. From that exact degree, the sky was divided into twelve 30-degree sectors, each governing an essential arena of the human experience.
+        </p>
+
+        <!-- Interactive House Explorer Sandbox -->
+        <div class="interactive-sandbox">
+          <div class="sandbox-title">Interactive House Explorer · Select a Room</div>
+          
+          <div class="btn-row" id="houseBtnRow">
+            <button class="btn-pill active" onclick="setHouseView(1)">01 / Self &amp; Body</button>
+            <button class="btn-pill" onclick="setHouseView(2)">02 / Wealth &amp; Voice</button>
+            <button class="btn-pill" onclick="setHouseView(3)">03 / Courage &amp; Effort</button>
+            <button class="btn-pill" onclick="setHouseView(4)">04 / Home &amp; Roots</button>
+            <button class="btn-pill" onclick="setHouseView(5)">05 / Intellect &amp; Joy</button>
+            <button class="btn-pill" onclick="setHouseView(6)">06 / Health &amp; Work</button>
+            <button class="btn-pill" onclick="setHouseView(7)">07 / Partnership</button>
+            <button class="btn-pill" onclick="setHouseView(8)">08 / The Unseen</button>
+            <button class="btn-pill" onclick="setHouseView(9)">09 / Dharma &amp; Luck</button>
+            <button class="btn-pill" onclick="setHouseView(10)">10 / Career &amp; Status</button>
+            <button class="btn-pill" onclick="setHouseView(11)">11 / Gains &amp; Tribe</button>
+            <button class="btn-pill" onclick="setHouseView(12)">12 / Solitude &amp; Peace</button>
+          </div>
+
+          <div class="insight-card" id="houseCard" style="margin-top:0;">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:0.5rem; flex-wrap:wrap; gap:8px;">
+              <h3 id="houseTitle" style="margin:0; font-size:1.25rem;">House 01 · Tanu Bhava (The Physical Vessel &amp; Self)</h3>
+              <span id="houseSanskrit" style="font-family:var(--font-mono); font-size:0.75rem; color:var(--diagram-gold); font-weight:700; text-transform:uppercase;">Tanu Bhava · Body &amp; Will</span>
+            </div>
+            <p id="houseDomain" style="color:var(--text-secondary); margin-bottom:0.8rem; font-size:0.95rem;">
+              <strong>Domain:</strong> Your physical vitality, personality, how you enter a room, your raw presence, and your primary orientation toward reality.
+            </p>
+            <div style="border-top:1px solid var(--border-hairline); padding-top:0.75rem; font-size:0.9rem;">
+              <strong>What Transits Here Reveal:</strong> <span id="houseTransit">When major planets cross your 1st house (like Venus or the Moon), your magnetism surges. It is the golden window for personal requests, styling, and stepping forward.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 10: THE SCIENCE OF MANTRAS & SACRED SOUND -->
+      <section class="editorial-section" id="c10">
+        <span class="chapter-eyebrow">Chapter 10 · Remedial Sound Physics</span>
+        <h2 class="editorial-headline">The Science of Mantras &amp; Sacred Sound</h2>
+        
+        <p class="editorial-p">
+          One of the most frequent questions beginners ask is: <em>"Does listening to or chanting mantras actually change anything?"</em>
+        </p>
+
+        <p class="editorial-p">
+          In classical Vedic science, the universe was not created from physical matter; it emerged from sound vibration (<em>Shabda Brahman</em> / <em>Nada</em>). In Vedic astrology, mantras are not religious dogmas; they are <strong>precision acoustic remedies (Vak Upayas)</strong> designed to tune your biofield to specific planetary frequencies.
+        </p>
+
+        <div class="insight-card">
+          <h3>The Anatomy of a Mantra</h3>
+          <p>
+            The word <strong>Mantra</strong> breaks down into two Sanskrit roots: <strong>Man</strong> (the mind) and <strong>Tra</strong> (an instrument, vehicle, or protective tool). A mantra is quite literally <em>"an acoustic instrument to calibrate and protect the mind."</em>
+          </p>
+          <div style="margin-top:1rem; display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; font-size:0.88rem;">
+            <div style="padding:12px; background:var(--bg-surface); border:1px solid var(--border-hairline); border-radius:4px;">
+              <strong>1. Acoustic Entrainment</strong><br>
+              Just as a vibrating tuning fork causes a nearby silent fork to vibrate at the same pitch, repeating or listening to sacred syllables forces your subtle nervous system (nadis) to entrain to that planetary harmony.
+            </div>
+            <div style="padding:12px; background:var(--bg-surface); border:1px solid var(--border-hairline); border-radius:4px;">
+              <strong>2. Listening is 100% Valid</strong><br>
+              You do not need to speak fluent Sanskrit. Passive immersion (listening to chanted frequencies while walking, resting, or working) delivers the same resonant sound therapy to the unconscious mind.
+            </div>
+          </div>
+        </div>
+
+        <!-- Planetary Sound Matrix Sandbox -->
+        <div class="interactive-sandbox" style="margin-top:1.5rem;">
+          <div class="sandbox-title">Planetary Frequency Matrix · Select a Cosmic Force</div>
+          
+          <div class="btn-row" id="mantraBtnRow">
+            <button class="btn-pill active" onclick="setMantraView('sun')">Sun · Vitality</button>
+            <button class="btn-pill" onclick="setMantraView('moon')">Moon · Peace</button>
+            <button class="btn-pill" onclick="setMantraView('mars')">Mars · Courage</button>
+            <button class="btn-pill" onclick="setMantraView('mercury')">Mercury · Intellect</button>
+            <button class="btn-pill" onclick="setMantraView('jupiter')">Jupiter · Wisdom</button>
+            <button class="btn-pill" onclick="setMantraView('venus')">Venus · Harmony</button>
+            <button class="btn-pill" onclick="setMantraView('saturn')">Saturn · Discipline</button>
+            <button class="btn-pill" onclick="setMantraView('ketu')">Ketu · Intuition</button>
+          </div>
+
+          <div class="stat-grid" style="grid-template-columns: 1fr 1fr; margin-top:0;">
+            <div class="stat-card">
+              <div class="stat-label">Sacred Seed / Resonance</div>
+              <div class="stat-val" id="mantraText" style="font-size:1.05rem; color:var(--diagram-gold); font-family:var(--font-serif); font-style:italic;">Om Hram Hreem Hroum Sah Suryaya Namaha</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">What It Clears &amp; Harmonizes</div>
+              <div class="stat-val" id="mantraEffect" style="font-size:0.92rem; font-weight:500;">Awakens vitality, clear leadership, and removes sluggishness or self-doubt.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 11: THE MYSTIC'S GATE (THE 8TH HOUSE & KETU) -->
+      <section class="editorial-section" id="c11">
+        <span class="chapter-eyebrow">Chapter 11 · The Esoteric Core</span>
+        <h2 class="editorial-headline">The Mystic’s Gate: The 8th House, Ketu &amp; The Unseen</h2>
+        
+        <p class="editorial-p">
+          In pop horoscope culture, the <strong>8th House</strong> is often misunderstood or feared because it doesn't deal with easy surface-level topics. But in true Vedic astrology, the 8th House is the <strong>sacred chamber of transformation, the occult, and psychological truth</strong>.
+        </p>
+
+        <p class="editorial-p">
+          If you have planets like <strong>Ketu</strong> (the south node of the Moon), <strong>Mercury</strong>, or your chart ruler connected to the 8th House, you are naturally wired as an esoteric researcher. You are born with an innate <em>"X-Ray vision"</em> for human psychology and spiritual mechanics.
+        </p>
+
+        <div class="insight-card">
+          <h3>Why Ketu in the 8th House Craves the Unseen</h3>
+          <p>
+            <strong>Ketu</strong> is the headless mystic, the cosmic antenna that has already mastered physical survival in past incarnations and now seeks only what is genuine, immortal, and true.
+          </p>
+          <ul style="margin: 0.8rem 0 0 1.2rem; font-size:0.92rem; color:var(--text-secondary); line-height:1.7;">
+            <li><strong>Allergy to Superficiality:</strong> Small talk exhausts you. You want to understand why people suffer, how karma operates, and how the gears of fate turn.</li>
+            <li><strong>Psychic Sensitivity:</strong> You can often walk into a room and instantly perceive unspoken tensions, secrets, or emotional undercurrents.</li>
+            <li><strong>The Researcher’s Gift:</strong> When you study astrology, tarot, ancient history, or psychology, you absorb the material at lightspeed because your soul recognizes the language.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- CHAPTER 12: WALKING BETWEEN TWO WORLDS -->
+      <section class="editorial-section" id="c12">
+        <span class="chapter-eyebrow">Chapter 12 · Social &amp; Spiritual Navigation</span>
+        <h2 class="editorial-headline">Walking Between Two Worlds (Thriving Around Non-Believers)</h2>
+        
+        <p class="editorial-p">
+          One of the most painful milestones on an awakening journey is the quiet ache of outgrowing people who knew an earlier version of you.
+        </p>
+
+        <p class="editorial-p">
+          You discover the breathtaking order of the cosmos, but when you mention it to lifelong friends or family, you are met with skepticism, rolled eyes, or closed doors. Suddenly, you feel isolated, living to yourself, turning inward, and wondering: <em>"How do I have relationships when what I love feels like a different universe to them?"</em>
+        </p>
+
+        <div class="interactive-sandbox">
+          <div class="sandbox-title">The Three Grounding Rules of Cosmic Harmony</div>
+          
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div style="background:var(--bg-surface); padding:16px; border:1px solid var(--border-hairline); border-radius:6px;">
+              <strong style="color:var(--text-primary); font-size:1rem;">1. Astrology is Your Private GPS, Not an Argument to Win</strong>
+              <p style="margin-top:4px; font-size:0.88rem; color:var(--text-secondary);">
+                When you use a navigation app in your car, you don't roll down your window to convince pedestrians on the sidewalk that satellites exist. You simply use the map to arrive smoothly at your destination. Live your astrology through your calm kindness, intuitive timing, and emotional poise, without ever needing to debate it.
+              </p>
+            </div>
+
+            <div style="background:var(--bg-surface); padding:16px; border:1px solid var(--border-hairline); border-radius:6px;">
+              <strong style="color:var(--text-primary); font-size:1rem;">2. The Two Circles Framework</strong>
+              <p style="margin-top:4px; font-size:0.88rem; color:var(--text-secondary);">
+                <strong>Circle 1 (Everyday Companionship):</strong> Neighbors, colleagues, or old school friends with whom you can share a warm meal, laugh at a joke, or exchange kindness without requiring them to understand the cosmos.<br>
+                <strong>Circle 2 (The Soul Sanctuary):</strong> The sacred, rare spaces (like Astraeon and fellow seekers) where you can speak your native spiritual language with complete belonging.
+              </p>
+            </div>
+
+            <div style="background:var(--bg-surface); padding:16px; border:1px solid var(--border-hairline); border-radius:6px;">
+              <strong style="color:var(--text-primary); font-size:1rem;">3. Sacred Pruning is Not Rejection</strong>
+              <p style="margin-top:4px; font-size:0.88rem; color:var(--text-secondary);">
+                When a rosebush is pruned in autumn, the branches look bare and empty for a season. But without that pruning, healthy new spring blooms cannot grow. Losing old connections is rarely personal; it is the universe making room in your life for friends who love the authentic, awakened you.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 13: THE TIMING CODE -->
+      <section class="editorial-section" id="c13">
+        <span class="chapter-eyebrow">Chapter 13 · The Mechanics of Time</span>
+        <h2 class="editorial-headline">The Timing Code: How to Spot "Lucky" &amp; Power Days</h2>
+        
+        <p class="editorial-p">
+          How do professional astrologers actually know when a day is a <strong>green-light opportunity</strong> versus a <strong>quiet day of caution</strong>?
+        </p>
+
+        <p class="editorial-p">
+          It is not subjective guesswork. In classical Vedic astrology, every calendar date is evaluated through three timeless pillars of timing:
+        </p>
+
+        <div class="stat-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+          <div class="stat-card">
+            <div class="stat-label">Pillar 01</div>
+            <div class="stat-val" style="font-size:1.1rem;">Planetary Dignity</div>
+            <p style="font-size:0.82rem; color:var(--text-tertiary); margin-top:4px;">Is a planet occupying its own sign (Swakshetra) or its peak exaltation (Uchha)? Strong planets produce effortless results.</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Pillar 02</div>
+            <div class="stat-val" style="font-size:1.1rem;">Lunar House Resonance</div>
+            <p style="font-size:0.82rem; color:var(--text-tertiary); margin-top:4px;">When the Moon crosses houses 1, 5, 9, or 11 from your Ascendant, emotional clarity and external support converge.</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Pillar 03</div>
+            <div class="stat-val" style="font-size:1.1rem;">Local Planetary Hora</div>
+            <p style="font-size:0.82rem; color:var(--text-tertiary); margin-top:4px;">The 24 hours from sunrise to sunrise rotate in strict planetary order. Taking action during that planet’s hour multiplies alignment.</p>
+          </div>
+        </div>
+
+        <div class="insight-card" style="margin-top:1.5rem;">
+          <h3>The Golden Rule of Cosmic Timing</h3>
+          <p>
+            A "caution" or "rest" day in your calendar does not mean something bad will happen. It simply means the cosmic tide is receding. Use low-tide days to organize, study, and reflect; use high-tide power days to publish, ask, sign, and shine.
+          </p>
+        </div>
+      </section>
+
+      <!-- Global Footer -->
+      <footer class="editorial-footer">
+        <div>
+          <div class="footer-brand">ASTRAEON</div>
+          <div class="footer-tagline">Visual Field Guide · Self-Knowledge System · All Rights Reserved</div>
+        </div>
+        <div>
+          <button class="astra-btn-nav" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Back to Top ↑</button>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- ==========================================================================
+       INTERACTIVE LOGIC
+       ========================================================================== -->
+  <script>
+    // Theme Switcher
+    function toggleTheme() {
+      const html = document.documentElement;
+      const cur = html.getAttribute('data-theme');
+      const next = cur === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+
+      document.getElementById('themeSymbol').textContent = next === 'dark' ? '☼' : '☾';
+      document.getElementById('themeText').textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
+    }
+
+    // Moon Simulator
+    const moonPhases = {
+      new: {
+        x: 110, y: 90, rx: 60, ry: 38,
+        tide: 'Maximum Spring Tide',
+        human: 'Heightened Internal Focus',
+        tag: 'NEW MOON 🌑'
+      },
+      quarter: {
+        x: 280, y: 30, rx: 38, ry: 56,
+        tide: 'Moderate Neap Tide',
+        human: 'Balanced Active Energy',
+        tag: 'QUARTER MOON 🌓'
+      },
+      full: {
+        x: 60, y: 90, rx: 64, ry: 36,
+        tide: 'Peak Gravitational Swell',
+        human: 'High Expressive Vibrancy',
+        tag: 'FULL MOON 🌕'
+      }
+    };
+
+    function setMoonPhase(phase) {
+      document.querySelectorAll('#c1 .btn-pill').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+
+      const p = moonPhases[phase];
+      document.getElementById('moonNode').setAttribute('transform', `translate(${p.x}, ${p.y})`);
+      document.getElementById('waterBulge').setAttribute('rx', p.rx);
+      document.getElementById('waterBulge').setAttribute('ry', p.ry);
+      document.getElementById('statTide').textContent = p.tide;
+      document.getElementById('statHuman').textContent = p.human;
+      document.getElementById('moonText').textContent = p.tag;
+    }
+
+    // 24-Hour Time Slider
+    const zodiacs = [
+      { name: 'Aries', glyph: '♈', quality: 'Direct, Action-Oriented' },
+      { name: 'Taurus', glyph: '♉', quality: 'Grounded, Steady Builder' },
+      { name: 'Gemini', glyph: '♊', quality: 'Curious, Quick Communicator' },
+      { name: 'Cancer', glyph: '♋', quality: 'Nurturing, Emotionally Attuned' },
+      { name: 'Leo', glyph: '♌', quality: 'Creative, Warm Leader' },
+      { name: 'Virgo', glyph: '♍', quality: 'Analytical, Methodical' },
+      { name: 'Libra', glyph: '♎', quality: 'Diplomatic, Harmony-Seeking' },
+      { name: 'Scorpio', glyph: '♏', quality: 'Intense, Highly Perceptive' },
+      { name: 'Sagittarius', glyph: '♐', quality: 'Expansive, Philosophical' },
+      { name: 'Capricorn', glyph: '♑', quality: 'Strategic, Disciplined' },
+      { name: 'Aquarius', glyph: '♒', quality: 'Visionary, Independent' },
+      { name: 'Pisces', glyph: '♓', quality: 'Intuitive, Compassionate' }
+    ];
+
+    function updateTimeSlider(val) {
+      const h = parseFloat(val);
+      const intH = Math.floor(h);
+      const mins = Math.floor((h - intH) * 60);
+      const strH = intH < 10 ? '0' + intH : intH;
+      const strM = mins < 10 ? '0' + mins : mins;
+
+      document.getElementById('clockCoord').textContent = `TIME: ${strH}:${strM} HRS`;
+      document.getElementById('sliderTimeLabel').textContent = `${strH}:${strM} HRS`;
+
+      const idx = Math.floor(((h - 5 + 24) % 24) / 2) % 12;
+      const z = zodiacs[idx];
+
+      document.getElementById('glyphVal').textContent = z.glyph;
+      document.getElementById('signVal').textContent = z.name.toUpperCase();
+      document.getElementById('statAscTitle').textContent = `${z.name} Rising ${z.glyph}`;
+      document.getElementById('statQuality').textContent = z.quality;
+
+      // Solar position
+      const sun = document.getElementById('sunArcNode');
+      let house = '';
+
+      if (h >= 6 && h <= 18) {
+        const prog = (h - 6) / 12;
+        const x = 80 + prog * 440;
+        const y = 125 - Math.sin(prog * Math.PI) * 95;
+        sun.setAttribute('transform', `translate(${x}, ${y})`);
+        
+        if (h < 10) house = '1st House (Morning Sun)';
+        else if (h < 14) house = '10th House (Midday Zenith)';
+        else house = '7th House (Setting Sun)';
+      } else {
+        const nightH = (h < 6) ? h + 6 : h - 18;
+        const prog = nightH / 12;
+        const x = 520 - prog * 440;
+        const y = 125 + Math.sin(prog * Math.PI) * 40;
+        sun.setAttribute('transform', `translate(${x}, ${y})`);
+        house = '4th House (Night / Below Horizon)';
+      }
+
+      document.getElementById('statSunHouse').textContent = house;
+    }
+
+    // Cheat Code Matrix
+    const cheatData = {
+      career: {
+        blindHead: 'Copying What Other People Do',
+        blindDesc: 'You force yourself to work in whatever style is trending on social media. When it doesn\'t feel natural, you assume something is wrong with you and burn out.',
+        onHead: 'Leveraging Your Natural Strengths',
+        onDesc: 'You know whether your mind thrives on quick ideation (Air), deep emotional focus (Water), steady execution (Earth), or bold initiatives (Fire). You design your work around your actual wiring.'
+      },
+      love: {
+        blindHead: 'Expecting Everyone to Think Like You',
+        blindDesc: 'You get upset when a partner or friend needs quiet solitude to recharge, assuming they are angry or losing interest.',
+        onHead: 'Understanding Different Emotional Operating Systems',
+        onDesc: 'You understand that an Earth sign recharges through practical comfort, an Air sign through conversation, and a Water sign through quiet feelings. You navigate relationships with zero misunderstanding.'
+      },
+      energy: {
+        blindHead: 'Pushing Through Low Battery & Crashing',
+        blindDesc: 'You ignore your internal fatigue signals, feel guilty for resting, and push until chronic exhaustion forces a complete stop.',
+        onHead: 'Timing Output with Natural Seasonal Energy',
+        onDesc: 'You recognize your active push phases and your natural integration seasons. You take strategic rest without guilt and perform at peak efficiency when it counts.'
+      },
+      crisis: {
+        blindHead: 'Believing Difficult Seasons Are Permanent',
+        blindDesc: 'When plans stall or stressful obstacles emerge, you feel overwhelmed and assume the universe is working against you.',
+        onHead: 'Recognizing Cosmic Weather Timers',
+        onDesc: 'You see which planetary transit is active (e.g. Saturn or Mercury Rx) and know that every storm has a precise duration. You slow down, make necessary adjustments, and navigate calmly.'
+      }
+    };
+
+    function setCheatMatrix(key) {
+      document.querySelectorAll('#c6 .btn-pill').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+
+      const d = cheatData[key];
+      document.getElementById('cheatBlindHead').textContent = d.blindHead;
+      document.getElementById('cheatBlindDesc').textContent = d.blindDesc;
+      document.getElementById('cheatOnHead').textContent = d.onHead;
+      document.getElementById('cheatOnDesc').textContent = d.onDesc;
+    }
+
+    // 12 Houses Explorer
+    const houseData = {
+      1: {
+        title: 'House 01 · Tanu Bhava (The Physical Vessel & Self)',
+        sanskrit: 'Tanu Bhava · Body & Will',
+        domain: 'Your physical vitality, personality, how you enter a room, your raw presence, and your primary orientation toward reality.',
+        transit: 'When major planets cross your 1st house (like Venus or the Moon), your magnetism surges. It is the golden window for personal requests, styling, and stepping forward.'
+      },
+      2: {
+        title: 'House 02 · Dhana Bhava (Resources, Values & Voice)',
+        sanskrit: 'Dhana Bhava · Wealth & Speech',
+        domain: 'Accumulated wealth, speech patterns, what you eat, family lineage values, and financial reserves.',
+        transit: 'Benefic transits here bring unexpected income, smooth negotiations, and persuasive speaking; malefic transits require mindful spending.'
+      },
+      3: {
+        title: 'House 03 · Sahaja Bhava (Courage, Effort & Craft)',
+        sanskrit: 'Sahaja Bhava · Valor & Hands',
+        domain: 'Short journeys, siblings, manual dexterity, writing, content creation, and everyday courage/willpower.',
+        transit: 'Mercury or Mars passing through unlocks prolific writing bursts, skill acquisition, and brave initiative to publish.'
+      },
+      4: {
+        title: 'House 04 · Sukha Bhava (Inner Sanctuary & Roots)',
+        sanskrit: 'Sukha Bhava · Mother & Home',
+        domain: 'The emotional foundation, maternal bond, physical residence, peace of heart, and inner emotional safety.',
+        transit: 'Transits here draw you to rearrange your living space, retreat to nature, or heal old family emotional patterns.'
+      },
+      5: {
+        title: 'House 05 · Putra Bhava (Creative Spark & Intuition)',
+        sanskrit: 'Putra Bhava · Intellect & Karma',
+        domain: 'Creative projects, romantic sparks, speculative instinct, children, and past-life earned merit (Purva Punya).',
+        transit: 'A peak window for artistic expression, joyful play, falling in love with a craft, and intuitive breakthrough ideas.'
+      },
+      6: {
+        title: 'House 06 · Ari Bhava (Daily Discipline & Refining)',
+        sanskrit: 'Ari Bhava · Service & Healing',
+        domain: 'Daily systems, nutrition, debt resolution, problem-solving, overcoming obstacles, and bodily immunity.',
+        transit: 'Planets here provide the discipline to detox your diet, organize messy files, and systematically clear lingering to-dos.'
+      },
+      7: {
+        title: 'House 07 · Yuvati Bhava (Sacred Partnerships & Contracts)',
+        sanskrit: 'Yuvati Bhava · The Other & Union',
+        domain: 'Committed one-on-one relationships, business partnerships, marriage, and how you engage the external world.',
+        transit: 'Highlights relationship dynamics, contract negotiations, client signings, and discovering who truly mirrors your soul.'
+      },
+      8: {
+        title: 'House 08 · Randhra Bhava (The Unseen & Metamorphosis)',
+        sanskrit: 'Randhra Bhava · Occult & Truth',
+        domain: 'Occult sciences, psychological depth, secrets, shared partner assets, regenerative healing, and spiritual rebirth.',
+        transit: 'Intense awakening windows. Excellent for deep research, therapy, studying astrology/tarot, and shedding outmoded identities.'
+      },
+      9: {
+        title: 'House 09 · Dharma Bhava (Higher Wisdom & Fortune)',
+        sanskrit: 'Dharma Bhava · Grace & Expansion',
+        domain: 'Higher philosophy, long-distance pilgrimages, mentors, ethical purpose (Dharma), and effortless grace/luck.',
+        transit: 'Expands your worldview. Brings inspirational mentors, publishing opportunities, educational breakthroughs, and feeling guided.'
+      },
+      10: {
+        title: 'House 10 · Karma Bhava (Public Calling & Legacy)',
+        sanskrit: 'Karma Bhava · Zenith & Career',
+        domain: 'Public reputation, career achievements, authority, visibility in society, and the life impact you build.',
+        transit: 'Puts you on the public stage. The prime time for professional promotions, client launches, leadership, and public recognition.'
+      },
+      11: {
+        title: 'House 11 · Labha Bhava (Gains, Dreams & Allied Tribes)',
+        sanskrit: 'Labha Bhava · Wealth & Community',
+        domain: 'Monetary profits, long-term ambitions, network circles, kindred communities, and realization of desires.',
+        transit: 'Brings sudden financial rewards, warm community introductions, collaborative opportunities, and reaching big milestones.'
+      },
+      12: {
+        title: 'House 12 · Vyaya Bhava (Solitude, Subconscious & Release)',
+        sanskrit: 'Vyaya Bhava · Liberation & Rest',
+        domain: 'The unconscious mind, dream life, foreign travels, ashrams, spiritual meditation, sleep, and surrender (Moksha).',
+        transit: 'The cosmic invitation to unplug, travel afar, recharge behind closed doors, meditate, and let go of what is finished.'
+      }
+    };
+
+    function setHouseView(h) {
+      document.querySelectorAll('#houseBtnRow .btn-pill').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+
+      const d = houseData[h];
+      if (!d) return;
+      document.getElementById('houseTitle').textContent = d.title;
+      document.getElementById('houseSanskrit').textContent = d.sanskrit;
+      document.getElementById('houseDomain').innerHTML = `<strong>Domain:</strong> ${d.domain}`;
+      document.getElementById('houseTransit').textContent = d.transit;
+    }
+
+    // Mantras & Sound Matrix
+    const mantraData = {
+      sun: {
+        text: 'Om Hram Hreem Hroum Sah Suryaya Namaha',
+        effect: 'Awakens vitality, clear leadership, noble confidence, and clears feelings of lethargy or self-doubt.'
+      },
+      moon: {
+        text: 'Om Shram Shreem Shroum Sah Chandraya Namaha',
+        effect: 'Soothes an overactive nervous system, restores emotional peace, eases insomnia, and sharpens intuition.'
+      },
+      mars: {
+        text: 'Om Kram Kreem Kroum Sah Bhaumaya Namaha',
+        effect: 'Ignites focused courage, disciplined execution, physical drive, and protects against procrastination.'
+      },
+      mercury: {
+        text: 'Om Bram Breem Broum Sah Budhaya Namaha',
+        effect: 'Sharpens analytical clarity, enhances eloquent speech, accelerates learning, and clears mental brain fog.'
+      },
+      jupiter: {
+        text: 'Om Gram Greem Groum Sah Gurave Namaha',
+        effect: 'Expands spiritual wisdom, optimism, ethical discernment, and invites auspicious luck and mentorship.'
+      },
+      venus: {
+        text: 'Om Dram Dreem Droum Sah Shukraya Namaha',
+        effect: 'Harmonizes relationship bonds, unlocks creative beauty, fosters refined grace, and restores self-worth.'
+      },
+      saturn: {
+        text: 'Om Pram Preem Proum Sah Shanaischaraya Namaha',
+        effect: 'Builds unshakeable patience, long-term focus, emotional grounding, and dissolves anxieties about time.'
+      },
+      ketu: {
+        text: 'Om Sram Sreem Sroum Sah Ketave Namaha',
+        effect: 'Deepens mystical insight, sharpens inner psychic radar, detaches from drama, and brings spiritual peace.'
+      }
+    };
+
+    function setMantraView(key) {
+      document.querySelectorAll('#mantraBtnRow .btn-pill').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+
+      const d = mantraData[key];
+      if (!d) return;
+      document.getElementById('mantraText').textContent = d.text;
+      document.getElementById('mantraEffect').textContent = d.effect;
+    }
+
+    // ScrollSpy
+    window.addEventListener('scroll', () => {
+      const ids = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'c10', 'c11', 'c12', 'c13'];
+      const scroll = window.scrollY + 140;
+
+      for (let i = ids.length - 1; i >= 0; i--) {
+        const el = document.getElementById(ids[i]);
+        if (el && el.offsetTop <= scroll) {
+          document.querySelectorAll('.toc-list a').forEach(a => a.classList.remove('active'));
+          const cur = document.getElementById(`t-${ids[i]}`);
+          if (cur) cur.classList.add('active');
+          break;
+        }
+      }
+    });
+
+    // Init
+    window.addEventListener('DOMContentLoaded', () => {
+      updateTimeSlider(6);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vedic Astrology Cheat Sheet — Astraeon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@page { size: A4 portrait; margin: 0; }
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #d8d2c4; padding: 20px 0; }
+
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  background: #f1ece0;
+  color: #1a1712;
+  font-family: 'EB Garamond', serif;
+  position: relative;
+  overflow: hidden;
+  page-break-after: always;
+  margin: 0 auto 20px;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%25" height="100%25" filter="url(%23n)" opacity=".042"/></svg>');
+  background-size: 160px;
+}
+
+.ph {
+  position: absolute; top: 11mm; left: 16mm; right: 16mm;
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: 0.5pt solid rgba(26,23,18,.28); padding-bottom: 3.5mm;
+}
+.ph-eye { font-family:'Space Mono',monospace; font-size:8pt; letter-spacing:.28em; text-transform:uppercase; color:#7a6440; }
+.ph-num { font-family:'Space Mono',monospace; font-size:8pt; letter-spacing:.22em; color:#7a6440; }
+
+.pf {
+  position: absolute; bottom: 9mm; left: 16mm; right: 16mm;
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-top: 0.5pt solid rgba(26,23,18,.2); padding-top: 3mm;
+}
+.pf-brand { font-style:italic; font-size:9pt; color:#7a6440; }
+.pf-handle { font-family:'Space Mono',monospace; font-size:7.5pt; letter-spacing:.18em; color:#7a6440; }
+
+.pc {
+  position: absolute; top: 25mm; left: 16mm; right: 16mm; bottom: 19mm;
+  display: flex; flex-direction: column;
+}
+
+.eyebrow { font-family:'Space Mono',monospace; font-size:7.5pt; letter-spacing:.3em; text-transform:uppercase; color:#7a6440; display:block; margin-bottom:1.5mm; }
+.pg-title { font-size:22pt; font-weight:600; letter-spacing:.01em; line-height:1; margin-bottom:5mm; border-bottom:0.4pt solid rgba(26,23,18,.16); padding-bottom:3.5mm; }
+
+/* ── COVER ── */
+.cover-wrap { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.cover-brand { font-family:'Space Mono',monospace; font-size:8pt; letter-spacing:.45em; text-transform:uppercase; color:#7a6440; margin-bottom:10mm; }
+.cover-title { font-size:34pt; font-weight:600; text-align:center; line-height:1.05; margin-top:7mm; }
+.cover-sub { font-family:'Space Mono',monospace; font-size:8.5pt; letter-spacing:.3em; text-transform:uppercase; color:#7a6440; margin-top:5mm; text-align:center; }
+.cover-rule { width:32mm; height:0.5pt; background:rgba(26,23,18,.28); margin:8mm auto 0; }
+.cover-tagline { font-style:italic; font-size:11pt; color:#5a4a30; text-align:center; margin-top:5mm; }
+
+/* ── SIGNS ── */
+.signs-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:3.5mm; flex:1; }
+.sign-card {
+  border:0.4pt solid rgba(26,23,18,.22); padding:4mm 3.5mm 3.5mm;
+  background:rgba(255,252,246,.55); display:flex; flex-direction:column; align-items:center;
+}
+.sign-card svg { display:block; margin-bottom:2.5mm; flex-shrink:0; }
+.sign-name { font-size:13pt; font-weight:600; letter-spacing:.025em; text-align:center; line-height:1; margin-bottom:2mm; }
+.sign-badge { font-family:'Space Mono',monospace; font-size:7pt; letter-spacing:.14em; text-transform:uppercase; color:#7a6440; text-align:center; line-height:1.7; }
+.sign-kw { font-size:9.5pt; color:#3a2e1c; line-height:1.45; font-style:italic; text-align:center; margin-top:1.5mm; }
+
+/* ── PLANETS ── */
+.planets-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:4mm; flex:1; }
+.planet-card {
+  border:0.4pt solid rgba(26,23,18,.22); padding:4.5mm 3.5mm 4mm;
+  background:rgba(255,252,246,.55); display:flex; flex-direction:column; align-items:center;
+}
+.planet-card svg { display:block; margin-bottom:3mm; flex-shrink:0; }
+.planet-name { font-size:15pt; font-weight:600; text-align:center; line-height:1; margin-bottom:1.5mm; }
+.planet-skt { font-family:'Space Mono',monospace; font-size:7.5pt; letter-spacing:.18em; text-transform:uppercase; color:#7a6440; text-align:center; margin-bottom:2.5mm; }
+.planet-rule { width:100%; height:0.4pt; background:rgba(26,23,18,.18); margin-bottom:2.5mm; }
+.planet-sig { font-size:9pt; color:#3a2e1c; line-height:1.55; text-align:center; font-style:italic; }
+
+/* ── HOUSES ── */
+.houses-cols { display:grid; grid-template-columns:1fr 1fr; gap:0 8mm; flex:1; }
+.house-col { display:flex; flex-direction:column; }
+.house-row { display:grid; grid-template-columns:9mm 1fr; gap:0 3mm; padding:2.8mm 0; border-bottom:0.3pt solid rgba(26,23,18,.15); align-items:start; }
+.house-num { font-family:'Space Mono',monospace; font-size:18pt; font-weight:700; color:rgba(26,23,18,.16); line-height:1; padding-top:1mm; text-align:center; }
+.house-domain { font-size:10.5pt; font-weight:600; line-height:1.2; margin-bottom:.8mm; }
+.house-part { font-family:'Space Mono',monospace; font-size:6.5pt; letter-spacing:.12em; text-transform:uppercase; color:#7a6440; margin-bottom:1mm; }
+.house-detail { font-size:8.5pt; color:#4a3820; font-style:italic; line-height:1.4; }
+
+/* ── ASPECTS & YOGAS ── */
+.asp-table { width:100%; border-collapse:collapse; margin-bottom:5mm; }
+.asp-table th { font-family:'Space Mono',monospace; font-size:7pt; letter-spacing:.18em; text-transform:uppercase; color:#7a6440; border-bottom:0.5pt solid rgba(26,23,18,.32); padding:0 3mm 2.5mm 0; text-align:left; }
+.asp-table td { padding:3mm 3mm 2.5mm 0; border-bottom:0.3pt solid rgba(26,23,18,.13); vertical-align:top; }
+.asp-table td:nth-child(2),.asp-table td:nth-child(3) { font-family:'Space Mono',monospace; font-size:8pt; color:#7a6440; font-weight:700; width:18mm; }
+.asp-pname { font-size:11pt; font-weight:600; }
+.asp-meaning { font-size:9pt; font-style:italic; color:#3a2e1c; }
+
+.section-divider { height:0.5pt; background:rgba(26,23,18,.22); margin:4mm 0; }
+
+.yogas-list { display:flex; flex-direction:column; flex:1; }
+.yoga-row { display:grid; grid-template-columns:42mm 1fr; gap:0 4mm; padding:3mm 0; border-bottom:0.3pt solid rgba(26,23,18,.13); align-items:baseline; }
+.yoga-name { font-size:11pt; font-weight:600; line-height:1.25; }
+.yoga-def { font-size:9pt; color:#3a2e1c; font-style:italic; line-height:1.5; }
+
+@media print {
+  body { background:white; padding:0; }
+  .page { margin:0; }
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="page" id="p1">
+  <div class="cover-wrap">
+    <div class="cover-brand">Astraeon &nbsp;·&nbsp; Nikita Astraeon</div>
+    <div id="wheel-wrap"></div>
+    <div class="cover-title">Vedic Astrology<br>Cheat Sheet</div>
+    <div class="cover-sub">Signs &nbsp;·&nbsp; Planets &nbsp;·&nbsp; Houses &nbsp;·&nbsp; Aspects</div>
+    <div class="cover-rule"></div>
+    <div class="cover-tagline">A complete reference for students of the cosmic science</div>
+  </div>
+  <div class="pf">
+    <span class="pf-brand">Astraeon</span>
+    <span class="pf-handle">@nikita.astraeon</span>
+  </div>
+</div>
+
+<!-- SIGNS -->
+<div class="page" id="p2">
+  <div class="ph"><span class="ph-eye">The 12 Rashis &nbsp;·&nbsp; Zodiac Signs</span><span class="ph-num">No. 01</span></div>
+  <div class="pc">
+    <span class="eyebrow">Zodiac Signs</span>
+    <div class="pg-title">The 12 Rashis</div>
+    <div class="signs-grid" id="signs-grid"></div>
+  </div>
+  <div class="pf"><span class="pf-brand">Astraeon &nbsp;·&nbsp; Vedic Astrology Cheat Sheet</span><span class="pf-handle">@nikita.astraeon</span></div>
+</div>
+
+<!-- PLANETS -->
+<div class="page" id="p3">
+  <div class="ph"><span class="ph-eye">The 9 Grahas &nbsp;·&nbsp; Planets</span><span class="ph-num">No. 02</span></div>
+  <div class="pc">
+    <span class="eyebrow">Planets</span>
+    <div class="pg-title">The 9 Grahas</div>
+    <div class="planets-grid" id="planets-grid"></div>
+  </div>
+  <div class="pf"><span class="pf-brand">Astraeon &nbsp;·&nbsp; Vedic Astrology Cheat Sheet</span><span class="pf-handle">@nikita.astraeon</span></div>
+</div>
+
+<!-- HOUSES -->
+<div class="page" id="p4">
+  <div class="ph"><span class="ph-eye">The 12 Bhavas &nbsp;·&nbsp; Houses</span><span class="ph-num">No. 03</span></div>
+  <div class="pc">
+    <span class="eyebrow">Houses</span>
+    <div class="pg-title">The 12 Bhavas</div>
+    <div class="houses-cols">
+      <div class="house-col" id="houses-left"></div>
+      <div class="house-col" id="houses-right"></div>
+    </div>
+  </div>
+  <div class="pf"><span class="pf-brand">Astraeon &nbsp;·&nbsp; Vedic Astrology Cheat Sheet</span><span class="pf-handle">@nikita.astraeon</span></div>
+</div>
+
+<!-- ASPECTS & YOGAS -->
+<div class="page" id="p5">
+  <div class="ph"><span class="ph-eye">Aspects &amp; Yogas</span><span class="ph-num">No. 04</span></div>
+  <div class="pc">
+    <span class="eyebrow">Planetary Aspects</span>
+    <div class="pg-title" style="font-size:18pt;margin-bottom:4mm">Drishti — Special Aspects</div>
+    <table class="asp-table">
+      <thead><tr><th>Planet</th><th>7th (all)</th><th>Special</th><th>What it means</th></tr></thead>
+      <tbody id="aspects-body"></tbody>
+    </table>
+    <div class="section-divider"></div>
+    <span class="eyebrow">Key Yogas</span>
+    <div class="pg-title" style="font-size:18pt;margin-bottom:4mm">Important Yogas</div>
+    <div class="yogas-list" id="yogas-list"></div>
+  </div>
+  <div class="pf"><span class="pf-brand">Astraeon &nbsp;·&nbsp; Vedic Astrology Cheat Sheet</span><span class="pf-handle">@nikita.astraeon</span></div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════
+// SVG CONTEXT PROXY
+// Converts canvas-style draw calls → SVG paths
+// ════════════════════════════════════════════════
+const INK = '#1a1712';
+const NS  = 'http://www.w3.org/2000/svg';
+
+class SvgCtx {
+  constructor() {
+    this.elems = [];
+    this._d = '';
+    this._syStack = [1]; // track y-scale for Ketu flip
+  }
+  get _sy() { return this._syStack[this._syStack.length - 1]; }
+
+  save()    { this._syStack.push(this._sy); }
+  restore() { if (this._syStack.length > 1) this._syStack.pop(); }
+  translate() {} // unused inside glyphs
+  scale(sx, sy) {
+    const f = (sy !== undefined ? sy : sx);
+    this._syStack[this._syStack.length - 1] *= f;
+  }
+
+  beginPath() { this._d = ''; }
+  closePath() { this._d += 'Z '; }
+
+  moveTo(x, y)         { this._d += `M${p(x)},${p(y * this._sy)} `; }
+  lineTo(x, y)         { this._d += `L${p(x)},${p(y * this._sy)} `; }
+  quadraticCurveTo(x1,y1,x,y) {
+    const sy = this._sy;
+    this._d += `Q${p(x1)},${p(y1*sy)} ${p(x)},${p(y*sy)} `;
+  }
+  bezierCurveTo(x1,y1,x2,y2,x,y) {
+    const sy = this._sy;
+    this._d += `C${p(x1)},${p(y1*sy)} ${p(x2)},${p(y2*sy)} ${p(x)},${p(y*sy)} `;
+  }
+
+  arc(cx, cy, r, sa, ea, acw) {
+    const sy = this._sy;
+    // Flip angles when y is inverted (pKetu)
+    let csa = sa, cea = ea, caw = acw;
+    if (sy < 0) { csa = -sa; cea = -ea; caw = !acw; cy = -cy; }
+    else { cy = cy; }
+    const acy = cy;
+
+    const rawSpan = Math.abs(ea - sa);
+    const isCircle = rawSpan >= Math.PI * 2 - 0.001;
+
+    const sx2 = cx + r * Math.cos(csa), sy2 = acy + r * Math.sin(csa);
+    const ex  = cx + r * Math.cos(cea), ey  = acy + r * Math.sin(cea);
+
+    if (isCircle) {
+      // Draw as two semicircular arcs
+      const mx = cx + r * Math.cos(csa + Math.PI), my = acy + r * Math.sin(csa + Math.PI);
+      this._d += `M${p(sx2)},${p(sy2)} A${r},${r},0,0,1,${p(mx)},${p(my)} A${r},${r},0,0,1,${p(sx2)},${p(sy2)} Z `;
+      return;
+    }
+
+    let span;
+    if (!caw) { span = cea - csa; if (span <= 0) span += Math.PI * 2; }
+    else       { span = csa - cea; if (span <= 0) span += Math.PI * 2; }
+
+    const la = span > Math.PI ? 1 : 0;
+    const sw = caw ? 0 : 1;
+    this._d += `M${p(sx2)},${p(sy2)} A${r},${r},0,${la},${sw},${p(ex)},${p(ey)} `;
+  }
+
+  stroke() { if (this._d.trim()) { this.elems.push({d: this._d, t:'s'}); this._d = ''; } }
+  fill()   { if (this._d.trim()) { this.elems.push({d: this._d, t:'f'}); this._d = ''; } }
+}
+
+function p(n) { return parseFloat(n.toFixed(4)); }
+
+// Build an SVG element from a glyph function
+// viewBox is -1,-1,2,2 (unit glyph space)
+function makeSVG(fn, size, sw) {
+  sw = sw || 0.055;
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '-1 -1 2 2');
+  svg.setAttribute('width', size);
+  svg.setAttribute('height', size);
+  svg.style.cssText = 'display:block;overflow:visible;';
+
+  const ctx = new SvgCtx();
+  fn(ctx);
+
+  ctx.elems.forEach(el => {
+    const path = document.createElementNS(NS, 'path');
+    path.setAttribute('d', el.d);
+    path.setAttribute('fill',         el.t === 'f' ? INK : 'none');
+    path.setAttribute('stroke',       el.t === 's' ? INK : 'none');
+    path.setAttribute('stroke-width', sw);
+    path.setAttribute('stroke-linecap',  'round');
+    path.setAttribute('stroke-linejoin', 'round');
+    svg.appendChild(path);
+  });
+  return svg;
+}
+
+// ════════════════════════════════════════════════
+// GLYPH FUNCTIONS — unit box [-1, 1]
+// ════════════════════════════════════════════════
+const ZOD = [
+  c=>{c.beginPath();c.moveTo(-.55,-.15);c.bezierCurveTo(-.55,-.95,0,-.95,0,-.1);c.bezierCurveTo(0,-.95,.55,-.95,.55,-.15);c.moveTo(0,-.1);c.lineTo(0,.95);c.stroke();},
+  c=>{c.beginPath();c.arc(0,.35,.5,0,6.283);c.moveTo(-.62,-.55);c.bezierCurveTo(-.62,-.05,-.2,0,0,-.15);c.bezierCurveTo(.2,0,.62,-.05,.62,-.55);c.stroke();},
+  c=>{c.beginPath();c.moveTo(-.42,-.85);c.lineTo(-.42,.85);c.moveTo(.42,-.85);c.lineTo(.42,.85);c.moveTo(-.72,-.82);c.quadraticCurveTo(0,-.55,.72,-.82);c.moveTo(-.72,.82);c.quadraticCurveTo(0,.55,.72,.82);c.stroke();},
+  c=>{c.beginPath();c.moveTo(.72,-.42);c.bezierCurveTo(-.05,-.72,-.7,-.45,-.55,-.12);c.stroke();c.beginPath();c.arc(-.42,-.16,.16,0,6.283);c.stroke();c.beginPath();c.moveTo(-.72,.42);c.bezierCurveTo(.05,.72,.7,.45,.55,.12);c.stroke();c.beginPath();c.arc(.42,.16,.16,0,6.283);c.stroke();},
+  c=>{c.beginPath();c.arc(-.32,.42,.27,0,6.283);c.moveTo(-.07,.3);c.bezierCurveTo(.35,.12,-.05,-.95,-.45,-.5);c.bezierCurveTo(-.72,-.12,.45,.05,.62,.5);c.stroke();},
+  c=>{c.beginPath();c.moveTo(-.72,-.5);c.lineTo(-.72,.7);c.moveTo(-.72,-.45);c.quadraticCurveTo(-.4,-.72,-.25,-.45);c.lineTo(-.25,.7);c.moveTo(-.25,-.45);c.quadraticCurveTo(.07,-.72,.22,-.45);c.lineTo(.22,.62);c.moveTo(.22,.4);c.bezierCurveTo(.62,.25,.5,-.25,.08,-.05);c.stroke();},
+  c=>{c.beginPath();c.moveTo(-.82,.62);c.lineTo(.82,.62);c.moveTo(-.82,.2);c.lineTo(-.3,.2);c.arc(0,.2,.32,Math.PI,0,true);c.moveTo(.3,.2);c.lineTo(.82,.2);c.stroke();},
+  c=>{c.beginPath();c.moveTo(-.72,-.45);c.lineTo(-.72,.7);c.moveTo(-.72,-.4);c.quadraticCurveTo(-.42,-.7,-.28,-.4);c.lineTo(-.28,.7);c.moveTo(-.28,-.4);c.quadraticCurveTo(0,-.7,.15,-.4);c.lineTo(.15,.55);c.lineTo(.6,.92);c.moveTo(.6,.92);c.lineTo(.34,.86);c.moveTo(.6,.92);c.lineTo(.62,.62);c.stroke();},
+  c=>{c.beginPath();c.moveTo(-.65,.65);c.lineTo(.62,-.62);c.moveTo(.62,-.62);c.lineTo(.12,-.55);c.moveTo(.62,-.62);c.lineTo(.55,-.12);c.moveTo(-.32,.08);c.lineTo(.08,.48);c.stroke();},
+  c=>{c.beginPath();c.moveTo(-.72,-.45);c.lineTo(-.4,.6);c.lineTo(-.08,-.45);c.bezierCurveTo(.05,0,.18,.4,.02,.55);c.moveTo(-.02,-.05);c.bezierCurveTo(.62,-.28,.6,.62,.12,.5);c.stroke();},
+  c=>{c.beginPath();c.moveTo(-.78,-.2);c.lineTo(-.5,-.42);c.lineTo(-.16,-.2);c.lineTo(.18,-.42);c.lineTo(.52,-.2);c.lineTo(.8,-.42);c.moveTo(-.78,.28);c.lineTo(-.5,.06);c.lineTo(-.16,.28);c.lineTo(.18,.06);c.lineTo(.52,.28);c.lineTo(.8,.06);c.stroke();},
+  c=>{c.beginPath();c.moveTo(-.38,-.82);c.quadraticCurveTo(-.82,0,-.38,.82);c.moveTo(.38,-.82);c.quadraticCurveTo(.82,0,.38,.82);c.moveTo(-.55,0);c.lineTo(.55,0);c.stroke();}
+];
+
+const pSun   = c=>{c.beginPath();c.arc(0,0,.72,0,6.283);c.stroke();c.beginPath();c.arc(0,0,.13,0,6.283);c.fill();};
+const pMoon  = c=>{c.beginPath();c.moveTo(.18,-.82);c.bezierCurveTo(-.82,-.55,-.82,.55,.18,.82);c.bezierCurveTo(-.34,.46,-.34,-.46,.18,-.82);c.stroke();};
+const pMars  = c=>{c.beginPath();c.arc(-.16,.2,.42,0,6.283);c.stroke();c.beginPath();c.moveTo(.14,-.1);c.lineTo(.66,-.62);c.moveTo(.66,-.62);c.lineTo(.3,-.62);c.moveTo(.66,-.62);c.lineTo(.66,-.26);c.stroke();};
+const pVenus = c=>{c.beginPath();c.arc(0,-.28,.42,0,6.283);c.stroke();c.beginPath();c.moveTo(0,.14);c.lineTo(0,.86);c.moveTo(-.3,.5);c.lineTo(.3,.5);c.stroke();};
+const pMerc  = c=>{c.beginPath();c.arc(0,-.5,.22,Math.PI,0,true);c.stroke();c.beginPath();c.arc(0,.02,.36,0,6.283);c.stroke();c.beginPath();c.moveTo(0,.38);c.lineTo(0,.9);c.moveTo(-.26,.62);c.lineTo(.26,.62);c.stroke();};
+const pJup   = c=>{c.beginPath();c.moveTo(-.62,-.18);c.bezierCurveTo(-.62,-.66,-.05,-.66,-.05,-.18);c.lineTo(-.05,.66);c.moveTo(-.32,.66);c.lineTo(.5,.66);c.stroke();};
+const pSat   = c=>{c.beginPath();c.moveTo(-.4,-.66);c.lineTo(-.4,.2);c.moveTo(-.66,-.4);c.lineTo(-.1,-.4);c.moveTo(-.4,.2);c.bezierCurveTo(-.05,0,.46,.05,.34,.5);c.bezierCurveTo(.28,.74,0,.78,-.16,.6);c.stroke();};
+const pRahu  = c=>{
+  c.beginPath();c.arc(0,.02,.5,Math.PI*.82,Math.PI*.18,false);c.stroke();
+  const ax=Math.cos(Math.PI*.82)*.5, ay=.02+Math.sin(Math.PI*.82)*.5;
+  const bx=Math.cos(Math.PI*.18)*.5, by=.02+Math.sin(Math.PI*.18)*.5;
+  c.beginPath();c.moveTo(ax,ay);c.lineTo(ax-.12,ay+.2);c.moveTo(bx,by);c.lineTo(bx+.12,by+.2);c.stroke();
+  c.beginPath();c.arc(ax-.12,ay+.28,.085,0,6.283);c.fill();
+  c.beginPath();c.arc(bx+.12,by+.28,.085,0,6.283);c.fill();
+};
+const pKetu  = c=>{c.save();c.scale(1,-1);pRahu(c);c.restore();};
+
+// ════════════════════════════════════════════════
+// DATA
+// ════════════════════════════════════════════════
+const SIGNS = [
+  {name:'Aries',       el:'Fire',  mod:'Cardinal', ruler:'Mars',    kw:'initiative · courage · self'},
+  {name:'Taurus',      el:'Earth', mod:'Fixed',    ruler:'Venus',   kw:'stability · beauty · value'},
+  {name:'Gemini',      el:'Air',   mod:'Mutable',  ruler:'Mercury', kw:'curiosity · duality · ideas'},
+  {name:'Cancer',      el:'Water', mod:'Cardinal', ruler:'Moon',    kw:'nurturing · home · feeling'},
+  {name:'Leo',         el:'Fire',  mod:'Fixed',    ruler:'Sun',     kw:'radiance · pride · identity'},
+  {name:'Virgo',       el:'Earth', mod:'Mutable',  ruler:'Mercury', kw:'precision · service · analysis'},
+  {name:'Libra',       el:'Air',   mod:'Cardinal', ruler:'Venus',   kw:'balance · beauty · others'},
+  {name:'Scorpio',     el:'Water', mod:'Fixed',    ruler:'Mars',    kw:'depth · power · transformation'},
+  {name:'Sagittarius', el:'Fire',  mod:'Mutable',  ruler:'Jupiter', kw:'truth · expansion · faith'},
+  {name:'Capricorn',   el:'Earth', mod:'Cardinal', ruler:'Saturn',  kw:'discipline · ambition · structure'},
+  {name:'Aquarius',    el:'Air',   mod:'Fixed',    ruler:'Saturn',  kw:'detachment · vision · humanity'},
+  {name:'Pisces',      el:'Water', mod:'Mutable',  ruler:'Jupiter', kw:'surrender · compassion · spirit'},
+];
+
+const PLANETS = [
+  {name:'Sun',     skt:'Surya',   g:pSun,   sig:['soul','father','authority','vitality','ego','government']},
+  {name:'Moon',    skt:'Chandra', g:pMoon,  sig:['mind','mother','emotions','nourishment','public life']},
+  {name:'Mars',    skt:'Mangal',  g:pMars,  sig:['action','courage','siblings','property','conflict','drive']},
+  {name:'Mercury', skt:'Budha',   g:pMerc,  sig:['intellect','speech','trade','skill','logic','friends']},
+  {name:'Jupiter', skt:'Guru',    g:pJup,   sig:['wisdom','teachers','children','grace','expansion','faith']},
+  {name:'Venus',   skt:'Shukra',  g:pVenus, sig:['love','beauty','art','luxury','relationships','pleasure']},
+  {name:'Saturn',  skt:'Shani',   g:pSat,   sig:['karma','discipline','delays','longevity','loss','service']},
+  {name:'Rahu',    skt:'Rahu',    g:pRahu,  sig:['obsession','foreign','amplification','worldly desire','illusion']},
+  {name:'Ketu',    skt:'Ketu',    g:pKetu,  sig:['liberation','past life','detachment','spirituality','isolation']},
+];
+
+const HOUSES = [
+  {n:1,  domain:'Self / Lagna',      body:'Head',     detail:'identity, appearance, beginnings, overall life direction'},
+  {n:2,  domain:'Wealth / Family',   body:'Face',     detail:'money, speech, lineage, stored resources, early family'},
+  {n:3,  domain:'Siblings / Effort', body:'Arms',     detail:'courage, short travel, communication, creative effort'},
+  {n:4,  domain:'Home / Mother',     body:'Chest',    detail:'inner happiness, roots, land, vehicles, peace of mind'},
+  {n:5,  domain:'Children / Mind',   body:'Stomach',  detail:'intelligence, romance, past merit, creativity, mantras'},
+  {n:6,  domain:'Health / Enemies',  body:'Waist',    detail:'illness, debts, competition, service, daily routine'},
+  {n:7,  domain:'Partnership',       body:'Navel',    detail:'marriage, open enemies, business partners, others'},
+  {n:8,  domain:'Transformation',    body:'Genitals', detail:'secrets, longevity, occult, sudden events, inheritance'},
+  {n:9,  domain:'Dharma / Luck',     body:'Hips',     detail:'beliefs, father, religion, long travel, higher learning'},
+  {n:10, domain:'Career / Status',   body:'Knees',    detail:'authority, public image, life purpose, bosses, karma'},
+  {n:11, domain:'Gains / Network',   body:'Calves',   detail:'income, friends, elder siblings, aspirations, fulfilment'},
+  {n:12, domain:'Liberation / Loss', body:'Feet',     detail:'isolation, spirituality, foreign lands, expenses, moksha'},
+];
+
+const ASPECTS = [
+  {planet:'All Planets', spec:'—',          meaning:'Every planet aspects the 7th house from itself (full, mutual)'},
+  {planet:'Mars',        spec:'4th · 8th',  meaning:'Drive and conflict colour the 4th (home) and 8th (transformation)'},
+  {planet:'Jupiter',     spec:'5th · 9th',  meaning:'Grace and wisdom bless the 5th (creativity) and 9th (dharma)'},
+  {planet:'Saturn',      spec:'3rd · 10th', meaning:'Karma and delay weigh on the 3rd (effort) and 10th (career)'},
+  {planet:'Rahu / Ketu', spec:'5th · 9th',  meaning:'Obsession and past-life patterns amplify the 5th and 9th'},
+];
+
+const YOGAS = [
+  {name:'Raj Yoga',          def:'Lord of a kendra (1,4,7,10) and a trikona (1,5,9) unite — power, status, and recognition'},
+  {name:'Gajakesari',        def:'Jupiter in a kendra from the Moon — wisdom, honour, and a celebrated name in life'},
+  {name:'Dhana Yoga',        def:'Lords of the 2nd and 11th (or 5th and 9th) conjoin or exchange — strong wealth accumulation'},
+  {name:'Budhaditya',        def:'Sun and Mercury together in the same sign — sharp intellect, communication skill, and strategy'},
+  {name:'Neecha Bhanga',     def:'A debilitated planet\'s dispositor is strong or in a kendra — weakness flips into notable strength'},
+  {name:'Viparita Raj Yoga', def:'Lords of dusthana houses (6, 8, 12) exchange or conjoin — rise through adversity and reversals'},
+  {name:'Hamsa Yoga',        def:'Jupiter in its own or exalted sign in a kendra — pure wisdom, generosity, and spiritual authority'},
+  {name:'Sasa Yoga',         def:'Saturn in its own or exalted sign in a kendra — endurance, discipline, and influence over masses'},
+];
+
+// ════════════════════════════════════════════════
+// RENDER
+// ════════════════════════════════════════════════
+
+// ── Cover wheel (SVG) ──
+function buildWheel() {
+  const sz = 300, R = sz / 2;
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${sz} ${sz}`);
+  svg.setAttribute('width',  sz);
+  svg.setAttribute('height', sz);
+  svg.style.display = 'block';
+
+  const mk = (tag, attrs) => {
+    const el = document.createElementNS(NS, tag);
+    Object.entries(attrs).forEach(([k,v]) => el.setAttribute(k, v));
+    return el;
+  };
+
+  // rings
+  [R-4, R-20, 28].forEach(r => {
+    svg.appendChild(mk('circle', {cx:R, cy:R, r, fill:'none', stroke:'rgba(26,23,18,.14)', 'stroke-width':'1'}));
+  });
+
+  // spokes
+  for (let i = 0; i < 12; i++) {
+    const a = (i/12)*Math.PI*2 - Math.PI/2;
+    svg.appendChild(mk('line', {
+      x1: p(R + Math.cos(a)*(R-20)), y1: p(R + Math.sin(a)*(R-20)),
+      x2: p(R + Math.cos(a)*28),     y2: p(R + Math.sin(a)*28),
+      stroke:'rgba(26,23,18,.09)', 'stroke-width':'0.8'
+    }));
+  }
+
+  // zodiac glyphs around ring
+  for (let i = 0; i < 12; i++) {
+    const a  = (i/12)*Math.PI*2 - Math.PI/2 + Math.PI/12;
+    const gr = R - 12;
+    const gx = p(R + Math.cos(a)*gr), gy = p(R + Math.sin(a)*gr);
+    const deg = p((a + Math.PI/2)*180/Math.PI);
+    const gs  = 11;
+
+    const g = document.createElementNS(NS, 'g');
+    g.setAttribute('transform', `translate(${gx},${gy}) rotate(${deg}) scale(${gs})`);
+
+    const ctx = new SvgCtx();
+    ZOD[i](ctx);
+
+    ctx.elems.forEach(el => {
+      const path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', el.d);
+      path.setAttribute('fill',   el.t==='f' ? 'rgba(26,23,18,.75)' : 'none');
+      path.setAttribute('stroke', el.t==='s' ? 'rgba(26,23,18,.75)' : 'none');
+      path.setAttribute('stroke-width',    p(1.55/gs));
+      path.setAttribute('stroke-linecap',  'round');
+      path.setAttribute('stroke-linejoin', 'round');
+      g.appendChild(path);
+    });
+    svg.appendChild(g);
+  }
+
+  document.getElementById('wheel-wrap').appendChild(svg);
+}
+
+// ── Signs page ──
+function buildSigns() {
+  const grid = document.getElementById('signs-grid');
+  SIGNS.forEach((s, i) => {
+    const card = document.createElement('div');
+    card.className = 'sign-card';
+
+    const svg  = makeSVG(ZOD[i], 72, 0.07);
+    const name = document.createElement('div'); name.className = 'sign-name'; name.textContent = s.name;
+    const badge = document.createElement('div'); badge.className = 'sign-badge';
+    badge.textContent = `${s.el}  ·  ${s.mod}`;
+    const ruler = document.createElement('div'); ruler.className = 'sign-badge';
+    ruler.textContent = `Ruler: ${s.ruler}`;
+    const kw = document.createElement('div'); kw.className = 'sign-kw'; kw.textContent = s.kw;
+
+    card.appendChild(svg);
+    card.appendChild(name);
+    card.appendChild(badge);
+    card.appendChild(ruler);
+    card.appendChild(kw);
+    grid.appendChild(card);
+  });
+}
+
+// ── Planets page ──
+function buildPlanets() {
+  const grid = document.getElementById('planets-grid');
+  PLANETS.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'planet-card';
+
+    const svg  = makeSVG(p.g, 80, 0.065);
+    const name = document.createElement('div'); name.className = 'planet-name'; name.textContent = p.name;
+    const skt  = document.createElement('div'); skt.className  = 'planet-skt';  skt.textContent  = p.skt;
+    const rule = document.createElement('div'); rule.className = 'planet-rule';
+    const sig  = document.createElement('div'); sig.className  = 'planet-sig';
+    sig.textContent = p.sig.join('  ·  ');
+
+    card.appendChild(svg);
+    card.appendChild(name);
+    card.appendChild(skt);
+    card.appendChild(rule);
+    card.appendChild(sig);
+    grid.appendChild(card);
+  });
+}
+
+// ── Houses page ──
+function buildHouses() {
+  const left  = document.getElementById('houses-left');
+  const right = document.getElementById('houses-right');
+  HOUSES.forEach(h => {
+    const row = document.createElement('div');
+    row.className = 'house-row';
+
+    const num = document.createElement('div');
+    num.className = 'house-num';
+    num.textContent = h.n;
+
+    const body = document.createElement('div');
+    const dom  = document.createElement('div'); dom.className = 'house-domain';  dom.textContent = h.domain;
+    const part = document.createElement('div'); part.className = 'house-part';   part.textContent = h.body;
+    const det  = document.createElement('div'); det.className  = 'house-detail'; det.textContent  = h.detail;
+
+    body.appendChild(dom);
+    body.appendChild(part);
+    body.appendChild(det);
+    row.appendChild(num);
+    row.appendChild(body);
+    (h.n <= 6 ? left : right).appendChild(row);
+  });
+}
+
+// ── Aspects & Yogas ──
+function buildAspects() {
+  const tbody = document.getElementById('aspects-body');
+  ASPECTS.forEach(a => {
+    const tr = document.createElement('tr');
+    const td1 = document.createElement('td'); td1.innerHTML = `<span class="asp-pname">${a.planet}</span>`;
+    const td2 = document.createElement('td'); td2.textContent = '7th';
+    const td3 = document.createElement('td'); td3.textContent = a.spec;
+    const td4 = document.createElement('td'); td4.innerHTML = `<span class="asp-meaning">${a.meaning}</span>`;
+    tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4);
+    tbody.appendChild(tr);
+  });
+
+  const list = document.getElementById('yogas-list');
+  YOGAS.forEach(y => {
+    const row  = document.createElement('div'); row.className  = 'yoga-row';
+    const name = document.createElement('div'); name.className = 'yoga-name'; name.textContent = y.name;
+    const def  = document.createElement('div'); def.className  = 'yoga-def';  def.textContent  = y.def;
+    row.appendChild(name); row.appendChild(def);
+    list.appendChild(row);
+  });
+}
+
+window.addEventListener('load', () => {
+  buildWheel();
+  buildSigns();
+  buildPlanets();
+  buildHouses();
+  buildAspects();
+});
+</script>
+</body>
+</html>

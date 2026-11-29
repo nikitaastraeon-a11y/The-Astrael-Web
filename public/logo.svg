@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round">
+  <!-- Outer chart-wheel circle -->
+  <circle cx="16" cy="16" r="13" stroke-width="1"/>
+  <!-- Cardinal tick marks (outside → inward, ~30% depth) -->
+  <line x1="16" y1="3"  x2="16" y2="7"  stroke-width="1"/>
+  <line x1="29" y1="16" x2="25" y2="16" stroke-width="1"/>
+  <line x1="16" y1="29" x2="16" y2="25" stroke-width="1"/>
+  <line x1="3"  y1="16" x2="7"  y2="16" stroke-width="1"/>
+  <!-- Center dot -->
+  <circle cx="16" cy="16" r="1.5" fill="currentColor" stroke="none"/>
+</svg>
