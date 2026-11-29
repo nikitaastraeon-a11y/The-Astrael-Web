@@ -76,7 +76,6 @@ const App = () => (
             <Route element={<PaperLayout />}>
               <Route path="/" element={<Index />} />
               <Route path="/horoscope" element={<Horoscope />} />
-              <Route path="/star-map" element={<StarMap />} />
               <Route path="/museum" element={<Museum />} />
               <Route path="/shop" element={<Shop />} />
               <Route path="/shop/:id" element={<ProductPage />} />
@@ -92,6 +91,7 @@ const App = () => (
             </Route>
 
             {/* Studios and legacy pages (render their own chrome) */}
+            <Route path="/star-map" element={<StarMap />} />
             <Route path="/full" element={<Navigate to="/" replace />} />
             <Route path="/landing" element={<Navigate to="/" replace />} />
             <Route path="/overview" element={<Navigate to="/" replace />} />

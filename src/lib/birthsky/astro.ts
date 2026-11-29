@@ -426,3 +426,97 @@ export function formatCoords(lat: number, lon: number): string {
   };
   return `${f(lat, "N", "S")}  ${f(lon, "E", "W")}`;
 }
+
+export interface SkyBody {
+  name: string;
+  kind: "luminary" | "planet" | "dwarf" | "node";
+  ra: number;           // degrees
+  dec: number;          // degrees
+  lon: number;          // geocentric tropical ecliptic longitude, degrees
+  lat: number;          // geocentric ecliptic latitude, degrees
+  mag: number;          // apparent visual magnitude (nodes: NaN)
+  distanceAu: number;   // from Earth (nodes: NaN; Moon in AU too)
+  retrograde: boolean;  // apparent longitude decreasing at this moment
+  illumination?: number; // Moon only: 0 new … 1 full
+  elongation?: number;   // Moon only: Sun–Moon separation, degrees
+}
+
+/** Visual magnitude (Schlyter) from heliocentric r, geocentric R and phase angle FV. */
+function planetMagnitude(name: string, r: number, R: number, FV: number): number {
+  const base = 5 * Math.log10(r * R);
+  switch (name) {
+    case "Mercury": return -0.36 + base + 0.027 * FV + 2.2e-13 * FV ** 6;
+    case "Venus": return -4.34 + base + 0.013 * FV + 4.2e-7 * FV ** 3;
+    case "Mars": return -1.51 + base + 0.016 * FV;
+    case "Jupiter": return -9.25 + base + 0.014 * FV;
+    case "Saturn": return -9.0 + base + 0.044 * FV;
+    case "Uranus": return -7.15 + base + 0.001 * FV;
+    case "Neptune": return -6.9 + base + 0.001 * FV;
+    default: return -1.0 + base; // Pluto
+  }
+}
+
+function geocentricAt(name: string, d: number) {
+  const sun = sunEcliptic(d);
+  const h = name === "Pluto" ? plutoHelio(d) : helio(elements(name, d));
+  let hx = h.x, hy = h.y;
+  if (name === "Jupiter" || name === "Saturn" || name === "Uranus") {
+    const dLon = giantPerturbation(name, d) * D2R;
+    hx = h.x * Math.cos(dLon) - h.y * Math.sin(dLon);
+    hy = h.x * Math.sin(dLon) + h.y * Math.cos(dLon);
+  }
+  const gx = hx + sun.x, gy = hy + sun.y, gz = h.z;
+  const r = Math.hypot(hx, hy, h.z), R = Math.hypot(gx, gy, gz);
+  return {
+    lon: rev(Math.atan2(gy, gx) * R2D),
+    lat: Math.atan2(gz, Math.hypot(gx, gy)) * R2D,
+    r, R, s: sun.r,
+  };
+}
+
+/**
+ * Everything worth placing in a birth sky: Sun, Moon, all eight planets,
+ * Pluto and the mean lunar nodes (Rahu/Ketu), with magnitudes, distances
+ * and retrograde flags. Low-precision elements: fine to a fraction of a degree.
+ */
+export function skyBodies(date: Date): SkyBody[] {
+  const d = julianDate(date) - 2451543.5;
+  const dayAhead = d + 1;
+  const signedStep = (a: number, b: number) => ((b - a + 540) % 360) - 180;
+  const out: SkyBody[] = [];
+
+  const sun = sunEcliptic(d);
+  out.push({ name: "Sun", kind: "luminary", ...eclipticToRaDec(sun.lon, 0, d), lon: sun.lon, lat: 0, mag: -26.7, distanceAu: sun.r, retrograde: false });
+
+  const moon = moonEcliptic(d);
+  const elong = rev(moon.lon - sun.lon);
+  const sep = Math.acos(Math.cos(elong * D2R) * Math.cos(moon.lat * D2R)) * R2D;
+  const illumination = (1 - Math.cos(sep * D2R)) / 2;
+  out.push({
+    name: "Moon", kind: "luminary", ...eclipticToRaDec(moon.lon, moon.lat, d), lon: moon.lon, lat: moon.lat,
+    mag: -12.7 + 2.5 * (1 - illumination) * 4, distanceAu: (moon.r * 6378.14) / 149597870.7, retrograde: false,
+    illumination, elongation: sep,
+  });
+
+  for (const name of ["Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune", "Pluto"]) {
+    const g = geocentricAt(name, d);
+    const next = geocentricAt(name, dayAhead);
+    const FV = Math.acos(Math.max(-1, Math.min(1, (g.r * g.r + g.R * g.R - g.s * g.s) / (2 * g.r * g.R)))) * R2D;
+    out.push({
+      name, kind: name === "Pluto" ? "dwarf" : "planet", ...eclipticToRaDec(g.lon, g.lat, d), lon: g.lon, lat: g.lat,
+      mag: planetMagnitude(name, g.r, g.R, FV), distanceAu: g.R, retrograde: signedStep(g.lon, next.lon) < 0,
+    });
+  }
+
+  // Mean lunar nodes: always moving backwards along the ecliptic.
+  const rahu = rev(125.044 - 0.0529538 * (julianDate(date) - 2451545));
+  for (const [name, lon] of [["Rahu", rahu], ["Ketu", rev(rahu + 180)]] as const) {
+    out.push({ name, kind: "node", ...eclipticToRaDec(lon, 0, d), lon, lat: 0, mag: NaN, distanceAu: NaN, retrograde: true });
+  }
+  return out;
+}
+
+/** RA/Dec (degrees) of a point on the ecliptic, e.g. the Ascendant or Midheaven. */
+export function eclipticPointRaDec(lon: number, date: Date) {
+  return eclipticToRaDec(lon, 0, julianDate(date) - 2451543.5);
+}

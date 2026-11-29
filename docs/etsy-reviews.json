@@ -1,25 +1,1122 @@
-{
-  "shop": "NikitaAstraeon",
-  "shop_url": "https://www.etsy.com/shop/NikitaAstraeon",
-  "collected": "2026-11-29",
-  "complete": false,
-  "note": "Etsy refused automated access to the shop's review pages (HTTP 403), so this holds only the reviews already verified in src/data/etsySnapshot.ts. Text is verbatim excerpts.",
-  "reviews": [
+[
     {
-      "reviewer": "Ashley",
-      "rating": 5,
-      "text": "Truly insight and very interesting read.",
-      "item": "Destiny Matrix",
-      "listing_id": "4540408453",
-      "listing_url": "https://www.etsy.com/listing/4540408453#reviews"
+        "reviewer": "Lydia",
+        "date_reviewed": "11/27/2026",
+        "star_rating": 5,
+        "message": "Very good reading, would recommend to anyone!",
+        "order_id": 4241821671
     },
     {
-      "reviewer": "firescorpia07",
-      "rating": 5,
-      "text": "I’m learning so much more about myself from a Vedic perspective",
-      "item": "Detailed Birth Chart",
-      "listing_id": "4537609878",
-      "listing_url": "https://www.etsy.com/listing/4537609878#reviews"
+        "reviewer": "Nathaly",
+        "date_reviewed": "11/26/2026",
+        "star_rating": 5,
+        "message": "I enjoyed reading it \nVery detailed and informative \nI can say it has helped me gain more clarity. \nI will definitely purchase more readings .",
+        "order_id": 4240669526
+    },
+    {
+        "reviewer": "Cort",
+        "date_reviewed": "11/26/2026",
+        "star_rating": 5,
+        "message": "This was very interesting. I always wanted to understand these types of charts and she breaks it down to the bone😂🖤",
+        "order_id": 4232251854
+    },
+    {
+        "reviewer": "Maria",
+        "date_reviewed": "11/26/2026",
+        "star_rating": 5,
+        "message": "",
+        "order_id": 4246144089
+    },
+    {
+        "reviewer": "Maria",
+        "date_reviewed": "11/24/2026",
+        "star_rating": 5,
+        "message": "",
+        "order_id": 4243272508
+    },
+    {
+        "reviewer": "Jessica",
+        "date_reviewed": "11/24/2026",
+        "star_rating": 5,
+        "message": "Informative and exactly what I was looking for",
+        "order_id": 4213855491
+    },
+    {
+        "reviewer": "Ashley",
+        "date_reviewed": "11/21/2026",
+        "star_rating": 5,
+        "message": "Highly recommend thank you so much💜🙏🤗",
+        "order_id": 4229097007
+    },
+    {
+        "reviewer": "Alx",
+        "date_reviewed": "11/21/2026",
+        "star_rating": 5,
+        "message": "Amazing reading. Very detailed. Will come back.",
+        "order_id": 4234239524
+    },
+    {
+        "reviewer": "Alx",
+        "date_reviewed": "11/21/2026",
+        "star_rating": 5,
+        "message": "Amazing reading. Very detailed. Will come back.",
+        "order_id": 4234239524
+    },
+    {
+        "reviewer": "Alx",
+        "date_reviewed": "11/21/2026",
+        "star_rating": 5,
+        "message": "Amazing reading. Very detailed. Will come back.",
+        "order_id": 4234239524
+    },
+    {
+        "reviewer": "Alx",
+        "date_reviewed": "11/21/2026",
+        "star_rating": 5,
+        "message": "Amazing reading. Very detailed. Will come back.",
+        "order_id": 4234239524
+    },
+    {
+        "reviewer": "Alx",
+        "date_reviewed": "11/21/2026",
+        "star_rating": 5,
+        "message": "Amazing reading. Very detailed. Will come back.",
+        "order_id": 4234239524
+    },
+    {
+        "reviewer": "Alx",
+        "date_reviewed": "11/21/2026",
+        "star_rating": 5,
+        "message": "Amazing reading. Very detailed. Will come back.",
+        "order_id": 4234239524
+    },
+    {
+        "reviewer": "Alx",
+        "date_reviewed": "11/21/2026",
+        "star_rating": 5,
+        "message": "Amazing reading. Very detailed. Will come back.",
+        "order_id": 4234239524
+    },
+    {
+        "reviewer": "Alx",
+        "date_reviewed": "11/21/2026",
+        "star_rating": 5,
+        "message": "Amazing reading. Very detailed. Will come back.",
+        "order_id": 4234239524
+    },
+    {
+        "reviewer": "Alx",
+        "date_reviewed": "11/21/2026",
+        "star_rating": 5,
+        "message": "Amazing reading. Very detailed. Will come back.",
+        "order_id": 4236329380
+    },
+    {
+        "reviewer": "Alx",
+        "date_reviewed": "11/21/2026",
+        "star_rating": 5,
+        "message": "Amazing reading. Very detailed. Will come back.",
+        "order_id": 4234239524
+    },
+    {
+        "reviewer": "Alx",
+        "date_reviewed": "11/21/2026",
+        "star_rating": 5,
+        "message": "Amazing reading. Very detailed. Will come back.",
+        "order_id": 4234239524
+    },
+    {
+        "reviewer": "Alx",
+        "date_reviewed": "11/21/2026",
+        "star_rating": 5,
+        "message": "Amazing reading. Very detailed. Will come back.",
+        "order_id": 4234239524
+    },
+    {
+        "reviewer": "Alx",
+        "date_reviewed": "11/21/2026",
+        "star_rating": 5,
+        "message": "Amazing reading. Very detailed. Will come back.",
+        "order_id": 4236329380
+    },
+    {
+        "reviewer": "Christina",
+        "date_reviewed": "11/18/2026",
+        "star_rating": 5,
+        "message": "I had a Solar Return Reading created for several family members on their Birthdays, and I couldn't be happier with my experience! They absolutely loved it. I initially ordered one for my brother-in-law in October, and I have since bought 5 more. The seller was wonderful, completed the reports incredibly quickly, and put so much detail into each one. Each reading was approximately 100 pages, filled with information, and the price was unbelievably affordable for the amount of work involved. I put each reading into a book report type situation and it looked so cute & you can really tell how much time and care goes into these readings. I'm so happy to support this small business and would highly recommend her to anyone considering a reading. Thank you for such a wonderful experience!",
+        "order_id": 4216343376
+    },
+    {
+        "reviewer": "Jo",
+        "date_reviewed": "11/17/2026",
+        "star_rating": 5,
+        "message": "Thank you for the reading.",
+        "order_id": 4233208280
+    },
+    {
+        "reviewer": "Josi",
+        "date_reviewed": "11/17/2026",
+        "star_rating": 5,
+        "message": "Alles super",
+        "order_id": 4227231675
+    },
+    {
+        "reviewer": "Rachel",
+        "date_reviewed": "11/16/2026",
+        "star_rating": 5,
+        "message": "I genuinely can't recommend working with Nikita enough. Not only was my reading incredibly detailed and accessible to read, but it offered a (NO AI) in-depth look at my own personality and some strengths and weaknesses I have that I could never name. The predictions are not vague, but nor are they precise enough to feel unbelievable, the important dates are so helpful to know, and the question I asked for the reading was answered with empathy and kindness. I also had to reach out for an issue with my birth time and she was SO incredibly kind about my error - the customer service was 100/10. I will definitely be purchasing again for myself and my friends who are into astrology ASAP.",
+        "order_id": 4233480550
+    },
+    {
+        "reviewer": "Taryn",
+        "date_reviewed": "11/15/2026",
+        "star_rating": 5,
+        "message": "Very quick, detailed, and thorough.",
+        "order_id": 4232107055
+    },
+    {
+        "reviewer": "Cort",
+        "date_reviewed": "11/13/2026",
+        "star_rating": 5,
+        "message": "I'm going to say I assumed it was going to be a AI generated reading😂but I read her description and when she said she basically designed a system to do readings with her own knowledge and study in said why not. I was very much surprised to see how much detail and attentiveness she puts into her work. Also how she asks questions and wants to me sure she gets the best reading as possible. I didnt have a birth time for my POI and she worked with me the best she could!!🖤 Will be coming back.",
+        "order_id": 4228102184
+    },
+    {
+        "reviewer": "Lindsey",
+        "date_reviewed": "11/13/2026",
+        "star_rating": 5,
+        "message": "Really impressed. Highly Recommend. Thank you!!!",
+        "order_id": 4163643367
+    },
+    {
+        "reviewer": "Caspian",
+        "date_reviewed": "11/11/2026",
+        "star_rating": 5,
+        "message": "Absolutely beautiful and a wonderful read!! Highly reccomend!",
+        "order_id": 4228545412
+    },
+    {
+        "reviewer": "Sign in with Apple user",
+        "date_reviewed": "11/08/2026",
+        "star_rating": 5,
+        "message": "Nikita responds so quickly and with such kindness to every question, even the silly ones! The report was thoughtful, detailed, and delivered very quickly. I’m really happy with the experience, and I’ve already recommended Nikita to some friends.",
+        "order_id": 4224453792
+    },
+    {
+        "reviewer": "Sena",
+        "date_reviewed": "11/08/2026",
+        "star_rating": 4,
+        "message": "it came quick and was very insightful. thank you!",
+        "order_id": 4222858886
+    },
+    {
+        "reviewer": "Tina",
+        "date_reviewed": "11/07/2026",
+        "star_rating": 5,
+        "message": "Such an interesting detailed read, with a quick handy calendar guide. I be buying some more reports:)",
+        "order_id": 4222284209
+    },
+    {
+        "reviewer": "Raoul",
+        "date_reviewed": "11/04/2026",
+        "star_rating": 5,
+        "message": "Great thanks - always delivers within 24 hours",
+        "order_id": 4219836809
+    },
+    {
+        "reviewer": "Eshara",
+        "date_reviewed": "11/04/2026",
+        "star_rating": 5,
+        "message": "Exactly what I needed. I was close but, now I can read my birth chart with better accuracy. Nikita provided fast & efficient delivery. I highly recommend.",
+        "order_id": 4217392626
+    },
+    {
+        "reviewer": "Annie",
+        "date_reviewed": "11/03/2026",
+        "star_rating": 5,
+        "message": "Incredible Bly detailed happy i",
+        "order_id": 4203986917
+    },
+    {
+        "reviewer": "Raoul",
+        "date_reviewed": "11/03/2026",
+        "star_rating": 5,
+        "message": "Many thanks very fast service",
+        "order_id": 4221069838
+    },
+    {
+        "reviewer": "Alisha",
+        "date_reviewed": "11/03/2026",
+        "star_rating": 5,
+        "message": "Thank you. The reading reaffirmed some things I've always felt, and it inspired me to make the changes I need to make.",
+        "order_id": 4218148246
+    },
+    {
+        "reviewer": "Kristýna Máchová",
+        "date_reviewed": "11/02/2026",
+        "star_rating": 5,
+        "message": "Nikita did my three month reading with a great guidance of given my dashas and prayantardshas what to do at this time specifically and basically what i felt in my bones deeply so it highly resonated. The report is very detailed month by month. I highly recommend",
+        "order_id": 4202013266
+    },
+    {
+        "reviewer": "Alisha",
+        "date_reviewed": "10/31/2026",
+        "star_rating": 5,
+        "message": "Very reaffirming about places I feel called to visit. Thank you ♥",
+        "order_id": 4212305891
+    },
+    {
+        "reviewer": "Alisha",
+        "date_reviewed": "10/31/2026",
+        "star_rating": 5,
+        "message": "Beautiful and detailed analysis. Thank you so much",
+        "order_id": 4214555258
+    },
+    {
+        "reviewer": "Gabby",
+        "date_reviewed": "10/30/2026",
+        "star_rating": 5,
+        "message": "I enjoyed the reading. It so detailed and insightful",
+        "order_id": 4216723382
+    },
+    {
+        "reviewer": "Kori",
+        "date_reviewed": "10/30/2026",
+        "star_rating": 5,
+        "message": "On advice from a friend, I searched Etsy for an astrocartography reading to help quell the anxiety I was having around the choices before me for a move. I asked a question with a lot of details and moving parts. The report I got was exceptional, especially considering the fast turnaround and how much I included in my questions. (I submitted my order before I went to bed the night prior and got it the next morning!) There were even answers about a few cities/places I'd lived prior that I did not name and would never have reasonably expected to be included. Really great work and totally work the price! Highly recommend!",
+        "order_id": 4217215308
+    },
+    {
+        "reviewer": "Gabby",
+        "date_reviewed": "10/30/2026",
+        "star_rating": 5,
+        "message": "Very detailed! I am happy.",
+        "order_id": 4216718792
+    },
+    {
+        "reviewer": "Ana",
+        "date_reviewed": "10/29/2026",
+        "star_rating": 5,
+        "message": "Absolutely amazing, I blown away how all accurrate is. I'm so grateful for this detailed reading😍😍I will definitely check other services as well💓thank you so much",
+        "order_id": 4214413272
+    },
+    {
+        "reviewer": "Alisha",
+        "date_reviewed": "10/27/2026",
+        "star_rating": 5,
+        "message": "Thank you for the beautifully detailed analysis. I feel more certain now of what to look for to find a career that's right for me :)",
+        "order_id": 4213604500
+    },
+    {
+        "reviewer": "Sign in with Apple user",
+        "date_reviewed": "10/22/2026",
+        "star_rating": 5,
+        "message": "I loved my reading and it was so accurate for me.",
+        "order_id": 4204380284
+    },
+    {
+        "reviewer": "Ray",
+        "date_reviewed": "10/21/2026",
+        "star_rating": 5,
+        "message": "I was genuinely impressed by this Aura Reading. The combination of Vedic astrology, detailed planetary analysis, and personalised colour symbolism makes it feel far more thoughtful and unique than a typical astrology reading. The insights into personality, decision-making, ambition, and personal growth are presented beautifully, with The Steadfast Crown being a particularly memorable concept.\r\n\r\nThe visual design is equally impressive elegant, minimal, and premium, with excellent attention to detail. I also appreciate the transparency behind the methodology and how complex astrological concepts are translated into practical reflections.\r\n\r\nOverall, a beautifully crafted and deeply personalised experience that balances traditional wisdom, thoughtful analysis, and exceptional presentation. You can really see the effort and care.",
+        "order_id": 4171104245
+    },
+    {
+        "reviewer": "Denise",
+        "date_reviewed": "10/21/2026",
+        "star_rating": 5,
+        "message": "I love my name , it was meant to be. Thank You!!!! Highly Recommend...",
+        "order_id": 4200196656
+    },
+    {
+        "reviewer": "Denise",
+        "date_reviewed": "10/21/2026",
+        "star_rating": 5,
+        "message": "Deeply Recommend.  It Resonated and felt Accurate in what's in my Shadow... So Helpful, now I see where I get it...Now it's time to Heal!",
+        "order_id": 4200196656
+    },
+    {
+        "reviewer": "Denise",
+        "date_reviewed": "10/21/2026",
+        "star_rating": 5,
+        "message": "Thank you so Much... I took it all In and I'm grateful!!!",
+        "order_id": 4203366606
+    },
+    {
+        "reviewer": "Sarlascht",
+        "date_reviewed": "10/21/2026",
+        "star_rating": 5,
+        "message": "Very insightful and helpful. It opened my eyes to aspects of myself I had not fully acknowledged before, and it encouraged me to honestly face some difficult truths. Highly recommended.",
+        "order_id": 4178542908
+    },
+    {
+        "reviewer": "Sarlascht",
+        "date_reviewed": "10/21/2026",
+        "star_rating": 5,
+        "message": "Reading this brought tears to my eyes. It made me realize how much I am still carrying within my soul from my past lives. It gave me a very clear understanding of how life should be lived: as uncluttered, free, and light as possible. A truly moving and insightful reading.",
+        "order_id": 4177455311
+    },
+    {
+        "reviewer": "4kiddies1",
+        "date_reviewed": "10/20/2026",
+        "star_rating": 5,
+        "message": "Sehr ausführliche Auswertung. Vielen Dank.",
+        "order_id": 4207398728
+    },
+    {
+        "reviewer": "Annabelle",
+        "date_reviewed": "10/18/2026",
+        "star_rating": 5,
+        "message": "a really interesting read. incredibly quick turnaround and super in-depth! highly recommend, will be purchasing from again :)",
+        "order_id": 4202242498
+    },
+    {
+        "reviewer": "GG",
+        "date_reviewed": "10/16/2026",
+        "star_rating": 5,
+        "message": "",
+        "order_id": 4202002777
+    },
+    {
+        "reviewer": "Megan J",
+        "date_reviewed": "10/16/2026",
+        "star_rating": 4,
+        "message": "The reading was good and detailed. Definitely more than I expected",
+        "order_id": 4195061895
+    },
+    {
+        "reviewer": "Lily",
+        "date_reviewed": "10/15/2026",
+        "star_rating": 5,
+        "message": "Thank you so much for the thoughtfulness and thoroughness. It is beautiful!",
+        "order_id": 4199983561
+    },
+    {
+        "reviewer": "Kivi",
+        "date_reviewed": "10/15/2026",
+        "star_rating": 4,
+        "message": "Thank you :) Helpful and informative!",
+        "order_id": 4192146197
+    },
+    {
+        "reviewer": "magpierobin",
+        "date_reviewed": "10/14/2026",
+        "star_rating": 5,
+        "message": "I am a repeat customer. NIkita’s reading and analysis helped me to navigate life. She responded quickly and is so kind. I highly recommend her services.",
+        "order_id": 4200168491
+    },
+    {
+        "reviewer": "Sign in with Apple user",
+        "date_reviewed": "10/14/2026",
+        "star_rating": 5,
+        "message": "amazing reading, everything on point",
+        "order_id": 4201978194
+    },
+    {
+        "reviewer": "Annabelle",
+        "date_reviewed": "10/13/2026",
+        "star_rating": 5,
+        "message": "a really interesting read. incredibly quick turnaround and super in-depth! highly recommend, will be purchasing from again :)",
+        "order_id": 4195229739
+    },
+    {
+        "reviewer": "Annabelle",
+        "date_reviewed": "10/13/2026",
+        "star_rating": 5,
+        "message": "a really interesting read. incredibly quick turnaround and super in-depth! highly recommend, will be purchasing from again :)",
+        "order_id": 4194969071
+    },
+    {
+        "reviewer": "Denise",
+        "date_reviewed": "10/11/2026",
+        "star_rating": 5,
+        "message": "Thank you!!! Fascinating Information and I Sincerely Recommend!!",
+        "order_id": 4193739729
+    },
+    {
+        "reviewer": "Denise",
+        "date_reviewed": "10/11/2026",
+        "star_rating": 5,
+        "message": "So Much to Absorb.. I truly enjoyed the detailed Information and i can always go back to it whenever I want. Thank you so Much!!!",
+        "order_id": 4197684358
+    },
+    {
+        "reviewer": "Valeria",
+        "date_reviewed": "10/11/2026",
+        "star_rating": 5,
+        "message": "Extremely detailed and thorough astrological report!! I did not expect this level of precision and details for the price. Thank you so much for your efforts 🪄",
+        "order_id": 4195177687
+    },
+    {
+        "reviewer": "Crystal",
+        "date_reviewed": "10/07/2026",
+        "star_rating": 5,
+        "message": "This chart gave me a much deeper understanding of myself. The insights were truly profound. Highly recommend it!",
+        "order_id": 4179755489
+    },
+    {
+        "reviewer": "k",
+        "date_reviewed": "10/07/2026",
+        "star_rating": 5,
+        "message": "Very happy with how this astrologer prepares the reports the knowledge, information the depth it’s worth it",
+        "order_id": 4196008152
+    },
+    {
+        "reviewer": "k",
+        "date_reviewed": "10/07/2026",
+        "star_rating": 5,
+        "message": "Amazing quality read this astrologer is unique and helps you see loads of clarity",
+        "order_id": 4193772265
+    },
+    {
+        "reviewer": "Olivia",
+        "date_reviewed": "10/07/2026",
+        "star_rating": 5,
+        "message": "Perfect! Thank you very much! I am very satisfied with my order!",
+        "order_id": 4186060955
+    },
+    {
+        "reviewer": "Citto",
+        "date_reviewed": "10/06/2026",
+        "star_rating": 5,
+        "message": "really good I loved everything",
+        "order_id": 4194064716
+    },
+    {
+        "reviewer": "Inactive Etsy Member",
+        "date_reviewed": "10/02/2026",
+        "star_rating": 5,
+        "message": "‎ ‎ ‎ ‎ ‎",
+        "order_id": 4187694574
+    },
+    {
+        "reviewer": "Inactive Etsy Member",
+        "date_reviewed": "10/02/2026",
+        "star_rating": 5,
+        "message": "‎ ‎ ‎ ‎ ‎",
+        "order_id": 4187694574
+    },
+    {
+        "reviewer": "Angie",
+        "date_reviewed": "10/01/2026",
+        "star_rating": 5,
+        "message": "I really love this reading! While reading there were parts where I resonated so much with. It really explains why I behave in certain ways due to my previous life. You won’t regret getting this!",
+        "order_id": 4188450599
+    },
+    {
+        "reviewer": "Crystal",
+        "date_reviewed": "09/28/2026",
+        "star_rating": 5,
+        "message": "Excellent health reading! Very accurate and custom. Highly recommend getting it done for everyone.",
+        "order_id": 4179755489
+    },
+    {
+        "reviewer": "Inactive Etsy Member",
+        "date_reviewed": "09/28/2026",
+        "star_rating": 5,
+        "message": "‎ ‎ ‎ ‎ ‎",
+        "order_id": 4185385681
+    },
+    {
+        "reviewer": "Inactive Etsy Member",
+        "date_reviewed": "09/28/2026",
+        "star_rating": 5,
+        "message": "‎ ‎ ‎ ‎ ‎",
+        "order_id": 4185385681
+    },
+    {
+        "reviewer": "Inactive Etsy Member",
+        "date_reviewed": "09/28/2026",
+        "star_rating": 5,
+        "message": "A very grounded, relatable way of shining a light on parts of you your day to day life won't allow you to focus on. There was nothing in it that made me feel bad, evil, dark in nature, it showed a shadow so subtle I didn't even realize it was one until I read this. Then a few things started making sense. I'd enjoy reading these books even if I had no belief in astrology, they're relatable and presents itself the way it should, a tool and supplement for some blind spots in life, not a replacement for your own autonomy (I say as I buy half the store lol). Thank you!",
+        "order_id": 4185385681
+    },
+    {
+        "reviewer": "sarvani",
+        "date_reviewed": "09/27/2026",
+        "star_rating": 5,
+        "message": "So relatable and loved her way of reading",
+        "order_id": 4169339031
+    },
+    {
+        "reviewer": "Manuela",
+        "date_reviewed": "09/26/2026",
+        "star_rating": 5,
+        "message": "Die Auswertung ist sehr aufschlussreich und verständlich. Vielen Dank 😀",
+        "order_id": 4183195954
+    },
+    {
+        "reviewer": "Crystal",
+        "date_reviewed": "09/24/2026",
+        "star_rating": 5,
+        "message": "Excellent & fascinating chart. It is great to have done for yourself or as a gift. Highly recommend!",
+        "order_id": 4179755489
+    },
+    {
+        "reviewer": "Crystal",
+        "date_reviewed": "09/24/2026",
+        "star_rating": 5,
+        "message": "Very detailed and informative! I would recommend having this chart done. It is written with such care and consideration.",
+        "order_id": 4179755489
+    },
+    {
+        "reviewer": "Deepshika",
+        "date_reviewed": "09/23/2026",
+        "star_rating": 5,
+        "message": "Really loved this report! It was detailed, personalized, and gave me lots of practical ideas for my style, confidence, and overall glow-up. Definitely enjoyed reading it! ✨❤️",
+        "order_id": 4181116261
+    },
+    {
+        "reviewer": "k",
+        "date_reviewed": "09/22/2026",
+        "star_rating": 5,
+        "message": "Nikita is so wonderful with her reports they are very thorough. You get the why & why not it won’t work. It’s a unique read I highly recommend her insight for your readings",
+        "order_id": 4180926606
+    },
+    {
+        "reviewer": "Deepshika",
+        "date_reviewed": "09/21/2026",
+        "star_rating": 5,
+        "message": "I absolutely loved this reading! It was incredibly detailed, thoughtful, and personalised. I really appreciated how thoroughly the reading explained the reasoning behind the different conclusions rather than simply listing placements. The sections on the future partner, how we may meet, relationship dynamics, and timing were especially interesting and gave me a lot to think about. I also loved how the reading clearly distinguished between stronger indicators and possibilities rather than presenting everything as an absolute certainty. You can tell a lot of effort went into putting this together. Definitely one of the most detailed astrology readings I've received, and I enjoyed reading every page! ❤️",
+        "order_id": 4180996248
+    },
+    {
+        "reviewer": "Deepshika",
+        "date_reviewed": "09/21/2026",
+        "star_rating": 5,
+        "message": "Absolutely loved this reading! It was incredibly detailed, thoughtful, and personalised. I really appreciated how everything was explained clearly rather than just giving general statements. There were so many parts that made me stop and reflect, and I especially loved how my past experiences were put into perspective in such a reassuring way. The timing and guidance were also very detailed and gave me a lot to think about. Definitely one of the most thorough and insightful readings I’ve purchased. ❤️",
+        "order_id": 4180998828
+    },
+    {
+        "reviewer": "Deepshika",
+        "date_reviewed": "09/21/2026",
+        "star_rating": 5,
+        "message": "Absolutely loved this reading! It was incredibly detailed and actually addressed the specific questions I asked rather than just listing chart placements. The career and relationship sections gave me a lot to reflect on, and some parts genuinely brought me to tears. Definitely a lot to read at 127 pages 😂 but so worth it. Highly recommend! ❤️",
+        "order_id": 4179034161
+    },
+    {
+        "reviewer": "Crystal",
+        "date_reviewed": "09/21/2026",
+        "star_rating": 5,
+        "message": "This beautiful, custom birth chart made the most wonderful gift to my mother... It was very special for us both!",
+        "order_id": 4177680967
+    },
+    {
+        "reviewer": "Inactive Etsy Member",
+        "date_reviewed": "09/20/2026",
+        "star_rating": 5,
+        "message": "‎ ‎ ‎ ‎ ‎",
+        "order_id": 4178603513
+    },
+    {
+        "reviewer": "Cassandra",
+        "date_reviewed": "09/19/2026",
+        "star_rating": 5,
+        "message": "Really interesting to read through! She sends a very thorough analysis and even dove deeper into the specific places I asked her about that I was interested in.",
+        "order_id": 4175228238
+    },
+    {
+        "reviewer": "Inactive Etsy Member",
+        "date_reviewed": "09/19/2026",
+        "star_rating": 5,
+        "message": "‎ ‎ ‎ ‎ ‎",
+        "order_id": 4178429046
+    },
+    {
+        "reviewer": "Inactive Etsy Member",
+        "date_reviewed": "09/19/2026",
+        "star_rating": 5,
+        "message": "‎ ‎ ‎ ‎ ‎",
+        "order_id": 4177386027
+    },
+    {
+        "reviewer": "Inactive Etsy Member",
+        "date_reviewed": "09/19/2026",
+        "star_rating": 5,
+        "message": "My new favorite shop for astrology readings. I really love the way this is designed. It feels like a book of gentle guidance and notes you'd keep as you move through life. Really grounded in its approach, and she doesn't treat difficult chart placements like a death sentence or an actual mark on character, which I appreciate (that's done a lot in astrology spaces). Extremely detailed for the price. Thank you!",
+        "order_id": 4177386027
+    },
+    {
+        "reviewer": "Crystal",
+        "date_reviewed": "09/19/2026",
+        "star_rating": 5,
+        "message": "These birth charts are personalized for each individual. I purchased this chart for my 81 year old friend, and it was adjusted for his stage in life. Great care and consideration went into creating it. We were deeply impressed.",
+        "order_id": 4178920040
+    },
+    {
+        "reviewer": "Ashley",
+        "date_reviewed": "09/19/2026",
+        "star_rating": 5,
+        "message": "Thank you so much Nikita. I really love this, and I'm so grateful to you. You really do a amazing job. I highly recommend anyone to you. Your great at what you do. I'll keep this book, just like all my other ones. They are so helpful and very knowledgeable to have. 🙏🫂💜",
+        "order_id": 4178668482
+    },
+    {
+        "reviewer": "Sarlascht",
+        "date_reviewed": "09/18/2026",
+        "star_rating": 5,
+        "message": "Das 5‑Jahres‑Reading war sehr hilfreich, inspirierend und liebevoll geführt. Ich habe viel Klarheit gewonnen und fühle mich gestärkt für die kommenden Jahre. Eine wunderbare Erfahrung, die ich jedem ans Herz legen kann.",
+        "order_id": 4161045164
+    },
+    {
+        "reviewer": "Crystal",
+        "date_reviewed": "09/17/2026",
+        "star_rating": 5,
+        "message": "-She made it very clear to understand\n-It’s aesthetically put together \n- very detailed! \nThank you:)",
+        "order_id": 4171904359
+    },
+    {
+        "reviewer": "Elizabeth",
+        "date_reviewed": "09/17/2026",
+        "star_rating": 5,
+        "message": "I am very happy with the service I received. I order the digital Star Map and It was done very well.",
+        "order_id": 4176731946
+    },
+    {
+        "reviewer": "jasxx",
+        "date_reviewed": "09/17/2026",
+        "star_rating": 5,
+        "message": "My needed information was given, it is very helpful",
+        "order_id": 4166553086
+    },
+    {
+        "reviewer": "jasxx",
+        "date_reviewed": "09/17/2026",
+        "star_rating": 5,
+        "message": "The reading is detailed, my needed information was given. It is very helpful",
+        "order_id": 4166553086
+    },
+    {
+        "reviewer": "Crystal",
+        "date_reviewed": "09/16/2026",
+        "star_rating": 5,
+        "message": "I loved it. It’s very clear and detailed. Thank you!",
+        "order_id": 4173554415
+    },
+    {
+        "reviewer": "Gaye",
+        "date_reviewed": "09/14/2026",
+        "star_rating": 5,
+        "message": "Excellent as always. Highly informative, well presented and explained. Great PDF booklet for  future referencing.",
+        "order_id": 4173427168
+    },
+    {
+        "reviewer": "Gaye",
+        "date_reviewed": "09/12/2026",
+        "star_rating": 5,
+        "message": "The best astro cartography reading I have ever received. Highly informative, detailed, well explained and beautifully presented. \r\n\r\nHighly recommended.",
+        "order_id": 4164762756
+    },
+    {
+        "reviewer": "Filimon Murphy",
+        "date_reviewed": "09/10/2026",
+        "star_rating": 4,
+        "message": "Didn’t exactly quite get the satisfactory answer I was hoping to look for, but the overall reading was still good regardless",
+        "order_id": 4169398852
+    },
+    {
+        "reviewer": "Mal",
+        "date_reviewed": "09/10/2026",
+        "star_rating": 5,
+        "message": "Very fast service and full of detail",
+        "order_id": 4169691902
+    },
+    {
+        "reviewer": "Sheila Bunka",
+        "date_reviewed": "09/10/2026",
+        "star_rating": 5,
+        "message": "Once again the read was very detailed and informative. I really have pleased with Nikita's readings so far and I'm sure will not be the last",
+        "order_id": 4169506293
+    },
+    {
+        "reviewer": "Ashley",
+        "date_reviewed": "09/10/2026",
+        "star_rating": 5,
+        "message": "Truly insight and very interesting read. I'm always grateful and I love and enjoy all the astrology books I have. That you made. Thank You Nikita. 🙏💜✨️",
+        "order_id": 4170143956
+    },
+    {
+        "reviewer": "Chiara",
+        "date_reviewed": "09/10/2026",
+        "star_rating": 5,
+        "message": "Really in depth reading and sent in such little time, would recommend",
+        "order_id": 4166591086
+    },
+    {
+        "reviewer": "Sheila Bunka",
+        "date_reviewed": "09/09/2026",
+        "star_rating": 5,
+        "message": "The depth of product is insane , I haven't made my way fully through it yet. Very informative. Looking forward to reading the rest of it, well worth the money",
+        "order_id": 4168253045
+    },
+    {
+        "reviewer": "Ashley",
+        "date_reviewed": "09/08/2026",
+        "star_rating": 5,
+        "message": "Nikita is simply the best at what she does. I appreciate her so much. I highly recommend her. You won't be disappointed at all. Thank You Nikita🙏💜✨️",
+        "order_id": 4167032507
+    },
+    {
+        "reviewer": "Kayla",
+        "date_reviewed": "09/08/2026",
+        "star_rating": 5,
+        "message": "I was so happy with my read! 😊 It gave me confirmation about locations I have always wondered about. And they way it lined up with my life was mind blowing 🤯 10/10 would recommend if you are also wondering what place in the world would be a great fit for you  💜 Thank you so much for this excellent read! 🥰",
+        "order_id": 4167337813
+    },
+    {
+        "reviewer": "Jessica",
+        "date_reviewed": "09/05/2026",
+        "star_rating": 5,
+        "message": "Such an interesting reading with so much information - lots of food for thought! Worth every penny, and delivered quickly! Thank you Nikita!",
+        "order_id": 4164899917
+    },
+    {
+        "reviewer": "Ana",
+        "date_reviewed": "09/02/2026",
+        "star_rating": 5,
+        "message": "Lovely reading, I would highly recommend",
+        "order_id": 4157942689
+    },
+    {
+        "reviewer": "Mandie",
+        "date_reviewed": "09/02/2026",
+        "star_rating": 5,
+        "message": "Nikita’s readings are full of great insight and information that I will be turning to time and time again.",
+        "order_id": 4149391767
+    },
+    {
+        "reviewer": "eustaciavye20",
+        "date_reviewed": "08/30/2026",
+        "star_rating": 4,
+        "message": "I struggled to understand some of the astrology language used. But overall an interesting read!",
+        "order_id": 4156798090
+    },
+    {
+        "reviewer": "k",
+        "date_reviewed": "08/29/2026",
+        "star_rating": 5,
+        "message": "I had an amazing experience with Nikita. \r\nI followed my instinct to give this a try I was pleasantly surprised. I felt she was something different in this. I stopped believing in these things for a while. But she is so genuine and helpful. Even after the reading she answers your question so well. She personally gave me so much hope. It was very nice communicating with someone who understands so well my situation and was a support to help me see clarity. Thank you Nikita I highly recommend you",
+        "order_id": 4156162097
+    },
+    {
+        "reviewer": "theresa",
+        "date_reviewed": "08/29/2026",
+        "star_rating": 5,
+        "message": "I’m not joking im going to buy every reading this talented gifted beautiful reader offers. She goes above and beyond. Shes writes your own little book catered specifically to you. Easy to read. An insane amount of pages. Im so impressed with this queen. And for the price!!!? Shes truly the best!!",
+        "order_id": 4155346043
+    },
+    {
+        "reviewer": "theresa",
+        "date_reviewed": "08/29/2026",
+        "star_rating": 5,
+        "message": "The quality is outstanding ive never had a reading so organized and detailed. This item went ABOVE AND BEYOND my expectations.",
+        "order_id": 4158743504
+    },
+    {
+        "reviewer": "s",
+        "date_reviewed": "08/28/2026",
+        "star_rating": 5,
+        "message": "A tremendous amount of time and consideration went into the reading. Thank you, I have already returned for another reading!",
+        "order_id": 4157189366
+    },
+    {
+        "reviewer": "Ashley",
+        "date_reviewed": "08/27/2026",
+        "star_rating": 5,
+        "message": "Nikita Beautifully done and very detailed. I truly enjoyed it. Thank you so much for this treasured information.🙏💜",
+        "order_id": 4155046655
+    },
+    {
+        "reviewer": "Ashley",
+        "date_reviewed": "08/27/2026",
+        "star_rating": 5,
+        "message": "I love it. Great information always. Nikita is the best. Thank you.",
+        "order_id": 4155551974
+    },
+    {
+        "reviewer": "firescorpia07",
+        "date_reviewed": "08/26/2026",
+        "star_rating": 5,
+        "message": "This reading alongside the Glow Up reading and the Main Character Reading are worth getting if you want to know more about yourself! So totally worth it!!! I’m learning so much more about myself from a Vedic perspective and it’s putting together the missing pieces of my astrology journey as a whole! Thank you so much for taking the time and care in helping me understand myself better and fully through Vedic Astrology!",
+        "order_id": 4154474151
+    },
+    {
+        "reviewer": "firescorpia07",
+        "date_reviewed": "08/24/2026",
+        "star_rating": 5,
+        "message": "One of the best readings I’ve gotten!!! Paired with Glow Up Reading on here and they’re the best Vedic readings I’ve ever gotten about myself or for myself!! I’m learning and relearning so much about myself in such an intimate and well thought out way. Run don’t walk to get these!!!",
+        "order_id": 4153806804
+    },
+    {
+        "reviewer": "Alisa",
+        "date_reviewed": "08/24/2026",
+        "star_rating": 5,
+        "message": "The reading came super fast and it is so detailed, I`m so impressed. Really appreciate it 🙏🏻✨",
+        "order_id": 4153432034
+    },
+    {
+        "reviewer": "Liliia",
+        "date_reviewed": "08/24/2026",
+        "star_rating": 5,
+        "message": "So much of this felt incredibly accurate. I had so many “wow, that’s exactly me” moments while reading, especially with some of the more specific details. I really loved this reading.",
+        "order_id": 4150186974
+    },
+    {
+        "reviewer": "firescorpia07",
+        "date_reviewed": "08/22/2026",
+        "star_rating": 5,
+        "message": "This reading is by far one of my favorite readings I’ve ever gotten. I appreciate the time and effort put into it. I love that it allows me to take whatever is meant for me and apply it however I like and not demand that I do, act or be however it is written. I loved the fragrance portion of the reading because it nailed all of my favorite scents and gave me new ones to try out! I look forward to implementing this new knowledge in my own Glow Up journey! Thank you so very much!!!",
+        "order_id": 4152102862
+    },
+    {
+        "reviewer": "firescorpia07",
+        "date_reviewed": "08/22/2026",
+        "star_rating": 5,
+        "message": "This was such a great purchase! So very insightful and informative. Well thought out and very helpful!",
+        "order_id": 4151839765
+    },
+    {
+        "reviewer": "Liliia",
+        "date_reviewed": "08/20/2026",
+        "star_rating": 5,
+        "message": "I loved this one! So much of it resonated with me, and there were a few things that genuinely surprised me. It gave me a new perspective on my chart and on myself. Definitely one of my favorite purchases on Etsy 🤍",
+        "order_id": 4147319634
+    },
+    {
+        "reviewer": "Sarlascht",
+        "date_reviewed": "08/19/2026",
+        "star_rating": 5,
+        "message": "wow!!! Das Gesundheits‑Reading war eine außergewöhnliche Erfahrung, die neue Wege zum Wohlbefinden eröffnet. Ein wertvoller, einzigartiger Blick auf die eigene Gesundheit. Super!!!",
+        "order_id": 4148344621
+    },
+    {
+        "reviewer": "Mandie",
+        "date_reviewed": "08/19/2026",
+        "star_rating": 5,
+        "message": "So much information and insight!",
+        "order_id": 4147558918
+    },
+    {
+        "reviewer": "Mandie",
+        "date_reviewed": "08/19/2026",
+        "star_rating": 5,
+        "message": "So great to see all the details laid out and explained so well.",
+        "order_id": 4148506341
+    },
+    {
+        "reviewer": "Sarlascht",
+        "date_reviewed": "08/18/2026",
+        "star_rating": 5,
+        "message": "Dieses Reading hat mir nicht nur Antworten gegeben, sondern Frieden. Präzise, ehrlich, und erstaunlich hilfreich. 🩷 Danke!",
+        "order_id": 4146960901
+    },
+    {
+        "reviewer": "Ray",
+        "date_reviewed": "08/18/2026",
+        "star_rating": 5,
+        "message": "Honestly, this was such a fun and insightful reading! I really liked how personal it felt. It wasn’t just the usual generic descriptions you see in astrology readings. It covered everything from the kind of person I’m likely to attract and how we might meet to relationship patterns, timing, and what I actually need in love. The part I enjoyed most was how specific the explanations were. It gave me a lot to think about without making everything sound overly certain, and the timing section was especially interesting. I’d definitely recommend getting this reading.",
+        "order_id": 4143214629
+    },
+    {
+        "reviewer": "Sarlascht",
+        "date_reviewed": "08/17/2026",
+        "star_rating": 5,
+        "message": "Es war außergewöhnlich aufschlussreich und wirklich hilfreich weit mehr, als ich erwartet hatte. Die Klarheit, die es mir in Bezug auf Timing, Standort und finanzielle Struktur gegeben hat, war bemerkenswert. Ich schätze auch sehr, wie präzise meine Fragen beantwortet wurden. Vielen Dank für deine sorgfältige Arbeit und die Aufmerksamkeit, die du in jedes Detail steckst.",
+        "order_id": 4146865854
+    },
+    {
+        "reviewer": "Sarlascht",
+        "date_reviewed": "08/17/2026",
+        "star_rating": 5,
+        "message": "Beim Glow‑Up‑Reading war ich zunächst skeptisch, weil der Begriff so kommerziell wirkt. Doch da ich die Qualität der anderen Angebote kenne, habe ich es trotzdem gewagt und wurde vollkommen überrascht. Dieses Reading öffnet ein neues Level der Astrologie: tief, spirituell und gleichzeitig unglaublich alltagstauglich. Ich bin so froh, es gelesen zu haben. Am Ende habe ich den echten Glow‑Up nicht nur verstanden, sondern wirklich erlebt. Wer sich etwas Besonderes gönnen möchte und offen für echte Überraschung ist, sollte dieses Reading unbedingt bestellen.",
+        "order_id": 4144834162
+    },
+    {
+        "reviewer": "Liliia",
+        "date_reviewed": "08/17/2026",
+        "star_rating": 5,
+        "message": "I really enjoyed reading through everything! There was so much detail, and I found myself taking my time with each part because there was a lot to think about. I’m really happy I ordered this reading and I truly enjoyed the whole experience. Thank you so much for all the work you put into it 🤍✨",
+        "order_id": 4146369387
+    },
+    {
+        "reviewer": "Ray",
+        "date_reviewed": "08/15/2026",
+        "star_rating": 5,
+        "message": "I’m genuinely impressed with how detailed and specific this reading is. It doesn’t feel like a generic career horoscope at all the report actually focuses on my real situation, including my internship, PPO chances, placements, career direction, and finances over the next six months. What I appreciated most is how clearly everything is explained. It doesn’t just give you a prediction; it walks you through the reasoning behind it and even gives specific time windows and practical advice on how to approach things.\r\n\r\nI also really liked that it wasn’t just telling me what I wanted to hear. It pointed out both the stronger areas and the weaker ones, explained the reasoning behind them, and was honest about what astrology can and cannot predict. The month-by-month timeline and guidance made the reading feel especially useful.",
+        "order_id": 4143677676
+    },
+    {
+        "reviewer": "Jiaranai",
+        "date_reviewed": "08/15/2026",
+        "star_rating": 5,
+        "message": "The astrocartography reading was very detailed and clear. It helped me understand why moving abroad has made my career and job search more challenging. Everything makes much more sense now. Thank you.",
+        "order_id": 4140561282
+    },
+    {
+        "reviewer": "Jiaranai",
+        "date_reviewed": "08/15/2026",
+        "star_rating": 5,
+        "message": "Very detailed and clear career reading. It helped me understand myself better and gave me a clearer direction for my career. Thank you so much! ❤️",
+        "order_id": 4141511880
+    },
+    {
+        "reviewer": "Carla",
+        "date_reviewed": "08/14/2026",
+        "star_rating": 5,
+        "message": "I was not expecting such a detailed yet helpful reading! I'm really appreciative",
+        "order_id": 4141762005
+    },
+    {
+        "reviewer": "Elyzza",
+        "date_reviewed": "08/14/2026",
+        "star_rating": 5,
+        "message": "I love the detail you gave and what the lines represent and the strengths of the location for the lines. The amount of detail you input honestly allows a clear understanding of the astrocartography reading.",
+        "order_id": 4133588235
+    },
+    {
+        "reviewer": "Angie",
+        "date_reviewed": "08/13/2026",
+        "star_rating": 5,
+        "message": "You will not regret getting this report! It’s so impressive how detailed and in depth it is in such a short amount of time. She gives you practical advice that you can use in your everyday life that align with your chart. She also doesn’t just give you surface-level details. She tells you why things are the way that they are and what you can do about it. Of course, do what feels right for you, but if you don’t know where to start or you want to enhance what you already have, I’d recommend this reading.",
+        "order_id": 4141702844
+    },
+    {
+        "reviewer": "Sarlascht",
+        "date_reviewed": "08/13/2026",
+        "star_rating": 5,
+        "message": "That was surprisingly interesting and uplifting. Thank you!",
+        "order_id": 4137132060
+    },
+    {
+        "reviewer": "Sarlascht",
+        "date_reviewed": "08/13/2026",
+        "star_rating": 5,
+        "message": "The reading was truly interesting and insightful. I found the session engaging and valuable for understanding the themes of the coming months.",
+        "order_id": 4137525965
+    },
+    {
+        "reviewer": "Sarlascht",
+        "date_reviewed": "08/13/2026",
+        "star_rating": 5,
+        "message": "The Destiny Matrix reading truly amazed me. It felt like a deep inner cleansing, with so many insights suddenly becoming clear. Thank you!",
+        "order_id": 4139415161
+    },
+    {
+        "reviewer": "Neha",
+        "date_reviewed": "08/11/2026",
+        "star_rating": 5,
+        "message": "very detailed and lovely fantastic reading",
+        "order_id": 4141395950
+    },
+    {
+        "reviewer": "Lacey Powell Fitness and Dance",
+        "date_reviewed": "08/11/2026",
+        "star_rating": 5,
+        "message": "Please note: This Couple's Astrocartography Synastry product is a Sidereal Vedic reading, not Tropical. There were a few data points wrong in the text (ie. Venus being both in the 8th house, 7th house, and 6th house all in the same chart? I verified on 3 different astro websites and could not find where Venus would be in the 8th or 7th in any ways shape or form) from whatever program was used for the \"explanatory text\"; But the actual combined Astrocartography portion was correct. Very quick delivery. It was quite interesting that pluto and chiron was not regarded as \"avoid\"; whereas uranus and neptune were absolutely regarded as \"avoid\" regardless of line placement. EXTREMELY DETAILED. moreso than I was expecting. Definitely a great buy. highly recommend. Don't understand why it needed a shipping address though...",
+        "order_id": 4141415856
+    },
+    {
+        "reviewer": "Maitreyi",
+        "date_reviewed": "08/10/2026",
+        "star_rating": 5,
+        "message": "Will highly recommend. Very detailed and thorough.",
+        "order_id": 4138373058
+    },
+    {
+        "reviewer": "Jiaranai",
+        "date_reviewed": "08/10/2026",
+        "star_rating": 5,
+        "message": "I’ve finished reading my birth chart, and I absolutely loved it! 🤍 So many parts of the reading resonated with me and felt incredibly accurate. There were also a few things I had been questioning about myself for a long time, and somehow your report answered those questions so clearly. It gave me a better understanding of myself and helped me see certain parts of my personality and life from a new perspective. The report was incredibly detailed and thoughtfully written, and I really enjoyed reading every part of it. Thank you so much for putting so much care into this reading.",
+        "order_id": 4138767617
+    },
+    {
+        "reviewer": "Maitreyi",
+        "date_reviewed": "08/09/2026",
+        "star_rating": 5,
+        "message": "The reading was very thorough and detailed. Really enjoyed reading it. Will highly recommend.",
+        "order_id": 4138377638
+    },
+    {
+        "reviewer": "Jiaranai",
+        "date_reviewed": "08/09/2026",
+        "star_rating": 5,
+        "message": "I really enjoyed my 12-month reading! The report was very detailed and gave me so much clarity and helpful guidance for the year ahead. I especially loved the monthly checklists . They make it much easier to understand what to focus on and be mindful of each month. The whole reading feels very practical and useful, and I know I’ll come back to it throughout the year. Thank you so much for such a thoughtful and detailed report. 😊",
+        "order_id": 4138772813
+    },
+    {
+        "reviewer": "Neha",
+        "date_reviewed": "08/09/2026",
+        "star_rating": 5,
+        "message": "amazing reading , the reading is so detailed fantastic reading thank you so much",
+        "order_id": 4139089159
+    },
+    {
+        "reviewer": "Neha",
+        "date_reviewed": "08/09/2026",
+        "star_rating": 5,
+        "message": "The reading is so detailed fantastic reading thank you so much",
+        "order_id": 4139089159
+    },
+    {
+        "reviewer": "Neha",
+        "date_reviewed": "08/09/2026",
+        "star_rating": 5,
+        "message": "The reading is so detailed fantastic reading thank you so much",
+        "order_id": 4139089159
+    },
+    {
+        "reviewer": "Neha",
+        "date_reviewed": "08/08/2026",
+        "star_rating": 5,
+        "message": "very detailed so much effort and detailed report fantastic thank you so much",
+        "order_id": 4139097465
+    },
+    {
+        "reviewer": "Jiaranai",
+        "date_reviewed": "08/08/2026",
+        "star_rating": 5,
+        "message": "I really loved reading your report! It was incredibly detailed and easy to understand, and it answered so many things I had been curious and confused about. I feel like I have much more clarity now, and the way you explained everything made it so easy for me to understand. Thank you so much for putting so much care and detail into the reading. I truly appreciate it! 🤍✨",
+        "order_id": 4137810192
+    },
+    {
+        "reviewer": "Andrea",
+        "date_reviewed": "08/07/2026",
+        "star_rating": 5,
+        "message": "Very detailed and in-depth horoscope.",
+        "order_id": 4137123448
+    },
+    {
+        "reviewer": "Sign in with Apple user",
+        "date_reviewed": "08/05/2026",
+        "star_rating": 5,
+        "message": "I liked how detailed it was… and helping also. I really recommend this reading",
+        "order_id": 4135548067
+    },
+    {
+        "reviewer": "Sarlascht",
+        "date_reviewed": "08/04/2026",
+        "star_rating": 5,
+        "message": "I recently ordered an astrocartography reading for couples, and the results truly impressed me. Several methods were used, everything was examined thoroughly, and the entire analysis felt incredibly detailed, sensitive, and remarkably honest. I have never experienced work of this quality before. The level of professionalism is outstanding, and I can recommend it without hesitation. Thank You!!!",
+        "order_id": 4134369107
+    },
+    {
+        "reviewer": "Sarlascht",
+        "date_reviewed": "08/04/2026",
+        "star_rating": 5,
+        "message": "The Soulmate Reading analysis truly amazed me. It was precise, insightful, and surprisingly accurate for our relationship. The report gave us real clarity, hope, and direction. For couples who want to understand their connection on a deeper level, this is a beautiful and valuable investment.",
+        "order_id": 4133121122
+    },
+    {
+        "reviewer": "Sarlascht",
+        "date_reviewed": "08/02/2026",
+        "star_rating": 5,
+        "message": "I am truly speechless. This reading was incredibly deep, insightful, and profoundly well‑crafted. I’m absolutely fascinated and impressed by the level of clarity, care, and expertise in this approach. Bravo! Highly recommended, so thorough, so meaningful, and genuinely helpful. The best support I’ve received for gaining clarity, understanding my decisions, and reflecting on my path with confidence. Thank you!",
+        "order_id": 4133416189
+    },
+    {
+        "reviewer": "Ray",
+        "date_reviewed": "08/02/2026",
+        "star_rating": 5,
+        "message": "I honestly didn't expect such a detailed report at such a reasonable price! It gave me so much clarity and answered questions I didn't even know I had. The depth of the analysis is amazing, and every page felt insightful. Definitely one of the best investments I've made, highly recommend it!",
+        "order_id": 4133371027
     }
-  ]
-}
+]
