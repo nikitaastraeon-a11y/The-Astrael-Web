@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { seoFor } from "@/lib/seo";
 import { findProduct } from "@/pages/Shop";
+import { IS_PROD } from "@/lib/env";
 
 const SITE_URL = ((import.meta.env.VITE_SITE_URL as string | undefined) || "").replace(/\/+$/, "");
 
@@ -20,7 +21,7 @@ export default function RouteSeo() {
     const url = (SITE_URL || window.location.origin) + pathname;
     document.title = seo.title;
     setMeta("name", "description", seo.description);
-    setMeta("name", "robots", seo.index === false ? "noindex, nofollow" : "index, follow");
+    setMeta("name", "robots", seo.index === false || !IS_PROD ? "noindex, nofollow" : "index, follow");
     setMeta("property", "og:title", seo.title);
     setMeta("property", "og:description", seo.description);
     setMeta("property", "og:url", url);

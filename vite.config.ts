@@ -25,6 +25,17 @@ function sitemap(siteUrl: string): Plugin {
   };
 }
 
+/** qa/dev builds ship a noindex tag in the initial HTML so crawlers never index them. */
+function noindexOutsideProd(appEnv: string | undefined): Plugin {
+  return {
+    name: "astrael-noindex",
+    transformIndexHtml(html) {
+      if (appEnv === "production") return html;
+      return html.replace("</head>", `  <meta name="robots" content="noindex, nofollow" />\n  </head>`);
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   return {
@@ -32,7 +43,7 @@ export default defineConfig(({ mode }) => {
       host: "localhost",
       port: 5173,
     },
-    plugins: [react(), sitemap(env.VITE_SITE_URL || "")],
+    plugins: [react(), sitemap(env.VITE_SITE_URL || ""), noindexOutsideProd(env.VITE_APP_ENV)],
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "./src"),
