@@ -1,37 +1,63 @@
 import { etsyListings } from "@/data/etsySnapshot";
 import { currentProfile, readDemo, writeDemo } from "./demoStore";
 
+// Currency follows the visitor's location. Visitors cannot change it.
+// Rates are fixed demo rates until the backend serves live ones (docs/BACKEND_NEEDS.md).
 export const regions = {
-  IN:{name:"India",currency:"INR",rate:85}, US:{name:"United States",currency:"USD",rate:1},
-  GB:{name:"United Kingdom",currency:"GBP",rate:0.8}, CA:{name:"Canada",currency:"CAD",rate:1.4},
-  AU:{name:"Australia",currency:"AUD",rate:1.55}, DE:{name:"Germany",currency:"EUR",rate:0.92},
-  FR:{name:"France",currency:"EUR",rate:0.92}, OTHER:{name:"Other country",currency:"USD",rate:1}
+  IN:{name:"India",currency:"INR",rate:85}, US:{name:"the United States",currency:"USD",rate:1},
+  GB:{name:"the United Kingdom",currency:"GBP",rate:0.8}, CA:{name:"Canada",currency:"CAD",rate:1.4},
+  AU:{name:"Australia",currency:"AUD",rate:1.55}, NZ:{name:"New Zealand",currency:"NZD",rate:1.7},
+  AE:{name:"the UAE",currency:"AED",rate:3.67}, SG:{name:"Singapore",currency:"SGD",rate:1.35},
+  EU:{name:"the euro area",currency:"EUR",rate:0.92}, OTHER:{name:"your country",currency:"USD",rate:1}
 } as const;
 export type Region = keyof typeof regions;
-export function initialRegion():Region {
-  const saved=readDemo<Region|null>("country",null);
-  if(saved && saved in regions) return saved;
-  // Until the backend returns the IP-derived country (see docs/BACKEND_NEEDS.md),
-  // VITE_MOCK_IP_COUNTRY can force one; otherwise guess from the browser.
-  const forced=(import.meta.env.VITE_MOCK_IP_COUNTRY || "").toUpperCase();
-  if(forced) return forced in regions ? forced as Region : "OTHER";
-  return browserRegion();
+const EURO = new Set("AT BE CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK".split(" "));
+/** ISO country code (e.g. "IN", "DE") to the pricing region. */
+export function regionForCountry(code:string|null|undefined):Region {
+  const cc=(code||"").toUpperCase();
+  if(cc in regions && cc!=="EU" && cc!=="OTHER") return cc as Region;
+  return EURO.has(cc) ? "EU" : "OTHER";
 }
-const tzRegion:[RegExp,Region][]=[
-  [/^Asia\/(Kolkata|Calcutta)$/,"IN"],[/^Europe\/(London|Belfast)$/,"GB"],[/^Europe\/Berlin$/,"DE"],[/^Europe\/Paris$/,"FR"],
-  [/^Australia\//,"AU"],[/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns|Montreal)$/,"CA"],
+const tzCountry:[RegExp,string][]=[
+  [/^Asia\/(Kolkata|Calcutta)$/,"IN"],[/^Europe\/(London|Belfast)$/,"GB"],[/^Australia\//,"AU"],[/^Pacific\/Auckland$/,"NZ"],
+  [/^Asia\/Dubai$/,"AE"],[/^Asia\/Singapore$/,"SG"],
+  [/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns|Montreal)$/,"CA"],
   [/^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Indiana\/.+|Kentucky\/.+)|Pacific\/Honolulu)$/,"US"],
+  [/^Europe\/(Berlin|Paris|Madrid|Rome|Amsterdam|Brussels|Vienna|Dublin|Lisbon|Helsinki|Athens)$/,"DE"],
 ];
-/** Device timezone first (travel-proof for most people), then the browser locale's region. */
+/** Fallback guess before (or without) the IP lookup: device timezone, then browser locale. */
 export function browserRegion():Region {
   try {
     const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";
-    const hit=tzRegion.find(([re])=>re.test(tz));
-    if(hit) return hit[1];
-    const loc=(navigator.languages?.[0]||navigator.language||"").split("-")[1]?.toUpperCase();
-    if(loc && loc in regions) return loc as Region;
-  } catch { /* fall through */ }
-  return "OTHER";
+    const hit=tzCountry.find(([re])=>re.test(tz));
+    if(hit) return regionForCountry(hit[1]);
+    return regionForCountry((navigator.languages?.[0]||navigator.language||"").split("-")[1]);
+  } catch { return "OTHER"; }
+}
+interface GeoCache { region:Region; source:"ip"|"browser"; at:number }
+const GEO_TTL=12*60*60*1000;
+/** Region to price in right now (sync): the cached IP result, else the browser guess. */
+export function initialRegion():Region {
+  const forced=import.meta.env.VITE_MOCK_IP_COUNTRY as string|undefined;
+  if(forced) return regionForCountry(forced);
+  const geo=readDemo<GeoCache|null>("geo",null);
+  return geo && geo.region in regions ? geo.region : browserRegion();
+}
+let lookup:Promise<Region>|null=null;
+/**
+ * Looks up the visitor's country from their IP address once per 12 hours.
+ * Frontend-only stand-in: https://api.country.is (free, no key, returns {country}).
+ * Swap for the backend's /geo endpoint (Vercel x-vercel-ip-country) when it exists.
+ */
+export function detectRegion():Promise<Region> {
+  const geo=readDemo<GeoCache|null>("geo",null);
+  if(import.meta.env.VITE_MOCK_IP_COUNTRY || (geo?.source==="ip" && Date.now()-geo.at<GEO_TTL)) return Promise.resolve(initialRegion());
+  lookup ??= fetch("https://api.country.is/",{signal:AbortSignal.timeout(4000)})
+    .then(r=>r.ok?r.json():Promise.reject(r.status))
+    .then((d:{country?:string})=>{const region=regionForCountry(d.country);writeDemo<GeoCache>("geo",{region,source:"ip",at:Date.now()});return region;})
+    .catch(()=>browserRegion())
+    .finally(()=>{lookup=null;});
+  return lookup;
 }
 export const formatPrice=(usd:number,country:Region)=>new Intl.NumberFormat(undefined,{style:"currency",currency:regions[country].currency}).format(Math.round(usd*regions[country].rate*100)/100);
 export interface CartLine { id:string; quantity:number }
@@ -42,12 +68,13 @@ export function cartItems(){
   const stored=readDemo<CartLine[]>("cart",[]);
   return stored.flatMap(line=>{
     const item=etsyListings.find(l=>l.id===line.id);
-    return item && Number.isInteger(line.quantity) && line.quantity>0 ? [{...item,quantity:line.quantity}] : [];
+    return item && Number.isInteger(line.quantity) && line.quantity>0 ? [{...item,quantity:1}] : [];
   });
 }
 export function setQuantity(id:string,quantity:number) {
   const cart=cartItems().filter(l=>l.id!==id).map(l=>({id:l.id,quantity:l.quantity}));
-  if(quantity>0 && etsyListings.some(l=>l.id===id)) cart.push({id,quantity:Math.min(99,quantity)});
+  // A report is prepared for one person, so each report is in the cart at most once.
+  if(quantity>0 && etsyListings.some(l=>l.id===id)) cart.push({id,quantity:1});
   writeDemo("cart",cart);
 }
 export const ownerKey=()=>currentProfile()?.id ?? "guest";

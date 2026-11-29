@@ -33,8 +33,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     session(p);
   };
   const saveBirth = (birth: BirthDetails) => {
-    if (!profile) return;
-    const updated = { ...profile, birth };
+    // Read the live session so this also works right after signUp() in the same handler.
+    const current = currentProfile();
+    if (!current) return;
+    const updated = { ...current, birth };
     writeDemo("profiles", accounts().map(p => p.id === updated.id ? updated : p));
     setProfile(updated);
   };

@@ -25,7 +25,8 @@ import Navbar from "@/components/Navbar";
 import RectificationWheel from "@/components/rectification/RectificationWheel";
 import TimeScrubber from "@/components/rectification/TimeScrubber";
 import CandidateCard from "@/components/rectification/CandidateCard";
-import { formatPrice, hasAccess, initialRegion, rectification, requestPurchase } from "@/lib/commerce";
+import { formatPrice, hasAccess, rectification, requestPurchase } from "@/lib/commerce";
+import { useRegion } from "@/hooks/useRegion";
 import EventManager from "@/components/rectification/EventManager";
 import {
   LifeEvent,
@@ -79,6 +80,7 @@ export default function RectificationStudio() {
   const [lockedTime, setLockedTime] = useState<string | null>(null);
   // Paid feature: rectified times stay hidden until "Birth time rectification" is purchased.
   const [revealed, setRevealed] = useState(() => hasAccess(rectification.id));
+  const region = useRegion();
 
   // URL Query parameter for 3000x2250 listing video recording
   const [searchParams] = useSearchParams();
@@ -1110,7 +1112,7 @@ export default function RectificationStudio() {
                     onClick={async () => { if (await requestPurchase(rectification)) setRevealed(true); }}
                     className={`w-full rounded-xl py-3 text-sm font-bold ${isLight ? "bg-[#111111] text-white" : "bg-white text-[#111111]"}`}
                   >
-                    Pay {formatPrice(rectification.priceUsd, initialRegion())} and reveal birth time
+                    Pay {formatPrice(rectification.priceUsd, region)} and reveal birth time
                   </button>
                 </div>
               ) : recommended ? (

@@ -38,7 +38,12 @@ Mock: `src/contexts/AuthContext.tsx` stores profiles and the session in localSto
 Mock: `src/data/etsySnapshot.ts` (static catalog), `src/lib/commerce.ts` (cart in localStorage).
 - Product catalog API: id, title, category, description, price, **images hosted by us** (several items still show the logo placeholder, and some images load from Etsy's CDN).
 - Cart (optional server cart for cross-device), order creation, order status, order history in the account page.
-- **Collect birth details for each reading** at checkout (or after) and route the order to Nikita.
+- **Report intake is collected at checkout** (see `ReportCheckout` in `src/pages/Checkout.tsx`); the backend must store it with the order and route it to Nikita:
+  - who the reading is for (`gift` flag), name, birth date, birth time or "time unknown", birth place (label, lat/lng, timezone)
+  - partner's birth details for the Synastry Reading
+  - per-report answers: the question (Ask a Question), life events with dates (Birth Time Rectification), places being considered (Astrocartography Atlas). The list lives in `src/data/reportIntake.ts`.
+  - an optional note for Nikita
+- Order confirmation email with these details, and a way for the buyer to correct them (reply-to or a link).
 - Transactional email: order confirmation, report delivery.
 
 ## 4. Payments
@@ -48,9 +53,13 @@ Mock: "Complete demo payment" button and a non-payable sample UPI QR.
 - Payment webhooks that mark orders paid and grant access. **Access must be granted by the server**, never by the browser.
 - Live exchange rates (today `regions` in `commerce.ts` has fixed demo rates).
 
-## 5. Country detection (point 31)
-Mock: browser timezone and locale (`browserRegion()` in `commerce.ts`), overridable with `VITE_MOCK_IP_COUNTRY`.
-- Real IP country: on Vercel, read the `x-vercel-ip-country` header in an Edge Middleware or function and return it (e.g. `GET /geo` → `{ "country": "IN" }`). Then use it in `initialRegion()`.
+## 5. Country and currency (point 31)
+Visitors cannot choose a currency; it follows their location.
+Now (frontend only): `detectRegion()` in `commerce.ts` calls **https://api.country.is** (free, no key, returns `{ "country": "IN" }`) once per 12 hours and caches the result; until it answers, the device timezone and locale are used. `VITE_MOCK_IP_COUNTRY` forces a country for testing.
+- Note: this sends the visitor's IP address to country.is. Replace it with our own endpoint.
+- Backend: `GET /geo` → `{ "country": "IN" }`, read from the `x-vercel-ip-country` header (Vercel Edge Middleware or a function). Swap the URL in `detectRegion()`.
+- Backend: live exchange rates (`GET /rates`), or prices set per currency. Today `regions` has fixed demo rates.
+- **Charge in the same currency that was shown**, and decide the country on the server too (the browser value can be changed).
 
 ## 6. Paid features: artwork downloads and rectification
 Mock: `requestPurchase()` / `unlockArtwork()` in `commerce.ts` record purchases in localStorage.
