@@ -1,4 +1,5 @@
 import React, { useState, useRef } from "react";
+import { unlockArtwork } from "@/lib/commerce";
 import Navbar from "@/components/Navbar";
 import BeautifiedAstrologyWheel, { ChartThemeKey } from "@/components/chart/BeautifiedAstrologyWheel";
 import PlanetInspectorHUD from "@/components/chart/PlanetInspectorHUD";
@@ -37,24 +38,26 @@ export default function ChartStudio() {
     setSelectedPoint(pt);
   };
 
-  const downloadSVG = () => {
+  const downloadSVG = async () => {
     const svgEl = document.querySelector("svg.drop-shadow-2xl");
     if (!svgEl) return;
     const svgData = new XMLSerializer().serializeToString(svgEl);
+    if (!(await unlockArtwork(svgData))) return;
     const svgBlob = new Blob([svgData], { type: "image/svg+xml;charset=utf-8" });
     const svgUrl = URL.createObjectURL(svgBlob);
     const downloadLink = document.createElement("a");
     downloadLink.href = svgUrl;
-    downloadLink.download = `astraeon-transit-chart-${theme}.svg`;
+    downloadLink.download = `the-astrael-transit-chart-${theme}.svg`;
     document.body.appendChild(downloadLink);
     downloadLink.click();
     document.body.removeChild(downloadLink);
   };
 
-  const downloadPNG = () => {
+  const downloadPNG = async () => {
     const svgEl = document.querySelector("svg.drop-shadow-2xl") as SVGSVGElement | null;
     if (!svgEl) return;
     const svgData = new XMLSerializer().serializeToString(svgEl);
+    if (!(await unlockArtwork(svgData))) return;
     const canvas = document.createElement("canvas");
     const scale = 3; // 3x ultra HD export
     canvas.width = 720 * scale;
@@ -72,7 +75,7 @@ export default function ChartStudio() {
       const pngUrl = canvas.toDataURL("image/png");
       const downloadLink = document.createElement("a");
       downloadLink.href = pngUrl;
-      downloadLink.download = `astraeon-transit-chart-4K-${theme}.png`;
+      downloadLink.download = `the-astrael-transit-chart-4K-${theme}.png`;
       document.body.appendChild(downloadLink);
       downloadLink.click();
       document.body.removeChild(downloadLink);
@@ -90,10 +93,10 @@ export default function ChartStudio() {
           <div>
             <div className="flex items-center gap-2 mb-2">
               <span className="font-mono text-[10px] tracking-[0.25em] uppercase text-amber-500 font-bold px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20">
-                Astraeon Editorial Wheel Engine
+                The Astrael Editorial Wheel Engine
               </span>
               <span className="font-mono text-[10px] text-stone-400">
-                Tropical · Placidus · Sydney
+                Sidereal (Lahiri) · Placidus · Sydney
               </span>
             </div>
             <h1 className="text-3xl md:text-5xl font-light tracking-tight font-serif">
@@ -164,7 +167,7 @@ export default function ChartStudio() {
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-red-500 font-bold">•</span>
-                    <span><strong>Stellium Overlap:</strong> The 5+ planets in Pisces/Aries (Venus, Saturn, Node, Mercury, Neptune) collide directly with overlapping degree labels.</span>
+                    <span><strong>Stellium Overlap:</strong> The 7 points in Pisces (Sun, Venus, Saturn, Node, Mercury, Neptune, Chiron) collide directly with overlapping degree labels.</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-red-500 font-bold">•</span>
@@ -180,7 +183,7 @@ export default function ChartStudio() {
               {/* The New Beautified Editorial Chart Features */}
               <div className="p-4 rounded-2xl bg-white dark:bg-stone-950 border border-emerald-500/20 text-xs space-y-3">
                 <div className="flex items-center justify-between pb-2 border-b border-emerald-500/20">
-                  <span className="font-bold text-emerald-500">✨ Astraeon Beautified Engine</span>
+                  <span className="font-bold text-emerald-500">✨ The Astrael Beautified Engine</span>
                   <span className="text-[10px] text-emerald-400 font-mono">Museum Quality</span>
                 </div>
                 <ul className="space-y-2 text-stone-600 dark:text-stone-400">

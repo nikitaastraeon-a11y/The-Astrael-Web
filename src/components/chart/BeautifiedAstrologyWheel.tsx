@@ -107,7 +107,7 @@ const THEME_STYLES: Record<
     bezelFill: "none",
     textPrimary: "#111111",
     textMuted: "#737373",
-    accentGold: "#765E9B", // Signature Astraeon Violet Accent
+    accentGold: "#765E9B", // Signature The Astrael Violet Accent
     hairline: "#E5E5E5",
     houseLine: "#CCCCCC",
     angleColor: "#111111",
@@ -555,8 +555,8 @@ export default function BeautifiedAstrologyWheel({
 
           {/* 12 Zodiac Sign Wedge Arc Segments */}
           {signArcs.map(({ sign, idx, pathData, glyphPt, textDegPt, color }) => {
-            const isAscSign = sign.name === "Gemini";
-            const isMcSign = sign.name === "Pisces";
+            const isAscSign = sign.id === Math.floor(chart.ascendant / 30) + 1;
+            const isMcSign = sign.id === Math.floor(chart.mc / 30) + 1;
 
             return (
               <g key={sign.name} className="transition-all duration-300">

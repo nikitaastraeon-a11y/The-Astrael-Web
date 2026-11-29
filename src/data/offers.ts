@@ -32,7 +32,7 @@ export type Offer = {
 export const OFFERS: Record<string, Offer> = {
   blueprint: {
     slug: "blueprint",
-    kicker: "Astraeon",
+    kicker: "The Astrael",
     title: "THE BLUEPRINT",
     tagline: "Your birth chart, read properly, written for a sceptic.",
     priceInr: 3999,
@@ -40,7 +40,7 @@ export const OFFERS: Record<string, Offer> = {
     delivery: "seven days",
     includes: [
       "A **60+ page personal report** built from your exact birth moment, computed from real ephemeris data rather than a template.",
-      "**Vedic and Western side by side**, told apart instead of blended, so you can see where the two systems agree and where they do not.",
+      "**Classical Vedic method throughout**: sidereal rashis, nakshatras and Vimshottari dasha.",
       "**Your timing chapter**: the dasha periods and transits that actually apply to the next few years, with dates.",
       "**No fear, no flattery.** Every claim is traced back to a placement you can check.",
     ],

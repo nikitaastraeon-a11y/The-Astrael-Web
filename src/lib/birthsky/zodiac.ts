@@ -1,6 +1,18 @@
-// Zodiac helpers shared by the keepsake studios (Our Story, First Sky).
-// Purely tropical sign lookup from a geocentric ecliptic longitude — the
-// same longitudes the birthsky astro engine already produces.
+import { eclipticLongitudes, julianDate, lahiriAyanamsa } from "./astro";
+import { PLANET_ORDER } from "@/lib/vedic";
+
+/** Rotate an astronomical ecliptic longitude into the Lahiri sidereal frame. */
+export function siderealLongitude(longitude: number, date: Date): number {
+  return ((longitude - lahiriAyanamsa(date)) % 360 + 360) % 360;
+}
+
+/** Seven classical planets and the mean lunar nodes, in the same frame. */
+export function siderealGrahas(date: Date) {
+  const bodies = eclipticLongitudes(date).filter(body => PLANET_ORDER.includes(body.name));
+  const meanNode = 125.044 - 0.0529538 * (julianDate(date) - 2451545);
+  bodies.push({ name: "Rahu", lon: meanNode }, { name: "Ketu", lon: meanNode + 180 });
+  return bodies.map(body => ({ name: body.name, lon: siderealLongitude(body.lon, date) }));
+}
 
 export interface Sign {
   name: string;
@@ -33,7 +45,7 @@ export function glyphText(sign: Sign): string {
   return sign.glyph + TEXT_VS;
 }
 
-/** Sign for a 0..360 tropical ecliptic longitude. */
+/** Sign for a 0..360 longitude in the supplied frame. */
 export function signFromLon(lon: number): Sign {
   const i = Math.floor((((lon % 360) + 360) % 360) / 30);
   return SIGNS[i];

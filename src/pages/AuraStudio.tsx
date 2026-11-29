@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import ProtectedArt from "@/components/ProtectedArt";
 import { motion } from "framer-motion";
 import {
   Download,
@@ -28,7 +29,7 @@ export default function AuraStudio() {
 
   // Customer Information
   const [customer, setCustomer] = useState<CustomerInfo>({
-    name: "Nikita Astraeon",
+    name: "Nikita",
     dateStr: "1998-04-26",
     timeStr: "21:30",
     place: "Delhi, India",
@@ -72,9 +73,9 @@ export default function AuraStudio() {
     },
     textConfig: {
       showHeader: true,
-      headerText: "ASTRAEON · VEDIC ENERGETIC STUDY",
+      headerText: "THE ASTRAEL · VEDIC ENERGETIC STUDY",
       showName: true,
-      nameText: "NIKITA ASTRAEON",
+      nameText: "NIKITA",
       showArchetype: true,
       archetypeText: "The Intuitive Observer",
       showAuraCode: true,
@@ -165,7 +166,7 @@ export default function AuraStudio() {
         {/* Studio Header */}
         <div className="text-center mb-10">
           <p className="font-mono text-[11px] tracking-[0.4em] uppercase text-muted-foreground mb-3 flex items-center justify-center gap-2">
-            <Sparkles className="w-3.5 h-3.5 text-amber-500/80" /> Astraeon Studio · Vedic Energetics
+            <Sparkles className="w-3.5 h-3.5 text-amber-500/80" /> The Astrael Studio · Vedic Energetics
           </p>
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight">
             Vedic Aura Generator
@@ -215,12 +216,14 @@ export default function AuraStudio() {
             className="lg:sticky lg:top-24 space-y-4"
           >
             {/* Poster Element */}
-            <AuraCardPoster
-              mode={mode}
-              auraConfig={auraConfig}
-              portraitConfig={portraitConfig}
-              customer={customer}
-            />
+            <ProtectedArt>
+              <AuraCardPoster
+                mode={mode}
+                auraConfig={auraConfig}
+                portraitConfig={portraitConfig}
+                customer={customer}
+              />
+            </ProtectedArt>
 
             {/* Poster Info & Status */}
             <div className="text-center space-y-1">

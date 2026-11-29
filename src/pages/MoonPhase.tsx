@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState, useEffect } from "react";
+import ProtectedArt from "@/components/ProtectedArt";
 import { motion } from "framer-motion";
 import { Download, FileText, Loader2, MapPin } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -155,7 +156,7 @@ export default function MoonPhase() {
         {/* header */}
         <div className="text-center mb-12">
           <p className="font-mono text-[11px] tracking-[0.4em] uppercase text-muted-foreground mb-4">
-            Astraeon Studio
+            The Astrael Studio
           </p>
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-medium">
             The Moon You Were Born Under
@@ -175,7 +176,7 @@ export default function MoonPhase() {
             className="lg:sticky lg:top-24"
           >
             <div className="rounded-lg overflow-hidden border border-border shadow-2xl max-w-[560px] mx-auto">
-              <MoonPoster ref={svgRef} config={config} className="w-full h-auto" />
+              <ProtectedArt><MoonPoster ref={svgRef} config={config} className="w-full h-auto" /></ProtectedArt>
             </div>
             <p className="text-center font-mono text-[10px] tracking-[0.25em] uppercase text-muted-foreground mt-4">
               Live preview · {moon.phaseName} · {moon.illumPct}% illuminated

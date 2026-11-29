@@ -99,6 +99,15 @@ const NorthIndianChart: React.FC<ChartProps> = ({
 
           return (
             <g key={h}
+              role="button" tabIndex={0}
+              aria-label={`House ${h}, ${SIGN_NAMES[signId]}, ${ps.map(p => p.name).join(", ") || "no planets"}`}
+              onFocus={() => setActive(h)} onBlur={() => setActive(null)}
+              onKeyDown={event => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  setActive(h);
+                }
+              }}
               onMouseEnter={() => setActive(h)}
               onMouseLeave={() => setActive(null)}
               onClick={() => setActive(isActive ? null : h)}

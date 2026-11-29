@@ -1,3 +1,5 @@
+import { demoChart, demoDasha, demoMap, demoTransits } from "./mockAstrology";
+import { searchCities } from "./birthsky/geocode";
 /**
  * astraeonApi — the single client for the Astraeon Vedic API (FastAPI / Swiss Ephemeris).
  *
@@ -33,12 +35,12 @@ async function post<T = any>(endpoint: string, body: unknown): Promise<T> {
   });
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
-    throw new Error(err.detail || err.error || `Astraeon API error (${res.status})`);
+    throw new Error(err.detail || err.error || `Astrology API error (${res.status})`);
   }
   return res.json();
 }
 
-export const astraeonApi = {
+export const renderApi = {
   health: () => fetch(`${ASTRAEON_API_URL}/health`).then((r) => r.json()),
 
   /** Full Kundli: D-1 chart + D-9 navamsa + Vimshottari dasha, in one call. */
@@ -71,6 +73,24 @@ export const astraeonApi = {
   humanDesign: (birth: BirthPayload) => post("human-design", { tz_str: "AUTO", ...birth }),
 };
 
+// Astrology data comes from the Render API by default. Set VITE_ASTRO_DATA_MODE=mock
+// to run fully offline on local mock data (see docs/BACKEND_NEEDS.md).
+export const mockMode = import.meta.env.VITE_ASTRO_DATA_MODE === "mock";
+const mockApi: typeof renderApi = {
+  health: async () => ({status:"demo"}),
+  chart: async birth => demoChart(birth),
+  navamsa: async birth => demoChart(birth,9),
+  dasha: async birth => demoDasha(birth),
+  kundli: async birth => ({chart:demoChart(birth),navamsa:demoChart(birth,9),dasha:demoDasha(birth)}),
+  transits: async req => demoTransits(req),
+  astrocartography: async req => demoMap(req),
+  geocode: async city => (await searchCities(city))[0] ?? null,
+  humanDesign: async () => ({chart:null}), // Studio applies its labelled local preset.
+  rectification: async () => ({status:"demo"}),
+};
+// The Render API has no /human-design endpoint yet, so that call always uses the local preset.
+export const astraeonApi: typeof renderApi = mockMode ? mockApi : { ...renderApi, humanDesign: mockApi.humanDesign };
+
 export interface AstroCartographyRequest {
   name?: string;
   year: number;
@@ -81,7 +101,7 @@ export interface AstroCartographyRequest {
   lat: number;
   lng: number;
   tz_str?: string;
-  mode: "western" | "vedic";
+  mode: "vedic";
   include_parans?: boolean;
   include_dasha_overlay?: boolean;
   include_outer_planets?: boolean; // omit to use mode default (western: on, vedic: off)
@@ -120,7 +140,7 @@ export interface ACGNatalPosition {
 
 export interface AstroCartographyResponse {
   type: "FeatureCollection";
-  mode: "western" | "vedic";
+  mode: "vedic";
   name: string;
   birth: { year: number; month: number; day: number; hour: number; minute: number; timezone: string };
   gast: number;

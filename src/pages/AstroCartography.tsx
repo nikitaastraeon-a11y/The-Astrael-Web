@@ -1,4 +1,6 @@
 import { useState, useCallback } from "react";
+import { useAuth } from "@/contexts/AuthContext";
+import { formBirth } from "@/lib/demoStore";
 import { motion } from "framer-motion";
 import { Loader2 } from "lucide-react";
 import {
@@ -22,21 +24,12 @@ const GEO_OPEN = "https://geocoding-api.open-meteo.com/v1/search";
 
 const MODES = [
   {
-    key: "western" as const,
-    name: "Western ACG",
-    subtitle: "AstroCartoGraphy",
-    who: "Jim Lewis, 1976",
-    system: "Tropical zodiac · Universal interpretation",
-    desc: "The original technique. Lines are computed from your natal planets' angular positions across the globe. Includes the outer planets Uranus, Neptune and Pluto, as modern Western practice expects.",
-    badge: "12 bodies",
-  },
-  {
     key: "vedic" as const,
     name: "Vedic ACG",
     subtitle: "Gochar Bhugol",
     who: "Jyotish overlay",
     system: "Same geometry · Graha meanings + Dasha activation",
-    desc: "Identical line positions, the geometry is zodiac-independent. Interpreted through Jyotish graha meanings. Uses the classical 7 grahas plus Rahu and Ketu, no outer planets by default. Your active Mahadasha and Antardasha lines are highlighted.",
+    desc: "Lines computed from your natal grahas' angular positions across the globe, interpreted through Jyotish graha meanings. Uses the classical 7 grahas plus Rahu and Ketu, no outer planets by default. Your active Mahadasha and Antardasha lines are highlighted.",
     badge: "9 grahas",
   },
 ];
@@ -73,10 +66,11 @@ const ANGLE_STYLE: Record<string, { dash: string; opacity: number }> = {
 // ── Main page ───────────────────────────────────────────────────────────────
 
 export default function AstroCartography() {
-  const [mode, setMode]             = useState<"western" | "vedic">("vedic");
+  const mode = "vedic" as const; // The Astrael is Vedic only
   const [vedicOuter, setVedicOuter] = useState(false); // add outer planets in Vedic mode
-  const [birth, setBirth]           = useState<Birth>(DEFAULT);
-  const [cityInput, setCityInput]   = useState(DEFAULT.city);
+  const { profile } = useAuth();
+  const [birth, setBirth]           = useState<Birth>(() => formBirth(DEFAULT, profile));
+  const [cityInput, setCityInput]   = useState(() => formBirth(DEFAULT, profile).city);
   const [cityOk, setCityOk]         = useState(true);
   const [suggestions, setSug]       = useState<GeoResult[]>([]);
   const [showSug, setShowSug]       = useState(false);
@@ -122,14 +116,14 @@ export default function AstroCartography() {
         hour: to24h(birth.hour12, birth.isPM), minute: birth.minute,
         lat: birth.lat, lng: birth.lng, tz_str: birth.tz_str || "AUTO",
         mode, include_parans: true, include_dasha_overlay: true,
-        // Western always includes outer planets; Vedic follows the toggle.
-        include_outer_planets: mode === "vedic" ? vedicOuter : true,
+        // Outer planets are optional in Vedic astrocartography.
+        include_outer_planets: vedicOuter,
       });
       setData(result);
     } catch (e: any) {
       setError(e.message || "Could not generate map.");
     } finally { clearTimeout(warm); setLoading(false); setWarming(false); }
-  }, [birth, mode, cityOk, vedicOuter]);
+  }, [birth, cityOk, vedicOuter]);
 
   // Planets present in the result, deduplicated
   const planets = data
@@ -160,11 +154,11 @@ export default function AstroCartography() {
         </motion.div>
 
         {/* Mode selector */}
-        <div className="grid md:grid-cols-2 gap-4 mb-10 max-w-3xl">
+        <div className="grid gap-4 mb-10 max-w-3xl">
           {MODES.map(m => (
             <button
               key={m.key}
-              onClick={() => setMode(m.key)}
+              type="button"
               className={`text-left p-5 border transition-all ${
                 mode === m.key
                   ? "border-foreground bg-foreground/5"
@@ -248,7 +242,7 @@ export default function AstroCartography() {
               )}
             </div>
 
-            {/* Outer-planet toggle: only meaningful in Vedic mode (Western always includes them) */}
+            {/* Optional outer planets */}
             {mode === "vedic" && (
               <button
                 type="button"
@@ -292,7 +286,7 @@ export default function AstroCartography() {
                   {data.dasha_overlay.mahadasha} MD · {data.dasha_overlay.antardasha ?? "—"} AD
                 </p>
                 <p className="font-mono text-[10px] text-muted-foreground/70 mt-1">
-                  {mode === "vedic" ? "These planet lines are highlighted on the map" : "Switch to Vedic mode to see dasha activation"}
+                  These planet lines are highlighted on the map
                 </p>
               </div>
             )}

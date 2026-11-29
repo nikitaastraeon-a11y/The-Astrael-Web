@@ -2,12 +2,15 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import SmoothScroll from "@/components/SmoothScroll";
+import Navbar from "@/components/Navbar";
+import FooterSection from "@/components/FooterSection";
+import RouteSeo from "@/components/RouteSeo";
+import RouteErrorBoundary from "@/components/RouteErrorBoundary";
 import Index from "./pages/Index";
-import FullLanding from "./pages/FullLanding";
 import AboutMe from "./pages/AboutMe";
 import ZodiacDetail from "./pages/ZodiacDetail";
 import NewsletterCreator from "./pages/NewsletterCreator";
@@ -20,9 +23,7 @@ import AstroPoster from "./pages/AstroPoster";
 import MoonPhaseCalendar from "./pages/MoonPhaseCalendar";
 import LoginPage from "./pages/LoginPage";
 import SignupPage from "./pages/SignupPage";
-import UserDashboard from "./pages/UserDashboard";
-import AdminDashboard from "./pages/AdminDashboard";
-import Shop from "./pages/Shop";
+import Shop, { ProductPage } from "./pages/Shop";
 import SkyNow from "./pages/SkyNow";
 import BirthSky from "./pages/BirthSky";
 import FamilySky from "./pages/FamilySky";
@@ -33,20 +34,29 @@ import ZodiacPoster from "./pages/ZodiacPoster";
 import MoonPhase from "./pages/MoonPhase";
 import AuraStudio from "./pages/AuraStudio";
 import AuraClaudeStudio from "./pages/AuraClaudeStudio";
-import ReadingCheckout from "./pages/ReadingCheckout";
-import ReadingThankYou from "./pages/ReadingThankYou";
-import MembershipWaitlist from "./pages/MembershipWaitlist";
-import MembershipCheckout from "./pages/MembershipCheckout";
-import MembershipThankYou from "./pages/MembershipThankYou";
-import JustForNikita from "./pages/JustForNikita";
 import CarouselStudio from "./pages/CarouselStudio";
 import RectificationStudio from "./pages/RectificationStudio";
 import ChartStudio from "./pages/ChartStudio";
 import NavamsaStudio from "./pages/NavamsaStudio";
 import HumanDesignStudio from "./pages/HumanDesignStudio";
+import Horoscope from "./pages/Horoscope";
+import Museum from "./pages/Museum";
+import StarMap from "./pages/StarMap";
+import Checkout, { ArtworkCheckout } from "./pages/Checkout";
+import { Dashboard } from "./pages/Account";
+import { Letters, Waitlist } from "./pages/Community";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
+
+// Shell for the paper-style pages, which do not render their own Navbar.
+const PaperLayout = () => (
+  <>
+    <Navbar />
+    <Outlet />
+    <FooterSection />
+  </>
+);
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -56,14 +66,34 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <AuthProvider>
+          <RouteSeo />
+          <ArtworkCheckout />
+          <RouteErrorBoundary>
           <Routes>
-            {/* Public routes */}
-            <Route path="/" element={<Index />} />
-            <Route path="/full" element={<FullLanding />} />
-            <Route path="/landing" element={<Navigate to="/full" replace />} />
-            <Route path="/overview" element={<Navigate to="/full" replace />} />
-            <Route path="/classic" element={<Navigate to="/full" replace />} />
-            <Route path="/about" element={<AboutMe />} />
+            {/* Paper pages: shared Navbar + footer */}
+            <Route element={<PaperLayout />}>
+              <Route path="/" element={<Index />} />
+              <Route path="/horoscope" element={<Horoscope />} />
+              <Route path="/star-map" element={<StarMap />} />
+              <Route path="/museum" element={<Museum />} />
+              <Route path="/shop" element={<Shop />} />
+              <Route path="/shop/:id" element={<ProductPage />} />
+              <Route path="/checkout" element={<Checkout />} />
+              <Route path="/letters" element={<Letters />} />
+              <Route path="/app-waitlist" element={<Waitlist />} />
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/signup" element={<SignupPage />} />
+              <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/sky-now" element={<SkyNow />} />
+              <Route path="/about" element={<AboutMe />} />
+              <Route path="*" element={<NotFound />} />
+            </Route>
+
+            {/* Studios and legacy pages (render their own chrome) */}
+            <Route path="/full" element={<Navigate to="/" replace />} />
+            <Route path="/landing" element={<Navigate to="/" replace />} />
+            <Route path="/overview" element={<Navigate to="/" replace />} />
+            <Route path="/classic" element={<Navigate to="/" replace />} />
             <Route path="/zodiac/:id" element={<ZodiacDetail />} />
             <Route path="/vedic-chart" element={<VedicChart />} />
             <Route path="/star-universe" element={<StarUniverse />} />
@@ -72,10 +102,6 @@ const App = () => (
             <Route path="/astrocartography" element={<AstroCartography />} />
             <Route path="/astro-poster" element={<AstroPoster />} />
             <Route path="/moon-calendar" element={<MoonPhaseCalendar />} />
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/signup" element={<SignupPage />} />
-            <Route path="/shop" element={<Shop />} />
-            <Route path="/sky-now" element={<SkyNow />} />
             <Route path="/birth-sky" element={<BirthSky />} />
             <Route path="/family-sky" element={<FamilySky />} />
             <Route path="/synastry" element={<SynastryStudio />} />
@@ -108,44 +134,29 @@ const App = () => (
             <Route path="/human-design-studio" element={<Navigate to="/human-design" replace />} />
             <Route path="/bodygraph" element={<Navigate to="/human-design" replace />} />
 
-            {/* Standalone checkout & waitlist pages — no Navbar, reachable by direct link */}
-            <Route path="/reading" element={<Navigate to="/reading/blueprint" replace />} />
-            <Route path="/reading/thank-you" element={<ReadingThankYou />} />
-            <Route path="/reading/:offer" element={<ReadingCheckout />} />
-            
-            {/* Membership Pages: Waitlist & Live Dodo Payments Checkout */}
-            <Route path="/membership" element={<MembershipWaitlist />} />
-            <Route path="/waitlist" element={<Navigate to="/membership" replace />} />
-            <Route path="/founding" element={<Navigate to="/membership" replace />} />
-            <Route path="/membership/checkout" element={<MembershipCheckout />} />
-            <Route path="/join" element={<MembershipCheckout />} />
-            <Route path="/subscribe" element={<MembershipCheckout />} />
-            <Route path="/checkout/membership" element={<MembershipCheckout />} />
-            <Route path="/membership/thank-you" element={<MembershipThankYou />} />
-            <Route path="/membership/success" element={<Navigate to="/membership/thank-you" replace />} />
+            {/* Old URLs from the removed reading/membership/dashboard pages */}
+            <Route path="/reading/*" element={<Navigate to="/shop" replace />} />
+            <Route path="/reading" element={<Navigate to="/shop" replace />} />
+            <Route path="/membership/*" element={<Navigate to="/letters" replace />} />
+            <Route path="/membership" element={<Navigate to="/letters" replace />} />
+            <Route path="/waitlist" element={<Navigate to="/app-waitlist" replace />} />
+            <Route path="/founding" element={<Navigate to="/letters" replace />} />
+            <Route path="/join" element={<Navigate to="/checkout?item=letters" replace />} />
+            <Route path="/subscribe" element={<Navigate to="/checkout?item=letters" replace />} />
+            <Route path="/checkout/membership" element={<Navigate to="/checkout?item=letters" replace />} />
+            <Route path="/members" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/my-astrology" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/member-portal" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/account" element={<Navigate to="/dashboard" replace />} />
 
-            {/* Secret Master Hub for Nikita */}
-            <Route path="/just-for-nikita" element={<JustForNikita />} />
-            <Route path="/nikita-hub" element={<Navigate to="/just-for-nikita" replace />} />
-            <Route path="/nikita" element={<Navigate to="/just-for-nikita" replace />} />
-            <Route path="/secret" element={<Navigate to="/just-for-nikita" replace />} />
-
-            {/* Member Dashboard & Portal */}
-            <Route path="/dashboard" element={<UserDashboard />} />
-            <Route path="/members" element={<UserDashboard />} />
-            <Route path="/my-astrology" element={<UserDashboard />} />
-            <Route path="/member-portal" element={<UserDashboard />} />
-
-            {/* Protected: admin only */}
-            <Route path="/admin" element={
-              <ProtectedRoute requireAdmin><AdminDashboard /></ProtectedRoute>
-            } />
+            {/* Signed-in only */}
+            <Route path="/admin" element={<Navigate to="/admin/newsletter" replace />} />
             <Route path="/admin/newsletter" element={
-              <ProtectedRoute requireAdmin><NewsletterCreator /></ProtectedRoute>
+              <ProtectedRoute><NewsletterCreator /></ProtectedRoute>
             } />
 
-            <Route path="*" element={<NotFound />} />
           </Routes>
+          </RouteErrorBoundary>
         </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>

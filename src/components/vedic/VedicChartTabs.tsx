@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import NorthIndianChart from "./NorthIndianChart";
-import NorthIndianChartReadable from "./NorthIndianChartReadable";
+import { ChartLayoutPicker, RashiDiagram, type ChartLayout } from "./ChartLayout";
 import SkySnapshot from "./SkySnapshot";
 import RisingSignScene from "../RisingSignScene";
 import DashaExplorer from "./DashaExplorer";
@@ -105,6 +105,7 @@ const ChartsTab = ({ chart, navamsa }: { chart: any; navamsa: any }) => {
   const navHouses   = navamsa.houses  ?? [];
   const navAscId    = navamsa.ascendant?.sign_id ?? 1;
 
+  const [layout, setLayout] = useState<ChartLayout>("diamond");
   const [spot, setSpot] = useState<string | null>(null);
   const present = PLANET_ORDER.filter((n: string) => planets.some((p: any) => p.name === n));
   const sel = spot ? planets.find((p: any) => p.name === spot) : null;
@@ -114,31 +115,28 @@ const ChartsTab = ({ chart, navamsa }: { chart: any; navamsa: any }) => {
 
       {/* Charts — main area */}
       <div className="grid sm:grid-cols-2 gap-6 order-2 lg:order-1">
-        <div className="border border-border glass-card p-5 flex flex-col items-center">
-          <NorthIndianChart planets={planets} houses={houses} ascendantSignId={ascSignId}
-            title="Lagna Chart · D1" spotlight={spot} />
-        </div>
-        <div className="border border-border glass-card p-5 flex flex-col items-center">
-          <NorthIndianChart planets={navPlanets} houses={navHouses} ascendantSignId={navAscId}
-            title="Navamsa · D9" showDetail={false} />
-        </div>
-
-        {/* Bold, text-labelled variant — abbreviation + degree instead of glyphs */}
-        <div className="border border-border glass-card p-5 flex flex-col items-center">
-          <NorthIndianChartReadable planets={planets} houses={houses} ascendantSignId={ascSignId}
-            title="Lagna Chart · D1 · Readable" />
-        </div>
-        <div className="border border-border glass-card p-5 flex flex-col items-center">
-          <NorthIndianChartReadable planets={navPlanets} houses={navHouses} ascendantSignId={navAscId}
-            title="Navamsa · D9 · Readable" />
-        </div>
+        <div className="sm:col-span-2"><ChartLayoutPicker value={layout} onChange={setLayout} /></div>
+        {[
+          { title: "Lagna · D1", placements: planets, asc: ascSignId, bhavas: houses },
+          { title: "Navamsa · D9", placements: navPlanets, asc: navAscId, bhavas: navHouses },
+        ].map(({ title, placements, asc, bhavas }) => (
+          <div key={title} className="border border-border glass-card p-5 flex flex-col items-center">
+            {layout === "diamond" ? (
+              <NorthIndianChart planets={placements} houses={bhavas} ascendantSignId={asc}
+                title={title} spotlight={spot} />
+            ) : (
+              <RashiDiagram layout={layout} planets={placements} ascendantSignId={asc}
+                title={title} spotlight={spot} />
+            )}
+          </div>
+        ))}
       </div>
 
       {/* Interactions — right rail */}
       <div className="space-y-4 order-1 lg:order-2 lg:sticky lg:top-24">
         <div className="border border-border glass-card p-4">
           <p className="font-mono text-[11px] tracking-[0.13em] uppercase text-muted-foreground mb-3 text-center lg:text-left">
-            ✦ tap a planet to trace its drishti
+            Select a planet to read its placement
           </p>
           <div className="grid grid-cols-5 lg:grid-cols-3 gap-2">
             {present.map((name: string) => {

@@ -1,5 +1,5 @@
 /**
- * The Astraeon Aura Signature engine, ported from the Python reference
+ * The Astrael Aura Signature engine, ported from the Python reference
  * (Clients/reports/_angellyn_aura_build/aura_logic.py). Keep the two in step:
  * they must produce identical output for identical birth data, because the
  * client's printed book and the studio artwork have to agree.
@@ -15,7 +15,7 @@
  * ("Purva Ashadha"), so even given correct longitudes every lookup silently
  * fell through to the Shravana default.
  *
- * This module instead reads the real chart from the Astraeon API (Swiss
+ * This module instead reads the real chart from The Astrael API (Swiss
  * Ephemeris, Lahiri) and scores it on classical factors only. It is
  * deterministic: identical birth data always yields an identical aura.
  *

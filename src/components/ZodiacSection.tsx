@@ -85,7 +85,7 @@ const ZodiacSection = () => {
           viewport={{ once: true }}
           transition={{ delay: 0.4 }}
         >
-          TROPICAL SIGNS SHOWN AS SIDEREAL RASI · SHIFT −23° LAHIRI
+          SIDEREAL RASHI · LAHIRI AYANAMSA
         </motion.p>
       </div>
     </section>

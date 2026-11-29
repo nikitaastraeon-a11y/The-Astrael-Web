@@ -1,5 +1,5 @@
 /**
- * Universal flexible date and time parsing & formatting utilities for Astraeon.
+ * Universal flexible date and time parsing & formatting utilities for The Astrael.
  * Allows copy-pasting almost any real-world format:
  * - Dates: "27/06/1996", "06/27/1996", "1996-06-27", "June 27, 1996", "27th June 1996", "27 Jun 1996", "27061996", ISO strings, etc.
  * - Times: "09:26 PM", "21:26", "9:26pm", "9.26 pm", "21:26:00", "0926", "9 pm", etc.

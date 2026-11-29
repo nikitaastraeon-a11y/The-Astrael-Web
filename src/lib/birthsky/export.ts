@@ -1,3 +1,4 @@
+import { unlockArtwork } from "@/lib/commerce";
 // Export the poster SVG to a high-resolution PNG or print PDF.
 // Webfonts must be embedded as data URIs or the rasterized SVG falls back
 // to system fonts, so we fetch and inline them once per session.
@@ -75,6 +76,8 @@ export async function downloadPng(
   filename: string,
   widthPx = 3000
 ): Promise<void> {
+  // Museum artwork: the clean file is only produced after payment.
+  if (!(await unlockArtwork(new XMLSerializer().serializeToString(svgEl)))) return;
   const canvas = await posterToCanvas(svgEl, widthPx);
   const a = document.createElement("a");
   a.href = canvas.toDataURL("image/png");
@@ -86,6 +89,8 @@ export async function downloadPdf(
   svgEl: SVGSVGElement,
   filename: string
 ): Promise<void> {
+  // Museum artwork: the clean file is only produced after payment.
+  if (!(await unlockArtwork(new XMLSerializer().serializeToString(svgEl)))) return;
   const { jsPDF } = await import("jspdf");
   const canvas = await posterToCanvas(svgEl, 3000);
   // 3:4 poster, sized as 450 × 600 mm (fits A2 print with bleed)

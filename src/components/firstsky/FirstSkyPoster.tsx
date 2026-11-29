@@ -8,7 +8,7 @@ import {
   moonPhase,
   formatCoords,
 } from "@/lib/birthsky/astro";
-import { signFromLon, moonPhaseName, glyphText, type Sign } from "@/lib/birthsky/zodiac";
+import { siderealLongitude, signFromLon, moonPhaseName, glyphText, type Sign } from "@/lib/birthsky/zodiac";
 import { THEMES, TITLE_FONTS, type TitleFontId, type PosterTheme } from "@/lib/birthsky/themes";
 import type { SkyData } from "@/components/birthsky/SkyPoster";
 import { CornerFlourish, Vignette, RuleFlourish, Sparkle } from "@/components/posters/ornaments";
@@ -182,9 +182,9 @@ const FirstSkyPoster = forwardRef<SVGSVGElement, FirstSkyPosterProps>(function F
     const moon = lons.find((b) => b.name === "Moon")!;
     const { asc } = ascendantMc(config.date, config.lat, config.lon);
     return {
-      sun: signFromLon(sun.lon),
-      moon: signFromLon(moon.lon),
-      rising: signFromLon(asc),
+      sun: signFromLon(siderealLongitude(sun.lon, config.date)),
+      moon: signFromLon(siderealLongitude(moon.lon, config.date)),
+      rising: signFromLon(siderealLongitude(asc, config.date)),
     };
   }, [config.date, config.lat, config.lon]);
 

@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Astraeon Human Design Studio — Data Structures, Meanings & Presets
+// The Astrael Human Design Studio — Data Structures, Meanings & Presets
 // ─────────────────────────────────────────────────────────────────────────────
 
 export interface GateActivation {

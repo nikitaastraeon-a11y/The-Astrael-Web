@@ -134,7 +134,7 @@ export default function AspectMatrixCard({ chart, isDark = true }: AspectMatrixC
           <span>Major Geometric Configuration: Cosmic Cradle</span>
         </div>
         <p className="text-stone-600 dark:text-stone-300 leading-relaxed text-[11px]">
-          Formed by Uranus (25° Tau), Mars (28° Can), the Pisces Stellium (Venus & Saturn), and South Node (27° Vir).
+          Formed by Uranus (1° Tau), Mars (4° Can), the Pisces Stellium (Venus & Saturn), and South Node (3° Vir).
           A protective geometric basket channeling high-tension oppositions into creative spiritual alchemy.
         </p>
       </div>

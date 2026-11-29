@@ -18,6 +18,8 @@
  */
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { unlockArtwork } from "@/lib/commerce";
+import ProtectedArt from "@/components/ProtectedArt";
 import { Download, Loader2, Sparkles, Upload, AlertCircle } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import { searchCities, labelForGeoResult, type GeoResult } from "@/lib/birthsky/geocode";
@@ -159,12 +161,14 @@ export default function AuraClaudeStudio() {
     return () => clearTimeout(id);
   }, [sig, photo, cutout, opts, mode, cardOpts, cardText, portraitText]);
 
-  const download = () => {
+  const download = async () => {
     const cv = canvasRef.current;
     if (!cv) return;
+    const art = cv.toDataURL("image/jpeg", 0.95);
+    if (!(await unlockArtwork("aura-claude:" + art))) return;
     const a = document.createElement("a");
     a.download = `${(name || "aura").replace(/\s+/g, "-")}_Aura-${mode === "card" ? "Card" : "Portrait"}.jpg`;
-    a.href = cv.toDataURL("image/jpeg", 0.95);
+    a.href = art;
     a.click();
   };
 
@@ -176,7 +180,7 @@ export default function AuraClaudeStudio() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-24">
         <div className="text-center mb-10">
           <p className="font-mono text-[11px] tracking-[0.4em] uppercase text-muted-foreground mb-3 flex items-center justify-center gap-2">
-            <Sparkles className="w-3.5 h-3.5 text-amber-500/80" /> Astraeon Studio
+            <Sparkles className="w-3.5 h-3.5 text-amber-500/80" /> The Astrael Studio
           </p>
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight">
             Aura Signature
@@ -222,7 +226,7 @@ export default function AuraClaudeStudio() {
                 </div>
               ) : (
                 <div className="w-full max-w-[440px] relative">
-                  <div ref={holderRef} />
+                  <ProtectedArt><div ref={holderRef} /></ProtectedArt>
                   {(rendering || cutStatus === "working") && (
                     <div className="absolute inset-0 grid place-items-center bg-background/55 backdrop-blur-[1px]">
                       <span className="flex items-center gap-2 text-xs text-muted-foreground">

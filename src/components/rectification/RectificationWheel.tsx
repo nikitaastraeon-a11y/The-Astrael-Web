@@ -1,3 +1,4 @@
+import { ChartLayoutPicker, RashiDiagram, type ChartLayout } from "@/components/vedic/ChartLayout";
 import React, { useState, useMemo, useRef } from "react";
 import { NatalChartData, ZODIAC_SIGNS, formatDegree } from "@/lib/rectificationEngine";
 import { zodiacSymbolPaths } from "@/data/astroSymbols";
@@ -56,6 +57,7 @@ export default function RectificationWheel({
   selectedPlanet: selectedPlanetProp,
   onSelectPlanet,
 }: RectificationWheelProps) {
+  const [layout, setLayout] = useState<ChartLayout>("circular");
   const [internalSelectedPlanet, setInternalSelectedPlanet] = useState<string | null>(null);
   const selectedPlanet = selectedPlanetProp !== undefined ? selectedPlanetProp : internalSelectedPlanet;
   const setSelectedPlanet = (p: string | null) => {
@@ -244,6 +246,13 @@ export default function RectificationWheel({
 
   return (
     <div className={`relative flex flex-col items-center select-none ${className}`}>
+      <div className="mb-3"><ChartLayoutPicker value={layout} onChange={setLayout} /></div>
+      {layout !== "circular" ? (
+        <RashiDiagram layout={layout} title="Lagna" size={size} ascendantSignId={Math.floor(chart.ascendant / 30) + 1}
+          spotlight={selectedPlanet} planets={chart.planets.map(p => ({
+            name: p.name, sign_id: p.signIndex + 1, degree_in_sign: p.degreeInSign, is_retrograde: p.isRetrograde,
+          }))} />
+      ) : <>
       {/* Top Interactive Wheel Toolbar */}
       <div className="w-full flex items-center justify-between mb-3 px-2 z-10">
         <div className="flex items-center gap-1.5">
@@ -539,7 +548,7 @@ export default function RectificationWheel({
                 stroke={
                   isAngle
                     ? isAscOrMc
-                      ? "#da1884" // Astraeon signature magenta
+                      ? "#da1884" // The Astrael signature magenta
                       : "#d97706" // Warm amber gold
                     : isLight
                     ? "#cbd5e1"
@@ -579,7 +588,7 @@ export default function RectificationWheel({
           );
         })}
 
-        {/* Ascendant Compass Pointer (Astraeon Magenta) */}
+        {/* Ascendant Compass Pointer (The Astrael Magenta) */}
         {(() => {
           const pAsc = toXY(chart.ascendant, outerR + 9);
           const pAscInner = toXY(chart.ascendant, outerR - 6);
@@ -756,6 +765,8 @@ export default function RectificationWheel({
           {chart.timeStr}
         </text>
       </svg>
+
+      </>}
 
       {/* Floating Interactive Planet Inspector HUD Card */}
       {selectedPlanet && (

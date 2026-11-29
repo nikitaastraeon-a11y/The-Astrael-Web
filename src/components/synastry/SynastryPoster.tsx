@@ -1,3 +1,4 @@
+import { RashiDiagram, type ChartLayout } from "@/components/vedic/ChartLayout";
 import { forwardRef, useMemo } from "react";
 import { lstDeg, projectRaDec, moonPhase } from "@/lib/birthsky/astro";
 import { THEMES, TITLE_FONTS, type TitleFontId, type PosterTheme } from "@/lib/birthsky/themes";
@@ -19,6 +20,7 @@ export interface PersonInput {
 }
 
 export interface SynastryPosterConfig {
+  chartLayout?: ChartLayout;
   a: PersonInput;
   b: PersonInput;
   title: string;
@@ -133,7 +135,7 @@ function PlanetBand({
         return (
           <g key={b.name}>
             <line x1={tickA.x} y1={tickA.y} x2={tickB.x} y2={tickB.y} stroke={color} strokeWidth={1.1} />
-            {b.name === "Ascendant" ? (
+            {!PLANET_PATHS[b.name] ? (
               <text
                 x={g.x}
                 y={g.y + 3.5}
@@ -142,7 +144,7 @@ function PlanetBand({
                 fontFamily="'Space Mono', monospace"
                 fill={color}
               >
-                AC
+                {b.name === "Ascendant" ? "AC" : b.name.slice(0, 2)}
               </text>
             ) : (
               <Glyph path={PLANET_PATHS[b.name]} x={g.x} y={g.y} size={17} color={color} />
@@ -313,6 +315,24 @@ const SynastryPoster = forwardRef<SVGSVGElement, SynastryPosterProps>(function S
         </text>
       </g>
 
+      {config.chartLayout && config.chartLayout !== "circular" ? (
+        <g>
+          {[chartA, chartB].map((bodies, index) => {
+            const name = index === 0 ? config.a.name : config.b.name;
+            const asc = bodies.find(body => body.name === "Ascendant");
+            return (
+              <g key={index} transform={`translate(${index === 0 ? 62 : 468} 340)`}>
+                <RashiDiagram layout={config.chartLayout!} title="Rāśi" size={368} ink={theme.text}
+                  ascendantSignId={asc ? Math.floor(asc.lon / 30) + 1 : undefined}
+                  planets={bodies.filter(body => body !== asc).map(body => ({
+                    name: body.name, sign_id: Math.floor(body.lon / 30) + 1, degree_in_sign: body.lon % 30,
+                  }))} />
+                <text x="184" y="408" textAnchor="middle" fill={theme.text} fontSize="24">{name}</text>
+              </g>
+            );
+          })}
+        </g>
+      ) : <>
       {/* ── bi-wheel ── */}
       {/* zodiac band */}
       <circle cx={CX} cy={CY} r={R_ZODIAC_OUT} fill="none" stroke={theme.horizonRing} strokeWidth={1.3} />
@@ -400,6 +420,8 @@ const SynastryPoster = forwardRef<SVGSVGElement, SynastryPosterProps>(function S
           INNER {config.a.name.toUpperCase()} · OUTER {config.b.name.toUpperCase()}
         </text>
       </g>
+
+      </>}
 
       {/* ── bottom section ── */}
       {config.showMiniSkies ? (

@@ -45,7 +45,7 @@ export function defaultTextConfig(
 ): AuraTextConfig {
   return {
     showEyebrow: kind === "card",
-    eyebrow: "ASTRAEON  ·  AURA SIGNATURE",
+    eyebrow: "THE ASTRAEL  ·  AURA SIGNATURE",
     showName: true,
     name: clientName,
     showArchetype: true,

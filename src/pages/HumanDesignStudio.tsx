@@ -1,4 +1,5 @@
 import React, { useState, useRef } from "react";
+import { unlockArtwork } from "@/lib/commerce";
 import Navbar from "@/components/Navbar";
 import {
   HUMAN_DESIGN_PRESETS,
@@ -118,7 +119,7 @@ export default function HumanDesignStudio() {
       const [year, month, day] = formData.birthDate.split("-").map(Number);
       const [hour, minute] = formData.birthTime.split(":").map(Number);
 
-      // Attempt calculation via Astraeon API if available
+      // Attempt calculation via The Astrael API if available
       try {
         const res = await astraeonApi.humanDesign({
           name: formData.name,
@@ -175,15 +176,16 @@ export default function HumanDesignStudio() {
   };
 
   // ── Export SVG ──
-  const handleExportSVG = () => {
+  const handleExportSVG = async () => {
     const svgEl = document.getElementById("astraeon-human-design-svg");
     if (!svgEl) return;
     const svgData = new XMLSerializer().serializeToString(svgEl);
+    if (!(await unlockArtwork(svgData))) return;
     const svgBlob = new Blob([svgData], { type: "image/svg+xml;charset=utf-8" });
     const url = URL.createObjectURL(svgBlob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `astraeon-bodygraph-${currentChart.name.toLowerCase().replace(/\s+/g, "-")}.svg`;
+    a.download = `the-astrael-bodygraph-${currentChart.name.toLowerCase().replace(/\s+/g, "-")}.svg`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -191,10 +193,11 @@ export default function HumanDesignStudio() {
   };
 
   // ── Export High-Resolution PNG ──
-  const handleExportPNG = () => {
+  const handleExportPNG = async () => {
     const svgEl = document.getElementById("astraeon-human-design-svg");
     if (!svgEl) return;
     const svgData = new XMLSerializer().serializeToString(svgEl);
+    if (!(await unlockArtwork(svgData))) return;
     const svgBlob = new Blob([svgData], { type: "image/svg+xml;charset=utf-8" });
     const url = URL.createObjectURL(svgBlob);
 
@@ -212,7 +215,7 @@ export default function HumanDesignStudio() {
         const pngUrl = canvas.toDataURL("image/png");
         const a = document.createElement("a");
         a.href = pngUrl;
-        a.download = `astraeon-bodygraph-${currentChart.name.toLowerCase().replace(/\s+/g, "-")}.png`;
+        a.download = `the-astrael-bodygraph-${currentChart.name.toLowerCase().replace(/\s+/g, "-")}.png`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);

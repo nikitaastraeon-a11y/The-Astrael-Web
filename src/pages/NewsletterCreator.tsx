@@ -56,7 +56,7 @@ const NewsletterCreator = () => {
       }
 
       const weekLabel = data.weekLabel || "newsletter";
-      pdf.save(`astraeon-${weekLabel.replace(/\s+/g, "-").toLowerCase()}.pdf`);
+      pdf.save(`the-astrael-${weekLabel.replace(/\s+/g, "-").toLowerCase()}.pdf`);
     } catch (error) {
       console.error("PDF generation failed:", error);
     } finally {

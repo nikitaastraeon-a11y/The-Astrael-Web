@@ -1,3 +1,4 @@
+import { unlockArtwork } from "@/lib/commerce";
 /**
  * High-Resolution Export Engine for Vedic Aura Artwork
  *
@@ -37,6 +38,8 @@ export function generateFileName(
  * Renders a full high-resolution canvas offscreen and initiates download
  */
 export async function downloadHighResAuraArtwork(options: ExportOptions): Promise<void> {
+  const { customer: _c, ...design } = options;
+  if (!(await unlockArtwork("aura:" + JSON.stringify(design) + JSON.stringify(_c)))) return;
   const {
     mode,
     auraConfig,
@@ -138,7 +141,7 @@ function renderEditorialCardTypography(
     ctx.fillStyle = metaColor;
     ctx.font = "500 24px 'Space Mono', monospace";
     ctx.letterSpacing = "6px";
-    ctx.fillText(t.headerText || "ASTRAEON · VEDIC ENERGETIC STUDY", width / 2, height * 0.08);
+    ctx.fillText(t.headerText || "THE ASTRAEL · VEDIC ENERGETIC STUDY", width / 2, height * 0.08);
   }
 
   if (t.showName) {

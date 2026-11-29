@@ -1,6 +1,8 @@
 import { useMemo, useRef, useState } from "react";
+import ProtectedArt from "@/components/ProtectedArt";
 import { motion } from "framer-motion";
 import { Download, FileText, Loader2 } from "lucide-react";
+import { ChartLayoutPicker, type ChartLayout } from "@/components/vedic/ChartLayout";
 import Navbar from "@/components/Navbar";
 import ZodiacPosterArt, { type ZodiacPosterConfig } from "@/components/zodiacposter/ZodiacPoster";
 import { ZODIAC_THEMES, NAME_FONTS, type NameFontId } from "@/lib/zodiacposter/themes";
@@ -32,6 +34,7 @@ export default function ZodiacPoster() {
 
   const [themeId, setThemeId] = useState("dayandnight");
   const [font, setFont] = useState<NameFontId>("script");
+  const [chartLayout, setChartLayout] = useState<ChartLayout>("circular");
   const [figureSign, setFigureSign] = useState("auto");
   const [anchorRising, setAnchorRising] = useState(true);
   const [showAspectLines, setShowAspectLines] = useState(true);
@@ -52,6 +55,7 @@ export default function ZodiacPoster() {
     lat,
     lon,
     place,
+    chartLayout,
     figureSign,
     themeId,
     font,
@@ -104,12 +108,11 @@ export default function ZodiacPoster() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-24">
         <div className="text-center mb-12">
           <p className="font-mono text-[11px] tracking-[0.4em] uppercase text-muted-foreground mb-4">
-            Astraeon Studio
+            The Astrael Studio
           </p>
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-medium">Zodiac Portrait</h1>
           <p className="mt-4 text-muted-foreground max-w-xl mx-auto text-sm sm:text-base">
-            Your whole birth chart as wall art: the real planets in their real signs,
-            split between night and day. Computed for your exact moment, not a template.
+            Frame your sidereal birth chart in ink and starlight. Choose a chart layout, palette and constellation for your print.
           </p>
         </div>
 
@@ -122,7 +125,7 @@ export default function ZodiacPoster() {
             className="lg:sticky lg:top-24"
           >
             <div className="rounded-lg overflow-hidden border border-border shadow-2xl max-w-[560px] mx-auto">
-              <ZodiacPosterArt ref={svgRef} config={config} className="w-full h-auto" />
+              <ProtectedArt><ZodiacPosterArt ref={svgRef} config={config} className="w-full h-auto" /></ProtectedArt>
             </div>
             <p className="text-center font-mono text-[10px] tracking-[0.25em] uppercase text-muted-foreground mt-4">
               Live preview · real planetary positions · rendered in your browser
@@ -200,6 +203,7 @@ export default function ZodiacPoster() {
             </section>
 
             <section>
+              <div className="mb-6"><ChartLayoutPicker value={chartLayout} onChange={setChartLayout} /></div>
               {sectionTitle("The figure")}
               <label className="block">
                 <span className="text-xs text-muted-foreground">Constellation artwork</span>

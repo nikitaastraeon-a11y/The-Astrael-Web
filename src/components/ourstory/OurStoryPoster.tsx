@@ -1,6 +1,6 @@
 import { forwardRef, useMemo } from "react";
 import { moonPhase, eclipticLongitudes } from "@/lib/birthsky/astro";
-import { signFromLon, moonPhaseName, glyphText } from "@/lib/birthsky/zodiac";
+import { siderealLongitude, signFromLon, moonPhaseName, glyphText } from "@/lib/birthsky/zodiac";
 import {
   THEMES,
   TITLE_FONTS,
@@ -92,8 +92,8 @@ const OurStoryPoster = forwardRef<SVGSVGElement, OurStoryPosterProps>(function O
           fraction: ph.fraction,
           waxing: ph.waxing,
           phaseName: moonPhaseName(ph.fraction, ph.waxing),
-          sunSign: signFromLon(sun.lon),
-          moonSign: signFromLon(moon.lon),
+          sunSign: signFromLon(siderealLongitude(sun.lon, date)),
+          moonSign: signFromLon(siderealLongitude(moon.lon, date)),
         };
       });
   }, [config.milestones]);

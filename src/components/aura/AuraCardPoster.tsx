@@ -94,7 +94,7 @@ export const AuraCardPoster: React.FC<AuraCardPosterProps> = ({
               {t?.showHeader && (
                 <p className="font-mono text-[9px] sm:text-[10px] tracking-[0.35em] uppercase opacity-60 flex items-center justify-center gap-1.5">
                   <Sparkles size={10} className="opacity-75" />{" "}
-                  {t.headerText || "Astraeon · Vedic Energetic Study"}
+                  {t.headerText || "The Astrael · Vedic Energetic Study"}
                 </p>
               )}
               {t?.showName && (

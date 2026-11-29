@@ -15,7 +15,7 @@ const HeroSection = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7 }}
       >
-        <ScrambleText text="Astraeon" speed={60} />
+        <ScrambleText text="The Astrael" speed={60} />
       </motion.h1>
 
       {/* One statement, centered, two lines. Matches the reference exactly

@@ -392,7 +392,7 @@ export function ascendantMc(date: Date, latDeg: number, lonDeg: number) {
   return { asc, mc };
 }
 
-// Lahiri (Chitrapaksha) ayanamsa, fit to the Astraeon Swiss Ephemeris
+// Lahiri (Chitrapaksha) ayanamsa, fit to The Astrael Swiss Ephemeris
 // backend directly: two independently-derived points 50 years apart
 // (rate 50.28"/yr, matching the standard Lahiri precession constant)
 // plus a J2000 check, all agreeing with the live API to <0.01°.

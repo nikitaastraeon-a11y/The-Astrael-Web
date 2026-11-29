@@ -124,7 +124,7 @@ export const HumanDesignControls: React.FC<HumanDesignControlsProps> = ({
       <div>
         <div className="text-[10px] tracking-[4px] text-amber-400 font-bold uppercase mb-1 flex items-center gap-1.5">
           <Sparkles className="w-3.5 h-3.5" />
-          Astraeon Human Design Atelier
+          The Astrael Human Design Atelier
         </div>
         <h2 className="font-serif text-2xl font-normal text-stone-100 tracking-wide">
           Chart Calculator

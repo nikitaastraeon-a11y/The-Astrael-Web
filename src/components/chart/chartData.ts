@@ -1,3 +1,5 @@
+import { lahiriAyanamsa } from "@/lib/birthsky/astro";
+
 export interface ChartPoint {
   id: string;
   name: string;
@@ -83,7 +85,7 @@ export function formatDegreeMinutes(deg: number): string {
 }
 
 // The exact transit chart from the user's uploaded image
-export const USER_TRANSIT_CHART_DATA: BeautifulChartData = {
+const TROPICAL_SAMPLE: BeautifulChartData = {
   title: "Transits",
   event: "Event Sky",
   dateStr: "14 Apr 2025, Mon",
@@ -606,3 +608,35 @@ export const USER_TRANSIT_CHART_DATA: BeautifulChartData = {
     mutable: 7,  // Venus, Saturn, Node, Mercury, South Node, Jupiter, Gemini
   },
 };
+
+// The Astrael is Vedic only: the sample was recorded in tropical longitudes,
+// so shift every point and cusp into the sidereal zodiac (Lahiri) for that moment.
+function toSidereal(chart: BeautifulChartData, at: Date): BeautifulChartData {
+  const ayan = lahiriAyanamsa(at);
+  const shift = (lon: number) => (((lon - ayan) % 360) + 360) % 360;
+  const signOf = (lon: number) => ZODIAC_SIGNS_DATA[Math.floor(lon / 30)];
+  const points = chart.points.map((pt) => {
+    const longitude = shift(pt.longitude);
+    const sign = signOf(longitude);
+    const degreeInSign = longitude % 30;
+    return { ...pt, longitude, sign: sign.name, signId: sign.id, degreeInSign, degreesStr: formatDegreeMinutes(degreeInSign),
+      dignity: pt.dignity && pt.dignity.includes(sign.name) ? pt.dignity : undefined };
+  });
+  const tally = <K extends string>(key: "element" | "modality", keys: K[]) =>
+    Object.fromEntries(keys.map((k) => [k, points.filter((pt) => signOf(pt.longitude)[key] === k).length])) as Record<K, number>;
+  return {
+    ...chart,
+    zodiac: "Sidereal (Lahiri)",
+    ascendant: shift(chart.ascendant), mc: shift(chart.mc), dsc: shift(chart.dsc), ic: shift(chart.ic),
+    houses: chart.houses.map((h) => {
+      const longitude = shift(h.longitude);
+      const sign = signOf(longitude);
+      return { ...h, longitude, sign: sign.name, signId: sign.id, degreeInSign: longitude % 30 };
+    }),
+    points,
+    elementSummary: tally("element", ["fire", "earth", "air", "water"]),
+    modalitySummary: tally("modality", ["cardinal", "fixed", "mutable"]),
+  };
+}
+
+export const USER_TRANSIT_CHART_DATA = toSidereal(TROPICAL_SAMPLE, new Date("2025-04-14T00:53:55Z"));

@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import Navbar from "@/components/Navbar";
 import { Link } from "react-router-dom";
 import { Search, Star, ChevronDown, ChevronUp, ArrowLeft, Globe, Loader2 } from "lucide-react";
 import { constellations3D, type Constellation3D } from "@/data/constellation3DData";
@@ -37,7 +38,9 @@ const StarUniverse = () => {
   const selected = constellations3D.find((c) => c.id === selectedId) || null;
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden" style={{ background: "#060810" }}>
+    <div className="flex flex-col h-screen w-screen overflow-hidden">
+    <Navbar />
+    <div className="flex flex-1 min-h-0 w-full overflow-hidden" style={{ background: "#060810" }}>
       {/* Sidebar */}
       <aside
         className="w-64 min-w-[256px] flex flex-col border-r h-full overflow-hidden"
@@ -241,6 +244,7 @@ const StarUniverse = () => {
           );
         })()}
       </main>
+    </div>
     </div>
   );
 };

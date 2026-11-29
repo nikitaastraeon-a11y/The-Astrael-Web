@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import ProtectedArt from "@/components/ProtectedArt";
 import { motion } from "framer-motion";
 import { Download, FileText, Loader2, MapPin, Heart, ScrollText, Orbit, Search, Check } from "lucide-react";
+import { ChartLayoutPicker, type ChartLayout } from "@/components/vedic/ChartLayout";
 import Navbar from "@/components/Navbar";
 import DatePicker from "@/components/vedic/DatePicker";
 import TimePicker from "@/components/vedic/TimePicker";
@@ -301,6 +303,7 @@ const [personB, setPersonB] = useState<PersonForm>({
   timeZone: "America/Los_Angeles",
 });
 
+  const [chartLayout, setChartLayout] = useState<ChartLayout>("circular");
   const [mode, setMode] = useState<StudioMode>("wheel");
 
   const [title, setTitle] = useState("Two Skies, One Story");
@@ -398,6 +401,7 @@ const [personB, setPersonB] = useState<PersonForm>({
   }, [computedResult, useReportScores, customScores]);
 
   const config: SynastryPosterConfig = {
+    chartLayout,
     a: personAInput,
     b: personBInput,
     title,
@@ -447,7 +451,7 @@ const [personB, setPersonB] = useState<PersonForm>({
       <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-24">
         <div className="text-center mb-12">
           <p className="font-mono text-[11px] tracking-[0.4em] uppercase text-muted-foreground mb-4 flex items-center justify-center gap-2">
-            <Heart className="w-3 h-3" /> Astraeon Studio
+            <Heart className="w-3 h-3" /> The Astrael Studio
           </p>
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-medium">
             Synastry Studio
@@ -491,9 +495,9 @@ const [personB, setPersonB] = useState<PersonForm>({
             <div className="rounded-lg overflow-hidden border border-border shadow-2xl max-w-[560px] mx-auto">
               {skyData ? (
                 mode === "wheel" ? (
-                  <SynastryPoster ref={svgRef} config={config} result={result} skyData={skyData} className="w-full h-auto" />
+                  <ProtectedArt><SynastryPoster ref={svgRef} config={config} result={result} skyData={skyData} className="w-full h-auto" /></ProtectedArt>
                 ) : (
-                  <AtlasPoster ref={svgRef} config={atlasConfig} data={skyData} className="w-full h-auto" />
+                  <ProtectedArt><AtlasPoster ref={svgRef} config={atlasConfig} data={skyData} className="w-full h-auto" /></ProtectedArt>
                 )
               ) : (
                 <div className="aspect-[3/4] flex items-center justify-center bg-card">
@@ -518,6 +522,7 @@ const [personB, setPersonB] = useState<PersonForm>({
               </div>
             </section>
 
+            {mode === "wheel" && <ChartLayoutPicker value={chartLayout} onChange={setChartLayout} />}
             <section>
               {sectionTitle("Aesthetic")}
               <div className="grid grid-cols-2 gap-3">

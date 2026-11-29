@@ -48,7 +48,7 @@ const AboutSection = () => {
             viewport={{ once: true }} transition={{ delay: 0.15 }}
           >
             The oldest astrologers weren't fortune tellers. They were record keepers
-            who watched the sky to understand the season they stood in. Astraeon does
+            who watched the sky to understand the season they stood in. The Astrael does
             the same with the season of <em className="text-foreground/90 not-italic">you</em>.
             A mirror, not a verdict.
           </motion.p>

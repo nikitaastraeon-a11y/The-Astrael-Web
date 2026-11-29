@@ -59,3 +59,13 @@ export const MEANING: Record<string, string> = {
   Rahu: "Hunger and obsession — the unfamiliar you're pulled toward.",
   Ketu: "Detachment and past mastery — what you quietly let go of.",
 };
+
+/** A conjunction or a whole-sign graha drishti between two sidereal placements. */
+export function grahaContact(first: { name: string; lon: number }, second: { name: string; lon: number }) {
+  const signA = Math.floor(first.lon / 30) + 1;
+  const signB = Math.floor(second.lon / 30) + 1;
+  if (signA === signB) return "conjunction";
+  const casts = (name: string, from: number, to: number) =>
+    PLANET_ORDER.includes(name) && aspectedHouses(name, from).includes(to);
+  return casts(first.name, signA, signB) || casts(second.name, signB, signA) ? "drishti" : null;
+}

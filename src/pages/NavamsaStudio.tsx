@@ -1,4 +1,6 @@
 import React, { useState, useRef } from "react";
+import { unlockArtwork } from "@/lib/commerce";
+import { ChartLayoutPicker, type ChartLayout } from "@/components/vedic/ChartLayout";
 import Navbar from "@/components/Navbar";
 import NavamsaChartSVG from "@/components/navamsa/NavamsaChartSVG";
 import NavamsaHouseInspector from "@/components/navamsa/NavamsaHouseInspector";
@@ -35,6 +37,7 @@ import {
 type ViewMode = "studio" | "gallery" | "dual_d1_d9";
 
 export default function NavamsaStudio() {
+  const [layout, setLayout] = useState<ChartLayout>("diamond");
   const [currentTheme, setCurrentTheme] = useState<NavamsaThemeKey>("the_astrael");
   const [selectedPresetId, setSelectedPresetId] = useState<string>("krishna_mystic");
   const [viewMode, setViewMode] = useState<ViewMode>("studio");
@@ -64,15 +67,16 @@ export default function NavamsaStudio() {
   const isDark = currentTheme !== "kashi_archival" && currentTheme !== "modern_alabaster";
 
   // ── High-Res SVG Export ──
-  const downloadSVG = (svgId = "navamsa-svg-chart") => {
+  const downloadSVG = async (svgId = "navamsa-svg-chart") => {
     const svgEl = document.getElementById(svgId);
     if (!svgEl) return;
     const svgData = new XMLSerializer().serializeToString(svgEl);
+    if (!(await unlockArtwork(svgData))) return;
     const svgBlob = new Blob([svgData], { type: "image/svg+xml;charset=utf-8" });
     const svgUrl = URL.createObjectURL(svgBlob);
     const downloadLink = document.createElement("a");
     downloadLink.href = svgUrl;
-    downloadLink.download = `astraeon-navamsa-chart-${currentTheme}-${preset.id}.svg`;
+    downloadLink.download = `the-astrael-navamsa-chart-${currentTheme}-${preset.id}.svg`;
     document.body.appendChild(downloadLink);
     downloadLink.click();
     document.body.removeChild(downloadLink);
@@ -80,12 +84,13 @@ export default function NavamsaStudio() {
   };
 
   // ── Ultra-HD 4K PNG Export ──
-  const downloadPNG = (svgId = "navamsa-svg-chart") => {
+  const downloadPNG = async (svgId = "navamsa-svg-chart") => {
     const svgEl = document.getElementById(svgId) as unknown as SVGSVGElement | null;
     if (!svgEl) return;
     setExporting(true);
 
     const svgData = new XMLSerializer().serializeToString(svgEl);
+    if (!(await unlockArtwork(svgData))) { setExporting(false); return; }
     const canvas = document.createElement("canvas");
     const scale = 3.5; // High resolution 2100x2100
     canvas.width = 600 * scale;
@@ -108,7 +113,7 @@ export default function NavamsaStudio() {
       const pngUrl = canvas.toDataURL("image/png");
       const downloadLink = document.createElement("a");
       downloadLink.href = pngUrl;
-      downloadLink.download = `astraeon-navamsa-4K-${currentTheme}-${preset.id}.png`;
+      downloadLink.download = `the-astrael-navamsa-4K-${currentTheme}-${preset.id}.png`;
       document.body.appendChild(downloadLink);
       downloadLink.click();
       document.body.removeChild(downloadLink);
@@ -156,7 +161,7 @@ export default function NavamsaStudio() {
           <div>
             <div className="flex flex-wrap items-center gap-2.5 mb-2.5">
               <span className="font-mono text-[10px] tracking-[0.25em] uppercase font-bold px-2.5 py-0.5 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30">
-                {isAstrael ? "THE ASTRAEL · ATELIER EDITION" : "Astraeon Vedic Studio"}
+                {isAstrael ? "THE ASTRAEL · ATELIER EDITION" : "The Astrael Vedic Studio"}
               </span>
               <span className="font-mono text-[11px] text-stone-400">
                 Harmonic D-9 · Organic Hand-Drafted Geometry
@@ -166,12 +171,11 @@ export default function NavamsaStudio() {
             {isAstrael ? (
               <div>
                 <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-light tracking-tight leading-[1.1]">
-                  Two zodiacs. One sky. <span className="italic font-normal text-[#FFA96B]">Yours.</span>
+                  The Navamsa <span className="italic font-normal text-[#FFA96B]">studio.</span>
                 </h1>
                 <p className="mt-3 text-stone-300 text-sm md:text-base font-light max-w-2xl leading-relaxed">
-                  Western and Vedic read the same sky differently. We'll show you both — drafted with
-                  tactile analog film grain, warm terracotta soul glow, and organic hand-drawn strokes
-                  free of computerized rigidity.
+                  Explore sample Vedic birth charts, trace a planet through its ninth division,
+                  and choose a layout for your chart.
                 </p>
               </div>
             ) : (
@@ -226,6 +230,8 @@ export default function NavamsaStudio() {
             </button>
           </div>
         </div>
+
+        <div className="mb-4"><ChartLayoutPicker value={layout} onChange={setLayout} /></div>
 
         {/* Preset Selector Bar */}
         <div className="mb-8 p-4 rounded-xl border border-stone-200 dark:border-stone-800 bg-white/60 dark:bg-stone-900/40 flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -300,7 +306,7 @@ export default function NavamsaStudio() {
 
                   {/* Master SVG Chart Component */}
                   <div className="w-full flex justify-center py-2">
-                    <NavamsaChartSVG
+                    <NavamsaChartSVG layout={layout}
                       id="navamsa-svg-chart"
                       preset={preset}
                       themeKey={currentTheme}
@@ -567,7 +573,7 @@ export default function NavamsaStudio() {
                   Five Aesthetics of the Same Navamsa Chart
                 </h3>
                 <p className="text-xs text-stone-400 font-light mt-0.5">
-                  Rendering preset "{preset.title}" across each bespoke Astraeon design style.
+                  Rendering preset "{preset.title}" across each bespoke The Astrael design style.
                 </p>
               </div>
 
@@ -618,7 +624,7 @@ export default function NavamsaStudio() {
 
                       {/* SVG Chart Preview */}
                       <div className="flex justify-center py-2">
-                        <NavamsaChartSVG
+                        <NavamsaChartSVG layout={layout}
                           id={`gallery-chart-${tKey}`}
                           preset={preset}
                           themeKey={tKey}
@@ -697,7 +703,7 @@ export default function NavamsaStudio() {
 
                 {/* D1 SVG Representation */}
                 <div className="flex justify-center py-2">
-                  <NavamsaChartSVG
+                  <NavamsaChartSVG layout={layout}
                     id="d1-dual-chart"
                     preset={{
                       ...preset,
@@ -708,6 +714,7 @@ export default function NavamsaStudio() {
                         return {
                           ...p,
                           navamsaHouse: d1House,
+                          navamsaSignId: p.rashiSignId,
                         };
                       }),
                     }}
@@ -753,7 +760,7 @@ export default function NavamsaStudio() {
 
                 {/* D9 SVG Representation */}
                 <div className="flex justify-center py-2">
-                  <NavamsaChartSVG
+                  <NavamsaChartSVG layout={layout}
                     id="d9-dual-chart"
                     preset={preset}
                     themeKey={currentTheme}
@@ -851,8 +858,7 @@ export default function NavamsaStudio() {
               North Indian Kundli Geometry
             </h4>
             <p className="text-xs text-stone-400 font-light leading-relaxed">
-              Unlike Western circular wheels or South Indian square grids, the North Indian Kundli
-              is an architectural mandala. The outer square represents Earthly manifestation, the central
+              In the diamond view, the twelve houses keep their places as the signs change with the ascendant. The outer square represents Earthly manifestation, the central
               four diamonds represent the Kendra pillars of life (Vishnu Sthanas), and the four corners
               hold the triangles of Dharma, Moksha, and desire.
             </p>

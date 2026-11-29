@@ -152,7 +152,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
   // from calendar arithmetic and was measured 176 degrees out on a real birth
   // date: 13 nakshatras wrong, so the archetype, colours and every "planetary
   // strength" it produced were unrelated to the customer. It now goes to the
-  // Swiss Ephemeris via the Astraeon API and scores classical factors only.
+  // Swiss Ephemeris via The Astrael API and scores classical factors only.
   // Async, because real positions have to be fetched rather than invented.
   const [deriving, setDeriving] = useState(false);
   const [deriveError, setDeriveError] = useState<string | null>(null);
@@ -1136,7 +1136,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
                 type="text"
                 value={auraConfig.textConfig.headerText}
                 onChange={(e) => updateTextConfig({ headerText: e.target.value })}
-                placeholder="ASTRAEON · VEDIC ENERGETIC STUDY"
+                placeholder="THE ASTRAEL · VEDIC ENERGETIC STUDY"
                 className={inputCls}
               />
             )}
@@ -1293,7 +1293,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
                     updateTextConfig({ nameText: e.target.value });
                   }
                 }}
-                placeholder="e.g. Nikita Astraeon"
+                placeholder="e.g. Nikita"
                 className={inputCls}
               />
             </label>

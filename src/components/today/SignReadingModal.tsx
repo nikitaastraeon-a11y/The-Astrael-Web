@@ -62,7 +62,7 @@ export function SignReadingModal({
           </div>
 
           <p className="font-mono text-[10px] pt-1 text-muted-foreground/70">
-            Computed from today's live transits by Astraeon. No outside service.
+            Computed from today's live transits by The Astrael. No outside service.
           </p>
         </div>
       </motion.div>

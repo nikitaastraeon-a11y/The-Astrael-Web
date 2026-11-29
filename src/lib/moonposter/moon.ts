@@ -4,6 +4,7 @@
 // plus a fixed near-side map of lunar maria and craters so the disc can be
 // rendered as a real engraved Moon rather than a flat crescent.
 
+import { siderealLongitude } from "@/lib/birthsky/zodiac";
 import { moonPhase, eclipticLongitudes } from "@/lib/birthsky/astro";
 import { SIGN_NAMES } from "@/lib/vedic";
 
@@ -51,7 +52,7 @@ export interface BirthMoon {
   meaning: string;
   illumPct: number; // 0..100
   ageDays: number; // days since new moon
-  sign: string; // tropical zodiac sign the Moon occupied
+  sign: string; // sidereal zodiac sign the Moon occupied
   signGlyph: string;
   tithi: string;
   tithiNumber: number; // 1..15 within the paksha
@@ -78,7 +79,7 @@ export function birthMoon(date: Date): BirthMoon {
   const tithiNumber = (tithiIndex % 15) + 1;
 
   const moonLon = eclipticLongitudes(date).find((b) => b.name === "Moon")?.lon ?? 0;
-  const signIndex = Math.floor(((moonLon % 360) + 360) % 360 / 30);
+  const signIndex = Math.floor(siderealLongitude(moonLon, date) / 30);
 
   return {
     fraction,

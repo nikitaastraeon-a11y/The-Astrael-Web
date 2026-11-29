@@ -1,92 +1,47 @@
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
-import { Session, User } from "@supabase/supabase-js";
-import { supabase } from "@/integrations/supabase/client";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { currentProfile, normalizeEmail, readDemo, writeDemo, type BirthDetails, type DemoProfile } from "@/lib/demoStore";
 
-interface Profile {
-  id: string;
-  email: string;
-  full_name: string;
-  role: "admin" | "user";
-  created_at: string;
+interface Auth {
+  profile: DemoProfile | null;
+  user: DemoProfile | null;
+  signUp(name: string, email: string): string | undefined;
+  signIn(email: string): string | undefined;
+  signOut(): void;
+  saveBirth(birth: BirthDetails): void;
 }
-
-interface AuthContextValue {
-  session: Session | null;
-  user: User | null;
-  profile: Profile | null;
-  loading: boolean;
-  isAdmin: boolean;
-  signUp: (email: string, password: string, fullName: string) => Promise<{ error: string | null }>;
-  signIn: (email: string, password: string) => Promise<{ error: string | null }>;
-  signOut: () => Promise<void>;
-}
-
-const AuthContext = createContext<AuthContextValue | null>(null);
-
+const Context = createContext<Auth | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [session, setSession] = useState<Session | null>(null);
-  const [user, setUser] = useState<User | null>(null);
-  const [profile, setProfile] = useState<Profile | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  const fetchProfile = async (userId: string) => {
-    const { data } = await supabase
-      .from("profiles")
-      .select("*")
-      .eq("id", userId)
-      .single();
-    setProfile(data as Profile | null);
-  };
-
+  const [profile, setProfile] = useState(currentProfile);
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setSession(session);
-      setUser(session?.user ?? null);
-      if (session?.user) fetchProfile(session.user.id).finally(() => setLoading(false));
-      else setLoading(false);
-    });
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setSession(session);
-      setUser(session?.user ?? null);
-      if (session?.user) fetchProfile(session.user.id);
-      else setProfile(null);
-    });
-
-    return () => subscription.unsubscribe();
+    const sync = () => setProfile(currentProfile());
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
   }, []);
-
-  const signUp = async (email: string, password: string, fullName: string) => {
-    const { error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: { data: { full_name: fullName } },
-    });
-    return { error: error?.message ?? null };
+  const session = (p: DemoProfile | null) => { writeDemo("session", p?.email ?? ""); setProfile(p); };
+  const accounts = () => readDemo<DemoProfile[]>("profiles", []);
+  const signUp = (name: string, address: string) => {
+    const email = normalizeEmail(address);
+    if (!name.trim()) return "Enter your name.";
+    if (accounts().some(p => p.email === email)) return "This email already has a demo profile. Sign in below.";
+    const p = { id: crypto.randomUUID(), email, full_name: name.trim() };
+    writeDemo("profiles", [...accounts(), p]);
+    session(p);
   };
-
-  const signIn = async (email: string, password: string) => {
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    return { error: error?.message ?? null };
+  const signIn = (email: string) => {
+    const p = accounts().find(p => p.email === normalizeEmail(email));
+    if (!p) return "No profile with this email exists in this browser. Create an account below.";
+    session(p);
   };
-
-  const signOut = async () => {
-    await supabase.auth.signOut();
+  const saveBirth = (birth: BirthDetails) => {
+    if (!profile) return;
+    const updated = { ...profile, birth };
+    writeDemo("profiles", accounts().map(p => p.id === updated.id ? updated : p));
+    setProfile(updated);
   };
-
-  return (
-    <AuthContext.Provider value={{
-      session, user, profile, loading,
-      isAdmin: profile?.role === "admin",
-      signUp, signIn, signOut,
-    }}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <Context.Provider value={{ profile, user: profile, signUp, signIn, saveBirth, signOut: () => session(null) }}>{children}</Context.Provider>;
 }
-
 export function useAuth() {
-  const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error("useAuth must be used inside AuthProvider");
-  return ctx;
+  const auth = useContext(Context);
+  if (!auth) throw new Error("Missing AuthProvider");
+  return auth;
 }

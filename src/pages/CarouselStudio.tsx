@@ -255,7 +255,7 @@ export default function CarouselStudio() {
   const [isExporting, setIsExporting] = useState<boolean>(false);
 
   // Form states
-  const [brand, setBrand] = useState("ASTRAEON DESIGN STUDIO");
+  const [brand, setBrand] = useState("THE ASTRAEL DESIGN STUDIO");
   const [signWord, setSignWord] = useState("aries");
   const [suffixWord, setSuffixWord] = useState("season");
   const [dateStart, setDateStart] = useState("March 20");
@@ -673,7 +673,7 @@ export default function CarouselStudio() {
 
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] tracking-[0.2em] uppercase text-[#666]">
-                    ASTRAEON · SACRED REMINDER
+                    THE ASTRAEL · SACRED REMINDER
                   </span>
                   <div className="w-12 h-6 rounded-full bg-[#181716] flex items-center justify-center text-white shadow">
                     <ArrowRight className="w-3.5 h-3.5" />

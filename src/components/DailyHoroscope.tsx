@@ -32,7 +32,7 @@ const DailyHoroscope = ({ signId, signName }: DailyHoroscopeProps) => {
   });
 
   // Resolve the numeric sign id (1..12) from the name, then build the reading
-  // entirely from today's live transits — Astraeon's own engine, no external API.
+  // entirely from today's live transits — The Astrael’s own engine, no external API.
   const horoscope: HoroscopeData | null = useMemo(() => {
     if (!planets.length) return null;
     const num = SIGN_NAMES.indexOf(signName);

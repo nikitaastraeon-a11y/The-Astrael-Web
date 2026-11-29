@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import ProtectedArt from "@/components/ProtectedArt";
 import { motion } from "framer-motion";
 import { Download, FileText, Loader2, MapPin } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -222,7 +223,7 @@ export default function BirthSky() {
         {/* header */}
         <div className="text-center mb-12">
           <p className="font-mono text-[11px] tracking-[0.4em] uppercase text-muted-foreground mb-4">
-            Astraeon Studio
+            The Astrael Studio
           </p>
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-medium">
             The Sky When You Were Born
@@ -243,7 +244,7 @@ export default function BirthSky() {
           >
             <div className="rounded-lg overflow-hidden border border-border shadow-2xl max-w-[560px] mx-auto">
               {data ? (
-                <SkyPoster ref={svgRef} config={config} data={data} className="w-full h-auto" />
+                <ProtectedArt><SkyPoster ref={svgRef} config={config} data={data} className="w-full h-auto" /></ProtectedArt>
               ) : (
                 <div className="aspect-[3/4] flex items-center justify-center bg-card">
                   <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />

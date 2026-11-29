@@ -1,0 +1,81 @@
+.planetarium {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  background: #101923;
+  border: 1px solid #33414c;
+  color: #eeefeb;
+  font-family: var(--font-ui, system-ui), sans-serif;
+  color-scheme: dark;
+}
+.planetarium .planetarium-stage { position: relative; isolation: isolate; }
+.planetarium canvas {
+  display: block;
+  width: 100%;
+  height: clamp(25rem, 62svh, 44rem);
+  background: #112038;
+  cursor: grab;
+  touch-action: none;
+}
+.planetarium-compact canvas { height: clamp(20rem, 40svh, 29rem); }
+.planetarium canvas:active { cursor: grabbing; }
+.planetarium :is(button, input, select) { font: inherit; }
+.planetarium :focus-visible { outline: 2px solid #e7c68c; outline-offset: -3px; }
+.planetarium button { cursor: pointer; }
+.planetarium button:disabled { cursor: default; opacity: .42; }
+.planetarium-search { position: absolute; z-index: 2; top: 1rem; left: 1rem; width: min(18rem, calc(100% - 5.5rem)); }
+.planetarium-search label,
+.planetarium-zooms button,
+.planetarium-matches,
+.planetarium-readout {
+  background: rgba(14, 22, 32, .93);
+  color: #e3e8ed;
+  border: 1px solid #47525d;
+  border-radius: 5px;
+}
+.planetarium-search label { display: flex; align-items: center; gap: .55rem; padding-left: .8rem; color: #d1c7ac; }
+.planetarium-search input { background: transparent; color: #fff; padding: .65rem .35rem; font-size: .875rem; width: 100%; min-width: 0; }
+.planetarium-search input::placeholder { color: #c5ced7; }
+.planetarium-matches { margin-top: .3rem; max-height: 15rem; overflow-y: auto; }
+.planetarium-matches p, .planetarium-matches button { margin: 0; padding: .6rem .75rem; }
+.planetarium-matches button { display: flex; gap: .4rem; align-items: baseline; justify-content: space-between; width: 100%; text-align: left; font-size: .875rem; }
+.planetarium-matches button:hover, .planetarium-zooms button:hover { background: #344450; }
+.planetarium-matches small { color: #b2c0cb; font-size: .75rem; }
+.planetarium-zooms { display: flex; flex-direction: column; gap: .3rem; position: absolute; top: 1rem; right: 1rem; }
+.planetarium-zooms button { width: 2.65rem; height: 2.65rem; display: grid; place-items: center; }
+.planetarium-readout { display: flex; flex-direction: column; position: absolute; bottom: .9rem; left: 1rem; max-width: calc(100% - 6.75rem); padding: .52rem .75rem; pointer-events: none; }
+.planetarium-readout strong { font-size: .9rem; font-weight: 600; }
+.planetarium-readout span, .planetarium-heading { font-size: .76rem; color: #c5d0d9; font-variant-numeric: tabular-nums; }
+.planetarium-heading { position: absolute; right: 1rem; bottom: 1rem; color: #f0e2c7; background: #101923d9; border-radius: 4px; padding: .25rem .4rem; pointer-events: none; }
+.planetarium-toolbar, .planetarium-settings { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; padding: .8rem 1rem; }
+.planetarium-toolbar { border-top: 1px solid #39434d; }
+.planetarium-toolbar button, .planetarium-settings button, .planetarium-settings select, .planetarium-settings input {
+  min-height: 2.5rem;
+  background: #18232d;
+  color: #e5e8e9;
+  border: 1px solid #46525f;
+  border-radius: 4px;
+  padding: .42rem .65rem;
+  font-size: .875rem;
+  line-height: 1.35;
+}
+.planetarium-toolbar button, .planetarium-settings label span { display: flex; align-items: center; gap: .45rem; }
+.planetarium-toolbar button:hover, .planetarium-settings button:hover { border-color: #c3b599; }
+.planetarium button[aria-pressed=true] { background: #293539; color: #f5e3bf; border-color: #9a9078; }
+.planetarium-settings { border-top: 1px solid #303a44; align-items: flex-end; }
+.planetarium-settings label { min-width: 0; }
+.planetarium-settings label span { font-size: .8125rem; color: #c4ced6; margin: 0 0 .3rem; }
+.planetarium-settings input, .planetarium-settings select { max-width: 100%; }
+.planetarium-help { color: #b7c5d1; font-size: .8125rem; line-height: 1.45; margin: 0; padding: .15rem 1rem .85rem; }
+@media (max-width: 35rem) {
+  .planetarium-toolbar, .planetarium-settings { padding: .65rem; gap: .38rem; }
+  .planetarium-toolbar button { padding: .48rem .55rem; font-size: .8125rem; }
+  .planetarium-search, .planetarium-readout { left: .65rem; }
+  .planetarium-zooms { right: .65rem; }
+  .planetarium-settings label:first-child { width: 100%; }
+  .planetarium-settings label select { width: 100%; }
+  .planetarium canvas { height: clamp(23rem, 57svh, 32rem); }
+  .planetarium-compact canvas { height: 21rem; }
+  .planetarium-help { padding-left: .65rem; }
+}

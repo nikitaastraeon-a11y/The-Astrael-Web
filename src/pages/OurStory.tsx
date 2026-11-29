@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import ProtectedArt from "@/components/ProtectedArt";
 import { motion } from "framer-motion";
 import { Download, FileText, Loader2, Plus, X, Heart } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -77,7 +78,7 @@ export default function OurStory() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-24">
         <div className="text-center mb-12">
           <p className="font-mono text-[11px] tracking-[0.4em] uppercase text-muted-foreground mb-4">
-            Astraeon Studio
+            The Astrael Studio
           </p>
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-medium">Our Story in the Stars</h1>
           <p className="mt-4 text-muted-foreground max-w-xl mx-auto text-sm sm:text-base">
@@ -95,7 +96,7 @@ export default function OurStory() {
             className="lg:sticky lg:top-24"
           >
             <div className="rounded-lg overflow-hidden border border-border shadow-2xl max-w-[560px] mx-auto">
-              <OurStoryPoster ref={svgRef} config={config} className="w-full h-auto" />
+              <ProtectedArt><OurStoryPoster ref={svgRef} config={config} className="w-full h-auto" /></ProtectedArt>
             </div>
             <p className="text-center font-mono text-[10px] tracking-[0.25em] uppercase text-muted-foreground mt-4">
               Live preview · real lunar phases · rendered in your browser

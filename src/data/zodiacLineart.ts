@@ -1,4 +1,4 @@
-// Astraeon pictorial zodiac line-art, generated from Assets/astraeon-zodiac-lineart/svg
+// The Astrael pictorial zodiac line-art, generated from Assets/astraeon-zodiac-lineart/svg
 // (do not hand-edit; re-run the generator in that folder after editing the SVGs).
 // Each entry is the inner markup of a 120x120 viewBox monoline icon:
 // fill="none" stroke="currentColor" stroke-width=3, round caps/joins.

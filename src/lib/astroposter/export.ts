@@ -1,3 +1,4 @@
+import { unlockArtwork } from "@/lib/commerce";
 // Rasterize the poster SVG to a print-resolution PNG, or to a true-millimetre
 // PDF. The poster can carry text (title, planet labels, city names), so the
 // webfonts are fetched and inlined as data URIs once per session — otherwise
@@ -84,6 +85,8 @@ export async function downloadPosterPng(
   size: ResolvedSize,
   filename: string
 ): Promise<void> {
+  // Museum artwork: the clean file is only produced after payment.
+  if (!(await unlockArtwork(new XMLSerializer().serializeToString(svgEl)))) return;
   const canvas = await svgToCanvas(svgEl, size.wpx, size.hpx);
   const a = document.createElement("a");
   a.href = canvas.toDataURL("image/png");
@@ -96,6 +99,8 @@ export async function downloadPosterPdf(
   size: ResolvedSize,
   filename: string
 ): Promise<void> {
+  // Museum artwork: the clean file is only produced after payment.
+  if (!(await unlockArtwork(new XMLSerializer().serializeToString(svgEl)))) return;
   const { jsPDF } = await import("jspdf");
   const canvas = await svgToCanvas(svgEl, size.wpx, size.hpx);
   const pdf = new jsPDF({

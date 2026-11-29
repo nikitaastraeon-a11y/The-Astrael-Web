@@ -5,8 +5,8 @@ import Navbar from "@/components/Navbar";
 import VedicChartTabs from "@/components/vedic/VedicChartTabs";
 import DatePicker from "@/components/vedic/DatePicker";
 import TimePicker from "@/components/vedic/TimePicker";
-import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
+import { formBirth, writeDemo } from "@/lib/demoStore";
 import { astraeonApi } from "@/lib/astraeonApi";
 
 const GEO = "https://geocoding-api.open-meteo.com/v1/search";
@@ -54,10 +54,11 @@ const Field = ({ label, children }: { label: string; children: React.ReactNode }
 // ── Page ─────────────────────────────────────────────────────────────────────
 
 export default function VedicChart() {
-  const { user } = useAuth();
-  const [birth, setBirth]               = useState<Birth>(DEFAULT);
-  const [cityInput, setCityInput]       = useState("");
-  const [cityResolved, setCityResolved] = useState(false);
+  const { user, profile } = useAuth();
+  // Signed-in users never retype their details: start from the saved profile.
+  const [birth, setBirth]               = useState<Birth>(() => formBirth(DEFAULT, profile));
+  const [cityInput, setCityInput]       = useState(() => profile?.birth?.city ?? "");
+  const [cityResolved, setCityResolved] = useState(() => !!profile?.birth);
   const [suggestions, setSuggestions]   = useState<GeoResult[]>([]);
   const [showSug, setShowSug]           = useState(false);
   const [searching, setSearching]       = useState(false);
@@ -127,8 +128,8 @@ export default function VedicChart() {
       setEditing(false);
 
       if (user) {
-        const { error: saveErr } = await supabase.from("kundlis").insert({
-          user_id:      user.id,
+        // Demo mode: the saved Kundli lives in this browser (read back on /dashboard).
+        writeDemo("kundli." + user.id, {
           name:         birth.name,
           birth_year:   birth.year,
           birth_month:  birth.month,
@@ -140,8 +141,9 @@ export default function VedicChart() {
           lng:          birth.lng,
           tz_str:       birth.tz_str,
           kundli_data:  data,
+          saved_at:     new Date().toISOString(),
         });
-        if (!saveErr) setSaved(true);
+        setSaved(true);
       }
     } catch (e: any) {
       setError(e.message || "Failed to generate chart. Please try again.");

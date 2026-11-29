@@ -1,5 +1,5 @@
 /**
- * readings — Astraeon's OWN daily reading engine.
+ * readings — The Astrael’s OWN daily reading engine.
  *
  * Generates each sign's reading entirely from the transit data our own Swiss
  * Ephemeris service already returns (planet, house, dignity, retrograde) plus

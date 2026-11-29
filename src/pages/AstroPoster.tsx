@@ -1,4 +1,7 @@
 import { useState, useCallback, useRef, useMemo } from "react";
+import { useAuth } from "@/contexts/AuthContext";
+import { formBirth } from "@/lib/demoStore";
+import ProtectedArt from "@/components/ProtectedArt";
 import { motion } from "framer-motion";
 import { Loader2, Download, FileText, Plus, X } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -88,10 +91,11 @@ function Segment<T extends string>({ opts, val, set }: { opts: { id: T; name: st
 export default function AstroPoster() {
   const svgRef = useRef<SVGSVGElement>(null);
 
-  const [mode, setMode] = useState<"western" | "vedic">("western");
+  const mode = "vedic" as const; // The Astrael is Vedic only
   const [vedicOuter, setVedicOuter] = useState(false);
-  const [birth, setBirth] = useState<Birth>(DEFAULT);
-  const [cityInput, setCityInput] = useState(DEFAULT.city);
+  const { profile } = useAuth();
+  const [birth, setBirth] = useState<Birth>(() => formBirth(DEFAULT, profile));
+  const [cityInput, setCityInput] = useState(() => formBirth(DEFAULT, profile).city);
   const [cityOk, setCityOk] = useState(true);
   const [suggestions, setSug] = useState<GeoResult[]>([]);
   const [showSug, setShowSug] = useState(false);
@@ -115,7 +119,7 @@ export default function AstroPoster() {
 
   // Personalize text
   const [title, setTitle] = useState("Astrocartography");
-  const [name, setName] = useState(DEFAULT.name);
+  const [name, setName] = useState(() => profile?.full_name ?? DEFAULT.name);
   const [birthLine, setBirthLine] = useState("April 26, 1998 · Mumbai, India");
   const [coordsLine, setCoordsLine] = useState(fmtCoords(DEFAULT.lat, DEFAULT.lng));
   const [customLine, setCustomLine] = useState("");
@@ -160,7 +164,7 @@ export default function AstroPoster() {
         hour: to24h(birth.hour12, birth.isPM), minute: birth.minute,
         lat: birth.lat, lng: birth.lng, tz_str: birth.tz_str || "AUTO",
         mode, include_parans: false, include_dasha_overlay: false,
-        include_outer_planets: mode === "vedic" ? vedicOuter : true,
+        include_outer_planets: vedicOuter,
       });
       setData(result);
       // Refresh the personalization defaults from the chart just generated.
@@ -170,7 +174,7 @@ export default function AstroPoster() {
     } catch (e: any) {
       setError(e.message || "Could not generate map.");
     } finally { clearTimeout(warm); setLoading(false); setWarming(false); }
-  }, [birth, mode, cityOk, vedicOuter]);
+  }, [birth, cityOk, vedicOuter]);
 
   const size = resolveSize(PAPER_SIZES.find(s => s.id === sizeId)!, orientation);
   const natal = data?.natal_positions ?? [];
@@ -268,8 +272,7 @@ export default function AstroPoster() {
                   )}
                 </div>
               </div>
-              <Segment opts={[{ id: "western", name: "Western · 12" }, { id: "vedic", name: "Vedic · 9" }]} val={mode} set={setMode} />
-              {mode === "vedic" && <Check label="Add outer planets (Uranus/Neptune/Pluto)" val={vedicOuter} set={setVedicOuter} />}
+              <Check label="Add outer planets (Uranus/Neptune/Pluto)" val={vedicOuter} set={setVedicOuter} />
               <button onClick={generate} disabled={loading}
                 className="w-full py-3.5 bg-foreground text-background font-mono text-[11px] tracking-[0.25em] uppercase hover:bg-foreground/90 disabled:opacity-40 flex items-center justify-center gap-2">
                 {loading && <Loader2 size={13} className="animate-spin" />}
@@ -446,7 +449,7 @@ export default function AstroPoster() {
               )}
               {data && (
                 <div className="shadow-2xl" style={{ maxWidth: "100%", maxHeight: "80vh", aspectRatio: `${size.wmm} / ${size.hmm}`, width: size.aspect >= 1 ? "100%" : "auto", height: size.aspect >= 1 ? "auto" : "80vh" }}>
-                  <AcgPoster ref={svgRef} config={config} features={data.features} natal={natal} cities={posterCities} className="w-full h-full block" />
+                  <ProtectedArt className="w-full h-full"><AcgPoster ref={svgRef} config={config} features={data.features} natal={natal} cities={posterCities} className="w-full h-full block" /></ProtectedArt>
                 </div>
               )}
             </div>

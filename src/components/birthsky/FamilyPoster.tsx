@@ -357,7 +357,7 @@ const FamilyPoster = forwardRef<SVGSVGElement, FamilyPosterProps>(function Famil
           fontFamily="'Space Mono', monospace"
           letterSpacing="0.4em"
         >
-          {"ASTRAEON · A FAMILY OF SKIES"}
+          {"THE ASTRAEL · A FAMILY OF SKIES"}
         </text>
         <RuleFlourish cx={450} cy={140} width={130} color={theme.ornament} />
         {config.title && (

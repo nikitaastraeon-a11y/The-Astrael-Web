@@ -1,4 +1,5 @@
 import React from "react";
+import { RashiDiagram, type ChartLayout } from "@/components/vedic/ChartLayout";
 import {
   NavamsaThemeKey,
   NAVAMSA_THEMES,
@@ -10,6 +11,7 @@ import {
 } from "./navamsaData";
 
 export interface NavamsaChartSVGProps {
+  layout?: ChartLayout;
   preset: NavamsaChartPreset;
   themeKey: NavamsaThemeKey;
   activeHouse: number | null;
@@ -295,6 +297,7 @@ const INLINE_GLYPHS: Record<string, React.ReactNode> = {
 };
 
 export const NavamsaChartSVG: React.FC<NavamsaChartSVGProps> = ({
+  layout = "diamond",
   preset,
   themeKey,
   activeHouse,
@@ -318,6 +321,18 @@ export const NavamsaChartSVG: React.FC<NavamsaChartSVGProps> = ({
   const theme = NAVAMSA_THEMES[themeKey] || NAVAMSA_THEMES.the_astrael;
   const p = theme.palette;
   const isAstraelTheme = themeKey === "the_astrael";
+
+  if (layout !== "diamond") {
+    const planets = preset.planets.map(planet => ({
+      name: planet.name,
+      sign_id: planet.navamsaSignId,
+      is_retrograde: planet.isRetrograde,
+    }));
+    return <RashiDiagram layout={layout} planets={planets} ascendantSignId={preset.d9AscendantSignId}
+      title={id === "d1-dual-chart" ? "Rāśi · D1" : "Navamsa · D9"}
+      id={id} size={size} ink={p.textColor} paper={p.bg} activeHouse={activeHouse}
+      spotlight={activePlanet} onSelectHouse={onSelectHouse} />;
+  }
 
   // Group planets by their Navamsa house (1..12)
   const planetsByHouse: Record<number, NavamsaPlanetData[]> = {};

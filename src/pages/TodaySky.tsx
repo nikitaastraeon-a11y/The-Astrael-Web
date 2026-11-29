@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { RefreshCw, Loader2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import CosmicScroll from "@/components/CosmicScroll";
+import { ChartLayoutPicker, RashiDiagram, type ChartLayout } from "@/components/vedic/ChartLayout";
 import { SkyWheel } from "@/components/today/SkyWheel";
 import { SignReadingModal } from "@/components/today/SignReadingModal";
 import { SignFigure } from "@/components/today/SignFigure";
@@ -18,6 +19,7 @@ import { getPanchang } from "@/lib/panchang";
 const CARD = "border border-border bg-card/50 backdrop-blur-sm";
 
 export default function TodaySky() {
+  const [chartLayout, setChartLayout] = useState<ChartLayout>("circular");
   const { planets, loading, lastUpdated, refetch } = usePlanetaryPositions();
   const [readingSign, setReadingSign] = useState<number | null>(null);
 
@@ -44,9 +46,11 @@ export default function TodaySky() {
               <div className="w-[300px] h-[300px] md:w-[380px] md:h-[380px]">
                 {loading && planets.length === 0
                   ? <div className="w-full h-full flex items-center justify-center"><Loader2 className="animate-spin text-muted-foreground" /></div>
-                  : <SkyWheel planets={planets} sunSignId={sun?.sign_id} />}
+                  : chartLayout === "circular" ? <SkyWheel planets={planets} sunSignId={sun?.sign_id} />
+                  : <RashiDiagram layout={chartLayout} planets={planets} title="Transit sky" />}
               </div>
             </div>
+            <div className="mb-6"><ChartLayoutPicker value={chartLayout} onChange={setChartLayout} /></div>
             <h1 className="font-tech text-4xl md:text-5xl lg:text-6xl font-light tracking-[-0.03em] mb-3">
               Today in the Sky
             </h1>
@@ -60,7 +64,7 @@ export default function TodaySky() {
             <button onClick={() => refetch()}
               className="inline-flex items-center gap-1.5 mt-5 text-[11px] font-mono uppercase tracking-[0.18em] text-muted-foreground hover:text-foreground transition-colors">
               {loading ? <Loader2 size={12} className="animate-spin" /> : <RefreshCw size={12} />}
-              {lastUpdated ? `Live · ${lastUpdated.toLocaleTimeString()}` : "Loading…"}
+              {lastUpdated ? `Preview · ${lastUpdated.toLocaleTimeString()}` : "Loading…"}
             </button>
           </motion.div>
         </section>

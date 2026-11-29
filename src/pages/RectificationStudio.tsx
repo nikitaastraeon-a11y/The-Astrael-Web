@@ -25,6 +25,7 @@ import Navbar from "@/components/Navbar";
 import RectificationWheel from "@/components/rectification/RectificationWheel";
 import TimeScrubber from "@/components/rectification/TimeScrubber";
 import CandidateCard from "@/components/rectification/CandidateCard";
+import { formatPrice, hasAccess, initialRegion, rectification, requestPurchase } from "@/lib/commerce";
 import EventManager from "@/components/rectification/EventManager";
 import {
   LifeEvent,
@@ -37,12 +38,11 @@ import {
   formatDegree,
   SAMPLE_BELIZE_PRESET,
 } from "@/lib/rectificationEngine";
-import { CLIENTS_DATABASE, ClientRecord } from "@/data/clientsDatabase";
 
 const GEO_API = "https://geocoding-api.open-meteo.com/v1/search";
 
 export default function RectificationStudio() {
-  // Theme state: "light" (Astraeon waitlist editorial default) vs "dark"
+  // Theme state: "light" (The Astrael waitlist editorial default) vs "dark"
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const isLight = theme === "light";
 
@@ -69,7 +69,7 @@ export default function RectificationStudio() {
     stepSeconds: 1,
     school: "mix",
     houseSystem: "equal",
-    zodiac: "tropical",
+    zodiac: "sidereal",
   });
 
   // Calculation results
@@ -77,6 +77,8 @@ export default function RectificationStudio() {
   const [recommended, setRecommended] = useState<CandidateResult | null>(null);
   const [intervals, setIntervals] = useState<CandidateResult[]>([]);
   const [lockedTime, setLockedTime] = useState<string | null>(null);
+  // Paid feature: rectified times stay hidden until "Birth time rectification" is purchased.
+  const [revealed, setRevealed] = useState(() => hasAccess(rectification.id));
 
   // URL Query parameter for 3000x2250 listing video recording
   const [searchParams] = useSearchParams();
@@ -135,7 +137,7 @@ export default function RectificationStudio() {
           y: lerp(1600, venusPt.y, t),
           visible: true,
           clicking: false,
-          label: "Astraeon Precision Lab",
+          label: "The Astrael Precision Lab",
         });
         setSelectedPlanet(null);
         setActiveSeconds(43500); // 12:05:00
@@ -404,27 +406,6 @@ export default function RectificationStudio() {
     );
   };
 
-  // Quick client switcher from master database
-  const handleSelectClient = (client: ClientRecord) => {
-    if (!client.dob) return;
-    setClientName(client.name);
-    // Parse DOB e.g. "1979-07-13" or "2000-10-26"
-    const dobParts = client.dob.split("-").map(Number);
-    if (dobParts.length === 3) {
-      setYear(dobParts[0]);
-      setMonth(dobParts[1]);
-      setDay(dobParts[2]);
-    }
-    if (client.tob) {
-      const tobClean = client.tob.slice(0, 5) + ":00";
-      setOriginalTimeStr(tobClean);
-      setActiveSeconds(parseTimeToSeconds(tobClean));
-    }
-    if (client.pob) {
-      setCity(client.pob);
-    }
-  };
-
   if (isListing) {
     return (
       <div
@@ -433,7 +414,7 @@ export default function RectificationStudio() {
         }`}
         style={{ width: "3000px", height: "2250px" }}
       >
-        {/* Luxury Astraeon Top Navigation Bar for Video */}
+        {/* Luxury The Astrael Top Navigation Bar for Video */}
         <header className="px-20 pt-8 pb-5 flex items-center justify-between border-b border-stone-200/80 bg-white/70 backdrop-blur-md">
           <div className="flex items-center gap-5">
             <div className="w-14 h-14 rounded-2xl bg-[#111111] flex items-center justify-center text-[#ffeda8] shadow-md shadow-amber-200/30">
@@ -441,7 +422,7 @@ export default function RectificationStudio() {
             </div>
             <div>
               <div className="flex items-center gap-3">
-                <span className="font-extrabold text-3xl tracking-wider text-[#111111]">ASTRAEON</span>
+                <span className="font-extrabold text-3xl tracking-wider text-[#111111]">THE ASTRAEL</span>
                 <span className="text-xs px-3.5 py-1 rounded-full bg-[#fce7f3] text-[#da1884] font-extrabold tracking-wider uppercase border border-[#da1884]/20">
                   Precision Studio
                 </span>
@@ -458,7 +439,7 @@ export default function RectificationStudio() {
               <span className="font-bold">ENGINE ACTIVE:</span> SPb & Solar Arc Direction Algorithms
             </div>
             <div className="flex items-center gap-2.5 text-sm font-mono text-stone-700 bg-[#ffeda8]/80 px-5 py-2.5 rounded-2xl border border-[#ffeda8]">
-              <span className="text-[#da1884]">✦</span> Master Database Synced (48 Verified Profiles)
+              <span className="text-[#da1884]">✦</span> client records Synced (48 Verified Profiles)
             </div>
           </div>
         </header>
@@ -478,7 +459,7 @@ export default function RectificationStudio() {
                 <div className="flex items-center gap-3">
                   <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border bg-[#ffeda8] text-[#111111] border-[#ffeda8]">
                     <span className="text-[#da1884]">✦</span>
-                    <span>Astraeon Precision Lab · By Nikita</span>
+                    <span>The Astrael Precision Lab · By Nikita</span>
                   </div>
                   <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold border bg-[#fce7f3] text-[#da1884] border-[#da1884]/20">
                     <span>💅</span>
@@ -499,7 +480,7 @@ export default function RectificationStudio() {
 
                 <p className="text-lg text-stone-600 leading-relaxed">
                   A 4-minute hospital clock difference alters an entire rising sign and misaligns predictive transits.
-                  Astraeon reverses the clock from your verified life events (marriages, moves, promotions, surgeries)
+                  The Astrael reverses the clock from your verified life events (marriages, moves, promotions, surgeries)
                   using symbolic solar arc directions and house event formulas.
                 </p>
               </div>
@@ -647,7 +628,7 @@ export default function RectificationStudio() {
                       <span className="text-[#da1884]">✦</span> Lock Calibrated Birth Time
                     </div>
                     <div className="text-xs text-stone-600 mt-1">
-                      Synchronize <span className="font-mono font-bold text-[#da1884]">{recommended.resultTime}</span> across Astraeon Kundli, Transits & Master Database.
+                      Synchronize <span className="font-mono font-bold text-[#da1884]">{recommended.resultTime}</span> across The Astrael Kundli, Transits & client records.
                     </div>
                   </div>
 
@@ -730,7 +711,7 @@ export default function RectificationStudio() {
 
       {/* Main Studio Viewport */}
       <main className="max-w-[1680px] w-full mx-auto p-4 sm:p-6 lg:p-8 pt-24 space-y-6">
-        {/* Top Editorial Banner with Astraeon Personality */}
+        {/* Top Editorial Banner with The Astrael Personality */}
         <div
           className={`rounded-2xl p-6 sm:p-8 border transition-all ${
             isLight
@@ -750,7 +731,7 @@ export default function RectificationStudio() {
                   }`}
                 >
                   <span className="text-[#da1884]">✦</span>
-                  <span>Astraeon Precision Lab · By Nikita</span>
+                  <span>The Astrael Precision Lab · By Nikita</span>
                 </div>
 
                 <div
@@ -786,7 +767,7 @@ export default function RectificationStudio() {
 
               <p className={`text-sm sm:text-base max-w-2xl leading-relaxed ${isLight ? "text-stone-600" : "text-slate-400"}`}>
                 A 4-minute hospital clock difference alters an entire rising sign and misaligns predictive transits.
-                Astraeon reverses the clock from your verified life events (marriages, moves, promotions, surgeries)
+                The Astrael reverses the clock from your verified life events (marriages, moves, promotions, surgeries)
                 using symbolic solar arc directions and house event formulas.
               </p>
             </div>
@@ -807,32 +788,6 @@ export default function RectificationStudio() {
                 {isLight ? <Moon className="w-4 h-4 text-purple-600" /> : <Sun className="w-4 h-4 text-amber-400" />}
                 <span>{isLight ? "Dark Mode" : "Light Editorial"}</span>
               </button>
-
-              {/* Client Selector Dropdown */}
-              <div className="relative">
-                <select
-                  onChange={(e) => {
-                    const c = CLIENTS_DATABASE.find((item) => item.id === e.target.value);
-                    if (c) handleSelectClient(c);
-                  }}
-                  className={`text-xs font-bold rounded-xl px-3.5 py-2 border transition appearance-none pr-8 cursor-pointer shadow-2xs focus:outline-none ${
-                    isLight
-                      ? "bg-white border-stone-300 text-[#111111] hover:border-[#da1884]"
-                      : "bg-slate-900 border-slate-700 text-slate-200"
-                  }`}
-                  defaultValue=""
-                >
-                  <option value="" disabled>
-                    ✦ Load from Client Database...
-                  </option>
-                  {CLIENTS_DATABASE.filter((c) => c.dob).slice(0, 20).map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.name} ({c.dob})
-                    </option>
-                  ))}
-                </select>
-                <ChevronRight className="w-3.5 h-3.5 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-stone-400 rotate-90" />
-              </div>
 
               {/* Reset to Belize Demo */}
               <button
@@ -1145,7 +1100,20 @@ export default function RectificationStudio() {
 
             {/* Candidates Deck (Recommended Time + Intervals) */}
             <div className="space-y-3">
-              {recommended ? (
+              {recommended && !revealed ? (
+                <div className={`rounded-2xl p-6 border text-center space-y-3 ${isLight ? "bg-white border-[#111111]/10" : "bg-[#0b0e17] border-slate-800"}`}>
+                  <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-stone-400">Your rectified birth time is ready</p>
+                  <p className="text-2xl font-bold tracking-widest blur-[6px] select-none" aria-hidden="true">00:00:00</p>
+                  <p className="text-xs text-stone-500">Pay once and reveal your rectified birth time with every candidate interval.</p>
+                  <button
+                    type="button"
+                    onClick={async () => { if (await requestPurchase(rectification)) setRevealed(true); }}
+                    className={`w-full rounded-xl py-3 text-sm font-bold ${isLight ? "bg-[#111111] text-white" : "bg-white text-[#111111]"}`}
+                  >
+                    Pay {formatPrice(rectification.priceUsd, initialRegion())} and reveal birth time
+                  </button>
+                </div>
+              ) : recommended ? (
                 <>
                   {/* Top Optimal Recommendation */}
                   <CandidateCard
@@ -1204,7 +1172,7 @@ export default function RectificationStudio() {
                   </div>
                   <div className={`text-[11px] sm:text-xs mt-0.5 ${isLight ? "text-stone-600" : "text-slate-400"}`}>
                     Synchronize <span className="font-mono font-bold text-[#da1884]">{recommended.resultTime}</span> across
-                    Astraeon Kundli, Transits, Dasha & Astroposters.
+                    The Astrael Kundli, Transits, Dasha & Astroposters.
                   </div>
                 </div>
 

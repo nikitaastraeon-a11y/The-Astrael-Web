@@ -1,5 +1,5 @@
 // Aesthetics for the Zodiac Portrait poster (the split day-and-night natal
-// wheel). Same rules as every Astraeon poster palette: ink-on-paper washes,
+// wheel). Same rules as every The Astrael poster palette: ink-on-paper washes,
 // a single brass accent, engraved sparkles, radial vignette — no UI gradients.
 //
 // Each theme paints two vertical halves ("night" left, "day" right). The

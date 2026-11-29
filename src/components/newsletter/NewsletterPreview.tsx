@@ -82,7 +82,7 @@ const NewsletterPreview = forwardRef<HTMLDivElement, Props>(({ data }, ref) => {
 
   const PageFooter = () => (
     <div style={{ position: "absolute", bottom: "30px", left: "60px", right: "60px", display: "flex", justifyContent: "space-between", alignItems: "center", borderTop: `1px solid ${c.border}`, paddingTop: "12px" }}>
-      <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "14px", color: c.accent, fontWeight: 300 }}>Astraeon</span>
+      <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "14px", color: c.accent, fontWeight: 300 }}>The Astrael</span>
       <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "7px", color: c.textMuted, letterSpacing: "0.2em" }}>THE COSMOS SPEAKS · YOU LISTEN</span>
     </div>
   );
@@ -104,7 +104,7 @@ const NewsletterPreview = forwardRef<HTMLDivElement, Props>(({ data }, ref) => {
         <div style={{ position: "relative", zIndex: 1 }}>
           <div style={{ textAlign: "center", marginBottom: "44px" }}>
             <StarDivider />
-            <h1 style={{ ...heading, fontSize: "48px", marginBottom: "10px" }}>Astraeon</h1>
+            <h1 style={{ ...heading, fontSize: "48px", marginBottom: "10px" }}>The Astrael</h1>
             <p style={subtitle}>Weekly Cosmic Newsletter</p>
             {data.weekLabel && (
               <p style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: c.textSecondary, letterSpacing: "0.15em" }}>{data.weekLabel}</p>
@@ -313,7 +313,7 @@ const NewsletterPreview = forwardRef<HTMLDivElement, Props>(({ data }, ref) => {
           </div>
 
           <div style={{ textAlign: "center", marginTop: "48px", borderTop: `1px solid ${c.border}`, paddingTop: "24px" }}>
-            <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "24px", color: c.accent, fontWeight: 300 }}>Astraeon</p>
+            <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "24px", color: c.accent, fontWeight: 300 }}>The Astrael</p>
             <p style={{ fontFamily: "'Space Mono', monospace", fontSize: "8px", color: c.textMuted, letterSpacing: "0.25em", marginTop: "6px" }}>
               THE COSMOS SPEAKS · YOU LISTEN
             </p>

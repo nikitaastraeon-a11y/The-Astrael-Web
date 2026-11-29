@@ -35,7 +35,7 @@ export function PlanetDetailCard({
               {planet.is_retrograde && <span className="ml-1.5 text-sm" style={{ color: "#ff6b6b" }}>℞ Retrograde</span>}
             </h3>
             <p className="font-mono text-xs mt-0.5" style={{ color: "rgba(200,210,220,0.6)" }}>
-              {planet.celestial_sign} · {(planet.tropical_degree % 30).toFixed(2)}°
+              {planet.sign} · {planet.degree_in_sign.toFixed(2)}°
             </p>
           </div>
         </div>
@@ -51,8 +51,8 @@ export function PlanetDetailCard({
       {/* Position Data */}
       <div className="px-5 py-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs font-mono" style={{ borderBottom: "1px solid rgba(100,150,200,0.08)" }}>
         <div>
-          <span style={{ color: "rgba(150,170,200,0.4)" }}>Tropical</span>
-          <p style={{ color: "rgba(200,210,220,0.8)" }}>{planet.tropical_degree.toFixed(2)}°</p>
+          <span style={{ color: "rgba(150,170,200,0.4)" }}>Sidereal</span>
+          <p style={{ color: "rgba(200,210,220,0.8)" }}>{planet.absolute_degree.toFixed(2)}°</p>
         </div>
         <div>
           <span style={{ color: "rgba(150,170,200,0.4)" }}>Sidereal</span>

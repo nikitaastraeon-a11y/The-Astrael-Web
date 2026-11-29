@@ -1,5 +1,5 @@
 /**
- * Astraeon Navamsa (D-9) Studio Data & Design System
+ * The Astrael Navamsa (D-9) Studio Data & Design System
  * 
  * Authentic North Indian Vedic geometry, five signature editorial visual designs,
  * harmonic divisional algorithms, Jaimini Karakas, and sacred interpretations.
@@ -180,10 +180,10 @@ export const NAVAMSA_THEMES: Record<NavamsaThemeKey, NavamsaThemeConfig> = {
 
   astraeon_celestial: {
     id: "astraeon_celestial",
-    name: "Astraeon Signature",
+    name: "The Astrael Signature",
     tagline: "Celestial Amethyst · Muted Violet & Moonstone Glass",
     era: "Cosmic Modernism",
-    vibe: "Astraeon's iconic visual identity — deep slate-violet, luminous starlight lavender, and ethereal frosted glass.",
+    vibe: "The Astrael’s iconic visual identity — deep slate-violet, luminous starlight lavender, and ethereal frosted glass.",
     palette: {
       bg: "#100F17",
       bgRadial: "radial-gradient(circle at 50% 50%, #1A1728 0%, #0F0E17 90%)",

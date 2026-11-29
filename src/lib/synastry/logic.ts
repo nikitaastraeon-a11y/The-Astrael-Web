@@ -3,7 +3,9 @@
 // nothing is asserted that is not computed (house No-False-Hope rule:
 // Friction is reported honestly, not hidden).
 
-import { eclipticLongitudes, ascendantMc, lahiriAyanamsa } from "@/lib/birthsky/astro";
+import { ascendantMc } from "@/lib/birthsky/astro";
+import { siderealGrahas, siderealLongitude } from "@/lib/birthsky/zodiac";
+import { grahaContact } from "@/lib/vedic";
 
 export interface ChartInput {
   date: Date;
@@ -13,10 +15,10 @@ export interface ChartInput {
 
 export interface ChartBody {
   name: string;
-  lon: number; // sidereal (Lahiri) ecliptic longitude — matches every other Astraeon chart
+  lon: number; // sidereal (Lahiri) ecliptic longitude — matches every other The Astrael chart
 }
 
-export type AspectType = "conjunction" | "sextile" | "square" | "trine" | "opposition";
+export type AspectType = "conjunction" | "drishti";
 
 export interface Aspect {
   a: string; // body of person A
@@ -43,14 +45,6 @@ export interface SynastryResult {
   };
 }
 
-const ASPECT_DEFS: { type: AspectType; angle: number; orb: number; harmonious: boolean }[] = [
-  { type: "conjunction", angle: 0, orb: 8, harmonious: true },
-  { type: "sextile", angle: 60, orb: 4, harmonious: true },
-  { type: "square", angle: 90, orb: 6, harmonious: false },
-  { type: "trine", angle: 120, orb: 7, harmonious: true },
-  { type: "opposition", angle: 180, orb: 7, harmonious: false },
-];
-
 // Planet importance in synastry. Personal planets and the Ascendant carry the story.
 const BODY_WEIGHT: Record<string, number> = {
   Sun: 1.0, Moon: 1.0, Ascendant: 0.9, Venus: 0.95, Mars: 0.85,
@@ -59,23 +53,10 @@ const BODY_WEIGHT: Record<string, number> = {
 };
 
 export function computeChart(input: ChartInput): ChartBody[] {
-  // Convert tropical -> sidereal here, once, so every downstream consumer
-  // (wheel position, sign labels, aspect orbs) works in the same Vedic
-  // frame as the rest of the product. Aspects are angular separations, so
-  // this rotation does not change them — only where things sit on the wheel.
-  const ayan = lahiriAyanamsa(input.date);
-  const bodies: ChartBody[] = eclipticLongitudes(input.date).map((b) => ({
-    name: b.name,
-    lon: (((b.lon - ayan) % 360) + 360) % 360,
-  }));
-  const asc = ascendantMc(input.date, input.lat, input.lon).asc;
-  bodies.push({ name: "Ascendant", lon: (((asc - ayan) % 360) + 360) % 360 });
+  const bodies = siderealGrahas(input.date);
+  const { asc } = ascendantMc(input.date, input.lat, input.lon);
+  bodies.push({ name: "Ascendant", lon: siderealLongitude(asc, input.date) });
   return bodies;
-}
-
-function sep(a: number, b: number): number {
-  const d = Math.abs(a - b) % 360;
-  return d > 180 ? 360 - d : d;
 }
 
 const ZODIAC = [
@@ -190,34 +171,15 @@ export function findAspects(chartA: ChartBody[], chartB: ChartBody[]): Aspect[] 
   const out: Aspect[] = [];
   for (const pa of chartA) {
     for (const pb of chartB) {
-      const s = sep(pa.lon, pb.lon);
-      for (const def of ASPECT_DEFS) {
-        const orb = Math.abs(s - def.angle);
-        // luminaries get one extra degree of orb
-        const maxOrb = def.orb + (pa.name === "Sun" || pa.name === "Moon" || pb.name === "Sun" || pb.name === "Moon" ? 1 : 0);
-        if (orb > maxOrb) continue;
-        const closeness = 1 - orb / maxOrb;
-        // conjunctions with Saturn/Mars/Pluto/Uranus/Neptune are double-edged;
-        // classify by the heavier body
-        let harmonious = def.harmonious;
-        if (def.type === "conjunction") {
-          const heavies = ["Saturn", "Pluto", "Uranus", "Neptune", "Mars"];
-          if (heavies.includes(pa.name) || heavies.includes(pb.name)) harmonious = false;
-        }
-        const weight =
-          (BODY_WEIGHT[pa.name] ?? 0.3) * (BODY_WEIGHT[pb.name] ?? 0.3) * (0.35 + 0.65 * closeness);
-        out.push({
-          a: pa.name,
-          b: pb.name,
-          type: def.type,
-          orb,
-          closeness,
-          harmonious,
-          weight,
-          line: readingFor(pa.name, pb.name, def.type, harmonious),
-        });
-        break; // a pair matches at most one aspect
-      }
+      const type = grahaContact(pa, pb);
+      if (!type) continue;
+      const orb = Math.abs(pa.lon % 30 - pb.lon % 30);
+      const closeness = 1 - orb / 30;
+      const challenging = ["Mars", "Saturn", "Rahu", "Ketu"];
+      const harmonious = !challenging.includes(pa.name) && !challenging.includes(pb.name);
+      const weight = (BODY_WEIGHT[pa.name] ?? 0.3) * (BODY_WEIGHT[pb.name] ?? 0.3) * (0.35 + 0.65 * closeness);
+      out.push({ a: pa.name, b: pb.name, type, orb, closeness, harmonious, weight,
+        line: readingFor(pa.name, pb.name, type, harmonious) });
     }
   }
   return out.sort((x, y) => y.weight - x.weight);

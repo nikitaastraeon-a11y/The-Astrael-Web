@@ -1,13 +1,16 @@
 import { forwardRef, useMemo } from "react";
-import { eclipticLongitudes, ascendantMc } from "@/lib/birthsky/astro";
+import { RashiDiagram, type ChartLayout } from "@/components/vedic/ChartLayout";
+import { grahaContact } from "@/lib/vedic";
+import { ascendantMc } from "@/lib/birthsky/astro";
 import { ZODIAC_THEMES, NAME_FONTS, type NameFontId, type ZodiacTheme, type PosterHalf } from "@/lib/zodiacposter/themes";
 import { zodiacSymbolPaths, astroSymbols } from "@/data/astroSymbols";
 import { zodiacLineart, LINEART_VIEWBOX } from "@/data/zodiacLineart";
-import { signFromLon } from "@/lib/birthsky/zodiac";
+import { signFromLon, siderealGrahas, siderealLongitude } from "@/lib/birthsky/zodiac";
 import { Sparkle, Vignette } from "@/components/posters/ornaments";
 
 export interface ZodiacPosterConfig {
   name: string;
+  chartLayout?: ChartLayout;
   date: Date;
   lat: number;
   lon: number;
@@ -92,36 +95,18 @@ interface NatalAspect {
   closeness: number; // 1 = exact
 }
 
-const ASPECT_DEFS: { type: string; angle: number; orb: number; harmonious: boolean }[] = [
-  { type: "conjunction", angle: 0, orb: 8, harmonious: true },
-  { type: "sextile", angle: 60, orb: 4, harmonious: true },
-  { type: "square", angle: 90, orb: 6, harmonious: false },
-  { type: "trine", angle: 120, orb: 6, harmonious: true },
-  { type: "opposition", angle: 180, orb: 7, harmonious: false },
-];
-
 function natalAspects(bodies: { name: string; lon: number }[]): NatalAspect[] {
   const out: NatalAspect[] = [];
-  for (let i = 0; i < bodies.length; i++) {
-    for (let j = i + 1; j < bodies.length; j++) {
-      let sep = Math.abs(bodies[i].lon - bodies[j].lon) % 360;
-      if (sep > 180) sep = 360 - sep;
-      for (const def of ASPECT_DEFS) {
-        const off = Math.abs(sep - def.angle);
-        if (off <= def.orb) {
-          out.push({
-            a: bodies[i].name,
-            b: bodies[j].name,
-            type: def.type,
-            harmonious: def.harmonious,
-            closeness: 1 - off / def.orb,
-          });
-          break;
-        }
+  for (const [index, first] of bodies.entries()) {
+    for (const other of bodies.slice(index + 1)) {
+      const contact = grahaContact(first, other);
+      if (contact) {
+        out.push({ a: first.name, b: other.name, type: contact,
+          harmonious: contact === "conjunction", closeness: 1 });
       }
     }
   }
-  return out.sort((p, q) => q.closeness - p.closeness);
+  return out;
 }
 
 function Glyph({
@@ -180,17 +165,18 @@ const ZodiacPoster = forwardRef<SVGSVGElement, ZodiacPosterProps>(function Zodia
   const theme: ZodiacTheme = ZODIAC_THEMES.find((t) => t.id === config.themeId) ?? ZODIAC_THEMES[0];
   const font = NAME_FONTS.find((f) => f.id === config.font) ?? NAME_FONTS[0];
 
-  const bodies = useMemo(() => eclipticLongitudes(config.date), [config.date]);
+  const bodies = useMemo(() => siderealGrahas(config.date), [config.date]);
   const angles = useMemo(
     () => ascendantMc(config.date, config.lat, config.lon),
     [config.date, config.lat, config.lon]
   );
 
+  const risingLongitude = siderealLongitude(angles.asc, config.date);
   const sunLon = bodies.find((b) => b.name === "Sun")!.lon;
   const moonLon = bodies.find((b) => b.name === "Moon")!.lon;
   const sunSign = signFromLon(sunLon);
   const moonSign = signFromLon(moonLon);
-  const risingSign = signFromLon(angles.asc);
+  const risingSign = signFromLon(risingLongitude);
 
   const figureId =
     config.figureSign === "auto" ? sunSign.name.toLowerCase() : config.figureSign;
@@ -198,7 +184,7 @@ const ZodiacPoster = forwardRef<SVGSVGElement, ZodiacPosterProps>(function Zodia
 
   // Wheel rotation: Rising sign pinned at the left horizon (classic chart),
   // or fixed 0° Aries at left.
-  const rot = config.anchorRising ? angles.asc : 0;
+  const rot = config.anchorRising ? risingLongitude : 0;
   const drawLon = (lon: number) => (((lon - rot) % 360) + 360) % 360;
 
   const wheelBodies = bodies.map((b) => ({ name: b.name, lon: drawLon(b.lon) }));
@@ -302,6 +288,15 @@ const ZodiacPoster = forwardRef<SVGSVGElement, ZodiacPosterProps>(function Zodia
         <line x1={SPLIT_X} y1={0} x2={SPLIT_X} y2={POSTER_H} stroke={theme.accent} strokeWidth={0.6} opacity={0.35} />
       )}
 
+      {config.chartLayout && config.chartLayout !== "circular" ? (
+        <g transform="translate(156 304)">
+          <RashiDiagram layout={config.chartLayout} title="Janma Rāśi" size={548}
+            ascendantSignId={Math.floor(risingLongitude / 30) + 1} ink={theme.night.ink}
+            paper={theme.night.bg} planets={bodies.map(body => ({
+              name: body.name, sign_id: Math.floor(body.lon / 30) + 1, degree_in_sign: body.lon % 30,
+            }))} />
+        </g>
+      ) : <>
       {/* ── inner sky disc (split with the ground) ── */}
       <g clipPath="url(#zp-clip-disc)">
         <rect x={0} y={0} width={SPLIT_X} height={POSTER_H} fill={theme.night.disc} />
@@ -351,7 +346,10 @@ const ZodiacPoster = forwardRef<SVGSVGElement, ZodiacPosterProps>(function Zodia
         return (
           <g key={b.name}>
             <line x1={tickA.x} y1={tickA.y} x2={tickB.x} y2={tickB.y} stroke={theme.wheelInk} strokeWidth={1.1} opacity={0.85} />
-            <Glyph path={PLANET_PATHS[b.name]} x={g.x} y={g.y} size={18} color={theme.wheelInk} />
+            {PLANET_PATHS[b.name]
+              ? <Glyph path={PLANET_PATHS[b.name]} x={g.x} y={g.y} size={18} color={theme.wheelInk} />
+              : <text x={g.x} y={g.y} textAnchor="middle" dominantBaseline="central" fill={theme.wheelInk}
+                  fontSize="15">{b.name === "Rahu" ? "☊" : "☋"}</text>}
           </g>
         );
       })}
@@ -416,6 +414,8 @@ const ZodiacPoster = forwardRef<SVGSVGElement, ZodiacPosterProps>(function Zodia
             <line key={deg} x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} stroke={theme.bandLine} strokeWidth={long ? 1 : 0.6} opacity={0.55} />
           );
         })}
+
+      </>}
 
       {/* ── constellation figure ── */}
       {config.showFigure && (
