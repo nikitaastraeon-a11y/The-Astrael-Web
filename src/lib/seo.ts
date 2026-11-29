@@ -54,6 +54,7 @@ export function seoFor(path: string, productTitle?: string, productDescription?:
     const sign = decodeURIComponent(p.slice(8));
     return { title: t(`${sign[0]?.toUpperCase()}${sign.slice(1)} horoscope`), description: `Today's Vedic horoscope and traits for ${sign}.` };
   }
+  if (p.startsWith("/dashboard/")) return ROUTE_SEO["/dashboard"];
   if (STUDIO_TOOLS.includes(p)) return { title: t("Studio"), description: ROUTE_SEO["/"].description, index: false };
   return NOT_FOUND;
 }

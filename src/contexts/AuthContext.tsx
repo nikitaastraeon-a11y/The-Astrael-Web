@@ -8,6 +8,9 @@ interface Auth {
   signIn(email: string): string | undefined;
   signOut(): void;
   saveBirth(birth: BirthDetails): void;
+  updateName(name: string): string | undefined;
+  /** Removes the profile, saved chart and unlocks from this browser. Order records stay. */
+  deleteAccount(): void;
 }
 const Context = createContext<Auth | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -23,7 +26,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const email = normalizeEmail(address);
     if (!name.trim()) return "Enter your name.";
     if (accounts().some(p => p.email === email)) return "This email already has a demo profile. Sign in below.";
-    const p = { id: crypto.randomUUID(), email, full_name: name.trim() };
+    const p: DemoProfile = { id: crypto.randomUUID(), email, full_name: name.trim(), created_at: new Date().toISOString() };
     writeDemo("profiles", [...accounts(), p]);
     session(p);
   };
@@ -32,15 +35,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!p) return "No profile with this email exists in this browser. Create an account below.";
     session(p);
   };
-  const saveBirth = (birth: BirthDetails) => {
+  const update = (patch: Partial<DemoProfile>) => {
     // Read the live session so this also works right after signUp() in the same handler.
     const current = currentProfile();
     if (!current) return;
-    const updated = { ...current, birth };
+    const updated = { ...current, ...patch };
     writeDemo("profiles", accounts().map(p => p.id === updated.id ? updated : p));
     setProfile(updated);
   };
-  return <Context.Provider value={{ profile, user: profile, signUp, signIn, saveBirth, signOut: () => session(null) }}>{children}</Context.Provider>;
+  const saveBirth = (birth: BirthDetails) => update({ birth });
+  const updateName = (name: string) => {
+    if (!name.trim()) return "Enter your name.";
+    update({ full_name: name.trim() });
+  };
+  const deleteAccount = () => {
+    const current = currentProfile();
+    if (!current) return;
+    writeDemo("profiles", accounts().filter(p => p.id !== current.id));
+    for (const key of ["kundli.", "unlocked."]) localStorage.removeItem("the-astrael.demo.v1." + key + current.id);
+    writeDemo("checkout-draft", null);
+    session(null);
+  };
+  return <Context.Provider value={{ profile, user: profile, signUp, signIn, saveBirth, updateName, deleteAccount, signOut: () => session(null) }}>{children}</Context.Provider>;
 }
 export function useAuth() {
   const auth = useContext(Context);

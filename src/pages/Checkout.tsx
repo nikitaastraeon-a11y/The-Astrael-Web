@@ -9,6 +9,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useRegion } from "@/hooks/useRegion";
 import { intakeFor } from "@/data/reportIntake";
 import { normalizeEmail, readDemo, writeDemo, type DemoProfile } from "@/lib/demoStore";
+import { personLine } from "@/lib/account";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Shared payment block. Currency is fixed by the visitor's location (useRegion).
@@ -82,9 +83,6 @@ const fromProfile = (p: DemoProfile): Person => p.birth
   ? { name: p.full_name, date: p.birth.date, time: p.birth.time, timeUnknown: false, place: { city: p.birth.city, label: p.birth.city, lat: p.birth.lat, lon: p.birth.lng, timezone: p.birth.timezone, utcOffset: 0 } }
   : emptyPerson(p.full_name);
 const today = () => new Date().toISOString().slice(0, 10);
-const fmtDate = (d: string) => d ? new Date(d + "T12:00:00").toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }) : "";
-const fmtTime = (t: string) => { if (!t) return ""; const [h, m] = t.split(":").map(Number); return new Date(2000, 0, 1, h, m).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }); };
-const personLine = (p: Person) => [p.name, fmtDate(p.date), p.timeUnknown ? "birth time unknown" : fmtTime(p.time), p.place?.label].filter(Boolean).join(" · ");
 
 function validatePerson(p: Person, prefix: string, errors: Errors) {
   if (!p.name.trim()) errors[prefix + "name"] = "Enter a name for the reading.";

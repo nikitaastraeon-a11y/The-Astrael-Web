@@ -23,6 +23,7 @@ export interface DemoProfile {
   email: string;
   full_name: string;
   birth?: BirthDetails;
+  created_at?: string;
 }
 export function currentProfile() {
   const email = readDemo<string>("session", "");

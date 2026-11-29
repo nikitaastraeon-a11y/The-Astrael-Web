@@ -44,7 +44,7 @@ import Horoscope from "./pages/Horoscope";
 import Museum from "./pages/Museum";
 import StarMap from "./pages/StarMap";
 import Checkout, { ArtworkCheckout } from "./pages/Checkout";
-import { Dashboard } from "./pages/Account";
+import { DashboardLayout, DashboardLibrary, DashboardOrder, DashboardOrders, DashboardOverview, DashboardProfile } from "./pages/Dashboard";
 import { Letters, Waitlist } from "./pages/Community";
 import NotFound from "./pages/NotFound";
 
@@ -84,7 +84,13 @@ const App = () => (
               <Route path="/app-waitlist" element={<Waitlist />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/signup" element={<SignupPage />} />
-              <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/dashboard" element={<DashboardLayout />}>
+                <Route index element={<DashboardOverview />} />
+                <Route path="orders" element={<DashboardOrders />} />
+                <Route path="orders/:id" element={<DashboardOrder />} />
+                <Route path="library" element={<DashboardLibrary />} />
+                <Route path="profile" element={<DashboardProfile />} />
+              </Route>
               <Route path="/sky-now" element={<SkyNow />} />
               <Route path="/about" element={<AboutMe />} />
               <Route path="*" element={<NotFound />} />
@@ -150,6 +156,8 @@ const App = () => (
             <Route path="/my-astrology" element={<Navigate to="/dashboard" replace />} />
             <Route path="/member-portal" element={<Navigate to="/dashboard" replace />} />
             <Route path="/account" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/orders" element={<Navigate to="/dashboard/orders" replace />} />
+            <Route path="/profile" element={<Navigate to="/dashboard/profile" replace />} />
 
             {/* Signed-in only */}
             <Route path="/admin" element={<Navigate to="/admin/newsletter" replace />} />
