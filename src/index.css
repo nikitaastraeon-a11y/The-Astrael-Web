@@ -90,34 +90,34 @@
   }
 
   .dark {
-    /* Dark mode — warm faded ink-on-paper black (aged, Pinterest-moody, never pure black) */
-    --background: 32 10% 9%;
-    --foreground: 36 30% 83%;
+    /* Dark mode: the paper at night. Dusty night blue from the sky series, cream starlight text. */
+    --background: 218 34% 10%;
+    --foreground: 40 38% 88%;
 
-    --card: 32 9% 12%;
-    --card-foreground: 36 30% 83%;
+    --card: 218 30% 14%;
+    --card-foreground: 40 38% 88%;
 
-    --popover: 32 9% 12%;
-    --popover-foreground: 36 30% 83%;
+    --popover: 218 30% 14%;
+    --popover-foreground: 40 38% 88%;
 
-    --primary: 36 30% 83%;
-    --primary-foreground: 32 10% 9%;
+    --primary: 40 38% 88%;
+    --primary-foreground: 218 34% 10%;
 
-    --secondary: 32 8% 14%;
-    --secondary-foreground: 36 30% 83%;
+    --secondary: 218 26% 17%;
+    --secondary-foreground: 40 38% 88%;
 
-    --muted: 32 8% 14%;
-    --muted-foreground: 36 16% 69%;
+    --muted: 218 26% 17%;
+    --muted-foreground: 220 18% 72%;
 
-    --accent: 32 8% 14%;
-    --accent-foreground: 36 30% 83%;
+    --accent: 218 26% 17%;
+    --accent-foreground: 40 38% 88%;
 
     --destructive: 8 55% 56%;
     --destructive-foreground: 38 22% 87%;
 
-    --border: 33 9% 19%;
-    --input: 33 9% 16%;
-    --ring: 36 30% 83%;
+    --border: 218 22% 22%;
+    --input: 218 22% 20%;
+    --ring: 40 38% 88%;
 
     /* Warm starlight, not pure white. */
     --star: 42 34% 90%;
