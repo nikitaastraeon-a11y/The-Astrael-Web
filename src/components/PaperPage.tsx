@@ -1,7 +1,17 @@
 import type { ReactNode } from "react";
 import { useAuth } from "@/contexts/AuthContext";
-export function PaperPage({title, intro, children, wide=false}: {title:string; intro?:string; children?:ReactNode; wide?:boolean}) {
-  return <main className={"al-page"+(wide?" al-wide":"")}><h1>{title}</h1>{intro && <p className="al-intro">{intro}</p>}{children}</main>;
+import NightSky from "@/components/sky/NightSky";
+import DaySky from "@/components/sky/DaySky";
+/** A clean paper page. `sky` opens the header onto one of The Astrael's skies. */
+export function PaperPage({title, intro, children, wide=false, sky}: {title:string; intro?:string; children?:ReactNode; wide?:boolean; sky?:"night"|"day"}) {
+  if (!sky) return <main className={"al-page"+(wide?" al-wide":"")}><h1>{title}</h1>{intro && <p className="al-intro">{intro}</p>}{children}</main>;
+  return <>
+    <header className={"al-skyband al-skyband--"+sky}>
+      {sky==="night" ? <NightSky trees={false} density={0.8}/> : <DaySky birds={2} clouds={3}/>}
+      <div className="al-skyband-copy"><h1>{title}</h1>{intro && <p>{intro}</p>}</div>
+    </header>
+    <main className={"al-page al-after-band"+(wide?" al-wide":"")}>{children}</main>
+  </>;
 }
 export function ContactForm() {
   const { profile } = useAuth();

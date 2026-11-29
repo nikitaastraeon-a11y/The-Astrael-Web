@@ -16,7 +16,7 @@ const exhibits = [
 
 export default function Museum() {
   return (
-    <PaperPage wide title="The Astrael Museum" intro="Make a keepsake of your sky. Choose a studio and create your artwork.">
+    <PaperPage wide sky="night" title="The Astrael Museum" intro="Make a keepsake of your sky. Choose a studio and create your artwork.">
       <div className="al-shop-grid">
         {exhibits.map(([slug, title, copy]) => (
           <article key={slug} className="al-product">

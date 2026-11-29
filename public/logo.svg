@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round">
-  <!-- Outer chart-wheel circle -->
-  <circle cx="16" cy="16" r="13" stroke-width="1"/>
-  <!-- Cardinal tick marks (outside → inward, ~30% depth) -->
-  <line x1="16" y1="3"  x2="16" y2="7"  stroke-width="1"/>
-  <line x1="29" y1="16" x2="25" y2="16" stroke-width="1"/>
-  <line x1="16" y1="29" x2="16" y2="25" stroke-width="1"/>
-  <line x1="3"  y1="16" x2="7"  y2="16" stroke-width="1"/>
-  <!-- Center dot -->
-  <circle cx="16" cy="16" r="1.5" fill="currentColor" stroke="none"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200"><title>The Astrael</title><defs><linearGradient id="n" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#203655"/><stop offset=".5" stop-color="#2d4569"/><stop offset="1" stop-color="#405779"/></linearGradient></defs><rect width="1200" height="1200" rx="240" fill="url(#n)"/><g transform="translate(600 600) scale(1) translate(-600 -440)"><path d="M570.92 369.79 C585.46 320.22 598.55 233.48 600.00 60.00 C601.45 239.68 614.54 320.22 629.08 369.79 C657.22 362.22 697.71 340.23 761.22 278.78 C697.54 344.52 677.78 382.78 670.21 410.92 C726.98 425.46 826.32 438.55 1025.00 440.00 C819.22 441.45 726.98 454.54 670.21 469.08 C677.78 497.22 699.77 537.71 761.22 601.22 C695.48 537.54 657.22 517.78 629.08 510.21 C614.54 559.78 601.45 646.52 600.00 820.00 C598.55 640.32 585.46 559.78 570.92 510.21 C542.78 517.78 502.29 539.77 438.78 601.22 C502.46 535.48 522.22 497.22 529.79 469.08 C473.02 454.54 373.68 441.45 175.00 440.00 C380.78 438.55 473.02 425.46 529.79 410.92 C522.22 382.78 500.23 342.29 438.78 278.78 C504.52 342.46 542.78 362.22 570.92 369.79 Z" fill="#FBE9BE"/></g></svg>

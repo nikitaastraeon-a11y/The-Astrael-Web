@@ -1,0 +1,25 @@
+{
+  "shop": "NikitaAstraeon",
+  "shop_url": "https://www.etsy.com/shop/NikitaAstraeon",
+  "collected": "2026-11-29",
+  "complete": false,
+  "note": "Etsy refused automated access to the shop's review pages (HTTP 403), so this holds only the reviews already verified in src/data/etsySnapshot.ts. Text is verbatim excerpts.",
+  "reviews": [
+    {
+      "reviewer": "Ashley",
+      "rating": 5,
+      "text": "Truly insight and very interesting read.",
+      "item": "Destiny Matrix",
+      "listing_id": "4540408453",
+      "listing_url": "https://www.etsy.com/listing/4540408453#reviews"
+    },
+    {
+      "reviewer": "firescorpia07",
+      "rating": 5,
+      "text": "I’m learning so much more about myself from a Vedic perspective",
+      "item": "Detailed Birth Chart",
+      "listing_id": "4537609878",
+      "listing_url": "https://www.etsy.com/listing/4537609878#reviews"
+    }
+  ]
+}

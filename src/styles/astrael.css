@@ -8,10 +8,16 @@
   --al-card: hsl(var(--card));
   --al-muted: hsl(var(--muted-foreground));
   --al-line: hsl(var(--border));
-  --al-gold: #a8823f;
-  --al-night: #101923;
+  /* The Astrael world: taken from the grainy sky series and the logo star. */
+  --al-gold: #3d5276;          /* labels and small marks: dusty night blue */
+  --al-accent: #9e496b;        /* the one accent: the birds' dusk pink (primary action only) */
+  --al-accent-ink: #fff6f9;
+  --al-star: #fbe9be;          /* logo star cream, used on night scenes */
+  --al-night: #203452;
+  --al-day: #8cc9ed;
   --al-gutter: clamp(1rem, 4vw, 2.5rem);
 }
+.dark { --al-gold: #a9bcdc; --al-accent: #e79cbf; --al-accent-ink: #2a1420; }
 
 /* ---------- Navigation ---------- */
 .al-nav {
@@ -44,13 +50,15 @@
 .al-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
   min-height: 2.75rem; padding: .7rem 1.4rem;
-  background: var(--al-ink); color: var(--al-paper);
-  border: 1px solid var(--al-ink);
+  background: var(--al-accent); color: var(--al-accent-ink);
+  border: 1px solid var(--al-accent); border-radius: 999px;
   font-weight: 600; font-size: .92rem; letter-spacing: .01em;
-  cursor: pointer; transition: opacity .15s;
+  cursor: pointer; transition: opacity .15s, transform .15s;
 }
 .al-btn:hover { opacity: .86; }
-.al-btn.al-light { background: #f6f1e7; color: #15130f; border-color: #f6f1e7; }
+/* On a sky: the glass pill from night-sky.html */
+.al-btn.al-light { background: #111e365c; color: #edf2ff; border-color: #e1eaff40; backdrop-filter: blur(10px); }
+.al-btn.al-light:hover { background: #111e3699; opacity: 1; }
 .al-link {
   display: inline; background: none; border: 0; padding: 0; cursor: pointer;
   color: var(--al-ink); font: inherit; font-weight: 600;
@@ -131,15 +139,19 @@
 .al-stickers img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--al-line); }
 
 /* ---------- Home ---------- */
+/* The hero is a window onto the night sky (night-sky.html), the brand's signature scene. */
 .al-hero {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 2rem;
-  min-height: min(48rem, 88svh); padding: clamp(3rem, 8vw, 6rem) var(--al-gutter);
-  background: var(--al-night); color: #f3ede1;
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; align-items: flex-end;
+  min-height: min(52rem, 92svh); padding: clamp(3rem, 8vw, 6rem) var(--al-gutter);
+  background: var(--al-night); color: #edf2ff;
 }
-.al-hero h1 { font-size: clamp(3rem, 9vw, 6.5rem); font-weight: 800; letter-spacing: -.035em; line-height: .95; }
-.al-deck { font-size: clamp(1.2rem, 2.4vw, 1.6rem); color: #c9c2b3; line-height: 1.35; margin: 1.25rem 0 2rem; }
-.al-hero .al-eyebrow { color: #e1c99f; }
-.al-atlas { width: 100%; max-height: 40rem; object-fit: contain; }
+.al-hero-copy { position: relative; z-index: 3; max-width: 40rem; }
+.al-hero h1 { font-size: clamp(3.2rem, 10vw, 7.5rem); font-weight: 800; letter-spacing: -.04em; line-height: .92; white-space: nowrap; }
+.al-hero h1 .al-star { color: var(--al-star); width: .42em; height: .42em; vertical-align: .9em; margin-left: .06em; filter: drop-shadow(0 0 14px #fbe9be88); }
+.al-deck { font-size: clamp(1.2rem, 2.4vw, 1.6rem); color: #d5ddef; line-height: 1.35; margin: 1.25rem 0 2rem; }
+.al-hero .al-eyebrow { color: var(--al-star); }
+.al-hero-note { position: absolute; z-index: 3; right: var(--al-gutter); bottom: 1.5rem; font-size: .8rem; color: #d5ddefb0; letter-spacing: .04em; }
 .al-paths { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--al-line); }
 .al-paths a { display: grid; gap: .6rem; padding: 2.25rem var(--al-gutter); border-right: 1px solid var(--al-line); transition: background .15s; }
 .al-paths a:last-child { border-right: 0; }
@@ -154,29 +166,44 @@
 .al-band { padding: clamp(3rem, 7vw, 5rem) var(--al-gutter); border-top: 1px solid var(--al-line); }
 .al-reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
 .al-reviews figure { display: grid; gap: .75rem; align-content: start; padding: 1.5rem; background: var(--al-card); border: 1px solid var(--al-line); }
-.al-reviews span { color: var(--al-gold); letter-spacing: .15em; }
-.al-reviews blockquote { line-height: 1.55; }
+.al-reviews span { color: var(--al-accent); letter-spacing: .15em; }
+.al-reviews blockquote { line-height: 1.55; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.3rem; }
 .al-reviews figcaption { font-size: .82rem; color: var(--al-muted); }
 .al-reviews figcaption a { text-decoration: underline; }
-.al-wait { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
-.al-wait p { color: var(--al-muted); margin-bottom: 1rem; }
+/* Waitlist: the day sky, birds carrying the news. The form sits on a paper card. */
+.al-wait {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center;
+  min-height: 30rem; background: var(--al-day); border-top: 0;
+}
+.al-wait > div:not(.al-sky), .al-wait > form, .al-wait > p { position: relative; z-index: 3; }
+.al-wait > div:not(.al-sky) { color: #14243b; }
+.al-wait > div:not(.al-sky) p { color: #1f3552; margin-bottom: 1rem; }
+.al-wait .al-link { color: #14243b; }
+.al-wait > form, .al-wait > .al-note { background: hsl(var(--card) / .92); backdrop-filter: blur(6px); padding: 1.5rem; border: 1px solid #ffffff80; }
 
 @media (max-width: 760px) {
-  .al-hero, .al-museum-feature, .al-wait { grid-template-columns: 1fr; }
-  .al-hero { min-height: 0; }
+  .al-museum-feature, .al-wait { grid-template-columns: 1fr; }
+  .al-hero { min-height: min(38rem, 82svh); }
+  .al-hero-note { display: none; }
   .al-paths { grid-template-columns: 1fr; }
   .al-paths a { border-right: 0; border-bottom: 1px solid var(--al-line); }
 }
 
-/* ---------- Footer ---------- */
+/* ---------- Footer: the site ends under the night sky, with the trees ---------- */
 .al-footer {
+  position: relative; isolation: isolate; overflow: hidden;
   display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 2rem;
-  padding: 3.5rem var(--al-gutter) 4rem; border-top: 1px solid var(--al-line); font-size: .9rem;
+  padding: 4.5rem var(--al-gutter) 5rem; font-size: .9rem;
+  background: var(--al-night); color: #edf2ff;
 }
-.al-footer > div { display: flex; flex-direction: column; gap: .55rem; align-items: flex-start; }
-.al-footer h2 { font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: var(--al-gold); font-weight: 600; margin-bottom: .35rem; }
-.al-footer a:not(.al-brand), .al-footer p { color: var(--al-muted); }
-.al-footer a:hover { color: var(--al-ink); }
+.al-footer > div:not(.al-sky) { position: relative; z-index: 3; display: flex; flex-direction: column; gap: .55rem; align-items: flex-start; }
+.al-footer .al-brand { color: #edf2ff; }
+.al-footer .al-brand .al-star { color: var(--al-star); }
+.al-footer h2 { font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: var(--al-star); font-weight: 600; margin-bottom: .35rem; }
+.al-footer a:not(.al-brand), .al-footer p { color: #c9d3e6; }
+.al-footer a:hover { color: #ffffff; }
+.al-signoff { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.15rem; }
 @media (max-width: 760px) { .al-footer { grid-template-columns: 1fr 1fr; } .al-footer > div:first-child { grid-column: 1 / -1; } }
 
 /* ---------- Museum artwork preview protection ---------- */
@@ -199,7 +226,7 @@
 .al-sky-cards small { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--al-gold); font-weight: 600; }
 .al-sky-cards strong { font-size: 1.6rem; font-weight: 800; letter-spacing: -.01em; }
 .al-sky-cards span { font-size: .88rem; color: var(--al-muted); }
-.al-table-wrap { overflow-x: auto; margin-bottom: 2.5rem; border: 1px solid var(--al-line); }
+.al-table-wrap { position: relative; overflow-x: auto; margin-bottom: 2.5rem; border: 1px solid var(--al-line); }
 .al-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
 .al-table th { text-align: left; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--al-muted); font-weight: 600; padding: .8rem 1rem; border-bottom: 1px solid var(--al-line); background: var(--al-card); }
 .al-table td { padding: .8rem 1rem; border-bottom: 1px solid var(--al-line); vertical-align: top; }
@@ -220,7 +247,7 @@
 .al-product h2 a:hover { color: var(--al-gold); }
 .al-product-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: .4rem; }
 .al-product .al-product-actions .al-btn { min-height: 2.4rem; padding: .5rem 1rem; font-size: .85rem; }
-.al-btn.al-ghost { background: transparent; color: var(--al-ink); }
+.al-btn.al-ghost { background: transparent; color: var(--al-ink); border-color: var(--al-ink); }
 .al-product-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: start; margin-top: 1rem; }
 .al-product-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--al-card); border: 1px solid var(--al-line); }
 .al-product-info { display: grid; gap: 1rem; }
@@ -228,3 +255,68 @@
 .al-price { font-size: 1.8rem; font-weight: 800; }
 .al-qty-field { display: grid; gap: .4rem; font-size: .85rem; font-weight: 600; }
 @media (max-width: 760px) { .al-product-page { grid-template-columns: 1fr; } }
+
+
+/* ---------- The Astrael skies (src/components/sky) ---------- */
+.al-sky { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
+.al-grain { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: soft-light; pointer-events: none; z-index: 2; }
+.al-night { background: linear-gradient(#203452, #3d5276); }
+.al-night::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(ellipse at 45% 50%, transparent 30%, #06122640 100%); }
+.al-starfield { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.al-starfield canvas, .al-trees { position: absolute; inset: 0; width: 100%; height: 100%; }
+.al-trees { z-index: 1; }
+.al-night.is-timelapse .al-starfield { animation: al-sky-timelapse 240s linear infinite; will-change: transform; }
+.al-night.is-still .al-starfield { animation-play-state: paused; }
+@keyframes al-sky-timelapse { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+.al-day { container-type: size; background: radial-gradient(ellipse at 79% 12%, #f2faff66, transparent 43%), linear-gradient(180deg, #6fb6e5, #91cbed 42%, #b6ddf2 74%, #d9edf7); }
+.al-sky-defs { position: absolute; width: 0; height: 0; }
+.al-cloud { position: absolute; left: 0; top: var(--top); width: var(--size); height: auto; overflow: visible; opacity: var(--opacity, 1); animation: al-cloud-drift var(--duration) linear infinite; animation-delay: var(--delay); }
+@keyframes al-cloud-drift { from { transform: translate(-110%, -50%); } to { transform: translate(calc(100cqw + 10%), -50%); } }
+.al-flyer { position: absolute; left: 0; top: var(--lane); width: var(--size); aspect-ratio: 9 / 7; opacity: var(--opacity, 1); animation: al-diagonal-flight var(--travel) linear infinite; animation-delay: var(--start); }
+.al-heading { width: 100%; height: 100%; transform: rotate(-18deg); }
+.al-bird { display: block; width: 100%; height: auto; overflow: visible; animation: al-flight-float 2.4s ease-in-out infinite; }
+.al-bird .wing-near, .al-bird .wing-far, .al-bird .tail { transform-box: view-box; animation-duration: var(--beat, 1.2s); animation-delay: var(--phase, 0s); animation-timing-function: cubic-bezier(.45, 0, .3, 1); animation-iteration-count: infinite; }
+.al-bird .wing-near { transform-origin: 474px 394px; animation-name: al-flap-near; }
+.al-bird .wing-far { transform-origin: 476px 390px; animation-name: al-flap-far; }
+.al-bird .tail { transform-origin: 398px 409px; animation-name: al-tail-sway; }
+@keyframes al-diagonal-flight { from { transform: translate(-110%, 100cqh); } to { transform: translate(calc(100cqw + 10%), calc(-100% - 40cqh)); } }
+@keyframes al-flap-near { 0%, 100% { transform: rotate(8deg) scaleY(1); } 45% { transform: rotate(-52deg) scaleY(.78); } }
+@keyframes al-flap-far { 0%, 100% { transform: rotate(-8deg) scaleY(1); } 45% { transform: rotate(55deg) scaleY(.72); } }
+@keyframes al-tail-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(5deg); } }
+@keyframes al-flight-float { 0%, 100% { transform: translateY(5px) rotate(-1deg); } 25%, 75% { transform: translateY(-9px) rotate(1deg); } 50% { transform: translateY(3px) rotate(-1deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .al-night.is-timelapse .al-starfield { animation: none; }
+  .al-cloud { animation: none; left: var(--rest); transform: translate(-50%, -50%); }
+  .al-flyer, .al-bird, .al-bird .wing-near, .al-bird .wing-far, .al-bird .tail { animation: none; }
+  .al-flyer { left: var(--rest-x); top: var(--rest-y); transform: translate(-50%, -50%); }
+}
+
+/* Sky bands: page headers that open onto the brand's skies. */
+.al-skyband {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; align-items: flex-end;
+  min-height: clamp(15rem, 34svh, 22rem); padding: 3rem var(--al-gutter) 2.25rem;
+}
+.al-skyband-copy { position: relative; z-index: 3; width: 100%; max-width: 72rem; margin: 0 auto; }
+.al-skyband-copy h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -.025em; line-height: 1.04; margin-bottom: .6rem; }
+.al-skyband-copy p { font-size: 1.1rem; line-height: 1.5; max-width: 38rem; }
+.al-skyband--night { background: var(--al-night); color: #edf2ff; }
+.al-skyband--night p { color: #d5ddef; }
+.al-skyband--day { background: var(--al-day); color: #14243b; }
+.al-skyband--day p { color: #1f3552; }
+.al-page.al-after-band { padding-top: clamp(2rem, 5vw, 3rem); }
+
+/* The brand star as a small recurring mark. */
+.al-star { display: inline-block; flex: none; }
+.al-brand .al-star { color: var(--al-accent); transition: transform .6s cubic-bezier(.3, 1.4, .5, 1); }
+.al-brand:hover .al-star { transform: rotate(45deg) scale(1.08); }
+.al-eyebrow .al-star { margin-right: .4rem; vertical-align: -.1em; }
+
+/* Paper keeps a whisper of the same film grain, so the whole site reads as one print. */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .05; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+.dark body::after { mix-blend-mode: screen; opacity: .04; }

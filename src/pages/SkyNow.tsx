@@ -70,7 +70,7 @@ export default function SkyNow() {
   const moon = grahas[1];
 
   return (
-    <PaperPage wide title="The sky now" intro="Where the nine grahas stand in the sidereal zodiac at this minute.">
+    <PaperPage wide sky="night" title="The sky now" intro="Where the nine grahas stand in the sidereal zodiac at this minute.">
       <p className="al-eyebrow">
         {now.toLocaleString(undefined, { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })} · Lahiri ayanamsa
       </p>

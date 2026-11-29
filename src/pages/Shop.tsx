@@ -32,7 +32,7 @@ function ProductCard({ item, onAdd }: { item: EtsyShopListing; onAdd: (item: Ets
       <p>{item.description}</p>
       <strong>{formatPrice(item.priceUsd, initialRegion())}</strong>
       <div className="al-product-actions">
-        <button type="button" className="al-btn" onClick={() => onAdd(item)}>Add to cart</button>
+        <button type="button" className="al-btn al-ghost" onClick={() => onAdd(item)}>Add to cart</button>
         <Link className="al-link" to={"/shop/" + item.id}>Details</Link>
       </div>
     </article>
@@ -56,7 +56,7 @@ export default function Shop() {
             <button type="button" key={c} aria-pressed={active === c} onClick={() => setParams({ category: slug(c) })}>{c}</button>
           ))}
         </nav>
-        <Link className="al-btn" to="/checkout">View cart ({count})</Link>
+        <Link className="al-btn al-ghost" to="/checkout">View cart ({count})</Link>
       </div>
       <p role="status" className="al-status">{message}</p>
       {shown.map((c) => (
