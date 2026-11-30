@@ -17,9 +17,17 @@ below, not to the page.
 - `src/styles/studio.css`: the parts tool pages need: `al-studio`, `al-studio-head`,
   `al-studio-grid`, `al-panel`, `al-canvas`, `al-label`, `al-kv`, `al-tabs`/`al-tab`,
   `al-badge` (`--accent`, `--ink`), `al-input`, `al-btn al-sm`, `al-num`.
+- `src/styles/soft.css` (loaded last): the soft edition. Corner radii (`--al-r` 20px cards/panels/images,
+  `--al-r-md` 14px inputs, `--al-r-sm` 10px thumbnails, `--al-r-window` 28px), the navbar with its Sky/Studios
+  menus and phone sheet, `al-window` (framed art inside the page), `al-glow--ember|aurora|blush` (painted glows),
+  `al-section`, `al-doors`/`al-door` (link cards).
+- `src/components/sky/Atmosphere.tsx`: the painted hero backdrop; dawn in light mode, aurora night in dark.
+  Plates come from `scripts/atmosphere-art.py` → `public/atmosphere/`.
 - `src/components/PaperPage.tsx`: `<PaperPage title intro sky="night"|"day">` for simple pages.
 
 **Rules**
+- Navigation: top links are Horoscope, Sky ▾, Studios ▾, Museum, Shop, Letters. New explore pages go
+  into a menu group in `src/components/Navbar.tsx` with a one-line hint, not as another top link.
 - Every route goes inside `PaperLayout` in `src/App.tsx` (shared `Navbar` + `FooterSection`).
   Pages never render their own `<Navbar />` or footer. The only exceptions are the
   full-screen immersive skies (`/star-map`, `/star-universe`).
@@ -31,14 +39,17 @@ below, not to the page.
   Both themes must keep working through the Navbar's theme toggle.
 - One accent: dusk pink `--al-accent`, only on the primary action (and at most one
   highlighted value). Labels and small marks use `--al-gold` (dusty night blue).
-  No yellow/amber/green/purple UI accents, no gradients on UI, no emoji badges.
+  No yellow/amber/green/purple UI accents, no gradients on UI controls, no emoji badges.
+  Personality comes from art: the atmosphere plates, skies and `al-glow` paintings (grainy, blurred,
+  hand-made edges), which may use their own colours.
 - Type: one sans family (`--font-ui`). Page titles are heavy (800, tight tracking,
   `clamp(2.2rem, 5vw, 3.4rem)`), sentence case, never ALL CAPS headlines and never
-  thin/light weights. Small labels are tracked uppercase in `--al-gold`. Digits that
+  thin/light weights. Hero titles are a promise in plain words, not the brand name. Small labels are tracked uppercase in `--al-gold`. Digits that
   must align use `al-num` / `font-code`.
-- Shapes: square corners (`--radius: 0`), 1px `--al-line` borders, `--al-card` panels on
-  the `--al-paper` page. The only rounded things are pill buttons (`al-btn`).
-  No `rounded-xl`/`rounded-2xl` cards, no heavy shadows, no glassy app chrome.
+- Shapes: soft corners from the `--al-r*` tokens (never ad-hoc `rounded-xl` values), 1px `--al-line`
+  borders, `--al-card` panels on the `--al-paper` page. Buttons, chips, tabs and badges are pills.
+  Art sits in framed windows (`al-window`, sky bands, footer). Shadows only via `--al-lift`, on hover or
+  floating menus; no heavy shadows, no glassy app chrome on content.
 - Buttons: primary = `al-btn` (pink pill), secondary = `al-btn al-ghost` (outline pill),
   inline = `al-link`. On a sky image, `al-btn al-light`.
 - Art is the exception: chart wheels, bodygraphs, posters and other downloadable

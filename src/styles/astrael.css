@@ -20,31 +20,10 @@
 .dark { --al-gold: #a9bcdc; --al-accent: #e79cbf; --al-accent-ink: #2a1420; }
 
 /* ---------- Navigation ---------- */
-.al-nav {
-  position: sticky; top: 0; z-index: 40;
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  padding: .85rem var(--al-gutter);
-  background: hsl(var(--background) / .92);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--al-line);
-}
+.al-nav { position: sticky; top: 0; z-index: 40; }
 .al-brand { display: inline-flex; align-items: center; gap: .6rem; font-weight: 700; letter-spacing: .01em; color: var(--al-ink); }
-.al-nav nav { display: flex; align-items: center; gap: 1.4rem; font-size: .9rem; }
-.al-nav nav a { color: var(--al-muted); transition: color .15s; }
-.al-nav nav a:hover, .al-nav nav a.active { color: var(--al-ink); }
-.al-nav .al-nav-account { color: var(--al-ink); border: 1px solid var(--al-ink); padding: .4rem .9rem; }
-.al-menu { display: none; background: none; border: 0; color: var(--al-ink); padding: .4rem; cursor: pointer; }
-
-@media (max-width: 860px) {
-  .al-menu { display: inline-flex; }
-  .al-nav nav {
-    display: none; position: absolute; top: 100%; left: 0; right: 0;
-    flex-direction: column; align-items: flex-start; gap: 1rem;
-    padding: 1.25rem var(--al-gutter) 1.5rem;
-    background: var(--al-paper); border-bottom: 1px solid var(--al-line);
-  }
-  .al-nav nav.is-open { display: flex; }
-}
+.al-menu { background: none; border: 0; color: var(--al-ink); padding: 0; cursor: pointer; }
+/* Layout, menus and the phone sheet: src/styles/soft.css */
 
 /* ---------- Buttons, links, small type ---------- */
 .al-btn {
@@ -329,7 +308,6 @@ body::after {
 .dark { color-scheme: dark; }
 /* At night the day sky becomes dusk: same clouds and birds, lower light. */
 .dark .al-day { filter: brightness(.8) saturate(.92); }
-.dark .al-nav .al-nav-account { border-color: var(--al-ink); }
 .dark .al-letter { box-shadow: 0 1px 0 var(--al-line), 0 14px 30px -22px rgb(0 0 0 / .7); }
 .dark .al-product img, .dark .al-product-media img { background: hsl(var(--card)); }
 

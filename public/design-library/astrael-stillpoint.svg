@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="#27232d">
+  <title>The Astrael · Stillpoint</title>
+  <!-- Four engraved sweeps share one fixed centre. -->
+  <defs><path id="sweep" d="M45 9 C66 6 81 20 85 37 C76 26 65 20 52 22 L48 32 Q49 19 45 9 Z"/></defs>
+  <use href="#sweep"/><use href="#sweep" transform="rotate(90 48 48)"/>
+  <use href="#sweep" transform="rotate(180 48 48)"/><use href="#sweep" transform="rotate(270 48 48)"/>
+  <path d="M48 30 Q50 45 65 48 Q50 50 48 66 Q46 51 31 48 Q46 45 48 30 Z"/>
+</svg>

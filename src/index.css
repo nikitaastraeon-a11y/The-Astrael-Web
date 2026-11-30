@@ -15,14 +15,15 @@
 @layer base {
   :root {
     /* Light mode — warm soothing paper (not stark white) */
-    --background: 38 28% 94%;
-    --foreground: 28 18% 12%;
+    /* Light: warm paper at dawn. Cards are a lighter sheet laid on it. */
+    --background: 36 33% 95%;
+    --foreground: 250 10% 11%;
 
-    --card: 40 32% 96%;
-    --card-foreground: 28 18% 12%;
+    --card: 40 50% 99%;
+    --card-foreground: 250 10% 11%;
 
-    --popover: 40 32% 96%;
-    --popover-foreground: 28 18% 12%;
+    --popover: 40 50% 99%;
+    --popover-foreground: 250 10% 11%;
 
     --primary: 220 20% 8%;
     --primary-foreground: 40 12% 97%;
@@ -30,8 +31,8 @@
     --secondary: 40 20% 90%;
     --secondary-foreground: 28 18% 12%;
 
-    --muted: 40 20% 90%;
-    --muted-foreground: 28 10% 40%;
+    --muted: 36 22% 90%;
+    --muted-foreground: 255 5% 40%;
 
     --accent: 40 20% 90%;
     --accent-foreground: 28 18% 12%;
@@ -39,11 +40,12 @@
     --destructive: 0 72% 51%;
     --destructive-foreground: 40 30% 96%;
 
-    --border: 38 16% 84%;
-    --input: 38 16% 84%;
-    --ring: 28 18% 12%;
+    --border: 32 18% 86%;
+    --input: 32 18% 84%;
+    --ring: 250 10% 11%;
 
-    --radius: 0rem;
+    /* Soft corners, Apple/Notion-like. Pills stay fully round. */
+    --radius: 0.875rem;
 
     /* Star colour. Light mode has no stars: dark dots on paper read as dirt,
        not as sky. Light mode gets the paper atmosphere below instead. */
@@ -91,14 +93,14 @@
 
   .dark {
     /* Dark mode: the paper at night. Dusty night blue from the sky series, cream starlight text. */
-    --background: 218 34% 10%;
-    --foreground: 40 38% 88%;
+    --background: 228 38% 8%;
+    --foreground: 38 30% 90%;
 
-    --card: 218 30% 14%;
-    --card-foreground: 40 38% 88%;
+    --card: 228 30% 12%;
+    --card-foreground: 38 30% 90%;
 
-    --popover: 218 30% 14%;
-    --popover-foreground: 40 38% 88%;
+    --popover: 228 30% 12%;
+    --popover-foreground: 38 30% 90%;
 
     --primary: 40 38% 88%;
     --primary-foreground: 218 34% 10%;
@@ -106,8 +108,8 @@
     --secondary: 218 26% 17%;
     --secondary-foreground: 40 38% 88%;
 
-    --muted: 218 26% 17%;
-    --muted-foreground: 220 18% 72%;
+    --muted: 228 24% 16%;
+    --muted-foreground: 226 14% 70%;
 
     --accent: 218 26% 17%;
     --accent-foreground: 40 38% 88%;
@@ -115,8 +117,8 @@
     --destructive: 8 55% 56%;
     --destructive-foreground: 38 22% 87%;
 
-    --border: 218 22% 22%;
-    --input: 218 22% 20%;
+    --border: 228 20% 19%;
+    --input: 228 20% 21%;
     --ring: 40 38% 88%;
 
     /* Warm starlight, not pure white. */

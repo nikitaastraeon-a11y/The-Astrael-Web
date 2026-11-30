@@ -1,0 +1,311 @@
+/* The Astrael, soft edition (2026-11-30).
+   Loaded last (after astrael.css and studio.css). It does not add a second theme: it
+   reshapes the shared al-* parts so every page gets the same calm surfaces:
+   - soft corners on cards, panels, inputs, images; pills for buttons, chips and tabs
+   - framed "windows" that hold the painted art (atmosphere, skies) inside the page
+   - a faint painted glow behind page titles, so plain pages still carry the brand
+   Colours still come from the tokens in index.css / astrael.css. Art (glows, skies,
+   plates) keeps its own colours, like charts and posters do. */
+
+:root {
+  --al-r: 20px;          /* cards, panels, images */
+  --al-r-md: 14px;       /* inputs, small cards */
+  --al-r-sm: 10px;       /* thumbnails, menu icons */
+  --al-r-window: 28px;   /* framed art windows */
+  --al-window-gap: clamp(.5rem, 1.4vw, 1rem);
+  --al-lift: 0 1px 2px rgb(30 24 40 / .04), 0 10px 30px -18px rgb(30 24 40 / .22);
+  --al-ease: cubic-bezier(.22, .8, .24, 1);
+}
+.dark { --al-lift: 0 1px 2px rgb(0 0 0 / .3), 0 14px 34px -18px rgb(0 0 0 / .7); }
+
+::selection { background: color-mix(in srgb, var(--al-accent) 24%, transparent); }
+:focus-visible { outline: 2px solid var(--al-accent); outline-offset: 2px; border-radius: 6px; }
+
+/* ---------- Navigation ---------- */
+.al-nav {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem;
+  padding: .65rem var(--al-gutter);
+  background: hsl(var(--background) / .78);
+  -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%);
+  border-bottom: 1px solid color-mix(in srgb, var(--al-line) 70%, transparent);
+}
+.al-brand { font-size: 1.02rem; letter-spacing: -.01em; justify-self: start; }
+.al-nav-main { display: flex; align-items: center; gap: .15rem; }
+.al-nav-main > a, .al-nav-group > button {
+  display: inline-flex; align-items: center; gap: .3rem; min-height: 2.4rem; padding: .4rem .85rem;
+  border-radius: 999px; color: var(--al-muted); font: inherit; font-size: .92rem; font-weight: 500;
+  background: none; border: 0; cursor: pointer; transition: color .15s, background .15s;
+}
+.al-nav-main > a:hover, .al-nav-group > button:hover, .al-nav-group > button[aria-expanded="true"] { color: var(--al-ink); background: color-mix(in srgb, var(--al-ink) 6%, transparent); }
+.al-nav-main > a.active, .al-nav-group > button.active { color: var(--al-ink); }
+.al-nav-group { position: relative; }
+.al-nav-group svg { transition: transform .2s var(--al-ease); opacity: .7; }
+.al-nav-group > button[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+.al-menu-panel {
+  --al-ink: hsl(var(--foreground)); --al-muted: hsl(var(--muted-foreground)); --al-line: hsl(var(--border));
+  position: absolute; top: calc(100% + .6rem); left: 50%; translate: -50% 0; z-index: 50;
+  width: min(36rem, 92vw); padding: 1rem;
+  background: hsl(var(--popover)); color: var(--al-ink);
+  border: 1px solid var(--al-line); border-radius: var(--al-r); box-shadow: var(--al-lift);
+  animation: al-pop .18s var(--al-ease);
+}
+.al-menu-panel::before { content: ""; position: absolute; inset: -.7rem 0 auto; height: .7rem; } /* hover bridge */
+.al-menu-panel > p { font-size: .8rem; color: var(--al-muted); padding: .1rem .6rem .7rem; }
+.al-menu-panel ul, .al-sheet ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .15rem; }
+.al-menu-panel a, .al-sheet li a {
+  display: flex; align-items: flex-start; gap: .75rem; padding: .65rem .6rem; border-radius: var(--al-r-md);
+  transition: background .15s;
+}
+.al-menu-panel a:hover, .al-sheet li a:hover { background: color-mix(in srgb, var(--al-ink) 5%, transparent); }
+.al-menu-panel strong, .al-sheet li strong { display: block; font-size: .92rem; font-weight: 600; color: var(--al-ink); }
+.al-menu-panel small, .al-sheet li small { display: block; font-size: .8rem; color: var(--al-muted); line-height: 1.35; margin-top: .1rem; }
+.al-menu-icon {
+  display: grid; place-items: center; flex: none; width: 2.2rem; height: 2.2rem; border-radius: var(--al-r-sm);
+  background: color-mix(in srgb, var(--al-gold) 12%, transparent); color: var(--al-gold);
+}
+@keyframes al-pop { from { opacity: 0; transform: translateY(-4px) scale(.985); } }
+
+.al-nav-end { display: flex; align-items: center; justify-content: flex-end; gap: .35rem; }
+.al-icon-btn { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 999px; color: var(--al-muted); transition: color .15s, background .15s; }
+.al-icon-btn:hover, .al-theme:hover { color: var(--al-ink); background: color-mix(in srgb, var(--al-ink) 6%, transparent); border-color: transparent; }
+.al-nav .al-nav-account {
+  margin-left: .35rem; padding: .5rem 1.05rem; border: 1px solid var(--al-line); border-radius: 999px;
+  font-size: .9rem; font-weight: 600; color: var(--al-ink); transition: border-color .15s, background .15s;
+}
+.al-nav .al-nav-account:hover { border-color: var(--al-ink); }
+.al-menu { display: none; width: 2.5rem; height: 2.5rem; place-items: center; border-radius: 999px; }
+.al-sheet { display: none; }
+
+@media (max-width: 960px) {
+  .al-nav { grid-template-columns: 1fr auto; }
+  .al-nav-main, .al-nav .al-nav-account { display: none; }
+  .al-menu { display: inline-grid; }
+  .al-sheet:not([hidden]) {
+    --al-ink: hsl(var(--foreground)); --al-muted: hsl(var(--muted-foreground)); --al-line: hsl(var(--border));
+    display: block; position: fixed; inset: 3.7rem 0 0; z-index: 45; overflow-y: auto; overscroll-behavior: contain;
+    padding: 1rem var(--al-gutter) 2.5rem; background: hsl(var(--background)); color: var(--al-ink);
+    animation: al-pop .2s var(--al-ease);
+  }
+  .al-sheet nav { display: grid; gap: 1.5rem; max-width: 36rem; margin: 0 auto; }
+  .al-sheet-top { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .al-sheet-top a { padding: .85rem 1rem; border: 1px solid var(--al-line); border-radius: var(--al-r-md); font-weight: 600; background: var(--al-card); }
+  .al-sheet h2 { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--al-gold); font-weight: 700; margin: 0 0 .4rem .6rem; }
+  body.al-sheet-open { overflow: hidden; }
+}
+@media (max-width: 480px) { .al-sheet ul { grid-template-columns: 1fr; } }
+
+/* ---------- Buttons ---------- */
+.al-btn { min-height: 2.85rem; padding: .7rem 1.35rem; font-weight: 600; letter-spacing: 0; transition: transform .2s var(--al-ease), opacity .15s, background .15s, border-color .15s, box-shadow .2s; }
+.al-btn:hover { opacity: 1; transform: translateY(-1px); box-shadow: 0 8px 22px -12px color-mix(in srgb, var(--al-accent) 80%, transparent); }
+.al-btn:active { transform: translateY(0); }
+.al-btn.al-ghost { background: color-mix(in srgb, var(--al-card) 55%, transparent); color: var(--al-ink); border-color: var(--al-line); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.al-btn.al-ghost:hover { border-color: var(--al-ink); box-shadow: none; }
+.al-btn.al-light:hover { box-shadow: none; }
+.al-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+.al-link { text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); transition: text-decoration-color .15s, color .15s; }
+.al-link:hover { text-decoration-color: currentColor; }
+
+/* ---------- Soft surfaces ---------- */
+:is(.al-panel, .al-canvas, .al-sky-cards > div, .al-reviews figure, .al-signs a, .al-step, .al-summary, .al-orders,
+    .al-order-side, .al-order > .al-track, .al-order > .al-track-note, .al-big3, .al-letter, .al-table-wrap, .al-dialog,
+    .al-save-card, .al-invite-plate, .al-invite-art, .al-qr, .al-card-pay, .al-saved, .library-swatch, .al-product img,
+    .al-product-media img, .al-museum-feature img, .al-stickers img, .al-wait > form, .al-wait > .al-note) {
+  border-radius: var(--al-r);
+}
+:is(.al-invite-plate, .al-table-wrap, .al-orders, .al-step, .library-swatch, .al-big3) { overflow: hidden; }
+:is(.al-mini3, .al-order-items img, .al-summary li img, .al-qty button, .al-person-note) { border-radius: var(--al-r-sm); }
+.al-person-note { border-left-width: 2px; }
+:is(.al-form, .al-field, .al-panel, .al-profile) :is(input, select, textarea), .al-input, .al-tools select {
+  border-radius: var(--al-r-md); transition: border-color .15s, box-shadow .15s;
+}
+:is(.al-form, .al-field, .al-panel) :is(input, select, textarea):focus-visible, .al-input:focus-visible {
+  outline: none; border-color: var(--al-gold); box-shadow: 0 0 0 4px color-mix(in srgb, var(--al-gold) 18%, transparent);
+}
+:is(.al-chips button, .al-tab, .al-badge, .library-filters button) { border-radius: 999px; }
+.al-note { border-left: 0; padding: .75rem 1rem; border-radius: var(--al-r-md); background: color-mix(in srgb, var(--al-gold) 8%, transparent); }
+
+/* Cards that are links lift a little: it says "this opens". */
+:is(.al-signs a, .al-product, .al-door, .al-sky-cards > a) { transition: transform .25s var(--al-ease), border-color .2s, box-shadow .25s; }
+:is(.al-signs a, .al-door):hover { transform: translateY(-3px); box-shadow: var(--al-lift); border-color: color-mix(in srgb, var(--al-ink) 22%, transparent); }
+
+/* ---------- Windows: framed art inside the page ---------- */
+.al-window {
+  position: relative; isolation: isolate; overflow: hidden;
+  margin: var(--al-window-gap) var(--al-window-gap) 0; border-radius: var(--al-r-window);
+}
+
+/* A hairline frame drawn above the art, so a window keeps its edge when its art meets the page colour. */
+:is(.al-window, .al-skyband, .al-footer)::before {
+  content: ""; position: absolute; inset: 0; z-index: 6; pointer-events: none; border-radius: inherit;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--al-ink) 10%, transparent);
+}
+
+/* The painted atmosphere (src/components/sky/Atmosphere.tsx) */
+.al-atmos { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: var(--al-paper); }
+.al-atmos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.al-atmos-land { object-position: center bottom; z-index: 1; }
+.al-atmos--night .al-atmos-light { transform-origin: 40% 70%; animation: al-aurora 19s ease-in-out infinite alternate; mix-blend-mode: screen; }
+.al-atmos--dawn .al-atmos-light { animation: al-drift 34s ease-in-out infinite alternate; }
+@keyframes al-aurora {
+  0% { transform: scale(1.04, 1) skewX(-3deg); opacity: .78; }
+  50% { transform: scale(1.02, 1.07) skewX(1deg) translateY(-1.5%); opacity: 1; }
+  100% { transform: scale(1.06, 1.02) skewX(3deg); opacity: .88; }
+}
+@keyframes al-drift { from { transform: translateX(-3%) scale(1.06); } to { transform: translateX(4%) scale(1.06); } }
+
+/* ---------- Home ---------- */
+.al-hero {
+  min-height: calc(100svh - 3.8rem); align-items: center; padding: clamp(3rem, 8vh, 6rem) clamp(1.5rem, 7vw, 7rem);
+  background: var(--al-paper); color: var(--al-ink);
+}
+.al-hero::after { /* a soft veil behind the words, so the copy reads over any part of the art */
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(60% 70% at 18% 45%, color-mix(in srgb, var(--al-paper) 55%, transparent), transparent 70%);
+}
+.dark .al-hero::after { background: radial-gradient(60% 70% at 18% 45%, rgb(6 9 20 / .45), transparent 70%); }
+.al-hero-copy { max-width: 38rem; }
+.al-hero h1 { font-size: clamp(2.7rem, 6.2vw, 5.2rem); line-height: .98; letter-spacing: -.048em; white-space: normal; text-wrap: balance; }
+.al-hero-copy > .al-btn { margin-top: clamp(1.4rem, 3vw, 2rem); }
+@media (prefers-reduced-motion: no-preference) {
+  .al-hero .al-atmos--dawn .al-atmos-sky { animation: al-sky-pan 30s ease-in-out infinite alternate; }
+  /* The stars are painted into the sky plate. Overscan keeps its corners
+     outside the frame as it turns behind the separate spruce silhouette. */
+  .al-hero .al-atmos--night .al-atmos-sky {
+    inset: -12vmax;
+    max-width: none; /* Allow the sky to extend past the global responsive image cap. */
+    width: calc(100% + 24vmax);
+    height: calc(100% + 24vmax);
+    transform-origin: 55% 58%;
+    animation: al-star-arc 24s ease-in-out -12s infinite alternate;
+  }
+  .al-hero .al-atmos--dawn .al-atmos-light { animation-duration: 23s; animation-delay: -6s; }
+}
+@keyframes al-star-arc {
+  from { transform: rotate(-8deg); }
+  to { transform: rotate(8deg); }
+}
+@keyframes al-sky-pan {
+  from { transform: scale(1.055) translate(-1.6%, .45%); }
+  to { transform: scale(1.055) translate(1.6%, -.45%); }
+}
+
+.al-section { max-width: 76rem; margin: 0 auto; padding: clamp(3.5rem, 8vw, 6rem) var(--al-gutter) 0; }
+.al-section-head { margin-bottom: 1.75rem; }
+.al-section-head h2, .al-band > h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.08; }
+.al-doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+.al-door {
+  position: relative; display: flex; flex-direction: column; gap: .35rem; min-height: 21rem; padding: 1.4rem;
+  background: var(--al-card); border: 1px solid var(--al-line); border-radius: var(--al-r); overflow: hidden;
+}
+.al-door .al-glow { margin: -1.4rem -1.4rem 1.1rem; height: 10.5rem; border-radius: 0; }
+.al-door small { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--al-gold); font-weight: 700; }
+.al-door h3 { font-size: 1.3rem; font-weight: 750; letter-spacing: -.02em; }
+.al-door p { color: var(--al-muted); line-height: 1.5; max-width: 30ch; }
+.al-door-go {
+  position: absolute; right: 1.2rem; bottom: 1.2rem; display: grid; place-items: center; width: 2.4rem; height: 2.4rem;
+  border-radius: 999px; border: 1px solid var(--al-line); color: var(--al-ink); transition: transform .25s var(--al-ease), background .2s;
+}
+.al-door:hover .al-door-go { transform: translateX(3px); background: color-mix(in srgb, var(--al-ink) 6%, transparent); }
+
+/* Painted glows: small pieces of the atmosphere series (art, so they keep their own colours). */
+.al-glow { position: relative; display: block; isolation: isolate; overflow: hidden; border-radius: var(--al-r); }
+.al-glow::before, .al-glow::after { content: ""; position: absolute; inset: -25%; filter: blur(22px); }
+.al-glow::after { animation: al-glow-drift 16s ease-in-out infinite alternate; }
+.al-glow--ember { background: #4a3a63; }
+.al-glow--ember::before { background: radial-gradient(60% 50% at 30% 85%, #e0673f, transparent 70%), radial-gradient(40% 30% at 70% 35%, #f4b27a, transparent 70%); }
+.al-glow--ember::after { background: radial-gradient(30% 12% at 40% 55%, #ffc98acc, transparent 70%), radial-gradient(6% 9% at 64% 30%, #ffdcb0, transparent 70%); }
+.al-glow--aurora { background: #0c1630; }
+.al-glow--aurora::before { background: radial-gradient(50% 40% at 70% 20%, #3a2f6b, transparent 70%), radial-gradient(70% 30% at 40% 90%, #1b3550, transparent 70%); }
+.al-glow--aurora::after { background: radial-gradient(55% 14% at 45% 62%, #7ff0bdcc, transparent 70%), radial-gradient(30% 30% at 55% 40%, #48cfc588, transparent 70%), radial-gradient(25% 25% at 70% 25%, #a98ad866, transparent 70%); }
+.al-glow--blush { background: #f3e6de; }
+.al-glow--blush::before { background: radial-gradient(70% 55% at 50% 110%, #ec8f82, transparent 70%), radial-gradient(45% 40% at 20% 15%, #d9cbe4, transparent 70%); }
+.al-glow--blush::after { background: radial-gradient(40% 18% at 55% 45%, #8f8aa7aa, transparent 70%); }
+/* At night the paper-coloured glow dims so it doesn't glare. */
+.dark .al-glow--blush { filter: brightness(.78) saturate(1.1); }
+@keyframes al-glow-drift { from { transform: translate(-6%, 3%) scale(1); } to { transform: translate(6%, -4%) scale(1.08); } }
+
+.al-museum-art { position: relative; display: block; isolation: isolate; }
+.al-museum-feature img { box-shadow: var(--al-lift); }
+.al-museum-feature .al-actions { margin-top: 0; }
+
+.al-band { border-top: 0; max-width: 76rem; margin: 0 auto; }
+.al-reviews figure { padding: 1.6rem; }
+.al-reviews blockquote { font-size: 1.25rem; }
+
+.al-wait { margin-top: clamp(3rem, 7vw, 5rem); padding: clamp(2.5rem, 6vw, 4.5rem); min-height: 28rem; }
+.al-wait h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.08; margin-bottom: .9rem; }
+.al-wait > form, .al-wait > .al-note { border-radius: var(--al-r); border-color: #ffffff99; box-shadow: 0 20px 40px -24px rgb(20 36 59 / .5); }
+
+/* ---------- Footer: the night window that ends every page ---------- */
+.al-footer { margin: clamp(3rem, 7vw, 5rem) var(--al-window-gap) var(--al-window-gap); border-radius: var(--al-r-window); padding: 4rem clamp(1.5rem, 5vw, 4rem) 4.5rem; }
+
+/* ---------- Page headers ---------- */
+/* Sky bands become framed windows. */
+.al-skyband { border-radius: var(--al-r-window); margin: var(--al-window-gap) var(--al-window-gap) 0; padding: 3rem clamp(1.5rem, 5vw, 4rem) 2.25rem; }
+.al-skyband-copy h1 { letter-spacing: -.04em; }
+
+/* Plain pages: a faint painted light behind the title. Sits inside the column, never under the text. */
+:is(.al-page, .al-studio, .al-design-library, .al-account) { position: relative; isolation: isolate; }
+:is(.al-page:not(.al-after-band), .al-studio, .al-design-library)::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: 0 0 auto; height: 20rem;
+  background:
+    radial-gradient(40% 55% at 12% 35%, color-mix(in srgb, #ec8f82 22%, transparent), transparent 70%),
+    radial-gradient(35% 50% at 34% 20%, color-mix(in srgb, #b9a6dc 22%, transparent), transparent 70%);
+  filter: blur(30px);
+}
+.dark :is(.al-page:not(.al-after-band), .al-studio, .al-design-library)::before {
+  background:
+    radial-gradient(40% 55% at 12% 35%, color-mix(in srgb, #48cfc5 14%, transparent), transparent 70%),
+    radial-gradient(35% 50% at 34% 20%, color-mix(in srgb, #8b6fd0 18%, transparent), transparent 70%);
+}
+:is(.al-page > h1, .al-studio-head h1, .al-account-head h1, .al-design-library header h1) { letter-spacing: -.04em; text-wrap: balance; }
+
+/* ---------- Studios + account ---------- */
+.al-panel { box-shadow: none; }
+.al-tabs a { border-radius: 0; }
+.al-step-n, .al-avatar { border-radius: 999px; }
+
+/* Glass navbar over the star map keeps its cream ink, but menus and the sheet read as paper. */
+.al-nav--glass .al-menu-panel, .al-nav--glass .al-sheet { color: hsl(var(--foreground)); }
+
+/* ---------- Phones and tablets ---------- */
+@media (max-width: 860px) {
+  .al-doors { grid-template-columns: 1fr; }
+  .al-door { min-height: 0; }
+  .al-door .al-glow { height: 8rem; }
+  .al-hero { padding-inline: clamp(1.4rem, 6vw, 3rem); }
+  .al-wait { padding: 2rem 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .al-atmos-light, .al-glow::after, .al-menu-panel, .al-sheet { animation: none !important; }
+  :is(.al-signs a, .al-door, .al-btn):hover { transform: none; }
+}
+
+/* One-colour identity proofs, each on a different printing stock. */
+.library-logo-proof {
+  display:grid; height:100%; place-content:center; justify-items:center; gap:.75rem;
+  color:#27232d; background:#ede4d5;
+}
+.library-logo-proof img { width:clamp(4rem,7vw,6rem); height:auto; }
+.library-logo-proof span { font:600 clamp(1.35rem,2.4vw,2rem)/1.1 Georgia,serif; letter-spacing:-.045em; }
+.library-logo-proof--vigil { background:#543538; color:#fff2d8; }
+.library-logo-proof--vigil img, .library-logo-proof--stillpoint img { filter:brightness(0) invert(.94); }
+.library-logo-proof--wayfinder { background:#ced9d1; }
+.library-logo-proof--stillpoint { background:#273448; color:#fff2d8; }
+.library-logo-file { display:inline-block; margin-top:.75rem; font-size:.9rem; }
+.library-logo-proof--held-light { background:#e6c8ae; }
+.library-logo-proof--moonseed { background:#242c49; color:#fff2d8; }
+.library-logo-proof--moonseed img { filter:brightness(0) invert(.94); }
+.library-logo-proof--first-house { background:#d1c8d9; }
+.library-logo-proof--skyreader { background:#e6ddbf; }
+.library-logo-proof--herald { background:#1f2740; color:#fff2d8; }
+.library-logo-proof--glory { background:#e9d6b4; }
+.library-logo-proof--nimbus { background:#3a2f45; color:#fff2d8; }
+.library-logo-proof--mandorla { background:#e3cfc9; }
+.library-logo-proof--shepherds-star { background:#cfd6dc; }
+.library-logo-proof--seraph { background:#f0e6dc; }
+.library-logo-proof--crown-of-twelve { background:#182033; color:#fff2d8; }
+:is(.library-logo-proof--herald, .library-logo-proof--nimbus, .library-logo-proof--crown-of-twelve) img { filter:brightness(0) invert(.94); }

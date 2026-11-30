@@ -36,12 +36,12 @@ function Manifesto() {
 /* ---------- 2. The people: arched windows, each onto that person's sky ---------- */
 const PEOPLE = [
   {
-    name: "Nikita", role: "The astrologer", photo: "/about/sample-nikita.svg", sky: "dusk" as const,
+    name: "Nikita", role: "The astrologer", photo: "/about/nikita.jpg", sky: "dusk" as const,
     bio: "Nikita is the astrologer behind The Astrael. Her Vedic readings use the birth chart, planetary periods and lunar cycles to help people reflect on patterns in their lives.",
     looks: "Reads the chart", tags: ["Birth charts", "Planetary periods", "Lunar cycles"],
   },
   {
-    name: "Rounak", role: "The builder", photo: "/about/sample-rounak.svg", sky: "night" as const,
+    name: "Rounak", role: "The builder", photo: "/about/rounak.jpg", sky: "night" as const,
     bio: "Rounak is the developer and data scientist behind The Astrael. He works on the tools that turn sky coordinates and chart data into maps, diagrams and personalized artwork.",
     looks: "Maps the stars", tags: ["Sky coordinates", "Star maps", "Personal artwork"],
   },
@@ -66,7 +66,7 @@ function PersonWindow({ p }: { p: (typeof PEOPLE)[number] }) {
         <span className="ab-window-sky">
           {p.sky === "dusk" ? <TwilightSky variant="dusk" /> : <><NightSky trees={false} density={0.7} /><ShootingStars count={2} /></>}
         </span>
-        <img src={p.photo} alt={`Sample portrait standing in for ${p.name}`} loading="lazy" />
+        <img src={p.photo} alt={`Portrait of ${p.name}`} loading="lazy" />
         <span className="ab-window-note"><Star size={14} />{p.looks}</span>
       </motion.button>
       <p className="al-eyebrow">{p.role}</p>
