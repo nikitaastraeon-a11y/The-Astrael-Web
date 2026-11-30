@@ -207,15 +207,17 @@
 .al-section { max-width: 76rem; margin: 0 auto; padding: clamp(3.5rem, 8vw, 6rem) var(--al-gutter) 0; }
 .al-section-head { margin-bottom: 1.75rem; }
 .al-section-head h2, .al-band > h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.08; }
-.al-doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+.al-doors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; }
+@media (max-width: 1100px) { .al-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .al-door {
-  position: relative; display: flex; flex-direction: column; gap: .35rem; min-height: 21rem; padding: 1.4rem;
+  position: relative; display: flex; flex-direction: column; gap: .35rem; min-height: 22rem; padding: 1.4rem;
   background: var(--al-card); border: 1px solid var(--al-line); border-radius: var(--al-r); overflow: hidden;
 }
 .al-door .al-glow { margin: -1.4rem -1.4rem 1.1rem; height: 10.5rem; border-radius: 0; }
 .al-door small { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--al-gold); font-weight: 700; }
 .al-door h3 { font-size: 1.3rem; font-weight: 750; letter-spacing: -.02em; }
 .al-door p { color: var(--al-muted); line-height: 1.5; max-width: 30ch; }
+.al-door-cta { margin-top: auto; padding: 1rem 3rem 0 0; font-weight: 700; font-size: .95rem; color: var(--al-ink); }
 .al-door-go {
   position: absolute; right: 1.2rem; bottom: 1.2rem; display: grid; place-items: center; width: 2.4rem; height: 2.4rem;
   border-radius: 999px; border: 1px solid var(--al-line); color: var(--al-ink); transition: transform .25s var(--al-ease), background .2s;
@@ -288,6 +290,7 @@
 @media (max-width: 860px) {
   .al-doors { grid-template-columns: 1fr; }
   .al-door { min-height: 0; }
+  .al-doors { grid-template-columns: 1fr; }
   .al-door .al-glow { height: 8rem; }
   .al-hero { padding-inline: clamp(1.4rem, 6vw, 3rem); }
   .al-wait { padding: 2rem 1.25rem; }

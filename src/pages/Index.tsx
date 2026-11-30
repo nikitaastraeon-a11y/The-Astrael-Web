@@ -6,11 +6,12 @@ import DaySky from "@/components/sky/DaySky";
 import Grain from "@/components/sky/Grain";
 import { WaitlistForm } from "./Community";
 
-// Three doors, each with its own painted light, so the choice reads at a glance.
+// Four doors, named by what a person wants to know. The product name is the small label.
 const paths = [
-  { to: "/horoscope", glow: "ember", eyebrow: "Every day", title: "Your horoscope", copy: "Read the day through your Vedic Moon sign." },
-  { to: "/star-map", glow: "aurora", eyebrow: "Tonight", title: "The star map", copy: "Set a time and place, and see what rises above your horizon." },
-  { to: "/letters", glow: "blush", eyebrow: "Once a month", title: "Letters from The Astrael", copy: "A letter from your chart, with your best dates and hours." },
+  { to: "/vedic-chart", glow: "blush", eyebrow: "Birth chart", title: "Understand yourself", copy: "Discover your birth chart and the patterns that make you, you.", cta: "Explore my chart" },
+  { to: "/horoscope", glow: "ember", eyebrow: "Horoscope", title: "Navigate your day", copy: "Explore today’s influences, supportive hours and moments for reflection.", cta: "See my day" },
+  { to: "/shop", glow: "aurora", eyebrow: "Readings", title: "Understand what’s ahead", copy: "Explore the next chapter of your life through personalized astrology.", cta: "Explore readings" },
+  { to: "/star-map", glow: "aurora", eyebrow: "Star map", title: "Explore the universe", copy: "See the stars and planets from any meaningful time and place.", cta: "Open the sky" },
 ];
 
 export default function Index() {
@@ -32,7 +33,7 @@ export default function Index() {
       <section className="al-section" aria-labelledby="start-title">
         <header className="al-section-head">
           <p className="al-eyebrow">Start here</p>
-          <h2 id="start-title">Three ways into your sky</h2>
+          <h2 id="start-title">What would you like to understand?</h2>
         </header>
         <div className="al-doors">
           {paths.map(p => (
@@ -41,6 +42,7 @@ export default function Index() {
               <small>{p.eyebrow}</small>
               <h3>{p.title}</h3>
               <p>{p.copy}</p>
+              <span className="al-door-cta">{p.cta}</span>
               <span className="al-door-go" aria-hidden="true"><ArrowRight size={18} strokeWidth={1.8} /></span>
             </Link>
           ))}
