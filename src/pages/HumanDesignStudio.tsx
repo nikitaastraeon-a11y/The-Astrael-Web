@@ -1,6 +1,5 @@
 import React, { useState, useRef } from "react";
 import { unlockArtwork } from "@/lib/commerce";
-import Navbar from "@/components/Navbar";
 import {
   HUMAN_DESIGN_PRESETS,
   HumanDesignChartData,
@@ -209,7 +208,7 @@ export default function HumanDesignStudio() {
       canvas.height = 2040;
       const ctx = canvas.getContext("2d");
       if (ctx) {
-        ctx.fillStyle = "#1B2A24";
+        ctx.fillStyle = "#203452";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.drawImage(img, 0, 0, 1600, 2040);
         const pngUrl = canvas.toDataURL("image/png");
@@ -239,7 +238,7 @@ export default function HumanDesignStudio() {
           <title>Human Design BodyGraph • ${currentChart.name}</title>
           <style>
             @page { size: A4 portrait; margin: 0; }
-            body { margin: 0; background: #1B2A24; display: flex; align-items: center; justify-content: center; height: 100vh; overflow: hidden; }
+            body { margin: 0; background: #203452; display: flex; align-items: center; justify-content: center; height: 100vh; overflow: hidden; }
             svg { width: 100%; height: 100%; max-height: 98vh; }
           </style>
         </head>
@@ -262,12 +261,18 @@ export default function HumanDesignStudio() {
   };
 
   return (
-    <div className="min-h-screen bg-[#111A15] text-stone-100 flex flex-col font-sans">
-      <Navbar />
+    <div className="al-studio">
+      <header className="al-studio-head">
+        <p className="al-eyebrow">Human Design</p>
+        <h1>Your bodygraph</h1>
+        <p>
+          Enter a birth date, time and place to draw the bodygraph. Hover any center or gate to see
+          what it means, or pick a center to read it in full.
+        </p>
+      </header>
 
-      {/* Main Studio Viewport */}
-      <div className="flex-1 flex flex-col lg:flex-row pt-16 h-[calc(100vh-4rem)] overflow-hidden">
-        {/* Left Control Sidebar */}
+      <div className="al-studio-grid al-three">
+        {/* Controls */}
         <HumanDesignControls
           currentData={currentChart}
           onSelectPreset={handleSelectPreset}
@@ -279,35 +284,31 @@ export default function HumanDesignStudio() {
           isCalculating={isCalculating}
         />
 
-        {/* Center Stage: Stylized Human Silhouette Canvas */}
-        <main className="flex-1 bg-[#1B2A24] relative flex items-center justify-center p-4 lg:p-8 overflow-hidden select-none">
-          {/* Subtle Studio Glow */}
-          <div className="absolute inset-0 bg-radial-gradient from-[#22352E]/40 via-transparent to-transparent pointer-events-none" />
-
-          {/* SVG Container */}
-          <div className="relative w-full h-full max-w-[680px] flex items-center justify-center">
-            <HumanDesignBodyGraph
-              data={currentChart}
-              selectedCenter={selectedCenter}
-              selectedGate={selectedGate}
-              onHoverCenter={handleHoverCenter}
-              onHoverGate={handleHoverGate}
-              onMouseLeave={handleMouseLeave}
-              onClickCenter={handleClickCenter}
-              onClickGate={handleClickGate}
-              svgRef={svgRef}
-            />
+        {/* Bodygraph */}
+        <section className="min-w-0" aria-label="Bodygraph">
+          <div className="al-canvas select-none">
+            <div className="w-full max-w-[560px] mx-auto">
+              <HumanDesignBodyGraph
+                data={currentChart}
+                selectedCenter={selectedCenter}
+                selectedGate={selectedGate}
+                onHoverCenter={handleHoverCenter}
+                onHoverGate={handleHoverGate}
+                onMouseLeave={handleMouseLeave}
+                onClickCenter={handleClickCenter}
+                onClickGate={handleClickGate}
+                svgRef={svgRef}
+              />
+            </div>
           </div>
+          <p className="mt-3 text-sm text-muted-foreground">
+            Hover any center or gate to see its meaning. Black gates are conscious (personality),
+            red gates are unconscious (design).
+          </p>
+        </section>
 
-          {/* Subtle Top Indicator Pill */}
-          <div className="absolute top-4 left-6 hidden md:flex items-center gap-2 bg-[#121E19]/80 backdrop-blur-md border border-[#2D3F36] px-3 py-1.5 rounded-full text-xs text-[#A6B9B0] font-mono">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            Hover any center or gate to inspect its meaning
-          </div>
-        </main>
-
-        {/* Right Inspector & Reading Assist Drawer */}
-        <aside className="w-full lg:w-96 bg-[#121C17] border-l border-[#26372F] p-4 flex flex-col h-auto lg:h-full overflow-hidden shrink-0">
+        {/* Reading inspector */}
+        <aside className="min-w-0">
           <HumanDesignDockedInspector
             selectedCenter={selectedCenter}
             selectedGate={selectedGate}

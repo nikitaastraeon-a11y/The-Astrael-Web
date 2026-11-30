@@ -3,7 +3,6 @@ import ProtectedArt from "@/components/ProtectedArt";
 import { motion } from "framer-motion";
 import { Download, FileText, Loader2 } from "lucide-react";
 import { ChartLayoutPicker, type ChartLayout } from "@/components/vedic/ChartLayout";
-import Navbar from "@/components/Navbar";
 import ZodiacPosterArt, { type ZodiacPosterConfig } from "@/components/zodiacposter/ZodiacPoster";
 import { ZODIAC_THEMES, NAME_FONTS, type NameFontId } from "@/lib/zodiacposter/themes";
 import { CITIES } from "@/lib/birthsky/cities";
@@ -104,7 +103,6 @@ export default function ZodiacPoster() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Navbar />
       <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-24">
         <div className="text-center mb-12">
           <p className="font-mono text-[11px] tracking-[0.4em] uppercase text-muted-foreground mb-4">

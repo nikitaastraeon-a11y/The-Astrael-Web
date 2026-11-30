@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="800" height="1000">
+  <!-- SAMPLE PORTRAIT: replace with a real photo of Nikita (4:5, at least 800x1000). -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2c3263"/><stop offset=".45" stop-color="#7a5287"/><stop offset=".8" stop-color="#d27884"/><stop offset="1" stop-color="#f1a982"/></linearGradient>
+    <radialGradient id="light" cx=".72" cy=".28" r=".6"><stop stop-color="#ffd9b0" stop-opacity=".55"/><stop offset="1" stop-color="#ffd9b0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="fig" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3a2a4a"/><stop offset="1" stop-color="#1a1630"/></linearGradient>
+    <filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="7"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)"/>
+  <rect width="400" height="500" fill="url(#light)"/>
+  <g fill="#fbe9be" opacity=".75"><circle cx="133" cy="37" r="1.3"/><circle cx="38" cy="106" r="1.0"/><circle cx="32" cy="101" r="0.5"/><circle cx="175" cy="23" r="0.6"/><circle cx="171" cy="159" r="0.7"/><circle cx="95" cy="123" r="1.7"/><circle cx="229" cy="81" r="1.8"/><circle cx="28" cy="165" r="0.9"/><circle cx="65" cy="31" r="0.9"/><circle cx="320" cy="43" r="1.3"/><circle cx="253" cy="77" r="1.2"/><circle cx="34" cy="21" r="0.8"/><circle cx="269" cy="87" r="0.9"/><circle cx="233" cy="92" r="0.9"/><circle cx="312" cy="136" r="0.8"/><circle cx="228" cy="105" r="1.6"/><circle cx="287" cy="62" r="1.8"/><circle cx="55" cy="85" r="1.5"/><circle cx="68" cy="98" r="0.6"/><circle cx="264" cy="148" r="1.2"/><circle cx="343" cy="66" r="1.4"/><circle cx="236" cy="114" r="1.1"/><circle cx="329" cy="180" r="1.1"/><circle cx="262" cy="21" r="1.4"/><circle cx="256" cy="189" r="1.6"/><circle cx="118" cy="79" r="1.4"/></g>
+  <g fill="url(#fig)">
+    <ellipse cx="200" cy="215" rx="62" ry="74"/>
+    <path d="M178 278 h44 v34 h-44z"/>
+    <path d="M52 500 C58 392 112 330 200 322 C288 330 342 392 348 500 Z"/>
+    <path d="M134 230 C124 150 168 128 204 130 C250 132 278 164 268 236 C276 300 286 350 300 372 L250 340 C262 290 258 250 252 214 C236 196 196 190 158 210 C148 250 146 300 154 338 L104 368 C122 340 132 300 134 230 Z"/>
+  </g>
+  <rect width="400" height="500" filter="url(#g)" opacity=".22" style="mix-blend-mode:soft-light"/>
+  <text x="200" y="476" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" letter-spacing="3" fill="#fff6ee" fill-opacity=".7">SAMPLE PHOTO</text>
+</svg>

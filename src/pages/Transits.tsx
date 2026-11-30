@@ -2,7 +2,6 @@ import { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Loader2, Sparkles, Compass } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import PlanetGlyph from "@/components/vedic/PlanetGlyph";
 import { astraeonApi, TransitResponse, TransitEvent } from "@/lib/astraeonApi";
 
@@ -98,7 +97,6 @@ export default function Transits() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
       <div className="pt-24 pb-20 px-6 max-w-5xl mx-auto">
 
         {/* Header */}

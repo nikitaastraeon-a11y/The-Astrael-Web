@@ -20,7 +20,7 @@ export const STAR_NAMES: Record<number, string> = {
   49669: "Regulus", 33579: "Adhara", 36850: "Castor", 25336: "Bellatrix", 26311: "Alnilam",
   54061: "Dubhe", 62956: "Alioth", 67301: "Alkaid", 9884: "Hamal", 15863: "Mirfak",
   109268: "Alnair", 100751: "Peacock", 90185: "Kaus Australis", 85927: "Shaula", 86032: "Rasalhague",
-  677: "Alpheratz", 3179: "Schedar", 113963: "Scheat", 57632: "Denebola", 14576: "Algol",
+  677: "Alpheratz", 3179: "Schedar", 113963: "Markab", 113881: "Scheat", 57632: "Denebola", 14576: "Algol",
 };
 
 export interface StarPoint { id: number; ra: number; dec: number; mag: number; bv: number }
@@ -29,15 +29,33 @@ export const STARS: StarPoint[] = stars.features.map(f => ({
   bv: Number.isFinite(Number(f.properties.bv)) ? Number(f.properties.bv) : 0.6,
 }));
 
-export interface ConstellationLabel { name: string; ra: number; dec: number; rank: number }
+export interface ConstellationLabel { id: string; name: string; ra: number; dec: number; rank: number }
 export const CONSTELLATIONS: ConstellationLabel[] = constellations.features.map(f => ({
-  name: f.properties.name, ra: f.geometry.coordinates[0], dec: f.geometry.coordinates[1], rank: Number(f.properties.rank) || 3,
+  id: String(f.id), name: f.properties.name, ra: f.geometry.coordinates[0], dec: f.geometry.coordinates[1], rank: Number(f.properties.rank) || 3,
 }));
 
 /** Constellation stick figures as [ra, dec] polylines. */
 export const FIGURES: [number, number][][] = constellationLines.features.flatMap(
   f => f.geometry.coordinates as [number, number][][],
 );
+
+/** Stick figure per constellation (IAU abbreviation → [ra, dec] polylines), for icons. */
+export const FIGURE_BY_ID: Record<string, [number, number][][]> = Object.fromEntries(
+  constellationLines.features.map(f => [String(f.id), f.geometry.coordinates as [number, number][][]]),
+);
+
+/** What each constellation depicts, in plain English. */
+export const CON_MEANING: Record<string, string> = {"And": "Andromeda", "Ant": "Air Pump", "Aps": "Bird of Paradise", "Aql": "Eagle", "Aqr": "Water Bearer", "Ara": "Altar", "Ari": "Ram", "Aur": "Charioteer", "Boo": "Boötes", "CMa": "Greater Dog", "CMi": "Lesser Dog", "CVn": "Hunting Dogs", "Cae": "Engraving Tool", "Cam": "Giraffe", "Cap": "Capricornus", "Car": "Keel", "Cas": "Cassiopeia", "Cen": "Centaur", "Cep": "Cepheus", "Cet": "Whale", "Cha": "Chameleon", "Cir": "Drawing Compass", "Cnc": "Crab", "Col": "Dove", "Com": "Bernice's Hair", "CrA": "Southern Crown", "CrB": "Northern Crown", "Crt": "Cup", "Cru": "Southern Cross", "Crv": "Crow", "Cyg": "Swan", "Del": "Dolphin", "Dor": "Swordfish", "Dra": "Dragon", "Equ": "Little Horse", "Eri": "Eridanus", "For": "Furnace", "Gem": "Twins", "Gru": "Crane", "Her": "Hercules", "Hor": "Clock", "Hya": "Water Snake", "Hyi": "Lesser Water Snake", "Ind": "Indian", "LMi": "Lesser Lion", "Lac": "Lizard", "Leo": "Lion", "Lep": "Hare", "Lib": "Scales", "Lup": "Wolf", "Lyn": "Lynx", "Lyr": "Lyre", "Men": "Table Mountain", "Mic": "Microscope", "Mon": "Unicorn", "Mus": "Fly", "Nor": "Carpenter's Square", "Oct": "Octant", "Oph": "Serpent Bearer", "Ori": "Orion", "Pav": "Peacock", "Peg": "Pegasus", "Per": "Perseus", "Phe": "Phoenix", "Pic": "Painter's Easel", "PsA": "Southern Fish", "Psc": "Fishes", "Pup": "Stern", "Pyx": "Mariner Compass", "Ret": "Reticle", "Scl": "Sculptor", "Sco": "Scorpion", "Sct": "Shield", "Ser": "Serpent", "Sex": "Sextant", "Sge": "Arrow", "Sgr": "Archer", "Tau": "Bull", "Tel": "Telescope", "TrA": "Southern Triangle", "Tri": "Triangle", "Tuc": "Toucan", "UMa": "Great Bear", "UMi": "Lesser Bear", "Vel": "Sails", "Vir": "Maiden", "Vol": "Flying Fish", "Vul": "Fox"};
+
+/** Plain-language colour of a star from its B−V index. */
+export function starColourName(bv: number): string {
+  if (bv < 0) return "Blue-white";
+  if (bv < 0.3) return "White";
+  if (bv < 0.6) return "Yellow-white";
+  if (bv < 1.0) return "Yellow";
+  if (bv < 1.4) return "Orange";
+  return "Red";
+}
 
 /** RA/Dec graticule: declination circles every 10°, hour meridians every 1h. */
 export function graticule(): { lines: [number, number][][]; equator: [number, number][] } {

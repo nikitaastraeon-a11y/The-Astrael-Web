@@ -90,6 +90,20 @@ export default {
   			]
   		},
   		colors: {
+  			// The Astrael brand tokens (defined in src/styles/astrael.css). Use these
+  			// instead of hex values: text-al-accent, border-al-line, bg-al-card/60 ...
+  			al: {
+  				ink: 'color-mix(in srgb, var(--al-ink) calc(<alpha-value> * 100%), transparent)',
+  				paper: 'color-mix(in srgb, var(--al-paper) calc(<alpha-value> * 100%), transparent)',
+  				card: 'color-mix(in srgb, var(--al-card) calc(<alpha-value> * 100%), transparent)',
+  				muted: 'color-mix(in srgb, var(--al-muted) calc(<alpha-value> * 100%), transparent)',
+  				line: 'color-mix(in srgb, var(--al-line) calc(<alpha-value> * 100%), transparent)',
+  				gold: 'color-mix(in srgb, var(--al-gold) calc(<alpha-value> * 100%), transparent)',
+  				accent: 'color-mix(in srgb, var(--al-accent) calc(<alpha-value> * 100%), transparent)',
+  				'accent-ink': 'color-mix(in srgb, var(--al-accent-ink) calc(<alpha-value> * 100%), transparent)',
+  				star: 'color-mix(in srgb, var(--al-star) calc(<alpha-value> * 100%), transparent)',
+  				night: 'color-mix(in srgb, var(--al-night) calc(<alpha-value> * 100%), transparent)'
+  			},
   			border: 'hsl(var(--border))',
   			input: 'hsl(var(--input))',
   			ring: 'hsl(var(--ring))',

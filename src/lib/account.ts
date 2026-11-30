@@ -4,7 +4,7 @@
 import { etsyListings } from "@/data/etsySnapshot";
 import { ascendantMc, lahiriAyanamsa } from "@/lib/birthsky/astro";
 import { resolveUtcOffsetHours } from "@/lib/birthsky/geocode";
-import { readDemo, type BirthDetails, type DemoProfile } from "@/lib/demoStore";
+import { readDemo, writeDemo, type BirthDetails, type DemoProfile } from "@/lib/demoStore";
 import { regions, type Region } from "@/lib/commerce";
 import { grahasAt } from "@/pages/SkyNow";
 import { rashiNames } from "@/pages/Horoscope";
@@ -67,7 +67,7 @@ export const unlockedIds = (profile: DemoProfile) => readDemo<string[]>("unlocke
 
 // ───────────────────────────── Big Three ─────────────────────────────
 
-export interface Placement { label: string; rashi: string; sign: string; degree: number; nakshatra?: string }
+export interface Placement { label: string; rashi: string; sign: string; degree: number; nakshatra?: string; /** Birth time unknown: the day spans two signs (or nakshatras). */ uncertain?: boolean }
 const WESTERN = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
 const NAKSHATRAS = "Ashwini|Bharani|Krittika|Rohini|Mrigashira|Ardra|Punarvasu|Pushya|Ashlesha|Magha|Purva Phalguni|Uttara Phalguni|Hasta|Chitra|Swati|Vishakha|Anuradha|Jyeshtha|Mula|Purva Ashadha|Uttara Ashadha|Shravana|Dhanishta|Shatabhisha|Purva Bhadrapada|Uttara Bhadrapada|Revati".split("|");
 const rev = (x: number) => ((x % 360) + 360) % 360;
@@ -84,16 +84,35 @@ export function birthInstant(b: Pick<BirthDetails, "date" | "time" | "timezone">
   return new Date(Date.UTC(y, m - 1, d, hh, mm) - offsetH * 3_600_000);
 }
 
+const lonAt = (b: Pick<BirthDetails, "date" | "timezone">, time: string, name: string) =>
+  grahasAt(birthInstant({ ...b, time })).find((g) => g.name === name)!.lon;
+
 /**
  * Lagna, Moon and Sun in the sidereal (Lahiri) zodiac, computed in the browser.
  * Uses the same planetary code as Sky Now, which is tested against the live API.
+ *
+ * Without a birth time there is no Lagna, and the Moon and Sun are read at noon. If
+ * either changes sign (or the Moon its nakshatra) during that day, both are named.
  */
-export function bigThree(b: BirthDetails): Placement[] {
-  const at = birthInstant(b);
+export function bigThree(b: BirthDetails, timeUnknown = false): Placement[] {
+  const at = birthInstant(timeUnknown ? { ...b, time: "12:00" } : b);
   const grahas = grahasAt(at);
   const lon = (n: string) => grahas.find((g) => g.name === n)!.lon;
-  const lagna = rev(ascendantMc(at, b.lat, b.lng).asc - lahiriAyanamsa(at));
-  return [place("Lagna", lagna), place("Moon", lon("Moon"), true), place("Sun", lon("Sun"))];
+  const moon = place("Moon", lon("Moon"), true);
+  const sun = place("Sun", lon("Sun"));
+  if (!timeUnknown) return [place("Lagna", rev(ascendantMc(at, b.lat, b.lng).asc - lahiriAyanamsa(at))), moon, sun];
+  for (const cell of [moon, sun]) {
+    const nak = cell.label === "Moon";
+    const [start, end] = ["00:00", "23:59"].map((t) => place(cell.label, lonAt(b, t, cell.label), nak));
+    if (start.rashi !== end.rashi) Object.assign(cell, { rashi: `${start.rashi} or ${end.rashi}`, sign: `${start.sign} or ${end.sign}`, nakshatra: undefined, uncertain: true });
+    else if (nak && start.nakshatra !== end.nakshatra) Object.assign(cell, { nakshatra: `${start.nakshatra} or ${end.nakshatra}`, uncertain: true });
+  }
+  return [moon, sun];
+}
+
+/** bigThree, or null when the stored details cannot be read (e.g. an unknown time zone), so one bad record never breaks a page. */
+export function chartOrNull(b: BirthDetails, timeUnknown = false): Placement[] | null {
+  try { return bigThree(b, timeUnknown); } catch { return null; }
 }
 
 /** Which of the profile's details are filled in, for the "complete your profile" nudge. */
@@ -104,3 +123,49 @@ export function profileSteps(profile: DemoProfile) {
     { done: !!savedKundli(profile), label: "Open your Kundli" },
   ];
 }
+
+// ───────────────────────────── People ─────────────────────────────
+// Charts the visitor keeps for others: family, partner, friends, colleagues.
+
+export const PEOPLE_GROUPS = ["Family", "Partner", "Friends", "Work", "Other"] as const;
+export type PeopleGroup = (typeof PEOPLE_GROUPS)[number];
+export const RELATIONS: Record<PeopleGroup, string[]> = {
+  Family: ["Mother", "Father", "Son", "Daughter", "Brother", "Sister", "Grandparent", "Grandchild", "Aunt or uncle", "Cousin", "In-law"],
+  Partner: ["Partner", "Spouse", "Fiancé or fiancée", "Ex-partner", "Crush"],
+  Friends: ["Best friend", "Friend"],
+  Work: ["Colleague", "Manager", "Client", "Business partner", "Employee"],
+  Other: ["Other"],
+};
+export const groupOf = (relation: string): PeopleGroup =>
+  PEOPLE_GROUPS.find((g) => RELATIONS[g].includes(relation)) ?? "Other";
+
+export interface SavedPerson {
+  id: string;
+  name: string;
+  relation: string;
+  /** Free text when the relation is "Other", e.g. "Neighbour". */
+  label?: string;
+  birth: BirthDetails;
+  timeUnknown: boolean;
+  note?: string;
+  created_at: string;
+}
+const peopleKey = (profile: DemoProfile) => "people." + profile.id;
+/** Saved people, grouped in PEOPLE_GROUPS order, then by name. */
+export function peopleFor(profile: DemoProfile): SavedPerson[] {
+  return readDemo<SavedPerson[]>(peopleKey(profile), [])
+    .filter((p) => p && p.birth)
+    .sort((a, b) => PEOPLE_GROUPS.indexOf(groupOf(a.relation)) - PEOPLE_GROUPS.indexOf(groupOf(b.relation)) || a.name.localeCompare(b.name));
+}
+export const relationLabel = (p: Pick<SavedPerson, "relation" | "label">) => (p.relation === "Other" && p.label?.trim()) || p.relation;
+export function savePerson(profile: DemoProfile, person: Omit<SavedPerson, "id" | "created_at"> & { id?: string }): SavedPerson {
+  const all = readDemo<SavedPerson[]>(peopleKey(profile), []);
+  const existing = person.id ? all.find((p) => p.id === person.id) : undefined;
+  const saved: SavedPerson = { ...person, id: existing?.id ?? crypto.randomUUID(), created_at: existing?.created_at ?? new Date().toISOString() };
+  writeDemo(peopleKey(profile), existing ? all.map((p) => (p.id === saved.id ? saved : p)) : [...all, saved]);
+  return saved;
+}
+export function deletePerson(profile: DemoProfile, id: string) {
+  writeDemo(peopleKey(profile), readDemo<SavedPerson[]>(peopleKey(profile), []).filter((p) => p.id !== id));
+}
+export const initials = (name: string) => name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]?.toUpperCase() ?? "").join("");

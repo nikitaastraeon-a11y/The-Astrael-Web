@@ -315,13 +315,13 @@ export const HumanDesignBodyGraph: React.FC<HumanDesignBodyGraphProps> = ({
       ref={svgRef}
       id="astraeon-human-design-svg"
       viewBox="0 0 800 1020"
-      className={`w-full h-full max-h-[92vh] select-none transition-all duration-300 ${className}`}
+      className={`block w-full h-auto select-none transition-all duration-300 ${className}`}
       xmlns="http://www.w3.org/2000/svg"
     >
       <defs>
         {/* Soft Drop Shadow for the Linen Body */}
         <filter id="bodyShadow" x="-10%" y="-5%" width="120%" height="115%">
-          <feDropShadow dx="0" dy="12" stdDeviation="22" floodColor="#09120E" floodOpacity="0.55" />
+          <feDropShadow dx="0" dy="12" stdDeviation="22" floodColor="#0B1528" floodOpacity="0.55" />
         </filter>
 
         {/* Glow filter for selected/hovered centers */}
@@ -331,8 +331,8 @@ export const HumanDesignBodyGraph: React.FC<HumanDesignBodyGraphProps> = ({
         </filter>
       </defs>
 
-      {/* CANVAS BACKGROUND (Deep Pine Green #1B2A24) */}
-      <rect width="800" height="1020" fill="#1B2A24" />
+      {/* CANVAS BACKGROUND (brand night blue, same as --al-night; artwork keeps its own ground so exports match) */}
+      <rect width="800" height="1020" fill="#203452" />
 
       {/* ── 1. HUMAN SILHOUETTE BODY (Warm Linen Cream #F5F4EC) ── */}
       <g filter="url(#bodyShadow)">
@@ -431,7 +431,7 @@ export const HumanDesignBodyGraph: React.FC<HumanDesignBodyGraphProps> = ({
             fontSize="8.5"
             fontWeight="700"
             letterSpacing="1"
-            fill="#1C2D27"
+            fill="#1F2633"
             textAnchor="middle"
           >
             HEAD
@@ -460,7 +460,7 @@ export const HumanDesignBodyGraph: React.FC<HumanDesignBodyGraphProps> = ({
             fontSize="8.5"
             fontWeight="700"
             letterSpacing="1"
-            fill="#1C2D27"
+            fill="#1F2633"
             textAnchor="middle"
           >
             AJNA
@@ -577,7 +577,7 @@ export const HumanDesignBodyGraph: React.FC<HumanDesignBodyGraphProps> = ({
             fontSize="8.5"
             fontWeight="700"
             letterSpacing="0.8"
-            fill="#1C2D27"
+            fill="#1F2633"
             textAnchor="middle"
           >
             SPLEEN
@@ -682,7 +682,7 @@ export const HumanDesignBodyGraph: React.FC<HumanDesignBodyGraphProps> = ({
             fontSize="9"
             fontWeight="700"
             letterSpacing="1"
-            fill="#1C2D27"
+            fill="#1F2633"
             textAnchor="middle"
           >
             ROOT
@@ -812,7 +812,7 @@ export const HumanDesignBodyGraph: React.FC<HumanDesignBodyGraphProps> = ({
           fontSize="10.5"
           fontWeight="500"
           letterSpacing="2"
-          fill="#BCCAC1"
+          fill="#C9D4EA"
           textAnchor="middle"
         >
           {`${(data.authority || "EMOTIONAL").toUpperCase()} / ${(

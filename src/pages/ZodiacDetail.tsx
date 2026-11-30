@@ -5,7 +5,6 @@ import { zodiacSigns } from "@/data/zodiacData";
 import ConstellationSVG from "@/components/ConstellationSVG";
 import AstroSymbolSVG from "@/components/AstroSymbolSVG";
 import DailyHoroscope from "@/components/DailyHoroscope";
-import Navbar from "@/components/Navbar";
 
 const bgStars = Array.from({ length: 40 }, (_, i) => ({
   cx: Math.random() * 100,
@@ -37,7 +36,6 @@ const ZodiacDetail = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
 
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
         <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">

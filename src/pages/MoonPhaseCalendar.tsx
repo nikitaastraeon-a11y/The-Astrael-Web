@@ -1,7 +1,6 @@
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Sparkles, Star } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import { MoonVisualization } from "@/components/moon/MoonVisualization";
 import HoraSection from "@/components/moon/HoraSection";
 import PanchangSection from "@/components/moon/PanchangSection";
@@ -46,7 +45,6 @@ export default function MoonPhaseCalendar() {
 
   return (
     <div className="min-h-screen bg-[#060610] text-[#e8e4d8] overflow-x-hidden">
-      <Navbar />
 
       {/* Hero */}
       <section className="relative pt-28 pb-16 px-4 text-center overflow-hidden">

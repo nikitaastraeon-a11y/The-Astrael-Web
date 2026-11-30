@@ -2,7 +2,6 @@ import { useMemo, useRef, useState, useEffect } from "react";
 import ProtectedArt from "@/components/ProtectedArt";
 import { motion } from "framer-motion";
 import { Download, FileText, Loader2, MapPin } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import MoonPoster, { type MoonConfig } from "@/components/moonposter/MoonPoster";
 import DatePicker from "@/components/vedic/DatePicker";
 import TimePicker from "@/components/vedic/TimePicker";
@@ -150,7 +149,6 @@ export default function MoonPhase() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Navbar />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-24">
         {/* header */}

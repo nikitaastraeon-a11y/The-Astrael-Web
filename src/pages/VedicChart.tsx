@@ -1,12 +1,13 @@
 import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Loader2, MapPin, Search, Check, BookmarkCheck } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import VedicChartTabs from "@/components/vedic/VedicChartTabs";
 import DatePicker from "@/components/vedic/DatePicker";
 import TimePicker from "@/components/vedic/TimePicker";
 import { useAuth } from "@/contexts/AuthContext";
 import { formBirth, writeDemo } from "@/lib/demoStore";
+import { useSearchParams } from "react-router-dom";
+import { peopleFor, relationLabel } from "@/lib/account";
 import { astraeonApi } from "@/lib/astraeonApi";
 
 const GEO = "https://geocoding-api.open-meteo.com/v1/search";
@@ -56,9 +57,13 @@ const Field = ({ label, children }: { label: string; children: React.ReactNode }
 export default function VedicChart() {
   const { user, profile } = useAuth();
   // Signed-in users never retype their details: start from the saved profile.
-  const [birth, setBirth]               = useState<Birth>(() => formBirth(DEFAULT, profile));
-  const [cityInput, setCityInput]       = useState(() => profile?.birth?.city ?? "");
-  const [cityResolved, setCityResolved] = useState(() => !!profile?.birth);
+  // ?person=<id> opens the chart of someone saved under People on the dashboard.
+  const [params] = useSearchParams();
+  const person = profile ? peopleFor(profile).find((p) => p.id === params.get("person")) : undefined;
+  const subject = person && profile ? { ...profile, full_name: person.name, birth: person.birth } : profile;
+  const [birth, setBirth]               = useState<Birth>(() => formBirth(DEFAULT, subject));
+  const [cityInput, setCityInput]       = useState(() => subject?.birth?.city ?? "");
+  const [cityResolved, setCityResolved] = useState(() => !!subject?.birth);
   const [suggestions, setSuggestions]   = useState<GeoResult[]>([]);
   const [showSug, setShowSug]           = useState(false);
   const [searching, setSearching]       = useState(false);
@@ -127,7 +132,8 @@ export default function VedicChart() {
       setKundliData(data);
       setEditing(false);
 
-      if (user) {
+      // Someone else's chart never replaces the visitor's own saved Kundli.
+      if (user && !person) {
         // Demo mode: the saved Kundli lives in this browser (read back on /dashboard).
         writeDemo("kundli." + user.id, {
           name:         birth.name,
@@ -152,7 +158,6 @@ export default function VedicChart() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
       <div className="pt-24 pb-20 px-6">
         {kundliData && !editing ? (
         /* ── Results: full-width chart, form tucked away ── */
@@ -186,10 +191,10 @@ export default function VedicChart() {
               </button>
             )}
             <p className="font-mono text-[11px] tracking-[0.28em] uppercase text-muted-foreground mb-4">
-              Vedic Astrology
+              {person ? `Vedic Astrology · ${relationLabel(person)}` : "Vedic Astrology"}
             </p>
             <h1 className="font-tech text-5xl md:text-6xl font-light text-foreground mb-4 tracking-tight">
-              Your Kundli
+              {person ? `${person.name.split(" ")[0]}’s Kundli` : "Your Kundli"}
             </h1>
             <p className="font-body text-[15px] text-foreground/75 leading-[1.8] max-w-sm mx-auto lg:mx-0 mb-7">
               Enter the moment and place you were born. We compute the exact sky with

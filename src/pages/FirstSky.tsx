@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import ProtectedArt from "@/components/ProtectedArt";
 import { motion } from "framer-motion";
 import { Download, FileText, Loader2, MapPin, Baby } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import FirstSkyPoster, { type FirstSkyConfig } from "@/components/firstsky/FirstSkyPoster";
 import type { SkyData } from "@/components/birthsky/SkyPoster";
 import DatePicker from "@/components/vedic/DatePicker";
@@ -141,7 +140,6 @@ export default function FirstSky() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Navbar />
       <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-24">
         <div className="text-center mb-12">
           <p className="font-mono text-[11px] tracking-[0.4em] uppercase text-muted-foreground mb-4">

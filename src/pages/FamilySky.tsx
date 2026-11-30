@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import ProtectedArt from "@/components/ProtectedArt";
 import { motion } from "framer-motion";
 import { Download, FileText, Loader2, MapPin, Plus, X, Users } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import FamilyPoster, {
   type FamilyConfig,
   type FamilyLayout,
@@ -81,7 +80,7 @@ const LAYOUTS: { id: FamilyLayout; name: string; hint: string }[] = [
 
 function sectionTitle(text: string) {
   return (
-    <h3 className="font-mono text-[11px] tracking-[0.3em] uppercase text-muted-foreground mb-3">{text}</h3>
+    <h2 className="al-panel-title">{text}</h2>
   );
 }
 
@@ -217,35 +216,29 @@ export default function FamilySky() {
     }
   };
 
-  const inputCls =
-    "w-full rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-foreground/40";
+  const inputCls = "al-input";
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <Navbar />
-
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-24">
-        {/* header */}
-        <div className="text-center mb-12">
-          <p className="font-mono text-[11px] tracking-[0.4em] uppercase text-muted-foreground mb-4 inline-flex items-center gap-2">
-            <Users className="w-3 h-3" /> The Astrael Studio
-          </p>
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-medium">A Family of Skies</h1>
-          <p className="mt-4 text-muted-foreground max-w-xl mx-auto text-sm sm:text-base">
+    <div className="al-studio">
+      <main>
+        <header className="al-studio-head">
+          <p className="al-eyebrow">Family sky poster</p>
+          <h1>A family of skies</h1>
+          <p>
             Two to five people, each under the exact sky of the night they were born, gathered on
             one print. Made for nurseries, family gifts and pieces that remember someone.
           </p>
-        </div>
+        </header>
 
-        <div className="grid lg:grid-cols-[minmax(0,1fr)_420px] gap-10 items-start">
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_420px] gap-8 items-start">
           {/* poster preview */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="lg:sticky lg:top-24"
+            className="lg:sticky lg:top-24 min-w-0"
           >
-            <div className="rounded-lg overflow-hidden border border-border shadow-2xl max-w-[560px] mx-auto">
+            <div className="overflow-hidden border border-border max-w-[560px] mx-auto">
               {data ? (
                 <ProtectedArt><FamilyPoster ref={svgRef} config={config} data={data} className="w-full h-auto" /></ProtectedArt>
               ) : (
@@ -254,35 +247,33 @@ export default function FamilySky() {
                 </div>
               )}
             </div>
-            <p className="text-center font-mono text-[10px] tracking-[0.25em] uppercase text-muted-foreground mt-4">
-              Live preview · {subjects.length} skies · real star catalog
+            <p className="text-center text-xs text-muted-foreground mt-3">
+              Live preview · {subjects.length} skies from a real star catalogue
             </p>
           </motion.div>
 
           {/* controls */}
-          <div className="space-y-8">
+          <div className="min-w-0">
             {/* people */}
-            <section>
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="font-mono text-[11px] tracking-[0.3em] uppercase text-muted-foreground">
-                  The people · {subjects.length}
-                </h3>
+            <section className="al-panel">
+              <div className="flex items-center justify-between gap-3 mb-3">
+                <h2 className="al-panel-title !mb-0">The people · {subjects.length}</h2>
                 <button
+                  type="button"
                   onClick={addSubject}
                   disabled={subjects.length >= MAX_SUBJECTS}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1 text-xs hover:border-foreground/50 transition-colors disabled:opacity-40"
+                  className="al-btn al-ghost al-sm"
                 >
                   <Plus className="w-3 h-3" /> Add person
                 </button>
               </div>
               <div className="space-y-4">
                 {subjects.map((s, i) => (
-                  <div key={s.id} className="rounded-lg border border-border p-3.5">
+                  <div key={s.id} className="border border-border bg-background p-3.5">
                     <div className="flex items-center justify-between mb-3">
-                      <span className="font-mono text-[10px] tracking-[0.25em] uppercase text-muted-foreground">
-                        Sky {i + 1}
-                      </span>
+                      <span className="text-sm font-semibold">Sky {i + 1}</span>
                       <button
+                        type="button"
                         onClick={() => removeSubject(s.id)}
                         disabled={subjects.length <= MIN_SUBJECTS}
                         className="text-muted-foreground hover:text-foreground disabled:opacity-30 transition-colors"
@@ -293,7 +284,7 @@ export default function FamilySky() {
                     </div>
                     <div className="space-y-3">
                       <label className="block">
-                        <span className="text-xs text-muted-foreground">Name</span>
+                        <span className="al-label mb-1.5">Name</span>
                         <input
                           value={s.name}
                           onChange={(e) => update(s.id, { name: e.target.value })}
@@ -304,14 +295,14 @@ export default function FamilySky() {
                       </label>
                       <div className="grid grid-cols-2 gap-3">
                         <div>
-                          <span className="text-xs text-muted-foreground block mb-1">Date</span>
+                          <span className="al-label mb-1.5">Date</span>
                           <DatePicker
                             value={s.birthDate}
                             onChange={(d) => update(s.id, { birthDate: d })}
                           />
                         </div>
                         <div>
-                          <span className="text-xs text-muted-foreground block mb-1">Time</span>
+                          <span className="al-label mb-1.5">Time</span>
                           <TimePicker
                             value={s.birthTime}
                             onChange={(t) => update(s.id, { birthTime: t })}
@@ -319,7 +310,7 @@ export default function FamilySky() {
                         </div>
                       </div>
                       <div>
-                        <span className="text-xs text-muted-foreground flex items-center gap-1 mb-1">
+                        <span className="al-label mb-1.5 !flex items-center gap-1">
                           <MapPin className="w-3 h-3" /> City
                         </span>
                         <LocationAutocomplete
@@ -330,15 +321,15 @@ export default function FamilySky() {
                         />
                       </div>
                       <details className="text-sm">
-                        <summary className="cursor-pointer text-xs text-muted-foreground select-none flex items-center justify-between py-1">
-                          <span>Fine tune coordinates and caption</span>
-                          <span className="font-mono text-[10px] text-muted-foreground/70">
+                        <summary className="cursor-pointer text-sm text-muted-foreground select-none py-1 hover:text-foreground">
+                          Fine tune coordinates and caption
+                          <span className="block al-num text-xs text-muted-foreground mt-0.5">
                             {s.lat.toFixed(2)}°, {s.lon.toFixed(2)}° · UTC {s.utc >= 0 ? `+${s.utc}` : s.utc}h
                           </span>
                         </summary>
                         <div className="grid grid-cols-3 gap-3 mt-3">
-                          <label className="block">
-                            <span className="text-xs text-muted-foreground">Latitude</span>
+                          <label className="block min-w-0">
+                            <span className="al-label mb-1.5">Latitude</span>
                             <input
                               type="number"
                               step="0.0001"
@@ -347,8 +338,8 @@ export default function FamilySky() {
                               className={inputCls}
                             />
                           </label>
-                          <label className="block">
-                            <span className="text-xs text-muted-foreground">Longitude</span>
+                          <label className="block min-w-0">
+                            <span className="al-label mb-1.5">Longitude</span>
                             <input
                               type="number"
                               step="0.0001"
@@ -357,8 +348,8 @@ export default function FamilySky() {
                               className={inputCls}
                             />
                           </label>
-                          <label className="block">
-                            <span className="text-xs text-muted-foreground">UTC offset</span>
+                          <label className="block min-w-0">
+                            <span className="al-label mb-1.5">UTC offset</span>
                             <input
                               type="number"
                               step="0.25"
@@ -369,7 +360,7 @@ export default function FamilySky() {
                           </label>
                         </div>
                         <label className="block mt-3">
-                          <span className="text-xs text-muted-foreground">Caption under the disc</span>
+                          <span className="al-label mb-1.5">Caption under the disc</span>
                           <input
                             value={s.locationLabel}
                             onChange={(e) => update(s.id, { locationLabel: e.target.value })}
@@ -383,24 +374,26 @@ export default function FamilySky() {
                 ))}
               </div>
               {subjects.length >= MAX_SUBJECTS && (
-                <p className="text-[11px] text-muted-foreground mt-2">Up to five skies on one print.</p>
+                <p className="text-xs text-muted-foreground mt-2">Up to five skies on one print.</p>
               )}
             </section>
 
             {/* aesthetics */}
-            <section>
+            <section className="al-panel">
               {sectionTitle("Aesthetic")}
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-2.5">
                 {THEMES.map((t) => (
                   <button
                     key={t.id}
+                    type="button"
+                    aria-pressed={themeId === t.id}
                     onClick={() => setThemeId(t.id)}
-                    className={`text-left rounded-lg border p-3 transition-all ${
-                      themeId === t.id ? "border-foreground shadow-md" : "border-border hover:border-foreground/40"
+                    className={`text-left border bg-card p-2.5 transition-colors ${
+                      themeId === t.id ? "border-foreground ring-1 ring-foreground" : "border-border hover:border-foreground/50"
                     }`}
                   >
                     <div
-                      className="h-14 rounded-md mb-2 relative overflow-hidden"
+                      className="h-14 mb-2 relative overflow-hidden"
                       style={{
                         background: t.bgGradient ? `linear-gradient(180deg, ${t.bgGradient.join(",")})` : t.bg,
                       }}
@@ -429,23 +422,25 @@ export default function FamilySky() {
                       ))}
                       <span className="absolute inset-x-3 top-6 border-t" style={{ borderColor: t.constellation }} />
                     </div>
-                    <div className="text-sm font-medium">{t.name}</div>
-                    <div className="text-[11px] text-muted-foreground leading-snug mt-0.5">{t.tagline}</div>
+                    <div className="text-sm font-semibold">{t.name}</div>
+                    <div className="text-xs text-muted-foreground leading-snug mt-0.5">{t.tagline}</div>
                   </button>
                 ))}
               </div>
             </section>
 
             {/* layout */}
-            <section>
+            <section className="al-panel">
               {sectionTitle("Arrangement")}
               <div className="grid grid-cols-3 gap-3">
                 {LAYOUTS.map((l) => (
                   <button
                     key={l.id}
+                    type="button"
+                    aria-pressed={layout === l.id}
                     onClick={() => setLayout(l.id)}
-                    className={`rounded-lg border p-3 flex flex-col items-center gap-2 transition-all ${
-                      layout === l.id ? "border-foreground shadow-md" : "border-border hover:border-foreground/40"
+                    className={`border bg-card p-3 flex flex-col items-center gap-2 transition-colors ${
+                      layout === l.id ? "border-foreground ring-1 ring-foreground" : "border-border hover:border-foreground/50"
                     }`}
                   >
                     <svg viewBox="0 0 24 32" className="w-6 h-8">
@@ -470,30 +465,30 @@ export default function FamilySky() {
                         </>
                       )}
                     </svg>
-                    <span className="text-xs">{l.name}</span>
+                    <span className="text-sm">{l.name}</span>
                   </button>
                 ))}
               </div>
             </section>
 
             {/* layers */}
-            <section>
+            <section className="al-panel">
               {sectionTitle("Sky layers")}
-              <div className="space-y-2">
+              <div className="border-t border-border">
                 {LAYER_LABELS.map(({ key, label, hint }) => (
                   <label
                     key={key}
-                    className="flex items-center justify-between gap-3 rounded-md border border-border px-3 py-2.5 cursor-pointer hover:border-foreground/40 transition-colors"
+                    className="flex items-center justify-between gap-3 border-b border-border py-2.5 cursor-pointer"
                   >
                     <span>
-                      <span className="block text-sm">{label}</span>
-                      <span className="block text-[11px] text-muted-foreground">{hint}</span>
+                      <span className="block text-sm font-medium">{label}</span>
+                      <span className="block text-xs text-muted-foreground">{hint}</span>
                     </span>
                     <input
                       type="checkbox"
                       checked={layers[key]}
                       onChange={(e) => setLayers((l) => ({ ...l, [key]: e.target.checked }))}
-                      className="h-4 w-4 accent-current shrink-0"
+                      className="h-4 w-4 accent-foreground shrink-0"
                     />
                   </label>
                 ))}
@@ -501,11 +496,11 @@ export default function FamilySky() {
             </section>
 
             {/* words */}
-            <section>
+            <section className="al-panel">
               {sectionTitle("Your words")}
-              <div className="space-y-3">
+              <div className="space-y-4">
                 <label className="block">
-                  <span className="text-xs text-muted-foreground">Title</span>
+                  <span className="al-label mb-1.5">Title</span>
                   <input
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
@@ -515,7 +510,7 @@ export default function FamilySky() {
                   />
                 </label>
                 <label className="block">
-                  <span className="text-xs text-muted-foreground">Subtitle</span>
+                  <span className="al-label mb-1.5">Subtitle</span>
                   <input
                     value={subtitle}
                     onChange={(e) => setSubtitle(e.target.value)}
@@ -525,20 +520,22 @@ export default function FamilySky() {
                   />
                 </label>
                 <div>
-                  <span className="text-xs text-muted-foreground">Title lettering</span>
-                  <div className="grid grid-cols-4 gap-2 mt-1">
+                  <span className="al-label mb-1.5">Title lettering</span>
+                  <div className="grid grid-cols-4 gap-2">
                     {TITLE_FONTS.map((f) => (
                       <button
                         key={f.id}
+                        type="button"
+                        aria-pressed={font === f.id}
                         onClick={() => setFont(f.id)}
-                        className={`rounded-md border px-1 py-2 transition-all ${
-                          font === f.id ? "border-foreground shadow-sm" : "border-border hover:border-foreground/40"
+                        className={`border bg-card px-1 py-2 transition-colors ${
+                          font === f.id ? "border-foreground ring-1 ring-foreground" : "border-border hover:border-foreground/50"
                         }`}
                       >
                         <span style={{ fontFamily: f.css }} className="block text-base leading-none">
                           Aa
                         </span>
-                        <span className="block text-[10px] text-muted-foreground mt-1">{f.name}</span>
+                        <span className="block text-[11px] text-muted-foreground mt-1">{f.name}</span>
                       </button>
                     ))}
                   </div>
@@ -547,24 +544,27 @@ export default function FamilySky() {
             </section>
 
             {/* export */}
-            <section className="pt-2 space-y-3">
+            <section className="al-panel space-y-3">
+              {sectionTitle("Take it home")}
               <button
+                type="button"
                 onClick={() => doExport("png")}
                 disabled={!data || exporting !== null}
-                className="w-full flex items-center justify-center gap-2 rounded-md bg-foreground text-background py-3 text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-50"
+                className="al-btn w-full"
               >
                 {exporting === "png" ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
-                Download poster PNG · 3000 px
+                Download poster (PNG, 3000 px)
               </button>
               <button
+                type="button"
                 onClick={() => doExport("pdf")}
                 disabled={!data || exporting !== null}
-                className="w-full flex items-center justify-center gap-2 rounded-md border border-border py-3 text-sm hover:border-foreground/50 transition-colors disabled:opacity-50"
+                className="al-btn al-ghost w-full"
               >
                 {exporting === "pdf" ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileText className="w-4 h-4" />}
-                Print ready PDF · 45 × 60 cm
+                Print ready PDF (45 × 60 cm)
               </button>
-              <p className="text-center text-[11px] text-muted-foreground">
+              <p className="text-center text-xs text-muted-foreground">
                 Rendered in your browser. Nothing is uploaded anywhere.
               </p>
             </section>

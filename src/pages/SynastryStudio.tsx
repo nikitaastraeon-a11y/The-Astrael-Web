@@ -3,7 +3,6 @@ import ProtectedArt from "@/components/ProtectedArt";
 import { motion } from "framer-motion";
 import { Download, FileText, Loader2, MapPin, Heart, ScrollText, Orbit, Search, Check } from "lucide-react";
 import { ChartLayoutPicker, type ChartLayout } from "@/components/vedic/ChartLayout";
-import Navbar from "@/components/Navbar";
 import DatePicker from "@/components/vedic/DatePicker";
 import TimePicker from "@/components/vedic/TimePicker";
 import SynastryPoster, {
@@ -446,7 +445,6 @@ const [personB, setPersonB] = useState<PersonForm>({
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Navbar />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-24">
         <div className="text-center mb-12">

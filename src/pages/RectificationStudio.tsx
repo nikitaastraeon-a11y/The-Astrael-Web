@@ -21,7 +21,6 @@ import {
   Users,
   Heart,
 } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import RectificationWheel from "@/components/rectification/RectificationWheel";
 import TimeScrubber from "@/components/rectification/TimeScrubber";
 import CandidateCard from "@/components/rectification/CandidateCard";
@@ -709,7 +708,6 @@ export default function RectificationStudio() {
           : "bg-[#07090e] text-slate-100"
       }`}
     >
-      <Navbar />
 
       {/* Main Studio Viewport */}
       <main className="max-w-[1680px] w-full mx-auto p-4 sm:p-6 lg:p-8 pt-24 space-y-6">

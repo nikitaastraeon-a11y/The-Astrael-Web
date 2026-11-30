@@ -62,7 +62,15 @@ export function detectRegion():Promise<Region> {
 export const formatPrice=(usd:number,country:Region)=>new Intl.NumberFormat(undefined,{style:"currency",currency:regions[country].currency}).format(Math.round(usd*regions[country].rate*100)/100);
 export interface CartLine { id:string; quantity:number }
 export interface Item {id:string; title:string; priceUsd:number}
-export const letters:Item={id:"letters",title:"Letters from The Astrael · one month",priceUsd:4};
+/** The three Letters plans (from the old membership tiers). Buying any plan also unlocks "letters". */
+export const letterPlans:Item[]=[
+  {id:"letters-monthly",title:"Letters from The Astrael · The Monthly Letter, one month",priceUsd:11.99},
+  {id:"letters-weekly",title:"Letters from The Astrael · Weekly Letters, one month",priceUsd:24.99},
+  {id:"letters-nikita",title:"Letters from The Astrael · Letters + Nikita, one month",priceUsd:39.99},
+];
+export const letters:Item=letterPlans[0];
+/** `item=letters` (older links) means the monthly plan. */
+export const letterPlan=(id:string|null)=>id==="letters"?letterPlans[0]:letterPlans.find(p=>p.id===id);
 export const rectification:Item={id:"rectification",title:"Birth time rectification",priceUsd:12};
 export function cartItems(){
   const stored=readDemo<CartLine[]>("cart",[]);

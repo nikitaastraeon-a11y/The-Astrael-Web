@@ -1,7 +1,6 @@
 import React, { useState, useRef } from "react";
 import { unlockArtwork } from "@/lib/commerce";
 import { ChartLayoutPicker, type ChartLayout } from "@/components/vedic/ChartLayout";
-import Navbar from "@/components/Navbar";
 import NavamsaChartSVG from "@/components/navamsa/NavamsaChartSVG";
 import NavamsaHouseInspector from "@/components/navamsa/NavamsaHouseInspector";
 import NavamsaThemeSelector from "@/components/navamsa/NavamsaThemeSelector";
@@ -153,7 +152,6 @@ export default function NavamsaStudio() {
           : undefined
       }
     >
-      <Navbar />
 
       <main className="pt-24 pb-24 px-4 sm:px-6 md:px-10 max-w-[1440px] mx-auto">
         {/* Top Editorial Header */}

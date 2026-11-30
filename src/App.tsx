@@ -44,8 +44,10 @@ import Horoscope from "./pages/Horoscope";
 import Museum from "./pages/Museum";
 import StarMap from "./pages/StarMap";
 import Checkout, { ArtworkCheckout } from "./pages/Checkout";
-import { DashboardLayout, DashboardLibrary, DashboardOrder, DashboardOrders, DashboardOverview, DashboardProfile } from "./pages/Dashboard";
-import { Letters, Waitlist } from "./pages/Community";
+import { DashboardLayout, DashboardLibrary, DashboardOrder, DashboardOrders, DashboardOverview, DashboardPeople, DashboardPerson, DashboardProfile } from "./pages/Dashboard";
+import { Waitlist } from "./pages/Community";
+import Letters from "./pages/Letters";
+import Reviews from "./pages/Reviews";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -81,11 +83,15 @@ const App = () => (
               <Route path="/shop/:id" element={<ProductPage />} />
               <Route path="/checkout" element={<Checkout />} />
               <Route path="/letters" element={<Letters />} />
+              <Route path="/reviews" element={<Reviews />} />
               <Route path="/app-waitlist" element={<Waitlist />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/signup" element={<SignupPage />} />
               <Route path="/dashboard" element={<DashboardLayout />}>
                 <Route index element={<DashboardOverview />} />
+                <Route path="people" element={<DashboardPeople />} />
+                <Route path="people/new" element={<DashboardPerson key="new" />} />
+                <Route path="people/:id" element={<DashboardPerson />} />
                 <Route path="orders" element={<DashboardOrders />} />
                 <Route path="orders/:id" element={<DashboardOrder />} />
                 <Route path="library" element={<DashboardLibrary />} />
@@ -94,50 +100,51 @@ const App = () => (
               <Route path="/sky-now" element={<SkyNow />} />
               <Route path="/about" element={<AboutMe />} />
               <Route path="*" element={<NotFound />} />
+
+              {/* Studios and tools. They sit inside the same shell as every
+                  other page: one Navbar, one footer, one theme. A page here
+                  must never render its own <Navbar /> or its own palette. */}
+              <Route path="/zodiac/:id" element={<ZodiacDetail />} />
+              <Route path="/vedic-chart" element={<VedicChart />} />
+              <Route path="/today" element={<TodaySky />} />
+              <Route path="/transits" element={<Transits />} />
+              <Route path="/astrocartography" element={<AstroCartography />} />
+              <Route path="/astro-poster" element={<AstroPoster />} />
+              <Route path="/moon-calendar" element={<MoonPhaseCalendar />} />
+              <Route path="/birth-sky" element={<BirthSky />} />
+              <Route path="/family-sky" element={<FamilySky />} />
+              <Route path="/synastry" element={<SynastryStudio />} />
+              <Route path="/our-story" element={<OurStory />} />
+              <Route path="/first-sky" element={<FirstSky />} />
+              <Route path="/zodiac-poster" element={<ZodiacPoster />} />
+              <Route path="/moon-phase" element={<MoonPhase />} />
+              <Route path="/aura" element={<AuraStudio />} />
+              <Route path="/aura-claude" element={<AuraClaudeStudio />} />
+              <Route path="/aura-studio" element={<AuraStudio />} />
+              <Route path="/aura-generator" element={<AuraStudio />} />
+              <Route path="/carousel-studio" element={<CarouselStudio />} />
+              <Route path="/moodboard-studio" element={<CarouselStudio />} />
+              <Route path="/rectification" element={<RectificationStudio />} />
+              <Route path="/chart-studio" element={<ChartStudio />} />
+              <Route path="/charts" element={<NavamsaStudio />} />
+              <Route path="/human-design" element={<HumanDesignStudio />} />
             </Route>
 
-            {/* Studios and legacy pages (render their own chrome) */}
+            {/* Immersive full-screen skies (render their own glass Navbar) */}
             <Route path="/star-map" element={<StarMap />} />
+            <Route path="/star-universe" element={<StarUniverse />} />
+
             <Route path="/full" element={<Navigate to="/" replace />} />
             <Route path="/landing" element={<Navigate to="/" replace />} />
             <Route path="/overview" element={<Navigate to="/" replace />} />
             <Route path="/classic" element={<Navigate to="/" replace />} />
-            <Route path="/zodiac/:id" element={<ZodiacDetail />} />
-            <Route path="/vedic-chart" element={<VedicChart />} />
-            <Route path="/star-universe" element={<StarUniverse />} />
-            <Route path="/today" element={<TodaySky />} />
-            <Route path="/transits" element={<Transits />} />
-            <Route path="/astrocartography" element={<AstroCartography />} />
-            <Route path="/astro-poster" element={<AstroPoster />} />
-            <Route path="/moon-calendar" element={<MoonPhaseCalendar />} />
-            <Route path="/birth-sky" element={<BirthSky />} />
-            <Route path="/family-sky" element={<FamilySky />} />
-            <Route path="/synastry" element={<SynastryStudio />} />
-            <Route path="/our-story" element={<OurStory />} />
-            <Route path="/first-sky" element={<FirstSky />} />
-            <Route path="/zodiac-poster" element={<ZodiacPoster />} />
-            <Route path="/moon-phase" element={<MoonPhase />} />
-            <Route path="/aura" element={<AuraStudio />} />
-            <Route path="/aura-claude" element={<AuraClaudeStudio />} />
-            <Route path="/aura-studio" element={<AuraStudio />} />
-            <Route path="/aura-generator" element={<AuraStudio />} />
-            <Route path="/carousel-studio" element={<CarouselStudio />} />
-            <Route path="/moodboard-studio" element={<CarouselStudio />} />
-            <Route path="/rectification" element={<RectificationStudio />} />
             <Route path="/rectify" element={<Navigate to="/rectification" replace />} />
             <Route path="/btr" element={<Navigate to="/rectification" replace />} />
-            <Route path="/chart-studio" element={<ChartStudio />} />
             <Route path="/chart" element={<Navigate to="/chart-studio" replace />} />
             <Route path="/wheel" element={<Navigate to="/chart-studio" replace />} />
-
-            {/* Navamsa Chart Studio & Gallery */}
-            <Route path="/charts" element={<NavamsaStudio />} />
             <Route path="/navamsa" element={<Navigate to="/charts" replace />} />
             <Route path="/navamsa-studio" element={<Navigate to="/charts" replace />} />
             <Route path="/navamsa-chart" element={<Navigate to="/charts" replace />} />
-
-            {/* Human Design Studio & BodyGraph Generator */}
-            <Route path="/human-design" element={<HumanDesignStudio />} />
             <Route path="/hd" element={<Navigate to="/human-design" replace />} />
             <Route path="/human-design-studio" element={<Navigate to="/human-design" replace />} />
             <Route path="/bodygraph" element={<Navigate to="/human-design" replace />} />
@@ -147,6 +154,7 @@ const App = () => (
             <Route path="/reading" element={<Navigate to="/shop" replace />} />
             <Route path="/membership/*" element={<Navigate to="/letters" replace />} />
             <Route path="/membership" element={<Navigate to="/letters" replace />} />
+            <Route path="/testimonials" element={<Navigate to="/reviews" replace />} />
             <Route path="/waitlist" element={<Navigate to="/app-waitlist" replace />} />
             <Route path="/founding" element={<Navigate to="/letters" replace />} />
             <Route path="/join" element={<Navigate to="/checkout?item=letters" replace />} />

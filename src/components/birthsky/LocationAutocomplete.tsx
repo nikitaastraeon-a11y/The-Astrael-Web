@@ -158,17 +158,17 @@ export default function LocationAutocomplete({
             blurTimer.current = setTimeout(() => setShowSug(false), 200);
           }}
           autoComplete="off"
-          className="w-full bg-secondary/40 border border-border pl-9 pr-3.5 py-2.5 font-mono text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-foreground/60 focus:bg-secondary/60 transition-colors rounded-md"
+          className="al-input !pl-9 placeholder:text-muted-foreground/60"
         />
       </div>
 
       {/* Suggestions dropdown */}
       {showSug && (
-        <div className="absolute z-30 left-0 right-0 top-full mt-1.5 border border-border bg-card shadow-2xl rounded-md max-h-64 overflow-y-auto backdrop-blur-md">
+        <div className="absolute z-30 left-0 right-0 top-full mt-1 border border-border bg-card shadow-md max-h-64 overflow-y-auto">
           {suggestions.length > 0 ? (
             <div>
-              <div className="px-3 py-1.5 text-[9px] font-mono tracking-[0.2em] uppercase text-muted-foreground border-b border-border/40">
-                Search Results
+              <div className="al-label px-3.5 py-2 border-b border-border">
+                Search results
               </div>
               {suggestions.map((r, i) => (
                 <button
@@ -178,12 +178,12 @@ export default function LocationAutocomplete({
                     e.preventDefault();
                     pickGeoResult(r);
                   }}
-                  className="w-full flex items-start gap-2.5 px-3.5 py-2.5 text-left hover:bg-secondary/80 transition-colors border-b border-border/40 last:border-0"
+                  className="w-full flex items-start gap-2.5 px-3.5 py-2.5 text-left hover:bg-secondary transition-colors border-b border-border last:border-0"
                 >
                   <MapPin size={13} className="text-muted-foreground mt-0.5 shrink-0" />
                   <div className="min-w-0">
-                    <span className="font-mono text-[13px] text-foreground block truncate">{r.name}</span>
-                    <span className="font-mono text-[10px] text-muted-foreground truncate block">
+                    <span className="text-sm text-foreground block truncate">{r.name}</span>
+                    <span className="text-xs text-muted-foreground truncate block">
                       {[r.admin1, r.country].filter(Boolean).join(", ")}
                     </span>
                   </div>
@@ -192,8 +192,8 @@ export default function LocationAutocomplete({
             </div>
           ) : inputVal.trim().length < 2 ? (
             <div>
-              <div className="px-3 py-1.5 text-[9px] font-mono tracking-[0.2em] uppercase text-muted-foreground border-b border-border/40">
-                Popular Cities
+              <div className="al-label px-3.5 py-2 border-b border-border">
+                Popular cities
               </div>
               {POPULAR_CITIES.map((c) => (
                 <button
@@ -203,15 +203,15 @@ export default function LocationAutocomplete({
                     e.preventDefault();
                     pickPresetCity(c);
                   }}
-                  className="w-full flex items-center gap-2.5 px-3.5 py-2 text-left hover:bg-secondary/80 transition-colors border-b border-border/40 last:border-0"
+                  className="w-full flex items-center gap-2.5 px-3.5 py-2 text-left hover:bg-secondary transition-colors border-b border-border last:border-0"
                 >
                   <MapPin size={12} className="text-muted-foreground/60 shrink-0" />
-                  <span className="font-mono text-[12px] text-foreground truncate">{c.label}</span>
+                  <span className="text-sm text-foreground truncate">{c.label}</span>
                 </button>
               ))}
             </div>
           ) : !searching ? (
-            <div className="px-3.5 py-4 text-center text-xs font-mono text-muted-foreground">
+            <div className="px-3.5 py-4 text-center text-sm text-muted-foreground">
               No matching cities found. Try another spelling.
             </div>
           ) : null}

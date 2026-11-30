@@ -132,6 +132,43 @@
 }
 .sm3d-readout-close:hover { background: rgb(243 239 226 / .1); }
 
+/* ---------- Illustrated card details ---------- */
+.sm3d-icon { flex: none; overflow: visible; }
+.sm3d-readout { width: min(22rem, calc(100% - 2.4rem)); }
+.sm3d-readout-top { display: flex; align-items: center; gap: .9rem; padding-right: 1.6rem; }
+.sm3d-readout .sm3d-readout-sub { font-size: .8rem; color: var(--sm-ink-soft); }
+.sm3d-readout .sm3d-readout-meta { display: flex; flex-wrap: wrap; gap: .25rem .9rem; margin-top: .7rem; font-size: .78rem; font-variant-numeric: tabular-nums; color: var(--sm-ink); }
+
+/* ---------- "In your sky" list ---------- */
+.sm3d-list {
+  position: absolute; z-index: 6; display: flex; flex-direction: column;
+  top: calc(4.6rem + clamp(.5rem, 2vh, 1.2rem)); bottom: clamp(1.5rem, 4vh, 2.4rem);
+  right: calc(clamp(1.2rem, 3vw, 2rem) + 3.9rem); width: min(23rem, calc(100% - 2.4rem));
+  background: var(--sm-glass-strong); overflow: hidden;
+}
+.sm3d-list-head { display: flex; align-items: center; justify-content: space-between; padding: .9rem 1rem .4rem 1.2rem; }
+.sm3d-list-head .sm3d-readout-close { position: static; }
+.sm3d-list-title { margin: 0; font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--sm-warm); }
+.sm3d-list-tabs { display: flex; gap: .25rem; margin: 0 1rem .5rem; padding: .2rem; border: 1px solid var(--sm-line); border-radius: 999px; }
+.sm3d-list-tabs button { flex: 1; padding: .4rem .5rem; border: 0; border-radius: 999px; background: transparent; color: var(--sm-ink-soft); font-size: .8rem; }
+.sm3d-list-tabs button[aria-selected="true"] { background: rgb(226 232 242 / .14); color: var(--sm-ink); }
+.sm3d-list-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 .5rem 1rem; }
+.sm3d-list-scroll ul { list-style: none; margin: 0; padding: 0; }
+.sm3d-list-group, .sm3d-list-below summary { margin: .6rem .7rem .3rem; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: rgb(226 232 242 / .5); }
+.sm3d-list-below summary { cursor: pointer; }
+.sm3d-list-below li { opacity: .62; }
+.sm3d-list .sm3d-item {
+  display: flex; align-items: center; gap: .85rem; width: 100%; padding: .6rem .7rem; text-align: left;
+  background: transparent; border: 0; border-bottom: 1px solid var(--sm-line); border-radius: 0;
+}
+.sm3d-list li:last-child .sm3d-item { border-bottom: 0; }
+.sm3d-list .sm3d-item:hover { background: rgb(226 232 242 / .06); border-radius: 10px; }
+.sm3d-row-text { display: grid; gap: .12rem; min-width: 0; }
+.sm3d-row-name { font-size: .98rem; font-weight: 600; color: var(--sm-ink); }
+.sm3d-row-name sup { font-size: .6rem; margin-left: .2rem; color: var(--sm-warm); }
+.sm3d-row-sub { font-size: .78rem; color: var(--sm-ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sm3d-row-meta { display: flex; flex-wrap: wrap; gap: .1rem .8rem; font-size: .74rem; color: rgb(226 232 242 / .82); font-variant-numeric: tabular-nums; }
+
 /* ---------- Birth details panel ---------- */
 .sm3d-panel {
   position: absolute; z-index: 6; left: clamp(1.2rem, 3vw, 2rem); top: calc(4.6rem + clamp(.5rem, 2vh, 1.2rem));
@@ -205,6 +242,7 @@
   .sm3d-heading { display: none; }
   .sm3d-caption { top: 4.9rem; bottom: auto; max-width: calc(100% - 2rem); font-size: .74rem; }
   .sm3d-readout { left: .9rem; bottom: 6rem; width: calc(100% - 5.4rem); }
+  .sm3d-list { left: .9rem; right: .9rem; top: auto; bottom: .9rem; height: 64svh; width: auto; z-index: 7; }
 }
 
 /* ---------- Glass navbar over the map ---------- */

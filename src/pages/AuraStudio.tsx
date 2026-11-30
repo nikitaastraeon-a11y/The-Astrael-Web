@@ -8,7 +8,6 @@ import {
   ScrollText,
   Sparkles,
 } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import { AuraCardPoster } from "@/components/aura/AuraCardPoster";
 import { AuraControls } from "@/components/aura/AuraControls";
 import {
@@ -160,7 +159,6 @@ export default function AuraStudio() {
 
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-amber-500/20 selection:text-foreground">
-      <Navbar />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-24">
         {/* Studio Header */}

@@ -1,6 +1,5 @@
 import React, { useState, useRef } from "react";
 import { unlockArtwork } from "@/lib/commerce";
-import Navbar from "@/components/Navbar";
 import BeautifiedAstrologyWheel, { ChartThemeKey } from "@/components/chart/BeautifiedAstrologyWheel";
 import PlanetInspectorHUD from "@/components/chart/PlanetInspectorHUD";
 import AspectMatrixCard from "@/components/chart/AspectMatrixCard";
@@ -85,7 +84,6 @@ export default function ChartStudio() {
 
   return (
     <div className={`min-h-screen transition-colors duration-300 ${isDark ? "bg-[#07080D] text-stone-100" : "bg-[#F9F7F2] text-stone-900"}`}>
-      <Navbar />
 
       <main className="pt-24 pb-20 px-4 md:px-8 max-w-7xl mx-auto">
         {/* Top Editorial Header */}

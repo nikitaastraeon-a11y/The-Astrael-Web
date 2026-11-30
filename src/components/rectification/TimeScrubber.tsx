@@ -8,21 +8,19 @@ interface TimeScrubberProps {
   originalSeconds: number;
   onChangeSeconds: (sec: number) => void;
   onReset: () => void;
-  theme?: "light" | "dark";
   className?: string;
 }
 
+// Site theme only (token classes): follows the Navbar light/dark toggle.
 export default function TimeScrubber({
   seconds,
   dateStr,
   originalSeconds,
   onChangeSeconds,
   onReset,
-  theme = "light",
   className = "",
 }: TimeScrubberProps) {
   const [isPlaying, setIsPlaying] = useState(false);
-  const isLight = theme === "light";
 
   const hours = Math.floor(seconds / 3600);
   const minutes = Math.floor((seconds % 3600) / 60);
@@ -62,20 +60,14 @@ export default function TimeScrubber({
     }
   };
 
+  const stepBtn =
+    "al-num px-2 py-1 text-[11px] border border-al-line bg-al-card text-foreground hover:border-al-ink transition-colors";
+  const iconBtn = "p-1 border border-al-line bg-al-card text-foreground hover:border-al-ink transition-colors";
+
   return (
-    <div
-      className={`rounded-2xl p-4 select-none transition-colors border ${
-        isLight
-          ? "bg-white/95 border-[#111111]/10 text-[#111111] shadow-sm backdrop-blur-md"
-          : "bg-[#0d1017]/95 border-slate-800 text-slate-100 shadow-xl backdrop-blur-md"
-      } ${className}`}
-    >
+    <div className={`al-panel select-none ${className}`}>
       {/* 24-Hour Timeline Bar */}
-      <div
-        className={`flex items-center justify-between gap-1 overflow-x-auto pb-2.5 scrollbar-none border-b mb-3.5 ${
-          isLight ? "border-stone-200" : "border-slate-800/80"
-        }`}
-      >
+      <div className="flex items-center justify-between gap-1 overflow-x-auto pb-2.5 scrollbar-none border-b border-al-line mb-3.5">
         {Array.from({ length: 24 }, (_, i) => {
           const isActive = i === hours;
           return (
@@ -83,14 +75,11 @@ export default function TimeScrubber({
               key={i}
               type="button"
               onClick={() => handleHourClick(i)}
-              className={`flex-shrink-0 px-2 py-1 text-xs font-mono rounded-md transition-all ${
+              aria-pressed={isActive}
+              className={`al-num flex-shrink-0 min-w-[1.75rem] px-1.5 py-1 text-xs transition-colors ${
                 isActive
-                  ? isLight
-                    ? "bg-[#111111] text-[#ffeda8] font-bold shadow-xs scale-105"
-                    : "bg-sky-500 text-slate-950 font-bold shadow-[0_0_12px_rgba(56,189,248,0.5)] scale-105"
-                  : isLight
-                  ? "text-stone-600 hover:text-[#111111] hover:bg-stone-100"
-                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
+                  ? "bg-al-ink text-al-paper font-bold"
+                  : "text-muted-foreground hover:text-foreground hover:bg-al-line/40"
               }`}
             >
               {i}
@@ -102,41 +91,14 @@ export default function TimeScrubber({
       {/* Scrub Slider and Numeric Readouts */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         {/* Left: Step Buttons */}
-        <div className="flex items-center gap-1">
-          <button
-            type="button"
-            onClick={() => handleStep(-60)}
-            title="Backward 1 minute"
-            className={`px-2 py-1 text-[11px] font-mono rounded border transition ${
-              isLight
-                ? "bg-stone-100 hover:bg-stone-200 text-[#111111] border-stone-200"
-                : "bg-slate-800/80 hover:bg-slate-700 text-slate-300 border-slate-700/60"
-            }`}
-          >
+        <div className="flex flex-wrap items-center gap-1">
+          <button type="button" onClick={() => handleStep(-60)} title="Backward 1 minute" className={stepBtn}>
             -1m
           </button>
-          <button
-            type="button"
-            onClick={() => handleStep(-10)}
-            title="Backward 10 seconds"
-            className={`px-2 py-1 text-[11px] font-mono rounded border transition ${
-              isLight
-                ? "bg-stone-100 hover:bg-stone-200 text-[#111111] border-stone-200"
-                : "bg-slate-800/80 hover:bg-slate-700 text-slate-300 border-slate-700/60"
-            }`}
-          >
+          <button type="button" onClick={() => handleStep(-10)} title="Backward 10 seconds" className={stepBtn}>
             -10s
           </button>
-          <button
-            type="button"
-            onClick={() => handleStep(-1)}
-            title="Backward 1 second"
-            className={`p-1 rounded border transition ${
-              isLight
-                ? "bg-stone-100 hover:bg-stone-200 text-[#111111] border-stone-200"
-                : "bg-slate-800/80 hover:bg-slate-700 text-slate-300 border-slate-700/60"
-            }`}
-          >
+          <button type="button" onClick={() => handleStep(-1)} title="Backward 1 second" className={iconBtn}>
             <ChevronLeft className="w-3.5 h-3.5" />
           </button>
 
@@ -145,53 +107,21 @@ export default function TimeScrubber({
             type="button"
             onClick={() => setIsPlaying(!isPlaying)}
             title={isPlaying ? "Pause simulation" : "Play continuous time drift"}
-            className={`p-1.5 rounded-lg transition shadow-xs ${
-              isPlaying
-                ? isLight
-                  ? "bg-[#111111] text-white"
-                  : "bg-amber-500 text-slate-950"
-                : isLight
-                ? "bg-[#da1884] text-white hover:bg-[#c21374]"
-                : "bg-slate-800 hover:bg-slate-700 text-sky-400"
+            aria-pressed={isPlaying}
+            className={`p-1.5 border border-al-ink transition-colors ${
+              isPlaying ? "bg-al-ink text-al-paper" : "bg-al-card text-foreground hover:bg-al-line/40"
             }`}
           >
             {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 fill-current" />}
           </button>
 
-          <button
-            type="button"
-            onClick={() => handleStep(1)}
-            title="Forward 1 second"
-            className={`p-1 rounded border transition ${
-              isLight
-                ? "bg-stone-100 hover:bg-stone-200 text-[#111111] border-stone-200"
-                : "bg-slate-800/80 hover:bg-slate-700 text-slate-300 border-slate-700/60"
-            }`}
-          >
+          <button type="button" onClick={() => handleStep(1)} title="Forward 1 second" className={iconBtn}>
             <ChevronRight className="w-3.5 h-3.5" />
           </button>
-          <button
-            type="button"
-            onClick={() => handleStep(10)}
-            title="Forward 10 seconds"
-            className={`px-2 py-1 text-[11px] font-mono rounded border transition ${
-              isLight
-                ? "bg-stone-100 hover:bg-stone-200 text-[#111111] border-stone-200"
-                : "bg-slate-800/80 hover:bg-slate-700 text-slate-300 border-slate-700/60"
-            }`}
-          >
+          <button type="button" onClick={() => handleStep(10)} title="Forward 10 seconds" className={stepBtn}>
             +10s
           </button>
-          <button
-            type="button"
-            onClick={() => handleStep(60)}
-            title="Forward 1 minute"
-            className={`px-2 py-1 text-[11px] font-mono rounded border transition ${
-              isLight
-                ? "bg-stone-100 hover:bg-stone-200 text-[#111111] border-stone-200"
-                : "bg-slate-800/80 hover:bg-slate-700 text-slate-300 border-slate-700/60"
-            }`}
-          >
+          <button type="button" onClick={() => handleStep(60)} title="Forward 1 minute" className={stepBtn}>
             +1m
           </button>
         </div>
@@ -204,43 +134,33 @@ export default function TimeScrubber({
             max={86399}
             value={seconds}
             onChange={(e) => onChangeSeconds(Number(e.target.value))}
-            className={`w-full rounded-lg cursor-pointer h-2 ${
-              isLight ? "accent-[#da1884] bg-stone-200" : "accent-sky-400 bg-slate-800"
-            }`}
+            className="w-full cursor-pointer h-2 accent-al-gold"
           />
         </div>
 
         {/* Right: Direct Numeric Inputs & Date */}
-        <div className="flex items-center gap-2 font-mono">
-          <div
-            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold border ${
-              isLight
-                ? "bg-[#fbf9f4] border-stone-300 text-[#111111]"
-                : "bg-slate-900 border-slate-700/80 text-slate-300"
-            }`}
-          >
-            <Clock className={`w-3.5 h-3.5 ${isLight ? "text-[#da1884]" : "text-sky-400"}`} />
+        <div className="flex items-center gap-2">
+          <div className="al-num flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold border border-al-line bg-background text-foreground">
+            <Clock className="w-3.5 h-3.5 text-al-gold" />
             <input
               type="text"
               value={String(hours).padStart(2, "0")}
               onChange={(e) => handleTimeInputChange("h", e.target.value)}
-              className="w-6 text-center bg-transparent focus:outline-none focus:text-[#da1884]"
+              className="w-6 text-center bg-transparent focus:outline-none focus:text-al-gold"
             />
-            <span className={isLight ? "text-stone-400" : "text-slate-500"}>:</span>
+            <span className="text-muted-foreground">:</span>
             <input
               type="text"
               value={String(minutes).padStart(2, "0")}
               onChange={(e) => handleTimeInputChange("m", e.target.value)}
-              className="w-6 text-center bg-transparent focus:outline-none focus:text-[#da1884]"
+              className="w-6 text-center bg-transparent focus:outline-none focus:text-al-gold"
             />
-            <span className={isLight ? "text-stone-400" : "text-slate-500"}>:</span>
+            <span className="text-muted-foreground">:</span>
             <input
               type="text"
               value={String(secs).padStart(2, "0")}
               onChange={(e) => handleTimeInputChange("s", e.target.value)}
-              className={`w-6 text-center bg-transparent font-extrabold focus:outline-none ${
-                isLight ? "text-[#da1884]" : "text-sky-400"
-              }`}
+              className="w-6 text-center bg-transparent font-extrabold focus:outline-none focus:text-al-gold"
             />
           </div>
 
@@ -249,11 +169,7 @@ export default function TimeScrubber({
             type="button"
             onClick={onReset}
             title={`Reset time to initial ${formatTimeStr(originalSeconds)}`}
-            className={`p-1.5 rounded-lg border transition ${
-              isLight
-                ? "bg-stone-100 hover:bg-stone-200 text-stone-600 hover:text-[#111111] border-stone-200"
-                : "bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-slate-200 border-slate-700/50"
-            }`}
+            className="p-1.5 border border-al-line bg-al-card text-muted-foreground hover:text-foreground hover:border-al-ink transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
           </button>

@@ -2,7 +2,6 @@ import { useRef, useState } from "react";
 import ProtectedArt from "@/components/ProtectedArt";
 import { motion } from "framer-motion";
 import { Download, FileText, Loader2, Plus, X, Heart } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import OurStoryPoster, { type OurStoryConfig, type Milestone } from "@/components/ourstory/OurStoryPoster";
 import { THEMES, TITLE_FONTS, type TitleFontId } from "@/lib/birthsky/themes";
 import { downloadPng, downloadPdf } from "@/lib/birthsky/export";
@@ -74,7 +73,6 @@ export default function OurStory() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Navbar />
       <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-24">
         <div className="text-center mb-12">
           <p className="font-mono text-[11px] tracking-[0.4em] uppercase text-muted-foreground mb-4">

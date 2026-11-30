@@ -38,6 +38,11 @@ Mock: `src/contexts/AuthContext.tsx` stores profiles and the session in localSto
 Mock: `src/data/etsySnapshot.ts` (static catalog), `src/lib/commerce.ts` (cart in localStorage).
 - Product catalog API: id, title, category, description, price, **images hosted by us** (several items still show the logo placeholder, and some images load from Etsy's CDN).
 - Cart (optional server cart for cross-device), order creation, order status, order history in the account page.
+- **Account dashboard** (`/dashboard`, `src/pages/Dashboard.tsx`, readers in `src/lib/account.ts`) already shows order history, an order page and a library. It needs:
+  - `GET /me/orders` and `GET /me/orders/:id`, matched by account, not by email in the browser (today `ordersFor()` filters localStorage by email).
+  - An order **status** field set by Nikita: `received` → `preparing` → `delivered` (`complete` for instant digital items). The UI already prefers a stored `status`; without one every reading shows "Received".
+  - Delivered reading PDFs attached to the order, so they can be downloaded from the library and not only from email.
+  - `PATCH /me` (name), and account deletion that keeps order records for fulfilment and tax.
 - **Report intake is collected at checkout** (see `ReportCheckout` in `src/pages/Checkout.tsx`); the backend must store it with the order and route it to Nikita:
   - who the reading is for (`gift` flag), name, birth date, birth time or "time unknown", birth place (label, lat/lng, timezone)
   - partner's birth details for the Synastry Reading

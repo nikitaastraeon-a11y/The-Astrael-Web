@@ -21,7 +21,6 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { unlockArtwork } from "@/lib/commerce";
 import ProtectedArt from "@/components/ProtectedArt";
 import { Download, Loader2, Sparkles, Upload, AlertCircle } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import { searchCities, labelForGeoResult, type GeoResult } from "@/lib/birthsky/geocode";
 import { fetchAuraSignature, type AuraSignature } from "@/lib/aura/signature";
 import { AURA_PALETTE } from "@/lib/aura/palette";
@@ -176,7 +175,6 @@ export default function AuraClaudeStudio() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Navbar />
       <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-24">
         <div className="text-center mb-10">
           <p className="font-mono text-[11px] tracking-[0.4em] uppercase text-muted-foreground mb-3 flex items-center justify-center gap-2">

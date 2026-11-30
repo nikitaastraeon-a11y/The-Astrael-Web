@@ -75,7 +75,7 @@ export default function StarMap() {
     if (!el) return;
     if (panelOpen) el.removeAttribute("inert"); else el.setAttribute("inert", "");
   }, [panelOpen]);
-  const moment: SkyMoment = useMemo(() => ({ date: toInstant(birth), lat: birth.place.lat, lon: birth.place.lon }), [birth]);
+  const moment: SkyMoment = useMemo(() => ({ date: toInstant(birth), lat: birth.place.lat, lon: birth.place.lon, timeZone: birth.place.timezone }), [birth]);
   const dateOk = /^\d{4}-\d{2}-\d{2}$/.test(draft.date) && Number(draft.date.slice(0, 4)) >= 1800 && Number(draft.date.slice(0, 4)) <= 2200;
 
   function submit(e: FormEvent) {
@@ -130,7 +130,7 @@ export default function StarMap() {
                   <button type="button" className="sm3d-now" onClick={now}>Now</button>
                 </div>
               </form>
-              <p className="sm3d-hint">Drag to look around. Scroll to zoom; zoom out past the horizon to hold the whole sphere. Tap a star or planet to name it.</p>
+              <p className="sm3d-hint">Drag to look around. Zoom in on a constellation to reveal its 1824 engraving; zoom out past the horizon to hold the whole sphere. Tap anything to name it.</p>
             </div>
           </div>
         </section>
@@ -140,7 +140,7 @@ export default function StarMap() {
           {birth.place.label} · {prettyDate(birth.date)} at {birth.time} · {formatCoords(birth.place.lat, birth.place.lon)}
           {sunAlt > -6 && <em>{sunAlt > 0 ? "The Sun was up. Daylight hid these stars; turn off the atmosphere to see them clearly." : "Twilight. The brightest stars were just coming out."}</em>}
         </p>
-        <p className="sm3d-credit">Milky Way: <a href="https://www.esa.int/ESA_Multimedia/Images/2018/04/Gaia_s_sky_in_colour2" target="_blank" rel="noreferrer">ESA/Gaia/DPAC</a>, CC BY-SA 3.0 IGO</p>
+        <p className="sm3d-credit">Figures: Sidney Hall, <i>Urania's Mirror</i> (1824) · Milky Way: <a href="https://www.esa.int/ESA_Multimedia/Images/2018/04/Gaia_s_sky_in_colour2" target="_blank" rel="noreferrer">ESA/Gaia/DPAC</a>, CC BY-SA 3.0 IGO</p>
       </main>
     </>
   );

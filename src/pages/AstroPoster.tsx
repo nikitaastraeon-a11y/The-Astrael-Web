@@ -2,9 +2,7 @@ import { useState, useCallback, useRef, useMemo } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { formBirth } from "@/lib/demoStore";
 import ProtectedArt from "@/components/ProtectedArt";
-import { motion } from "framer-motion";
 import { Loader2, Download, FileText, Plus, X } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import DatePicker from "@/components/vedic/DatePicker";
 import TimePicker from "@/components/vedic/TimePicker";
 import AcgPoster, { type AcgPosterConfig, type MatStyle, type LegendMode, type PosterCity } from "@/components/astroposter/AcgPoster";
@@ -47,22 +45,22 @@ const LEGENDS: { id: LegendMode; name: string }[] = [
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="border border-border bg-card p-6 space-y-5">
-      <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-muted-foreground">{title}</p>
+    <div className="al-panel space-y-5">
+      <h2>{title}</h2>
       {children}
     </div>
   );
 }
 function Label({ children }: { children: React.ReactNode }) {
-  return <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-muted-foreground/80 mb-2">{children}</p>;
+  return <p className="al-label mb-2">{children}</p>;
 }
 function Check({ label, val, set }: { label: string; val: boolean; set: (v: boolean) => void }) {
   return (
-    <button type="button" onClick={() => set(!val)} className="w-full flex items-center gap-2.5 text-left">
+    <button type="button" aria-pressed={val} onClick={() => set(!val)} className="w-full flex items-center gap-2.5 text-left">
       <span className={`w-4 h-4 border shrink-0 flex items-center justify-center ${val ? "border-foreground bg-foreground text-background" : "border-border"}`}>
         {val && <span className="text-[10px] leading-none">✓</span>}
       </span>
-      <span className="font-mono text-[11px] text-foreground">{label}</span>
+      <span className="text-sm text-foreground">{label}</span>
     </button>
   );
 }
@@ -71,16 +69,16 @@ function TextField({ label, value, onChange, placeholder }: { label: string; val
     <div>
       <Label>{label}</Label>
       <input type="text" value={value} placeholder={placeholder} onChange={e => onChange(e.target.value)}
-        className="w-full bg-secondary/40 border border-border px-3 py-2 font-mono text-[12px] text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-foreground/60" />
+        className="al-input" />
     </div>
   );
 }
 function Segment<T extends string>({ opts, val, set }: { opts: { id: T; name: string }[]; val: T; set: (v: T) => void }) {
   return (
-    <div className="flex gap-2 flex-wrap">
+    <div className="al-tabs">
       {opts.map(o => (
-        <button key={o.id} onClick={() => set(o.id)}
-          className={`flex-1 min-w-[64px] py-2 font-mono text-[10px] tracking-[0.1em] uppercase border transition-colors ${val === o.id ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:border-foreground/40"}`}>
+        <button key={o.id} type="button" onClick={() => set(o.id)} aria-pressed={val === o.id}
+          className="al-tab flex-1 min-w-[64px] px-2">
           {o.name}
         </button>
       ))}
@@ -220,26 +218,20 @@ export default function AstroPoster() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
-      <div className="pt-24 pb-20 px-6 max-w-7xl mx-auto">
-        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-          <p className="font-mono text-[11px] tracking-[0.28em] uppercase text-muted-foreground mb-3">
-            Wall Art · Fully Customizable · 300 DPI
-          </p>
-          <h1 className="font-tech text-5xl md:text-6xl font-light text-foreground mb-3 tracking-tight">
-            Astrocartography Poster
-          </h1>
-          <p className="font-body text-[15px] text-foreground/70 leading-[1.8] max-w-2xl mb-8">
+    <div className="al-studio">
+        <header className="al-studio-head">
+          <p className="al-eyebrow">Wall art · 300 DPI</p>
+          <h1>Astrocartography poster</h1>
+          <p>
             Your planetary lines across the whole Earth, composed as a framable print. Add a mat,
             your name and birth details, every planet's sign and degree, and the cities that fall
             on your best (and hardest) lines. Export at true print resolution in any size.
           </p>
-        </motion.div>
+        </header>
 
-        <div className="grid lg:grid-cols-[360px_1fr] gap-8 items-start">
+        <div className="grid lg:grid-cols-[360px_1fr] gap-6 items-start">
           {/* ── Controls ── */}
-          <div className="space-y-5">
+          <div className="min-w-0">
             {/* Birth details */}
             <Section title="Birth details">
               <TextField label="Name" value={birth.name} onChange={v => setBirth(b => ({ ...b, name: v }))} placeholder="Your name" />
@@ -258,14 +250,14 @@ export default function AstroPoster() {
                     onChange={e => handleCity(e.target.value)}
                     onFocus={() => suggestions.length > 0 && setShowSug(true)}
                     onBlur={() => setTimeout(() => setShowSug(false), 150)}
-                    className="w-full bg-secondary/40 border border-border px-3 py-2.5 font-mono text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-foreground/60" />
+                    className="al-input" />
                   {showSug && suggestions.length > 0 && (
-                    <div className="absolute z-30 left-0 right-0 top-full mt-1 border border-border bg-card shadow-lg max-h-52 overflow-y-auto">
+                    <div className="absolute z-30 left-0 right-0 top-full mt-1 border border-border bg-card max-h-52 overflow-y-auto">
                       {suggestions.map((r, i) => (
                         <button key={i} type="button" onMouseDown={e => { e.preventDefault(); pickCity(r); }}
-                          className="w-full text-left px-3 py-2.5 hover:bg-secondary/70 border-b border-border/40 last:border-0">
-                          <span className="font-mono text-[12px] text-foreground block">{r.name}</span>
-                          <span className="font-mono text-[10px] text-muted-foreground">{[r.admin1, r.country].filter(Boolean).join(", ")}</span>
+                          className="w-full text-left px-3 py-2.5 hover:bg-secondary border-b border-border last:border-0">
+                          <span className="text-sm text-foreground block">{r.name}</span>
+                          <span className="text-xs text-muted-foreground">{[r.admin1, r.country].filter(Boolean).join(", ")}</span>
                         </button>
                       ))}
                     </div>
@@ -274,12 +266,12 @@ export default function AstroPoster() {
               </div>
               <Check label="Add outer planets (Uranus/Neptune/Pluto)" val={vedicOuter} set={setVedicOuter} />
               <button onClick={generate} disabled={loading}
-                className="w-full py-3.5 bg-foreground text-background font-mono text-[11px] tracking-[0.25em] uppercase hover:bg-foreground/90 disabled:opacity-40 flex items-center justify-center gap-2">
-                {loading && <Loader2 size={13} className="animate-spin" />}
-                {loading ? (warming ? "Waking server…" : "Computing lines…") : data ? "Regenerate ✦" : "Generate Poster ✦"}
+                className="al-btn w-full">
+                {loading && <Loader2 size={14} className="animate-spin" />}
+                {loading ? (warming ? "Waking server…" : "Computing lines…") : data ? "Regenerate poster" : "Generate poster"}
               </button>
-              {loading && warming && <p className="font-mono text-[10px] text-muted-foreground/60 text-center -mt-3">Free server waking up — first call takes ~30s.</p>}
-              {error && <p className="font-mono text-[10px] text-destructive text-center">{error}</p>}
+              {loading && warming && <p className="text-xs text-muted-foreground text-center -mt-2">Free server waking up. The first call takes about 30s.</p>}
+              {error && <p className="text-sm text-destructive text-center">{error}</p>}
             </Section>
 
             {/* Aesthetic + size */}
@@ -288,26 +280,26 @@ export default function AstroPoster() {
                 <Label>Aesthetic</Label>
                 <div className="grid grid-cols-2 gap-2">
                   {ACG_THEMES.map(t => (
-                    <button key={t.id} onClick={() => setThemeId(t.id)}
-                      className={`text-left px-3 py-2.5 border transition-colors ${themeId === t.id ? "border-foreground bg-foreground/5" : "border-border hover:border-foreground/40"}`}>
-                      <span className="font-mono text-[11px] text-foreground block">{t.name}</span>
+                    <button key={t.id} type="button" onClick={() => setThemeId(t.id)} aria-pressed={themeId === t.id}
+                      className="al-tab text-left">
+                      {t.name}
                     </button>
                   ))}
                 </div>
-                <p className="font-mono text-[10px] text-muted-foreground/60 mt-2 leading-snug">{ACG_THEMES.find(t => t.id === themeId)?.tagline}</p>
+                <p className="text-xs text-muted-foreground mt-2 leading-snug">{ACG_THEMES.find(t => t.id === themeId)?.tagline}</p>
               </div>
               <div><Label>Orientation</Label><Segment opts={ORIENTATIONS} val={orientation} set={setOrientation} /></div>
               <div>
                 <Label>Paper size · {DPI} DPI</Label>
                 <div className="grid grid-cols-4 gap-2">
                   {PAPER_SIZES.map(s => (
-                    <button key={s.id} onClick={() => setSizeId(s.id)}
-                      className={`py-2 font-mono text-[11px] border transition-colors ${sizeId === s.id ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:border-foreground/40"}`}>
+                    <button key={s.id} type="button" onClick={() => setSizeId(s.id)} aria-pressed={sizeId === s.id}
+                      className="al-tab px-1">
                       {s.name}
                     </button>
                   ))}
                 </div>
-                <p className="font-mono text-[10px] text-muted-foreground/60 mt-2">{size.wmm} × {size.hmm} mm · {size.wpx.toLocaleString()} × {size.hpx.toLocaleString()} px</p>
+                <p className="al-num text-xs text-muted-foreground mt-2">{size.wmm} × {size.hmm} mm · {size.wpx.toLocaleString()} × {size.hpx.toLocaleString()} px</p>
               </div>
               <div><Label>Line weight · {lineWeight.toFixed(1)}</Label>
                 <input type="range" min={1} max={7} step={0.5} value={lineWeight} onChange={e => setLineWeight(parseFloat(e.target.value))} className="w-full accent-foreground" />
@@ -318,7 +310,7 @@ export default function AstroPoster() {
             <Section title="Framing & margin">
               <div><Label>Mat / margin</Label><Segment opts={MATS} val={matStyle} set={setMatStyle} /></div>
               <Check label="Hairline frame around map" val={frameRule} set={setFrameRule} />
-              <p className="font-mono text-[10px] text-muted-foreground/50 leading-snug">A mat leaves clean paper around the map so it sits well in a frame, and makes room for text below.</p>
+              <p className="text-xs text-muted-foreground leading-snug">A mat leaves clean paper around the map so it sits well in a frame, and makes room for text below.</p>
             </Section>
 
             {/* Map layers */}
@@ -329,13 +321,13 @@ export default function AstroPoster() {
               {data && (
                 <div>
                   <Label>Show planets</Label>
-                  <div className="flex flex-wrap gap-1.5">
-                    <button onClick={() => setOnly([])} className={`font-mono text-[10px] px-2 py-1 border ${only.length === 0 ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:border-foreground/50"}`}>All</button>
+                  <div className="al-tabs">
+                    <button type="button" onClick={() => setOnly([])} aria-pressed={only.length === 0} className="al-tab">All</button>
                     {planets.map(p => {
                       const on = only.length === 0 || only.includes(p);
                       return (
                         <button key={p} onClick={() => setOnly(prev => prev.includes(p) ? prev.filter(x => x !== p) : [...prev, p])}
-                          className={`font-mono text-[10px] px-2 py-1 border ${on ? "border-foreground/60 text-foreground" : "border-border text-muted-foreground/50"}`}>{p}</button>
+                          type="button" className={`al-tab ${on ? "" : "text-muted-foreground"}`} aria-pressed={only.length > 0 && on}>{p}</button>
                       );
                     })}
                   </div>
@@ -350,7 +342,7 @@ export default function AstroPoster() {
               <TextField label="Birth line" value={birthLine} onChange={setBirthLine} placeholder="April 26, 1998 · Mumbai" />
               <TextField label="Coordinates line" value={coordsLine} onChange={setCoordsLine} placeholder="19.08° N, 72.88° E" />
               <TextField label="Custom line (quote, dedication…)" value={customLine} onChange={setCustomLine} placeholder="Optional" />
-              <p className="font-mono text-[10px] text-muted-foreground/50">Leave a field empty to hide it. Use a Medium/Wide mat to give text room.</p>
+              <p className="text-xs text-muted-foreground">Leave a field empty to hide it. Use a Medium/Wide mat to give text room.</p>
               <div><Label>Planet sign & degrees</Label><Segment opts={LEGENDS} val={legend} set={setLegend} /></div>
             </Section>
 
@@ -364,7 +356,7 @@ export default function AstroPoster() {
                   {cityVerdict && (
                     <div className="flex gap-4 flex-wrap pt-1">
                       {(["favorable", "challenging", "neutral"] as const).map(v => (
-                        <span key={v} className="flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground">
+                        <span key={v} className="flex items-center gap-1.5 text-xs text-muted-foreground">
                           <span className="w-2.5 h-2.5 rounded-full inline-block" style={{ background: v === "favorable" ? "#57a373" : v === "challenging" ? "#c05f47" : "var(--foreground)" }} />
                           {VERDICT_LABEL[v]}
                         </span>
@@ -373,12 +365,12 @@ export default function AstroPoster() {
                   )}
                   <div>
                     <Label>World cities</Label>
-                    <div className="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto">
+                    <div className="al-tabs max-h-44 overflow-y-auto">
                       {WORLD_CITIES.map(c => {
                         const on = enabledCities.has(c.name);
                         return (
                           <button key={c.name} onClick={() => toggleCity(c.name)}
-                            className={`font-mono text-[10px] px-2 py-1 border ${on ? "border-foreground/60 text-foreground" : "border-border text-muted-foreground/50"}`}>{c.name}</button>
+                            type="button" aria-pressed={on} className="al-tab">{c.name}</button>
                         );
                       })}
                     </div>
@@ -386,9 +378,9 @@ export default function AstroPoster() {
                   {customCities.length > 0 && (
                     <div className="flex flex-wrap gap-1.5">
                       {customCities.map((c, i) => (
-                        <span key={i} className="flex items-center gap-1 font-mono text-[10px] px-2 py-1 border border-foreground/60 text-foreground">
+                        <span key={i} className="al-badge al-badge--ink">
                           {c.name}
-                          <button onClick={() => setCustomCities(prev => prev.filter((_, j) => j !== i))}><X size={11} /></button>
+                          <button type="button" aria-label={`Remove ${c.name}`} onClick={() => setCustomCities(prev => prev.filter((_, j) => j !== i))}><X size={11} /></button>
                         </span>
                       ))}
                     </div>
@@ -398,15 +390,15 @@ export default function AstroPoster() {
                     <div className="relative">
                       <input type="text" value={cityQuery} placeholder="Search a city to add…"
                         onChange={e => { setCityQuery(e.target.value); if (e.target.value.length >= 2) setTimeout(() => searchCity(e.target.value, setCitySug), 220); else setCitySug([]); }}
-                        className="w-full bg-secondary/40 border border-border px-3 py-2 font-mono text-[12px] text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-foreground/60" />
+                        className="al-input" />
                       {citySug.length > 0 && (
-                        <div className="absolute z-30 left-0 right-0 top-full mt-1 border border-border bg-card shadow-lg max-h-48 overflow-y-auto">
+                        <div className="absolute z-30 left-0 right-0 top-full mt-1 border border-border bg-card max-h-48 overflow-y-auto">
                           {citySug.map((r, i) => (
                             <button key={i} type="button" onMouseDown={e => { e.preventDefault(); addCustomCity(r); }}
-                              className="w-full text-left px-3 py-2 hover:bg-secondary/70 border-b border-border/40 last:border-0 flex items-center gap-2">
-                              <Plus size={11} className="text-muted-foreground" />
-                              <span className="font-mono text-[11px] text-foreground">{r.name}</span>
-                              <span className="font-mono text-[9px] text-muted-foreground">{[r.admin1, r.country].filter(Boolean).join(", ")}</span>
+                              className="w-full text-left px-3 py-2 hover:bg-secondary border-b border-border last:border-0 flex items-center gap-2">
+                              <Plus size={12} className="text-muted-foreground" />
+                              <span className="text-sm text-foreground">{r.name}</span>
+                              <span className="text-xs text-muted-foreground">{[r.admin1, r.country].filter(Boolean).join(", ")}</span>
                             </button>
                           ))}
                         </div>
@@ -421,41 +413,40 @@ export default function AstroPoster() {
             <Section title="Download">
               <div className="grid grid-cols-2 gap-2">
                 <button onClick={() => doExport("png")} disabled={!data || !!exporting}
-                  className="py-3 border border-foreground/60 font-mono text-[10px] tracking-[0.15em] uppercase hover:bg-foreground hover:text-background transition-colors disabled:opacity-30 flex items-center justify-center gap-2">
-                  {exporting === "png" ? <Loader2 size={12} className="animate-spin" /> : <Download size={12} />} PNG
+                  className="al-btn al-ghost al-sm">
+                  {exporting === "png" ? <Loader2 size={13} className="animate-spin" /> : <Download size={13} />} PNG
                 </button>
                 <button onClick={() => doExport("pdf")} disabled={!data || !!exporting}
-                  className="py-3 border border-foreground/60 font-mono text-[10px] tracking-[0.15em] uppercase hover:bg-foreground hover:text-background transition-colors disabled:opacity-30 flex items-center justify-center gap-2">
-                  {exporting === "pdf" ? <Loader2 size={12} className="animate-spin" /> : <FileText size={12} />} PDF
+                  className="al-btn al-ghost al-sm">
+                  {exporting === "pdf" ? <Loader2 size={13} className="animate-spin" /> : <FileText size={13} />} PDF
                 </button>
               </div>
-              <p className="font-mono text-[9px] text-muted-foreground/50 leading-relaxed">PNG at exact {sizeId} pixels @ {DPI} DPI · PDF at true {size.wmm}×{size.hmm} mm.</p>
+              <p className="text-xs text-muted-foreground leading-relaxed">PNG at exact {sizeId} pixels @ {DPI} DPI · PDF at true {size.wmm}×{size.hmm} mm.</p>
             </Section>
           </div>
 
           {/* ── Live preview ── */}
-          <div className="lg:sticky lg:top-24">
-            <div className="border border-border bg-[#0a0a0a] p-4 md:p-8 flex items-center justify-center min-h-[60vh]">
+          <div className="lg:sticky lg:top-24 min-w-0">
+            <div className="al-canvas min-h-[60vh]">
               {!data && !loading && (
-                <p className="font-mono text-[11px] tracking-[0.15em] uppercase text-muted-foreground/40 text-center">
+                <p className="text-sm text-muted-foreground text-center">
                   Enter birth details and generate<br />to preview your poster
                 </p>
               )}
               {loading && (
-                <div className="flex flex-col items-center gap-3 text-muted-foreground/60">
+                <div className="flex flex-col items-center gap-3 text-muted-foreground">
                   <Loader2 className="animate-spin" size={22} />
-                  <p className="font-mono text-[11px] tracking-[0.15em] uppercase">Computing planetary lines…</p>
+                  <p className="text-sm">Computing planetary lines…</p>
                 </div>
               )}
               {data && (
-                <div className="shadow-2xl" style={{ maxWidth: "100%", maxHeight: "80vh", aspectRatio: `${size.wmm} / ${size.hmm}`, width: size.aspect >= 1 ? "100%" : "auto", height: size.aspect >= 1 ? "auto" : "80vh" }}>
+                <div className="border border-border" style={{ maxWidth: "100%", maxHeight: "80vh", aspectRatio: `${size.wmm} / ${size.hmm}`, width: size.aspect >= 1 ? "100%" : "auto", height: size.aspect >= 1 ? "auto" : "80vh" }}>
                   <ProtectedArt className="w-full h-full"><AcgPoster ref={svgRef} config={config} features={data.features} natal={natal} cities={posterCities} className="w-full h-full block" /></ProtectedArt>
                 </div>
               )}
             </div>
           </div>
         </div>
-      </div>
     </div>
   );
 }

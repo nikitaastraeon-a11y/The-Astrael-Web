@@ -1,5 +1,5 @@
 import { describe, expect, it, beforeEach } from "vitest";
-import { bigThree, birthInstant, orderRef, orderStatus, ordersFor, type StoredOrder } from "@/lib/account";
+import { bigThree, birthInstant, chartOrNull, deletePerson, groupOf, orderRef, orderStatus, ordersFor, peopleFor, relationLabel, savePerson, type StoredOrder } from "@/lib/account";
 
 // Reference: live Astraeon Swiss Ephemeris API, /chart for 1992-03-14 06:45 Asia/Kolkata,
 // New Delhi (28.6139, 77.209), Lahiri. The Sun sits at 29.97° Aquarius, right on a cusp.
@@ -44,5 +44,52 @@ describe("orders", () => {
   });
   it("gives a short stable reference", () => {
     expect(orderRef({ id: "bbbbbbbb-2222" })).toBe("ASTR-BBBBBB");
+  });
+});
+
+describe("birth time unknown", () => {
+  it("drops the Lagna and names both signs when the Moon or Sun changes sign that day", () => {
+    // The Moon is at 25° Gemini at 06:45 IST and enters Cancer that afternoon;
+    // the Sun, at 29.97° Aquarius, enters Pisces the same morning.
+    const cells = bigThree(birth, true);
+    expect(cells.map((c) => c.label)).toEqual(["Moon", "Sun"]);
+    expect(cells[0].rashi).toBe("Mithuna or Karka");
+    expect(cells[0].uncertain).toBe(true);
+    expect(cells[1].rashi).toBe("Kumbha or Meena");
+  });
+  it("names a single sign when nothing changes that day", () => {
+    const [moon, sun] = bigThree({ ...birth, date: "1992-03-15" }, true);
+    expect(sun.uncertain).toBeUndefined();
+    expect(sun.rashi).toBe("Meena");
+    expect(moon.rashi).toBe("Karka");
+  });
+});
+
+describe("saved people", () => {
+  const me = { id: "me", email: "me@x.com", full_name: "Me" };
+  const birthOf = (date: string) => ({ ...birth, date });
+  beforeEach(() => localStorage.clear());
+  it("saves, sorts by group then name, edits and deletes", () => {
+    savePerson(me, { name: "Ravi", relation: "Colleague", birth: birthOf("1990-01-01"), timeUnknown: false });
+    const mom = savePerson(me, { name: "Usha", relation: "Mother", birth: birthOf("1965-05-05"), timeUnknown: true });
+    savePerson(me, { name: "Anil", relation: "Father", birth: birthOf("1962-02-02"), timeUnknown: false });
+    expect(peopleFor(me).map((p) => p.name)).toEqual(["Anil", "Usha", "Ravi"]);
+    savePerson(me, { ...mom, name: "Usha Rao" });
+    expect(peopleFor(me).find((p) => p.id === mom.id)?.name).toBe("Usha Rao");
+    expect(peopleFor(me)).toHaveLength(3);
+    deletePerson(me, mom.id);
+    expect(peopleFor(me).map((p) => p.name)).toEqual(["Anil", "Ravi"]);
+  });
+  it("groups relations and labels custom ones", () => {
+    expect([groupOf("Son"), groupOf("Ex-partner"), groupOf("Client"), groupOf("Neighbour")]).toEqual(["Family", "Partner", "Work", "Other"]);
+    expect(relationLabel({ relation: "Other", label: "Neighbour" })).toBe("Neighbour");
+    expect(relationLabel({ relation: "Son" })).toBe("Son");
+  });
+});
+
+describe("chartOrNull", () => {
+  it("returns null instead of throwing for an unreadable time zone", () => {
+    expect(chartOrNull({ ...birth, timezone: "Asia/Nowhere" })).toBeNull();
+    expect(chartOrNull(birth)).toHaveLength(3);
   });
 });

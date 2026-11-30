@@ -9,7 +9,7 @@ interface Auth {
   signOut(): void;
   saveBirth(birth: BirthDetails): void;
   updateName(name: string): string | undefined;
-  /** Removes the profile, saved chart and unlocks from this browser. Order records stay. */
+  /** Removes the profile, saved charts, saved people and unlocks from this browser. Order records stay. */
   deleteAccount(): void;
 }
 const Context = createContext<Auth | null>(null);
@@ -52,7 +52,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const current = currentProfile();
     if (!current) return;
     writeDemo("profiles", accounts().filter(p => p.id !== current.id));
-    for (const key of ["kundli.", "unlocked."]) localStorage.removeItem("the-astrael.demo.v1." + key + current.id);
+    for (const key of ["kundli.", "unlocked.", "people."]) localStorage.removeItem("the-astrael.demo.v1." + key + current.id);
     writeDemo("checkout-draft", null);
     session(null);
   };

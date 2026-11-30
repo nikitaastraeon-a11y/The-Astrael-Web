@@ -119,127 +119,108 @@ export const HumanDesignControls: React.FC<HumanDesignControlsProps> = ({
   };
 
   return (
-    <aside className="w-full lg:w-96 bg-[#121C17] border-r border-[#26372F] p-5 flex flex-col gap-5 overflow-y-auto shrink-0 text-white font-sans">
-      {/* Brand & Title */}
-      <div>
-        <div className="text-[10px] tracking-[4px] text-amber-400 font-bold uppercase mb-1 flex items-center gap-1.5">
-          <Sparkles className="w-3.5 h-3.5" />
-          The Astrael Human Design Atelier
-        </div>
-        <h2 className="font-serif text-2xl font-normal text-stone-100 tracking-wide">
-          Chart Calculator
-        </h2>
-        <p className="text-xs text-[#95A89E] mt-1 leading-relaxed">
-          Generate bespoke, customer-ready BodyGraphs with anatomical color blocks and deep energetic wisdom.
-        </p>
-      </div>
-
-      {/* Preset Selector */}
-      <div className="bg-[#182620] border border-[#27382F] rounded-xl p-3.5">
-        <label className="block text-[10.5px] uppercase tracking-wider font-semibold text-amber-300 mb-2">
-          Quick Verified Presets
+    <aside className="min-w-0">
+      {/* Presets */}
+      <div className="al-panel">
+        <label htmlFor="hd-preset" className="al-label mb-2">
+          Example charts
         </label>
         <select
+          id="hd-preset"
           value={currentData.id}
           onChange={(e) => onSelectPreset(e.target.value)}
           aria-label="Quick Verified Presets"
-          className="w-full bg-[#121D18] border border-[#2F4438] text-stone-200 text-xs rounded-lg px-3 py-2 outline-none focus:border-amber-400 transition-colors"
+          className="al-input"
         >
-          <option value="aria_winter">🌸 Aria Winter (2/5 Manifesting Generator)</option>
-          <option value="ra_uru_hu">⚡ Ra Uru Hu (5/1 Splenic Manifestor)</option>
-          <option value="carl_jung">🧠 Carl Gustav Jung (2/4 Emotional Generator)</option>
-          <option value="barack_obama">👁️ Barack Obama (6/2 Emotional Projector)</option>
-          <option value="sandra_bullock">🌙 Sandra Bullock (2/4 Lunar Reflector)</option>
+          <option value="aria_winter">Aria Winter (2/5 Manifesting Generator)</option>
+          <option value="ra_uru_hu">Ra Uru Hu (5/1 Splenic Manifestor)</option>
+          <option value="carl_jung">Carl Gustav Jung (2/4 Emotional Generator)</option>
+          <option value="barack_obama">Barack Obama (6/2 Emotional Projector)</option>
+          <option value="sandra_bullock">Sandra Bullock (2/4 Lunar Reflector)</option>
         </select>
       </div>
 
-      {/* Customer Birth Input Form */}
-      <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-        <div className="text-[10.5px] uppercase tracking-wider font-semibold text-stone-400 mb-0.5">
-          Customer Birth Details
-        </div>
+      {/* Birth details */}
+      <form onSubmit={handleSubmit} className="al-panel flex flex-col gap-4">
+        <h2 className="al-panel-title !mb-0">Birth details</h2>
 
-        {/* Full Name */}
         <div>
-          <label className="block text-[10.5px] font-mono text-[#95A89E] mb-1">
-            Client / Preferred Name
+          <label htmlFor="hd-name" className="al-label mb-1.5">
+            Name
           </label>
           <div className="relative">
-            <User className="w-3.5 h-3.5 text-[#65796E] absolute left-3 top-3 pointer-events-none" />
+            <User className="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
             <input
+              id="hd-name"
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Aria Winter"
-              className="w-full bg-[#16231D] border border-[#27382F] rounded-lg pl-9 pr-3 py-2 text-xs text-stone-100 placeholder:text-[#55695E] outline-none focus:border-amber-400 transition-colors"
+              className="al-input !pl-9 placeholder:text-muted-foreground"
             />
           </div>
         </div>
 
-        {/* Date and Time Row */}
-        <div className="grid grid-cols-2 gap-2.5">
-          <div>
-            <label className="block text-[10.5px] font-mono text-[#95A89E] mb-1">
-              Birth Date
+        <div className="grid grid-cols-2 gap-3">
+          <div className="min-w-0">
+            <label htmlFor="hd-date" className="al-label mb-1.5">
+              Birth date
             </label>
-            <div className="relative">
-              <Calendar className="w-3.5 h-3.5 text-[#65796E] absolute left-2.5 top-3 pointer-events-none" />
-              <input
-                type="date"
-                value={date}
-                onChange={(e) => setDate(e.target.value)}
-                className="w-full bg-[#16231D] border border-[#27382F] rounded-lg pl-8 pr-2 py-2 text-xs text-stone-100 outline-none focus:border-amber-400 transition-colors"
-              />
-            </div>
+            <input
+              id="hd-date"
+              type="date"
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+              className="al-input !px-2 text-sm"
+            />
           </div>
 
-          <div>
-            <label className="block text-[10.5px] font-mono text-[#95A89E] mb-1">
-              Exact Time (24h)
+          <div className="min-w-0">
+            <label htmlFor="hd-time" className="al-label mb-1.5">
+              Birth time
             </label>
-            <div className="relative">
-              <Clock className="w-3.5 h-3.5 text-[#65796E] absolute left-2.5 top-3 pointer-events-none" />
-              <input
-                type="time"
-                value={time}
-                onChange={(e) => setTime(e.target.value)}
-                className="w-full bg-[#16231D] border border-[#27382F] rounded-lg pl-8 pr-2 py-2 text-xs text-stone-100 outline-none focus:border-amber-400 transition-colors"
-              />
-            </div>
+            <input
+              id="hd-time"
+              type="time"
+              value={time}
+              onChange={(e) => setTime(e.target.value)}
+              className="al-input !px-2 text-sm"
+            />
           </div>
         </div>
 
-        {/* Birth Location with Autocomplete */}
         <div className="relative">
-          <label className="block text-[10.5px] font-mono text-[#95A89E] mb-1">
-            Birth City, State/Region, Country
+          <label htmlFor="hd-place" className="al-label mb-1.5">
+            Birth place
           </label>
           <div className="relative">
-            <MapPin className="w-3.5 h-3.5 text-[#65796E] absolute left-3 top-3 pointer-events-none" />
+            <MapPin className="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
             <input
+              id="hd-place"
               type="text"
               value={placeQuery}
               onChange={(e) => handleSearchPlace(e.target.value)}
-              placeholder="e.g. New York, NY, USA"
-              className="w-full bg-[#16231D] border border-[#27382F] rounded-lg pl-9 pr-3 py-2 text-xs text-stone-100 placeholder:text-[#55695E] outline-none focus:border-amber-400 transition-colors"
+              placeholder="City, region, country"
+              autoComplete="off"
+              className="al-input !pl-9 placeholder:text-muted-foreground"
             />
           </div>
 
-          {/* Autocomplete Dropdown */}
+          {/* Autocomplete dropdown */}
           {geoResults.length > 0 && (
-            <div className="absolute top-full left-0 right-0 mt-1 bg-[#131F19] border border-amber-500/40 rounded-lg shadow-2xl z-50 overflow-hidden">
+            <div className="absolute top-full left-0 right-0 mt-1 bg-card border border-border shadow-sm z-50 overflow-hidden">
               {geoResults.map((loc, idx) => (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => handleSelectLocation(loc)}
-                  className="w-full text-left px-3 py-2 text-xs text-stone-200 hover:bg-[#1C2C24] transition-colors border-b border-[#213329] last:border-0 flex items-center justify-between"
+                  className="w-full text-left px-3 py-2 text-sm text-foreground hover:bg-muted transition-colors border-b border-border last:border-0 flex items-center justify-between gap-2"
                 >
-                  <span>
+                  <span className="min-w-0 truncate">
                     {loc.name}
                     {loc.admin1 ? `, ${loc.admin1}` : ""}, {loc.country}
                   </span>
-                  <span className="text-[10px] text-amber-300 font-mono">
+                  <span className="shrink-0 text-xs text-muted-foreground">
                     {loc.timezone || ""}
                   </span>
                 </button>
@@ -248,105 +229,69 @@ export const HumanDesignControls: React.FC<HumanDesignControlsProps> = ({
           )}
         </div>
 
-        {/* Generate Button */}
-        <button
-          type="submit"
-          disabled={isCalculating}
-          className="mt-2 w-full py-2.5 px-4 rounded-lg bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-xs uppercase tracking-wider shadow-lg hover:shadow-amber-400/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-        >
-          <Sparkles className="w-4 h-4" />
-          {isCalculating ? "Calculating BodyGraph..." : "✦ Calculate BodyGraph"}
+        <button type="submit" disabled={isCalculating} className="al-btn w-full">
+          {isCalculating ? "Calculating bodygraph..." : "Calculate bodygraph"}
         </button>
       </form>
 
-      {/* Chart Facts Card */}
-      <div className="bg-[#182620] border border-[#283930] rounded-xl p-4 flex flex-col gap-2.5 text-xs">
-        <div className="flex items-center justify-between pb-2 border-b border-[#23332A]">
-          <span className="font-mono text-[10.5px] uppercase tracking-wider text-amber-300">
-            Chart Mechanics
-          </span>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
-            Verified Engine
-          </span>
-        </div>
-
-        <div className="flex justify-between items-center">
-          <span className="text-[#95A89E]">Energy Type:</span>
-          <span className="font-bold text-amber-300">{currentData.type}</span>
-        </div>
-
-        <div className="flex justify-between items-center">
-          <span className="text-[#95A89E]">Strategy:</span>
-          <span className="font-medium text-stone-200">{currentData.strategy}</span>
-        </div>
-
-        <div className="flex justify-between items-center">
-          <span className="text-[#95A89E]">Authority:</span>
-          <span className="font-semibold text-rose-300">{currentData.authority}</span>
-        </div>
-
-        <div className="flex justify-between items-center">
-          <span className="text-[#95A89E]">Profile:</span>
-          <span className="font-mono text-stone-200">
-            {currentData.profile} {currentData.profileName}
-          </span>
-        </div>
-
-        <div className="flex justify-between items-center">
-          <span className="text-[#95A89E]">Definition:</span>
-          <span className="text-stone-300">{currentData.definition}</span>
-        </div>
-
+      {/* Chart facts */}
+      <div className="al-panel">
+        <h2>Chart mechanics</h2>
+        <dl className="al-kv">
+          <div>
+            <dt>Type</dt>
+            <dd>{currentData.type}</dd>
+          </div>
+          <div>
+            <dt>Strategy</dt>
+            <dd>{currentData.strategy}</dd>
+          </div>
+          <div>
+            <dt>Authority</dt>
+            <dd>{currentData.authority}</dd>
+          </div>
+          <div>
+            <dt>Profile</dt>
+            <dd>
+              <span className="al-num">{currentData.profile}</span> {currentData.profileName}
+            </dd>
+          </div>
+          <div>
+            <dt>Definition</dt>
+            <dd>{currentData.definition}</dd>
+          </div>
+        </dl>
         {currentData.incarnationCross && (
-          <div className="pt-2 border-t border-[#23332A] text-[11px]">
-            <span className="text-[#95A89E] block mb-0.5">Incarnation Cross:</span>
-            <span className="text-amber-200 font-medium leading-snug block">
-              {currentData.incarnationCross}
-            </span>
+          <div className="mt-3 pt-3 border-t border-border">
+            <span className="al-label mb-1">Incarnation cross</span>
+            <p className="text-sm font-semibold leading-snug">{currentData.incarnationCross}</p>
           </div>
         )}
       </div>
 
-      {/* Export Actions Grid */}
-      <div>
-        <label className="block text-[10.5px] uppercase tracking-wider font-semibold text-[#95A89E] mb-2">
-          Export Customer Assets
-        </label>
-        <div className="grid grid-cols-2 gap-2">
-          <button
-            onClick={onExportSVG}
-            className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-[#16231D] border border-[#27382F] hover:border-amber-400 text-stone-200 hover:text-amber-300 text-xs font-mono transition-colors"
-          >
-            <Download className="w-3.5 h-3.5" />
+      {/* Export */}
+      <div className="al-panel">
+        <h2>Save the chart</h2>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={onExportSVG} className="al-btn al-ghost al-sm">
+            <Download className="w-3.5 h-3.5" aria-hidden="true" />
             Export SVG
           </button>
-
-          <button
-            onClick={onExportPNG}
-            className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-[#16231D] border border-[#27382F] hover:border-amber-400 text-stone-200 hover:text-amber-300 text-xs font-mono transition-colors"
-          >
-            <FileImage className="w-3.5 h-3.5" />
+          <button type="button" onClick={onExportPNG} className="al-btn al-ghost al-sm">
+            <FileImage className="w-3.5 h-3.5" aria-hidden="true" />
             Export PNG
           </button>
-
-          <button
-            onClick={onExportPDF}
-            className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-[#16231D] border border-[#27382F] hover:border-amber-400 text-stone-200 hover:text-amber-300 text-xs font-mono transition-colors"
-          >
-            <FileText className="w-3.5 h-3.5" />
-            Vector PDF
+          <button type="button" onClick={onExportPDF} className="al-btn al-ghost al-sm">
+            <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+            Print / PDF
           </button>
-
-          <button
-            onClick={handleCopyJSONClick}
-            className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-[#16231D] border border-[#27382F] hover:border-amber-400 text-stone-200 hover:text-amber-300 text-xs font-mono transition-colors"
-          >
+          <button type="button" onClick={handleCopyJSONClick} className="al-btn al-ghost al-sm">
             {copiedJson ? (
-              <Check className="w-3.5 h-3.5 text-emerald-400" />
+              <Check className="w-3.5 h-3.5" aria-hidden="true" />
             ) : (
-              <Copy className="w-3.5 h-3.5" />
+              <Copy className="w-3.5 h-3.5" aria-hidden="true" />
             )}
-            {copiedJson ? "Copied!" : "Chart JSON"}
+            {copiedJson ? "Copied" : "Copy chart JSON"}
           </button>
         </div>
       </div>

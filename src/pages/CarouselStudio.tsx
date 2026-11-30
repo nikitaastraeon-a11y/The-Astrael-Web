@@ -1,6 +1,5 @@
 import { useState, useRef } from "react";
 import { Download, ArrowRight, Sparkles, Layers, ChevronRight, Check } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import html2canvas from "html2canvas";
 import { toast } from "sonner";
 
@@ -317,7 +316,6 @@ export default function CarouselStudio() {
 
   return (
     <div className="min-h-screen bg-[#111113] text-[#ededef] flex flex-col">
-      <Navbar />
 
       <div className="flex-1 flex overflow-hidden pt-16">
         {/* Left Sidebar Controls */}

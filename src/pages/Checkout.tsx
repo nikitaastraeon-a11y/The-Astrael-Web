@@ -2,14 +2,14 @@ import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } 
 import { Link, useSearchParams } from "react-router-dom";
 import QRCode from "qrcode";
 import { Check, Lock, Pencil } from "lucide-react";
-import { cartItems, formatPrice, grantAccess, hasAccess, letters, rectification, regions, setQuantity, type ArtCheckout, type Item, type Region } from "@/lib/commerce";
+import { cartItems, formatPrice, grantAccess, hasAccess, letterPlan, rectification, regions, setQuantity, type ArtCheckout, type Item, type Region } from "@/lib/commerce";
 import { ContactForm, PaperPage } from "@/components/PaperPage";
 import LocationAutocomplete, { type LocationData } from "@/components/birthsky/LocationAutocomplete";
 import { useAuth } from "@/contexts/AuthContext";
 import { useRegion } from "@/hooks/useRegion";
 import { intakeFor } from "@/data/reportIntake";
 import { normalizeEmail, readDemo, writeDemo, type DemoProfile } from "@/lib/demoStore";
-import { personLine } from "@/lib/account";
+import { groupOf, PEOPLE_GROUPS, peopleFor, personLine, relationLabel, type SavedPerson } from "@/lib/account";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Shared payment block. Currency is fixed by the visitor's location (useRegion).
@@ -51,7 +51,7 @@ function SimpleCheckout({ item, onComplete }: { item: Item; onComplete: () => vo
     const email = profile?.email ?? normalizeEmail(String(data.get("email")));
     const name = profile?.full_name ?? String(data.get("name")).trim();
     saveOrder({ email, name, items: [{ id: item.id, title: item.title }], totalUsd: item.priceUsd, region });
-    grantAccess([item.id]);
+    grantAccess(item.id.startsWith("letters-") ? [item.id, "letters"] : [item.id]);
     onComplete();
   }
   return (
@@ -126,6 +126,25 @@ function PersonFields({ value, onChange, prefix, errors, who }: { value: Person;
   );
 }
 
+const fromSaved = (p: SavedPerson): Person => ({ name: p.name, date: p.birth.date, time: p.timeUnknown ? "" : p.birth.time, timeUnknown: p.timeUnknown, place: { city: p.birth.city, label: p.birth.city, lat: p.birth.lat, lon: p.birth.lng, timezone: p.birth.timezone, utcOffset: 0 } });
+
+/** Fills a person's birth details from someone saved under People on the dashboard. */
+function PeoplePicker({ people, onPick, preferPartner = false }: { people: SavedPerson[]; onPick: (p: Person) => void; preferPartner?: boolean }) {
+  if (!people.length) return null;
+  const groups = preferPartner ? ["Partner" as const, ...PEOPLE_GROUPS.filter((g) => g !== "Partner")] : PEOPLE_GROUPS;
+  return (
+    <Field label="Choose from your people" hint={<>Or type their details below. <Link className="al-link" to="/dashboard/people">Manage your people</Link></>}>
+      <select value="" onChange={(e) => { const p = people.find((x) => x.id === e.target.value); if (p) onPick(fromSaved(p)); }}>
+        <option value="">Choose someone you’ve saved…</option>
+        {groups.map((g) => {
+          const list = people.filter((p) => groupOf(p.relation) === g);
+          return list.length ? <optgroup key={g} label={g}>{list.map((p) => <option key={p.id} value={p.id}>{p.name} · {relationLabel(p)}</option>)}</optgroup> : null;
+        })}
+      </select>
+    </Field>
+  );
+}
+
 function Step({ n, title, state, summary, onEdit, children }: { n: number; title: string; state: "open" | "done" | "next"; summary?: ReactNode; onEdit?: () => void; children?: ReactNode }) {
   return (
     <section className={"al-step is-" + state} aria-current={state === "open" ? "step" : undefined}>
@@ -155,6 +174,7 @@ function ReportCheckout({ onDone }: { onDone: (order: ReturnType<typeof saveOrde
   });
   useEffect(() => { writeDemo("checkout-draft", draft); }, [draft]);
   const hasSavedBirth = !!profile?.birth;
+  const people = profile ? peopleFor(profile) : [];
   const [step, setStep] = useState<1 | 2 | 3>(() => (hasSavedBirth && !prompts.some((p) => p.required) && !needsPartner ? (profile ? 3 : 2) : 1));
   const [errors, setErrors] = useState<Errors>({});
   const [editingSaved, setEditingSaved] = useState(!hasSavedBirth);
@@ -225,6 +245,8 @@ function ReportCheckout({ onDone }: { onDone: (order: ReturnType<typeof saveOrde
             <button type="button" role="radio" aria-checked={draft.gift} onClick={() => update({ gift: true, person: emptyPerson() })}>A gift for someone</button>
           </div>
 
+          {draft.gift && <PeoplePicker people={people} onPick={(person) => update({ person })} />}
+
           {hasSavedBirth && !draft.gift && !editingSaved ? (
             <div className="al-saved">
               <span><Check size={16} /></span>
@@ -239,6 +261,7 @@ function ReportCheckout({ onDone }: { onDone: (order: ReturnType<typeof saveOrde
             <fieldset className="al-partner">
               <legend>Partner’s birth details</legend>
               <p className="al-fine">The synastry reading compares both charts.</p>
+              <PeoplePicker people={people} onPick={(partner) => update({ partner })} preferPartner />
               <PersonFields value={draft.partner} onChange={(partner) => update({ partner })} prefix="partner." errors={errors} who="Partner’s" />
             </fieldset>
           )}
@@ -352,7 +375,7 @@ export default function Checkout() {
   const [simpleDone, setSimpleDone] = useState(false);
   const [order, setOrder] = useState<Order | null>(null);
   const id = params.get("item");
-  const special = id === "letters" ? letters : id === "rectification" ? rectification : undefined;
+  const special = letterPlan(id) ?? (id === "rectification" ? rectification : undefined);
   const paid = useMemo(() => special && hasAccess(special.id), [special, simpleDone]);
 
   if (special) {

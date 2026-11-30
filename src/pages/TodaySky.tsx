@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { RefreshCw, Loader2 } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import CosmicScroll from "@/components/CosmicScroll";
 import { ChartLayoutPicker, RashiDiagram, type ChartLayout } from "@/components/vedic/ChartLayout";
 import { SkyWheel } from "@/components/today/SkyWheel";
@@ -33,7 +32,6 @@ export default function TodaySky() {
   return (
     <div className="min-h-screen relative bg-background text-foreground">
       <CosmicScroll />
-      <Navbar />
 
       <main className="relative z-10">
         {/* Hero */}
