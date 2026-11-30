@@ -164,8 +164,20 @@
   background: radial-gradient(60% 70% at 18% 45%, color-mix(in srgb, var(--al-paper) 55%, transparent), transparent 70%);
 }
 .dark .al-hero::after { background: radial-gradient(60% 70% at 18% 45%, rgb(6 9 20 / .45), transparent 70%); }
-.al-hero-copy { max-width: 38rem; }
-.al-hero h1 { font-size: clamp(2.7rem, 6.2vw, 5.2rem); line-height: .98; letter-spacing: -.048em; white-space: normal; text-wrap: balance; }
+.al-hero-copy { max-width: 46rem; }
+.al-hero h1 { font-size: clamp(3.2rem, 8.4vw, 7rem); line-height: .94; letter-spacing: -.048em; white-space: normal; text-wrap: balance; }
+/* The supporting line: the headline keeps the poetry, this line makes it personal. */
+.al-hero-lede {
+  max-width: 34rem; margin-top: clamp(1.4rem, 3vw, 2.2rem);
+  font-size: clamp(1.15rem, 1.9vw, 1.5rem); font-weight: 500; line-height: 1.45; text-wrap: pretty;
+  color: color-mix(in srgb, var(--al-ink) 84%, transparent);
+}
+/* Hero actions: one big square-cornered primary, a quieter secondary, a small note. */
+.al-hero .al-actions { gap: .75rem 1rem; }
+.al-hero .al-actions .al-btn { min-height: 3.6rem; padding: 1rem 2rem; font-size: 1.1rem; font-weight: 700; border-radius: 4px; }
+.al-hero .al-actions .al-btn.al-ghost { font-weight: 600; }
+.al-hero-copy > .al-actions { margin-top: clamp(1.4rem, 3vw, 2rem); }
+.al-hero-note-free { margin-top: 1.1rem; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; color: var(--al-muted); }
 .al-hero-copy > .al-btn { margin-top: clamp(1.4rem, 3vw, 2rem); }
 @media (prefers-reduced-motion: no-preference) {
   .al-hero .al-atmos--dawn .al-atmos-sky { animation: al-sky-pan 30s ease-in-out infinite alternate; }

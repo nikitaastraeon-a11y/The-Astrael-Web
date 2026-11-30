@@ -20,7 +20,12 @@ export default function Index() {
         <Atmosphere aurora={false} />
         <div className="al-hero-copy">
           <h1 id="hero-title">The sky when<br />you were born.</h1>
-          <Link className="al-btn" to="/vedic-chart">Read your birth chart</Link>
+          <p className="al-hero-lede">Discover the patterns that shape who you are, understand the season of life you’re in, and find your own rhythm through Vedic astrology.</p>
+          <div className="al-actions">
+            <Link className="al-btn" to="/vedic-chart">Discover my birth chart</Link>
+            <Link className="al-btn al-ghost" to="/star-map">Explore today’s sky</Link>
+          </div>
+          <p className="al-hero-note-free">Free to explore. Made personal to you.</p>
         </div>
       </section>
 
