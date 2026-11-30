@@ -12,6 +12,7 @@ const t = (page: string) => `${page} · ${SITE}`;
 export const ROUTE_SEO: Record<string, Seo> = {
   "/": { title: `${SITE} · Vedic astrology, art and letters`, description: "A Vedic sky atlas: your birth chart, today's horoscope by Moon sign, a live star map, keepsake sky art and letters from Nikita." },
   "/horoscope": { title: t("Vedic horoscope by Moon sign"), description: "Choose your Vedic Moon sign (rashi) and read today's horoscope, from Mesha to Meena." },
+  "/design-library": { title: t("Design library"), description: "Compare animated print studies, original skies and Astrael star marks." },
   "/sky-now": { title: t("The sky now"), description: "Where the nine grahas stand in the sidereal zodiac right now: rashi, nakshatra, tithi and retrogrades." },
   "/star-map": { title: t("Live star map"), description: "An interactive star map. Set any time and place and see the stars, constellations and planets above your horizon." },
   "/today": { title: t("Today's sky"), description: "Today's Vedic transits and what they mean for each Moon sign." },

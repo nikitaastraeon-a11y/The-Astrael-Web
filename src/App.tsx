@@ -11,6 +11,7 @@ import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/FooterSection";
 import RouteSeo from "@/components/RouteSeo";
 import RouteErrorBoundary from "@/components/RouteErrorBoundary";
+import DesignLibrary from "./pages/DesignLibrary";
 import Index from "./pages/Index";
 import AboutMe from "./pages/AboutMe";
 import ZodiacDetail from "./pages/ZodiacDetail";
@@ -84,6 +85,7 @@ const App = () => (
               <Route path="/checkout" element={<Checkout />} />
               <Route path="/letters" element={<Letters />} />
               <Route path="/reviews" element={<Reviews />} />
+              <Route path="/design-library" element={<DesignLibrary />} />
               <Route path="/app-waitlist" element={<Waitlist />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/signup" element={<SignupPage />} />

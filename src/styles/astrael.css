@@ -611,3 +611,117 @@ body::after {
   .al-tw-glow, .al-tw-glint, .al-tw-streak, .al-meteors span { animation: none; }
   .al-tw-streak { transform: translateX(40%); }
 }
+
+/* The app invitation pairs the paper signup form with a celestial atlas plate. */
+.al-app-invite {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  max-width: 79rem;
+  margin-inline: auto;
+  padding: clamp(2.5rem, 6vw, 5rem) var(--al-gutter);
+}
+.al-invite-copy { max-width: 30rem; }
+.al-invite-copy h1 {
+  margin-block: 1.1rem;
+  font-size: clamp(2.75rem, 5vw, 4.4rem);
+  font-weight: 800;
+  line-height: .99;
+  letter-spacing: -.055em;
+}
+.al-invite-copy .al-intro { max-width: 33ch; }
+.al-invite-copy .al-form { border-top: 1px solid var(--al-line); padding-top: 1.5rem; margin: 0; }
+.al-invite-copy .al-btn { width: 100%; }
+.al-invite-copy .al-note { overflow-wrap: anywhere; }
+.al-invite-plate { border: 1px solid var(--al-line); background: var(--al-card); }
+.al-invite-art {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 1.08;
+  background: var(--al-night);
+}
+.al-invite-art img { position: relative; z-index: 2; width: 85%; height: auto; }
+.al-invite-orbit {
+  position: absolute;
+  z-index: 1;
+  width: 82%;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--al-star) 42%, transparent);
+  outline: 1px dashed color-mix(in srgb, var(--al-star) 36%, transparent);
+  outline-offset: .5rem;
+  border-radius: 50%;
+}
+.al-invite-plate figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.1rem 1.4rem;
+}
+.al-invite-plate figcaption span { font-size: 1.2rem; font-weight: 700; }
+.al-invite-plate figcaption small { display: block; color: var(--al-muted); font-size: .8rem; font-weight: 500; }
+.al-invite-plate .al-link { font-size: .9rem; }
+@media (max-width: 740px) {
+  .al-app-invite { grid-template-columns: minmax(0, 1fr); max-width: 37rem; }
+  .al-invite-copy { max-width: none; }
+}
+
+/* A contact sheet for comparing the studio's artwork at the same scale. */
+.al-design-library { max-width: 83rem; margin: auto; padding: clamp(2.6rem, 6vw, 5rem) var(--al-gutter); }
+.al-design-library header h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.05; }
+.al-design-library header p { max-width: 50ch; margin: .9rem 0 2rem; color: var(--al-muted); }
+.library-filters { display:flex; flex-wrap:wrap; gap:.45rem; padding:1rem 0; border-block:1px solid var(--al-line); margin-bottom:1.6rem; }
+.library-filters button { padding:.45rem .95rem; border-radius:99px; font-size:.92rem; }
+.library-filters button[aria-pressed=true] { background:var(--al-ink); color:var(--al-paper); }
+.library-filters button:hover { outline:1px solid var(--al-line); }
+.library-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:2.4rem 1.25rem; }
+.library-grid article { min-width:0; max-width:45rem; }
+.library-swatch { position:relative; isolation:isolate; overflow:hidden; aspect-ratio:40/27; background:var(--al-night); }
+.library-mark { width:100%; height:100%; object-fit:contain; }
+.library-caption { display:flex; gap:.5rem; justify-content:space-between; align-items:center; margin-top:.55rem; }
+.library-caption h2 { font-size:1.22rem; font-weight:700; letter-spacing:-.025em; }
+.library-save { display:grid; place-items:center; width:2.75rem; height:2.75rem; color:var(--al-muted); }
+.library-save[aria-pressed=true] svg { fill:var(--al-ink); color:var(--al-ink); }
+.library-grid article p { max-width:38ch; color:var(--al-muted); line-height:1.5; }
+.print-study, .print-study > svg { position:absolute; inset:0; width:100%; height:100%; }
+.print-ripples { animation:print-water 5.7s ease-in-out infinite alternate; }
+.print-stem { animation:print-wind 7.8s ease-in-out infinite alternate; }
+.print-sun { animation:print-sunset 21s ease-in-out infinite alternate; }
+@keyframes print-water { from { opacity:.68; transform:translateX(-2px) skewX(.7deg); } to { opacity:1; transform:translateX(3px) skewX(-.7deg); } }
+@keyframes print-wind { from { transform:rotate(-1deg); } to { transform:rotate(2.2deg); } }
+@keyframes print-sunset { from { transform:translateY(-7px); } to { transform:translateY(22px); } }
+@media (prefers-reduced-motion:reduce) { .print-ripples, .print-stem, .print-sun { animation:none; } }
+
+/* Soft motion studies: diffused edges, grain, slow uneven drift. */
+.soft-study, .soft-study > svg:not(.soft-defs):not(.al-grain) { position:absolute; inset:0; width:100%; height:100%; }
+.soft-study { overflow:hidden; }
+.soft-defs { position:absolute; width:0; height:0; }
+.soft-study svg { overflow:visible; }
+.soft-sway { animation:soft-sway var(--d,12s) ease-in-out infinite alternate; transform-box:fill-box; transform-origin:center; }
+.soft-bloom { animation:soft-bloom var(--d,18s) ease-in-out infinite alternate; transform-box:fill-box; transform-origin:center; }
+.soft-orb { position:absolute; aspect-ratio:1; border-radius:50%; translate:-50% -50%; filter:blur(10px); animation:soft-drift var(--d,20s) ease-in-out infinite alternate; }
+.soft-veil { position:absolute; top:-10%; width:26%; height:120%; filter:blur(22px); transform-origin:50% 0; animation:soft-curtain var(--d,20s) ease-in-out infinite alternate; }
+.soft-sun { position:absolute; left:50%; bottom:22%; width:46%; aspect-ratio:1; translate:-50% 0; border-radius:50%; background:radial-gradient(circle, #fff0cf 0%, #ffc79a 38%, #f08f8a88 62%, #f08f8a00 72%); filter:blur(6px); animation:soft-rise 24s ease-in-out infinite alternate; }
+.soft-horizon { position:absolute; inset:auto 0 0; height:36%; background:linear-gradient(180deg, #7a4b6e00, #5a3a5f 45%, #2c2342); filter:blur(5px); }
+.soft-heat { position:absolute; inset:auto 0 30% 0; height:10%; background:linear-gradient(90deg, #ffd2a800, #ffd2a866, #ffd2a800); filter:blur(14px); animation:soft-shimmer 6s ease-in-out infinite alternate; }
+.soft-fogband { position:absolute; left:-30%; width:90%; height:20%; border-radius:50%; background:radial-gradient(ellipse at center, #eaf0f2aa 0%, #eaf0f200 70%); filter:blur(10px); animation:soft-fog var(--d,30s) ease-in-out infinite alternate; }
+.soft-star { position:absolute; translate:-50% -50%; animation:soft-twinkle var(--d,5s) ease-in-out infinite alternate; }
+.soft-star svg { position:absolute; inset:0; width:100%; height:100%; }
+.soft-star .halo { filter:blur(9px); transform:scale(2.4); opacity:.7; }
+.soft-star svg:last-child { filter:blur(.8px); }
+.soft-leak { position:absolute; top:-20%; width:46%; height:140%; filter:blur(26px); mix-blend-mode:screen; transform:skewX(-14deg); animation:soft-leak var(--d,16s) ease-in-out infinite alternate; }
+@keyframes soft-sway { from { transform:translate(-14px,5px) rotate(-1.4deg) scaleY(.96); } to { transform:translate(16px,-8px) rotate(1.6deg) scaleY(1.05); } }
+@keyframes soft-bloom { from { transform:scale(.86) translate(-6px,4px); } to { transform:scale(1.18) translate(8px,-5px); } }
+@keyframes soft-drift { from { transform:translate(-9%,5%) scale(.94); } to { transform:translate(11%,-7%) scale(1.08); } }
+@keyframes soft-curtain { from { transform:translateX(-12%) skewX(-6deg) scaleY(.9); } to { transform:translateX(14%) skewX(7deg) scaleY(1.06); } }
+@keyframes soft-rise { from { transform:translateY(16%); } to { transform:translateY(-8%); } }
+@keyframes soft-shimmer { from { opacity:.5; transform:scaleX(.92); } to { opacity:1; transform:scaleX(1.06); } }
+@keyframes soft-fog { from { transform:translateX(0); opacity:.55; } to { transform:translateX(50%); opacity:.95; } }
+@keyframes soft-twinkle { from { opacity:.45; scale:.86; } to { opacity:1; scale:1.08; } }
+@keyframes soft-leak { from { transform:translateX(-14%) skewX(-14deg); opacity:.55; } to { transform:translateX(34%) skewX(-14deg); opacity:1; } }
+@media (prefers-reduced-motion:reduce) { .soft-sway, .soft-bloom, .soft-orb, .soft-veil, .soft-sun, .soft-heat, .soft-fogband, .soft-star, .soft-leak { animation:none; } }

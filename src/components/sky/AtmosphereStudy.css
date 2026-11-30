@@ -1,0 +1,28 @@
+.library-swatch.library-swatch--portrait { aspect-ratio: 540 / 800; }
+.atmosphere, .atmosphere img { position:absolute; inset:0; width:100%; height:100%; }
+.atmosphere { overflow:hidden; background:#121522; }
+.atmosphere img { object-fit:cover; }
+.atmosphere-light {
+  transform-origin:50% 78%;
+  animation:aurora-fold 15s ease-in-out infinite alternate;
+}
+.atmosphere--fjord .atmosphere-light { animation-duration:21s; animation-delay:-8s; transform-origin:20% 84%; }
+.atmosphere--polar .atmosphere-light { animation-duration:17s; animation-delay:-6s; transform-origin:83% 62%; }
+.atmosphere--ember .atmosphere-light, .atmosphere--blush .atmosphere-light { animation:film-drift 14s ease-in-out infinite alternate; }
+.atmosphere--blush .atmosphere-light { animation-duration:22s; animation-delay:-5s; }
+.atmosphere--dust .atmosphere-ground { animation:dust-current 26s ease-in-out infinite alternate; }
+.atmosphere--dust .atmosphere-light { animation:none; }
+@keyframes aurora-fold {
+  0% { transform:scale(1.15,1.1) skewX(-4deg); opacity:.77; }
+  52% { transform:scale(1.08,1.18) skewX(1deg) translateY(-1.4%); opacity:1; }
+  100% { transform:scale(1.16,1.07) skewX(4deg); opacity:.9; }
+}
+@keyframes film-drift {
+  from { transform:scale(1.2) translate(-4%,2%) rotate(-2deg); opacity:.78; }
+  to { transform:scale(1.24) translate(4%,-2%) rotate(2deg); opacity:1; }
+}
+@keyframes dust-current {
+  from { transform:scale(1.08) translate(-1%,1%); }
+  to { transform:scale(1.16) translate(1.5%,-1%); }
+}
+@media (prefers-reduced-motion:reduce) { .atmosphere .atmosphere-light, .atmosphere .atmosphere-ground { animation:none; } }
