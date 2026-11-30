@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router-dom
 import { AuthProvider } from "@/contexts/AuthContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import SmoothScroll from "@/components/SmoothScroll";
+import StarCursor from "@/components/sky/StarCursor";
 import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/FooterSection";
 import RouteSeo from "@/components/RouteSeo";
@@ -67,6 +68,7 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <SmoothScroll />
+      <StarCursor />
       <Toaster />
       <Sonner />
       <BrowserRouter>

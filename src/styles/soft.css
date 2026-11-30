@@ -309,3 +309,14 @@
 .library-logo-proof--seraph { background:#f0e6dc; }
 .library-logo-proof--crown-of-twelve { background:#182033; color:#fff2d8; }
 :is(.library-logo-proof--herald, .library-logo-proof--nimbus, .library-logo-proof--crown-of-twelve) img { filter:brightness(0) invert(.94); }
+
+/* ── Star cursor (src/components/sky/StarCursor.tsx) ───────────────────────
+   The Astrael star replaces the arrow on fine pointers; it turns dusk pink over
+   anything clickable. Text fields keep the I-beam, disabled keeps not-allowed. */
+html.al-star-cursor, html.al-star-cursor * { cursor: var(--al-cursor), auto; }
+html.al-star-cursor :is(a[href], button, [role="button"], [role="tab"], [role="menuitem"], label[for], select, summary, input:is([type="checkbox"], [type="radio"], [type="range"], [type="submit"], [type="button"])) {
+  cursor: var(--al-cursor-hover), pointer;
+}
+html.al-star-cursor :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="submit"], [type="button"]), textarea, [contenteditable="true"]) { cursor: text; }
+html.al-star-cursor :is(button, input, select, textarea):disabled { cursor: not-allowed; }
+.al-cursor-trail { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 2147483000; }
