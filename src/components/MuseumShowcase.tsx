@@ -64,15 +64,23 @@ export default function MuseumShowcase() {
         <img key={e.slug} className="al-showcase-img" src={`/museum/${e.slug}.webp`} alt={f.alt} />
       </Link>
       <div>
-        <p className="al-eyebrow">The Astrael Museum · {e.title}</p>
+        {/* Fixed framing: broad enough for any meaningful date, not only couples. */}
+        <p className="al-eyebrow">The Astrael Museum</p>
+        <h2>Some moments deserve their own sky.</h2>
+        <p className="al-showcase-moments">The night you met. The day you said yes. The moment your story began.</p>
+        <p className="al-showcase-lede">Turn the Moon and stars from your most meaningful dates into a personal piece of celestial art.</p>
+
+        {/* Rotating: the piece on show, in its own words. */}
         <div key={e.slug} className="al-showcase-copy" aria-live={held ? "polite" : "off"}>
-          <h2>{f.headline}</h2>
+          <small>{e.title}</small>
+          <h3>{f.headline}</h3>
           <p>{f.lede}</p>
         </div>
         <div className="al-actions">
-          <Link className="al-btn" to={href}>{f.cta}</Link>
+          <Link className="al-btn" to={href}>Create your keepsake <span aria-hidden="true">→</span></Link>
           <Link className="al-link" to="/museum">Browse the Museum</Link>
         </div>
+        <p className="al-showcase-note">Enter your date and see your artwork first. Previews are free.</p>
         {items.length > 1 && (
           <div className="al-showcase-thumbs" role="tablist" aria-label="Choose a keepsake">
             {items.map((x, n) => (

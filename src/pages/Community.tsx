@@ -1,11 +1,10 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { ContactForm } from "@/components/PaperPage";
 import NightSky from "@/components/sky/NightSky";
 import { useAuth } from "@/contexts/AuthContext";
 import { normalizeEmail, readDemo, writeDemo } from "@/lib/demoStore";
 
-type Entry = { email: string; name: string };
+type Entry = { email: string };
 const getEntries = () => readDemo<Entry[]>("app-waitlist", []);
 
 export function WaitlistForm() {
@@ -20,11 +19,10 @@ export function WaitlistForm() {
     event.preventDefault();
     const fields = new FormData(event.currentTarget);
     const email = normalizeEmail(profile?.email ?? String(fields.get("email")));
-    const name = profile?.full_name ?? String(fields.get("name")).trim();
     const entries = getEntries();
     try {
       if (!entries.some(entry => normalizeEmail(entry.email) === email)) {
-        writeDemo("app-waitlist", [...entries, { email, name }]);
+        writeDemo("app-waitlist", [...entries, { email }]);
       }
       setJoined(email);
       setError("");
@@ -39,11 +37,22 @@ export function WaitlistForm() {
 
   return (
     <form className="al-form" onSubmit={submit}>
-      {profile ? <label>Email address<input name="email" type="email" value={profile.email} readOnly /></label> : <ContactForm />}
-      <button className="al-btn" type="submit">Join the app waitlist</button>
-      <small>Waitlist entries are saved in this browser.</small>
+      <label>Your email address<input name="email" type="email" autoComplete="email" required defaultValue={profile?.email ?? ""} readOnly={!!profile} /></label>
+      <button className="al-btn" type="submit">Get early access</button>
+      <small>Be among the first to explore The Astrael. Waitlist entries are saved in this browser for now.</small>
       {error && <p role="alert">{error}</p>}
     </form>
+  );
+}
+
+export function WaitlistBenefits() {
+  return (
+    <ul className="al-benefits">
+      <li>Personalized daily insights</li>
+      <li>Your daily planetary hours</li>
+      <li>Understand yourself and your connections</li>
+      <li>Build rituals for personal growth</li>
+    </ul>
   );
 }
 
@@ -52,8 +61,9 @@ export function Waitlist() {
     <main className="al-app-invite">
       <section className="al-invite-copy" aria-labelledby="invite-title">
         <p className="al-eyebrow">The Astrael app</p>
-        <h1 id="invite-title">A little sky<br />in your pocket.</h1>
-        <p className="al-intro">The Astrael is coming to your phone. Join the app waitlist while we get it ready.</p>
+        <h1 id="invite-title">A little universe<br />in your pocket.</h1>
+        <p className="al-intro">Meet The Astrael app: your personal space for daily astrology, self-discovery and living in rhythm with your sky.</p>
+        <WaitlistBenefits />
         <WaitlistForm />
       </section>
       <figure className="al-invite-plate">

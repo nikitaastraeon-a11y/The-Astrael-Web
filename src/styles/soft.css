@@ -277,9 +277,17 @@
 .al-showcase .al-museum-art { aspect-ratio: 3 / 4; }
 .al-showcase .al-museum-art img { width: 100%; height: 100%; object-fit: cover; }
 .al-showcase-img, .al-showcase-copy { animation: al-show-in .6s var(--al-ease) both; }
-.al-showcase-copy { min-height: 11.5rem; }
+.al-showcase h2 { margin-bottom: .6rem; }
+.al-showcase-moments { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.2rem, 1.9vw, 1.45rem); line-height: 1.35; color: var(--al-ink) !important; margin-bottom: .7rem !important; }
+.al-showcase .al-showcase-lede { margin-bottom: 1.4rem; }
+/* the piece on show: a quieter rotating block under the fixed framing */
+.al-showcase-copy { min-height: 8.5rem; padding: 1rem 0 1rem 1.1rem; margin-bottom: 1.4rem; border-left: 2px solid var(--al-line); }
+.al-showcase-copy small { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--al-gold); font-weight: 700; }
+.al-showcase-copy h3 { font-size: 1.15rem; font-weight: 750; letter-spacing: -.015em; margin: .3rem 0 .35rem; }
+.al-showcase .al-showcase-copy p { margin: 0; font-size: .95rem; line-height: 1.5; }
+.al-showcase .al-showcase-note { margin: .9rem 0 0; font-size: .84rem; }
 @keyframes al-show-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.al-showcase-thumbs { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2rem; }
+.al-showcase-thumbs { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.6rem; }
 .al-showcase-thumbs button {
   position: relative; width: 3rem; aspect-ratio: 3 / 4; padding: 0; overflow: hidden; cursor: pointer;
   border: 1px solid var(--al-line); border-radius: var(--al-r); opacity: .55; transition: opacity .2s, border-color .2s;

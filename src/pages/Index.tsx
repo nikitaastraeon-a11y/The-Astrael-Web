@@ -5,7 +5,7 @@ import MuseumShowcase from "@/components/MuseumShowcase";
 import Atmosphere from "@/components/sky/Atmosphere";
 import DaySky from "@/components/sky/DaySky";
 import Grain from "@/components/sky/Grain";
-import { WaitlistForm } from "./Community";
+import { WaitlistBenefits, WaitlistForm } from "./Community";
 
 // One recommended door (the birth chart, the most personal start) and three quieter ones.
 // A clear default beats four equal choices; the product name is the small label.
@@ -73,8 +73,9 @@ export default function Index() {
       <section className="al-wait al-window">
         <DaySky />
         <div>
-          <h2>Join The Astrael app waitlist</h2>
-          <p>The birds will bring word when The Astrael app is ready for your phone.</p>
+          <h2>A little universe in your pocket.</h2>
+          <p>Meet The Astrael app: your personal space for daily astrology, self-discovery and living in rhythm with your sky.</p>
+          <WaitlistBenefits />
           <Link className="al-link" to="/about">Meet Nikita and Rounak</Link>
         </div>
         <WaitlistForm />

@@ -37,7 +37,7 @@ export const ROUTE_SEO: Record<string, Seo> = {
   "/shop": { title: t("Shop Vedic readings"), description: "Nikita's Vedic readings, forecasts and reports by category: birth charts, relationships, career and more." },
   "/letters": { title: t("Letters from The Astrael"), description: "A fun monthly membership: a digital letter, celestial stickers and a Vedic sky calendar." },
   "/reviews": { title: t("Reviews of Nikita's readings"), description: "Every verified review of Nikita's Vedic astrology readings, shown word for word." },
-  "/app-waitlist": { title: t("Join the app waitlist"), description: "Hear first when The Astrael app is ready for your phone." },
+  "/app-waitlist": { title: t("Join the app waitlist"), description: "Get early access to The Astrael app: daily astrology, planetary hours and rituals for your sky." },
   "/about": { title: t("About"), description: "Nikita, the astrologer, and Rounak, the developer and data scientist, behind The Astrael, and the story of its name." },
   // Private or transactional pages: keep out of search results.
   "/checkout": { title: t("Checkout"), description: "Checkout", index: false },
