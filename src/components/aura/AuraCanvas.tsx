@@ -90,7 +90,7 @@ export const AuraCanvas: React.FC<AuraCanvasProps> = ({
       className={`relative flex items-center justify-center overflow-hidden rounded-xl border border-border/80 bg-black/5 shadow-2xl transition-all duration-300 dark:bg-black/40 ${className}`}
     >
       {/* Quick Action Floating Controls */}
-      <div className="absolute top-3 right-3 z-20 flex items-center gap-1.5 rounded-full border border-border/60 bg-background/85 px-2.5 py-1.5 backdrop-blur-md shadow-lg">
+      <div className="absolute top-3 right-3 z-20 flex items-center gap-1.5 rounded border border-border/60 bg-background/85 px-2.5 py-1.5 backdrop-blur-md shadow-lg">
         {onRegenerateSeed && (
           <button
             onClick={onRegenerateSeed}

@@ -17,8 +17,7 @@ below, not to the page.
 - `src/styles/studio.css`: the parts tool pages need: `al-studio`, `al-studio-head`,
   `al-studio-grid`, `al-panel`, `al-canvas`, `al-label`, `al-kv`, `al-tabs`/`al-tab`,
   `al-badge` (`--accent`, `--ink`), `al-input`, `al-btn al-sm`, `al-num`.
-- `src/styles/soft.css` (loaded last): the soft edition. Corner radii (`--al-r` 20px cards/panels/images,
-  `--al-r-md` 14px inputs, `--al-r-sm` 10px thumbnails, `--al-r-window` 28px), the navbar with its Sky/Studios
+- `src/styles/soft.css` (loaded last): the soft edition. Corner radius (`--al-r`, 4px, used everywhere), the navbar with its Sky/Studios
   menus and phone sheet, `al-window` (framed art inside the page), `al-glow--ember|aurora|blush` (painted glows),
   `al-section`, `al-doors`/`al-door` (link cards).
 - `src/components/sky/Atmosphere.tsx`: the painted hero backdrop; dawn in light mode, aurora night in dark.
@@ -46,11 +45,11 @@ below, not to the page.
   `clamp(2.2rem, 5vw, 3.4rem)`), sentence case, never ALL CAPS headlines and never
   thin/light weights. Hero titles are a promise in plain words, not the brand name. Small labels are tracked uppercase in `--al-gold`. Digits that
   must align use `al-num` / `font-code`.
-- Shapes: soft corners from the `--al-r*` tokens (never ad-hoc `rounded-xl` values), 1px `--al-line`
-  borders, `--al-card` panels on the `--al-paper` page. Buttons, chips, tabs and badges are pills.
+- Shapes: ONE corner radius everywhere, `--al-r` (4px; the `--al-r-*` aliases and Tailwind `rounded-*` all resolve to it). Never ad-hoc radii, never pills. Only true circles (dots, avatars, switches) stay round, 1px `--al-line`
+  borders, `--al-card` panels on the `--al-paper` page. Buttons, chips, tabs and badges use the same radius.
   Art sits in framed windows (`al-window`, sky bands, footer). Shadows only via `--al-lift`, on hover or
   floating menus; no heavy shadows, no glassy app chrome on content.
-- Buttons: primary = `al-btn` (pink pill), secondary = `al-btn al-ghost` (outline pill),
+- Buttons: primary = `al-btn` (pink), secondary = `al-btn al-ghost` (outline),
   inline = `al-link`. On a sky image, `al-btn al-light`.
 - Art is the exception: chart wheels, bodygraphs, posters and other downloadable
   artwork may keep their own artistic colours inside the SVG/canvas. The page around

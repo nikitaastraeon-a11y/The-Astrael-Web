@@ -8,10 +8,10 @@
    plates) keeps its own colours, like charts and posters do. */
 
 :root {
-  --al-r: 20px;          /* cards, panels, images */
-  --al-r-md: 14px;       /* inputs, small cards */
-  --al-r-sm: 10px;       /* thumbnails, menu icons */
-  --al-r-window: 28px;   /* framed art windows */
+  --al-r: 4px;           /* the one corner radius: buttons, cards, panels, inputs, images */
+  --al-r-md: var(--al-r);
+  --al-r-sm: var(--al-r);
+  --al-r-window: var(--al-r);
   --al-window-gap: clamp(.5rem, 1.4vw, 1rem);
   --al-lift: 0 1px 2px rgb(30 24 40 / .04), 0 10px 30px -18px rgb(30 24 40 / .22);
   --al-ease: cubic-bezier(.22, .8, .24, 1);
@@ -19,7 +19,7 @@
 .dark { --al-lift: 0 1px 2px rgb(0 0 0 / .3), 0 14px 34px -18px rgb(0 0 0 / .7); }
 
 ::selection { background: color-mix(in srgb, var(--al-accent) 24%, transparent); }
-:focus-visible { outline: 2px solid var(--al-accent); outline-offset: 2px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--al-accent); outline-offset: 2px; border-radius: var(--al-r); }
 
 /* ---------- Navigation ---------- */
 .al-nav {
@@ -33,7 +33,7 @@
 .al-nav-main { display: flex; align-items: center; gap: .15rem; }
 .al-nav-main > a, .al-nav-group > button {
   display: inline-flex; align-items: center; gap: .3rem; min-height: 2.4rem; padding: .4rem .85rem;
-  border-radius: 999px; color: var(--al-muted); font: inherit; font-size: .92rem; font-weight: 500;
+  border-radius: var(--al-r); color: var(--al-muted); font: inherit; font-size: .92rem; font-weight: 500;
   background: none; border: 0; cursor: pointer; transition: color .15s, background .15s;
 }
 .al-nav-main > a:hover, .al-nav-group > button:hover, .al-nav-group > button[aria-expanded="true"] { color: var(--al-ink); background: color-mix(in srgb, var(--al-ink) 6%, transparent); }
@@ -67,14 +67,14 @@
 @keyframes al-pop { from { opacity: 0; transform: translateY(-4px) scale(.985); } }
 
 .al-nav-end { display: flex; align-items: center; justify-content: flex-end; gap: .35rem; }
-.al-icon-btn { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 999px; color: var(--al-muted); transition: color .15s, background .15s; }
+.al-icon-btn { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: var(--al-r); color: var(--al-muted); transition: color .15s, background .15s; }
 .al-icon-btn:hover, .al-theme:hover { color: var(--al-ink); background: color-mix(in srgb, var(--al-ink) 6%, transparent); border-color: transparent; }
 .al-nav .al-nav-account {
-  margin-left: .35rem; padding: .5rem 1.05rem; border: 1px solid var(--al-line); border-radius: 999px;
+  margin-left: .35rem; padding: .5rem 1.05rem; border: 1px solid var(--al-line); border-radius: var(--al-r);
   font-size: .9rem; font-weight: 600; color: var(--al-ink); transition: border-color .15s, background .15s;
 }
 .al-nav .al-nav-account:hover { border-color: var(--al-ink); }
-.al-menu { display: none; width: 2.5rem; height: 2.5rem; place-items: center; border-radius: 999px; }
+.al-menu { display: none; width: 2.5rem; height: 2.5rem; place-items: center; border-radius: var(--al-r); }
 .al-sheet { display: none; }
 
 @media (max-width: 960px) {
@@ -124,7 +124,7 @@
 :is(.al-form, .al-field, .al-panel) :is(input, select, textarea):focus-visible, .al-input:focus-visible {
   outline: none; border-color: var(--al-gold); box-shadow: 0 0 0 4px color-mix(in srgb, var(--al-gold) 18%, transparent);
 }
-:is(.al-chips button, .al-tab, .al-badge, .library-filters button) { border-radius: 999px; }
+:is(.al-chips button, .al-tab, .al-badge, .library-filters button) { border-radius: var(--al-r); }
 .al-note { border-left: 0; padding: .75rem 1rem; border-radius: var(--al-r-md); background: color-mix(in srgb, var(--al-gold) 8%, transparent); }
 
 /* Cards that are links lift a little: it says "this opens". */
@@ -176,7 +176,7 @@
 }
 /* Hero actions: one big square-cornered primary, a quieter secondary, a small note. */
 .al-hero .al-actions { gap: .75rem 1rem; }
-.al-hero .al-actions .al-btn { min-height: 3.6rem; padding: 1rem 2rem; font-size: 1.1rem; font-weight: 700; border-radius: 4px; }
+.al-hero .al-actions .al-btn { min-height: 3.6rem; padding: 1rem 2rem; font-size: 1.1rem; font-weight: 700; border-radius: var(--al-r); }
 .al-hero .al-actions .al-btn.al-ghost { font-weight: 600; }
 .al-hero-copy > .al-actions { margin-top: clamp(1.4rem, 3vw, 2rem); }
 .al-hero-note-free { margin-top: 1.1rem; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; color: var(--al-muted); }
@@ -207,22 +207,51 @@
 .al-section { max-width: 76rem; margin: 0 auto; padding: clamp(3.5rem, 8vw, 6rem) var(--al-gutter) 0; }
 .al-section-head { margin-bottom: 1.75rem; }
 .al-section-head h2, .al-band > h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.08; }
-.al-doors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; }
-@media (max-width: 1100px) { .al-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Start here: one recommended door on the left, three compact rows on the right.
+   Each card is painted edge to edge with its glow; a veil in the card colour sits on top,
+   thick behind the words and thinning out so the art shows through. */
+.al-doors { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1rem; align-items: stretch; }
 .al-door {
-  position: relative; display: flex; flex-direction: column; gap: .35rem; min-height: 22rem; padding: 1.4rem;
-  background: var(--al-card); border: 1px solid var(--al-line); border-radius: var(--al-r); overflow: hidden;
+  position: relative; isolation: isolate; display: flex; background: var(--al-card); border: 1px solid var(--al-line);
+  border-radius: var(--al-r); overflow: hidden; color: var(--al-ink);
 }
-.al-door .al-glow { margin: -1.4rem -1.4rem 1.1rem; height: 10.5rem; border-radius: 0; }
+.al-door > .al-glow { position: absolute; inset: 0; z-index: -2; border-radius: 0; }
+.al-door::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; transition: opacity .3s var(--al-ease); }
 .al-door small { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--al-gold); font-weight: 700; }
-.al-door h3 { font-size: 1.3rem; font-weight: 750; letter-spacing: -.02em; }
-.al-door p { color: var(--al-muted); line-height: 1.5; max-width: 30ch; }
-.al-door-cta { margin-top: auto; padding: 1rem 3rem 0 0; font-weight: 700; font-size: .95rem; color: var(--al-ink); }
-.al-door-go {
-  position: absolute; right: 1.2rem; bottom: 1.2rem; display: grid; place-items: center; width: 2.4rem; height: 2.4rem;
-  border-radius: 999px; border: 1px solid var(--al-line); color: var(--al-ink); transition: transform .25s var(--al-ease), background .2s;
+.al-door h3 { font-weight: 750; letter-spacing: -.02em; line-height: 1.15; }
+.al-door p { color: color-mix(in srgb, var(--al-ink) 72%, transparent); line-height: 1.45; }
+.al-door-body { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+
+.al-door--lead { flex-direction: column; justify-content: flex-end; min-height: 20rem; }
+.al-door--lead::before {
+  background: linear-gradient(to top,
+    color-mix(in srgb, var(--al-card) 92%, transparent) 0%,
+    color-mix(in srgb, var(--al-card) 70%, transparent) 50%,
+    transparent 100%);
 }
-.al-door:hover .al-door-go { transform: translateX(3px); background: color-mix(in srgb, var(--al-ink) 6%, transparent); }
+.al-door--lead .al-door-body { padding: 1.5rem; }
+.al-door--lead h3 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); }
+.al-door--lead p { font-size: 1.02rem; max-width: 34ch; }
+.al-door--lead .al-btn { align-self: flex-start; margin-top: 1.1rem; }
+.al-door--lead em { font-style: normal; font-size: .82rem; color: color-mix(in srgb, var(--al-ink) 65%, transparent); margin-top: .6rem; }
+
+.al-door-list { display: grid; gap: 1rem; grid-auto-rows: 1fr; }
+.al-door--row { height: 100%; align-items: center; padding: 1rem 4rem 1rem 1.3rem; }
+.al-door--row::before {
+  background: linear-gradient(to right,
+    color-mix(in srgb, var(--al-card) 86%, transparent) 0%,
+    color-mix(in srgb, var(--al-card) 62%, transparent) 55%,
+    transparent 100%);
+}
+.al-door--row h3 { font-size: 1.1rem; }
+.al-door--row p { font-size: .92rem; }
+.al-door:hover::before { opacity: .9; }
+.al-door-go {
+  position: absolute; right: 1rem; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 2.2rem; height: 2.2rem;
+  border-radius: var(--al-r); background: color-mix(in srgb, var(--al-card) 80%, transparent); color: var(--al-ink);
+  transition: transform .25s var(--al-ease), background .2s;
+}
+.al-door:hover .al-door-go { transform: translateX(3px); background: var(--al-card); }
 
 /* Painted glows: small pieces of the atmosphere series (art, so they keep their own colours). */
 .al-glow { position: relative; display: block; isolation: isolate; overflow: hidden; border-radius: var(--al-r); }
@@ -281,7 +310,7 @@
 /* ---------- Studios + account ---------- */
 .al-panel { box-shadow: none; }
 .al-tabs a { border-radius: 0; }
-.al-step-n, .al-avatar { border-radius: 999px; }
+.al-step-n, .al-avatar { border-radius: var(--al-r); }
 
 /* Glass navbar over the star map keeps its cream ink, but menus and the sheet read as paper. */
 .al-nav--glass .al-menu-panel, .al-nav--glass .al-sheet { color: hsl(var(--foreground)); }
@@ -289,9 +318,9 @@
 /* ---------- Phones and tablets ---------- */
 @media (max-width: 860px) {
   .al-doors { grid-template-columns: 1fr; }
-  .al-door { min-height: 0; }
-  .al-doors { grid-template-columns: 1fr; }
-  .al-door .al-glow { height: 8rem; }
+  .al-door--lead { min-height: 17rem; }
+  .al-door--row { padding: .9rem 3.2rem .9rem 1.1rem; }
+  .al-door--row .al-door-go { right: .6rem; }
   .al-hero { padding-inline: clamp(1.4rem, 6vw, 3rem); }
   .al-wait { padding: 2rem 1.25rem; }
 }

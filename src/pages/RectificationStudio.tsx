@@ -427,7 +427,7 @@ export default function RectificationStudio() {
             <div>
               <div className="flex items-center gap-3">
                 <span className="font-extrabold text-3xl tracking-wider text-[#111111]">THE ASTRAEL</span>
-                <span className="text-xs px-3.5 py-1 rounded-full bg-[#fce7f3] text-[#da1884] font-extrabold tracking-wider uppercase border border-[#da1884]/20">
+                <span className="text-xs px-3.5 py-1 rounded bg-[#fce7f3] text-[#da1884] font-extrabold tracking-wider uppercase border border-[#da1884]/20">
                   Precision Studio
                 </span>
               </div>
@@ -461,15 +461,15 @@ export default function RectificationStudio() {
             <div className="flex items-start justify-between gap-6">
               <div className="space-y-4 max-w-5xl">
                 <div className="flex items-center gap-3">
-                  <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border bg-[#ffeda8] text-[#111111] border-[#ffeda8]">
+                  <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded text-xs font-bold uppercase tracking-wider border bg-[#ffeda8] text-[#111111] border-[#ffeda8]">
                     <span className="text-[#da1884]">✦</span>
                     <span>The Astrael Precision Lab · By Nikita</span>
                   </div>
-                  <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold border bg-[#fce7f3] text-[#da1884] border-[#da1884]/20">
+                  <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded text-xs font-bold border bg-[#fce7f3] text-[#da1884] border-[#da1884]/20">
                     <span>💅</span>
                     <span>Precision is Sexy · Sub-Second BTR</span>
                   </div>
-                  <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold border bg-stone-100 text-stone-700 border-stone-200">
+                  <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded text-xs font-semibold border bg-stone-100 text-stone-700 border-stone-200">
                     <span>⏱</span>
                     <span>Solves Rounded Hospital Clocks</span>
                   </div>
@@ -564,7 +564,7 @@ export default function RectificationStudio() {
                   <div>
                     <div className="font-extrabold text-lg text-[#111111] flex items-center gap-3">
                       <span>{clientName}</span>
-                      <span className="text-xs px-3 py-1 rounded-full bg-stone-100 text-stone-600 font-mono">
+                      <span className="text-xs px-3 py-1 rounded bg-stone-100 text-stone-600 font-mono">
                         08.06.1994
                       </span>
                     </div>
@@ -685,7 +685,7 @@ export default function RectificationStudio() {
                 <div
                   className={`absolute top-1 ${
                     cursorState.x > 2100 ? "right-12" : "left-10"
-                  } bg-[#111111]/95 text-white text-sm font-extrabold px-3.5 py-1.5 rounded-full whitespace-nowrap shadow-xl border border-white/20 backdrop-blur-md flex items-center gap-1.5`}
+                  } bg-[#111111]/95 text-white text-sm font-extrabold px-3.5 py-1.5 rounded whitespace-nowrap shadow-xl border border-white/20 backdrop-blur-md flex items-center gap-1.5`}
                 >
                   <span className="text-[#da1884]">✦</span>
                   <span>{cursorState.label}</span>

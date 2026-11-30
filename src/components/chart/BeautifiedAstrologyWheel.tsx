@@ -406,7 +406,7 @@ export default function BeautifiedAstrologyWheel({
           <button
             type="button"
             onClick={() => handleFilterClick("all")}
-            className={`text-xs font-semibold px-3 py-1.5 rounded-full transition-all flex items-center gap-1.5 ${
+            className={`text-xs font-semibold px-3 py-1.5 rounded transition-all flex items-center gap-1.5 ${
               activeAspectFilter === "all"
                 ? currentTheme.isDark
                   ? "bg-stone-100 text-stone-900 font-bold shadow-sm"
@@ -422,7 +422,7 @@ export default function BeautifiedAstrologyWheel({
           <button
             type="button"
             onClick={() => handleFilterClick("harmonious")}
-            className={`text-xs font-semibold px-3 py-1.5 rounded-full transition-all flex items-center gap-1.5 ${
+            className={`text-xs font-semibold px-3 py-1.5 rounded transition-all flex items-center gap-1.5 ${
               activeAspectFilter === "harmonious"
                 ? "bg-emerald-600 text-white font-bold shadow-sm"
                 : currentTheme.isDark
@@ -437,7 +437,7 @@ export default function BeautifiedAstrologyWheel({
           <button
             type="button"
             onClick={() => handleFilterClick("dynamic")}
-            className={`text-xs font-semibold px-3 py-1.5 rounded-full transition-all flex items-center gap-1.5 ${
+            className={`text-xs font-semibold px-3 py-1.5 rounded transition-all flex items-center gap-1.5 ${
               activeAspectFilter === "dynamic"
                 ? "bg-rose-600 text-white font-bold shadow-sm"
                 : currentTheme.isDark
@@ -452,7 +452,7 @@ export default function BeautifiedAstrologyWheel({
           <button
             type="button"
             onClick={() => handleFilterClick("cradle")}
-            className={`text-xs font-semibold px-3 py-1.5 rounded-full transition-all flex items-center gap-1.5 ${
+            className={`text-xs font-semibold px-3 py-1.5 rounded transition-all flex items-center gap-1.5 ${
               activeAspectFilter === "cradle"
                 ? "bg-amber-600 text-white font-bold shadow-sm"
                 : currentTheme.isDark
@@ -469,7 +469,7 @@ export default function BeautifiedAstrologyWheel({
           <button
             type="button"
             onClick={() => handlePointClick(selectedPointId)}
-            className="text-xs font-medium px-3 py-1.5 rounded-full bg-stone-200/80 dark:bg-stone-800 text-stone-700 dark:text-stone-300 hover:bg-stone-300 transition-colors flex items-center gap-1"
+            className="text-xs font-medium px-3 py-1.5 rounded bg-stone-200/80 dark:bg-stone-800 text-stone-700 dark:text-stone-300 hover:bg-stone-300 transition-colors flex items-center gap-1"
           >
             <span>Reset spotlight</span>
             <RefreshCw className="w-3 h-3" />
@@ -1007,7 +1007,7 @@ export default function BeautifiedAstrologyWheel({
                 setInternalTheme(tk);
                 if (onThemeChange) onThemeChange(tk);
               }}
-              className={`text-xs px-3 py-1.5 rounded-full transition-all flex items-center gap-1.5 ${
+              className={`text-xs px-3 py-1.5 rounded transition-all flex items-center gap-1.5 ${
                 isCurrent
                   ? "bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 font-bold shadow-sm"
                   : "text-stone-500 hover:text-stone-800 dark:hover:text-stone-200"

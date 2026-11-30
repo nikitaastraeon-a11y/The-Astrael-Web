@@ -70,11 +70,11 @@ export default function PlanetInspectorHUD({
               <h3 className="text-lg font-bold tracking-tight text-stone-900 dark:text-white">
                 {selectedPoint.name}
               </h3>
-              <span className="font-mono text-xs px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-500 dark:text-amber-400 font-semibold border border-amber-500/20">
+              <span className="font-mono text-xs px-2 py-0.5 rounded bg-amber-500/15 text-amber-500 dark:text-amber-400 font-semibold border border-amber-500/20">
                 {selectedPoint.sign} {selectedPoint.degreesStr}
               </span>
               {selectedPoint.isRetrograde && (
-                <span className="font-mono text-xs px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-500 font-bold border border-rose-500/20">
+                <span className="font-mono text-xs px-2 py-0.5 rounded bg-rose-500/15 text-rose-500 font-bold border border-rose-500/20">
                   ℞ Retrograde
                 </span>
               )}
@@ -88,7 +88,7 @@ export default function PlanetInspectorHUD({
         <button
           type="button"
           onClick={onClear}
-          className="text-xs px-2.5 py-1 rounded-full text-stone-400 hover:text-stone-200 hover:bg-stone-800 transition"
+          className="text-xs px-2.5 py-1 rounded text-stone-400 hover:text-stone-200 hover:bg-stone-800 transition"
         >
           ✕
         </button>

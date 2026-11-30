@@ -149,9 +149,13 @@ export default {
   			}
   		},
   		borderRadius: {
-  			lg: 'var(--radius)',
-  			md: 'calc(var(--radius) - 2px)',
-  			sm: 'calc(var(--radius) - 4px)'
+  			DEFAULT: 'var(--al-r, 4px)',
+  			sm: 'var(--al-r, 4px)',
+  			md: 'var(--al-r, 4px)',
+  			lg: 'var(--al-r, 4px)',
+  			xl: 'var(--al-r, 4px)',
+  			'2xl': 'var(--al-r, 4px)',
+  			'3xl': 'var(--al-r, 4px)'
   		},
   		keyframes: {
   			'accordion-down': {

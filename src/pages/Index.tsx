@@ -6,12 +6,13 @@ import DaySky from "@/components/sky/DaySky";
 import Grain from "@/components/sky/Grain";
 import { WaitlistForm } from "./Community";
 
-// Four doors, named by what a person wants to know. The product name is the small label.
+// One recommended door (the birth chart, the most personal start) and three quieter ones.
+// A clear default beats four equal choices; the product name is the small label.
+const lead = { to: "/vedic-chart", glow: "blush", eyebrow: "Recommended first", title: "Understand yourself", copy: "Discover your birth chart and the patterns that make you, you.", cta: "Explore my chart", note: "Free. You’ll need your birth date, time and place." };
 const paths = [
-  { to: "/vedic-chart", glow: "blush", eyebrow: "Birth chart", title: "Understand yourself", copy: "Discover your birth chart and the patterns that make you, you.", cta: "Explore my chart" },
-  { to: "/horoscope", glow: "ember", eyebrow: "Horoscope", title: "Navigate your day", copy: "Explore today’s influences, supportive hours and moments for reflection.", cta: "See my day" },
-  { to: "/shop", glow: "aurora", eyebrow: "Readings", title: "Understand what’s ahead", copy: "Explore the next chapter of your life through personalized astrology.", cta: "Explore readings" },
-  { to: "/star-map", glow: "aurora", eyebrow: "Star map", title: "Explore the universe", copy: "See the stars and planets from any meaningful time and place.", cta: "Open the sky" },
+  { to: "/horoscope", glow: "ember", eyebrow: "Horoscope", title: "Navigate your day", copy: "Today’s influences and your supportive hours." },
+  { to: "/shop", glow: "blush", eyebrow: "Readings", title: "Understand what’s ahead", copy: "Your next chapter, read personally by Nikita." },
+  { to: "/star-map", glow: "aurora", eyebrow: "Star map", title: "Explore the universe", copy: "The sky from any meaningful time and place." },
 ];
 
 export default function Index() {
@@ -36,16 +37,31 @@ export default function Index() {
           <h2 id="start-title">What would you like to understand?</h2>
         </header>
         <div className="al-doors">
-          {paths.map(p => (
-            <Link key={p.to} to={p.to} className="al-door">
-              <span className={`al-glow al-glow--${p.glow}`} aria-hidden="true"><Grain opacity={.35} seed={p.to.length} /></span>
-              <small>{p.eyebrow}</small>
-              <h3>{p.title}</h3>
-              <p>{p.copy}</p>
-              <span className="al-door-cta">{p.cta}</span>
-              <span className="al-door-go" aria-hidden="true"><ArrowRight size={18} strokeWidth={1.8} /></span>
-            </Link>
-          ))}
+          <Link to={lead.to} className="al-door al-door--lead">
+            <span className={`al-glow al-glow--${lead.glow}`} aria-hidden="true"><Grain opacity={.35} seed={3} /></span>
+            <span className="al-door-body">
+              <small>{lead.eyebrow}</small>
+              <h3>{lead.title}</h3>
+              <p>{lead.copy}</p>
+              <span className="al-btn">{lead.cta}<ArrowRight size={18} strokeWidth={2} aria-hidden="true" /></span>
+              <em>{lead.note}</em>
+            </span>
+          </Link>
+          <ul className="al-door-list">
+            {paths.map((p, i) => (
+              <li key={p.to}>
+                <Link to={p.to} className="al-door al-door--row">
+                  <span className={`al-glow al-glow--${p.glow}`} aria-hidden="true"><Grain opacity={.35} seed={i + 7} /></span>
+                  <span className="al-door-body">
+                    <small>{p.eyebrow}</small>
+                    <h3>{p.title}</h3>
+                    <p>{p.copy}</p>
+                  </span>
+                  <span className="al-door-go" aria-hidden="true"><ArrowRight size={18} strokeWidth={1.8} /></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
