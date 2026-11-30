@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import MuseumShowcase from "@/components/MuseumShowcase";
 import Atmosphere from "@/components/sky/Atmosphere";
 import DaySky from "@/components/sky/DaySky";
 import Grain from "@/components/sky/Grain";
@@ -65,17 +66,7 @@ export default function Index() {
         </div>
       </section>
 
-      <section className="al-museum-feature">
-        <Link to="/our-story" className="al-museum-art">
-          <img loading="lazy" src="/museum/our-story.webp" alt="Our Story keepsake showing the Moon on a couple’s milestone dates" />
-        </Link>
-        <div>
-          <p className="al-eyebrow">The Astrael Museum</p>
-          <h2>See the sky on the night you met.</h2>
-          <p>Pick the date and the Moon appears as it was, together with the moments that followed, on one print.</p>
-          <div className="al-actions"><Link className="al-btn" to="/our-story#dates">Choose your date</Link><Link className="al-link" to="/museum">Browse the Museum</Link></div>
-        </div>
-      </section>
+      <MuseumShowcase />
 
       <TestimonialsSection />
 
