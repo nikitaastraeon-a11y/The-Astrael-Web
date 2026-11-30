@@ -304,8 +304,8 @@ export const NAVAMSA_THEMES: Record<NavamsaThemeKey, NavamsaThemeConfig> = {
 
 // ── Astrological Constants & Types ──────────────────────────────────────────
 
-export const ZODIAC_SIGNS = [
-  "",
+export const ZODIAC_SIGNS: { id: number; name: string; sanskrit: string; element: string; lord: string; symbol: string }[] = [
+  { id: 0, name: "", sanskrit: "", element: "", lord: "", symbol: "" },
   { id: 1, name: "Aries", sanskrit: "Mesha", element: "Fire", lord: "Mars", symbol: "♈" },
   { id: 2, name: "Taurus", sanskrit: "Vrishabha", element: "Earth", lord: "Venus", symbol: "♉" },
   { id: 3, name: "Gemini", sanskrit: "Mithuna", element: "Air", lord: "Mercury", symbol: "♊" },

@@ -1,7 +1,9 @@
+import SavedSubjectPicker from "@/components/SavedSubjectPicker";
+import { useAuth } from "@/contexts/AuthContext";
 import { useEffect, useMemo, useRef, useState } from "react";
 import ProtectedArt from "@/components/ProtectedArt";
 import { motion } from "framer-motion";
-import { Download, FileText, Loader2, MapPin, Heart, ScrollText, Orbit, Search, Check } from "lucide-react";
+import { Download, FileText, Loader2, MapPin, ScrollText, Orbit, Search, Check } from "lucide-react";
 import { ChartLayoutPicker, type ChartLayout } from "@/components/vedic/ChartLayout";
 import DatePicker from "@/components/vedic/DatePicker";
 import TimePicker from "@/components/vedic/TimePicker";
@@ -90,9 +92,7 @@ const ATLAS_LAYER_LABELS: { key: keyof AtlasLayers; label: string; hint: string 
 
 function sectionTitle(text: string) {
   return (
-    <h3 className="font-mono text-[11px] tracking-[0.3em] uppercase text-muted-foreground mb-3">
-      {text}
-    </h3>
+    <h2 className="al-panel-title">{text}</h2>
   );
 }
 
@@ -105,8 +105,7 @@ function PersonFields({
   form: PersonForm;
   onChange: (f: PersonForm) => void;
 }) {
-  const inputCls =
-    "w-full rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-foreground/40";
+  const inputCls = "al-input";
 
   // Live city search — same Open-Meteo endpoint the Kundli page uses, so any
   // real place (e.g. Kasserine, Tunisia) resolves, not just a preset shortlist.
@@ -174,25 +173,31 @@ function PersonFields({
   };
 
   return (
-    <div className="rounded-lg border border-border p-4 space-y-3">
-      <div className="text-xs font-mono tracking-[0.25em] uppercase text-muted-foreground">{label}</div>
+    <div className="border border-border bg-background p-4 space-y-3">
+      <div className="text-sm font-semibold">{label}</div>
+      <SavedSubjectPicker onPick={(name, birth) => {
+        onChange({ name, dateStr: birth.date, timeStr: birth.time, place: birth.city, displayPlace: birth.city,
+          lat: birth.lat, lon: birth.lng, timeZone: birth.timezone });
+        setCityResolved(true);
+      }} />
       <input
         value={form.name}
         onChange={(e) => onChange({ ...form, name: e.target.value })}
         maxLength={24}
         className={inputCls}
+        aria-label={`${label} name`}
         placeholder="Name"
       />
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <span className="text-xs text-muted-foreground block mb-1">Date</span>
+          <span className="al-label mb-1.5">Date</span>
           <DatePicker
             value={parseFlexibleDate(form.dateStr) || { day: 26, month: 4, year: 1998 }}
             onChange={(d) => onChange({ ...form, dateStr: toISODateString(d) })}
           />
         </div>
         <div>
-          <span className="text-xs text-muted-foreground block mb-1">Time</span>
+          <span className="al-label mb-1.5">Time</span>
           <TimePicker
             value={parseFlexibleTime(form.timeStr) || { hour12: 9, minute: 30, isPM: true }}
             onChange={(t) => onChange({ ...form, timeStr: to24hTimeString(t) })}
@@ -200,7 +205,7 @@ function PersonFields({
         </div>
       </div>
       <label className="block relative">
-        <span className="text-xs text-muted-foreground flex items-center gap-1">
+        <span className="al-label mb-1.5 !flex items-center gap-1">
           <MapPin className="w-3 h-3" /> Birth city
         </span>
         <div className="relative">
@@ -223,11 +228,11 @@ function PersonFields({
             }}
             autoComplete="off"
             placeholder="Type or paste any city…"
-            className={`${inputCls} pl-8`}
+            className={`${inputCls} !pl-8`}
           />
 
           {showSug && suggestions.length > 0 && (
-            <div className="absolute z-20 left-0 right-0 top-full mt-1.5 rounded-md border border-border bg-background shadow-lg max-h-56 overflow-y-auto">
+            <div className="absolute z-20 left-0 right-0 top-full mt-1 border border-border bg-card shadow-md max-h-56 overflow-y-auto">
               {suggestions.map((r, i) => (
                 <button
                   key={`${r.name}-${i}`}
@@ -236,12 +241,12 @@ function PersonFields({
                     e.preventDefault();
                     pickCity(r);
                   }}
-                  className="w-full flex items-start gap-2 px-3 py-2 text-left hover:bg-secondary/50 transition-colors border-b border-border/50 last:border-0"
+                  className="w-full flex items-start gap-2 px-3 py-2 text-left hover:bg-secondary transition-colors border-b border-border last:border-0"
                 >
                   <MapPin size={12} className="text-muted-foreground/60 mt-0.5 shrink-0" />
                   <span className="min-w-0">
                     <span className="text-sm text-foreground block truncate">{r.name}</span>
-                    <span className="text-[11px] text-muted-foreground truncate block">
+                    <span className="text-xs text-muted-foreground truncate block">
                       {[r.admin1, r.country].filter(Boolean).join(", ")}
                     </span>
                   </span>
@@ -251,13 +256,13 @@ function PersonFields({
           )}
         </div>
         {cityResolved && (
-          <p className="text-[10px] text-muted-foreground/70 mt-1.5">
+          <p className="al-num text-xs text-muted-foreground mt-1.5">
             {form.lat.toFixed(3)}°, {form.lon.toFixed(3)}° · {form.timeZone}
           </p>
         )}
       </label>
       <label className="block">
-        <span className="text-xs text-muted-foreground">Shown on poster as</span>
+        <span className="al-label mb-1.5">Shown on poster as</span>
         <input
           value={form.displayPlace}
           onChange={(e) => onChange({ ...form, displayPlace: e.target.value })}
@@ -265,8 +270,8 @@ function PersonFields({
           placeholder="e.g. Kasserine, Tunisia"
           className={inputCls}
         />
-        <span className="text-[10px] text-muted-foreground/70 mt-1 block">
-          The full geocoded name can be long — shorten it if it runs off the poster.
+        <span className="text-xs text-muted-foreground mt-1 block">
+          The full geocoded name can be long. Shorten it if it runs off the poster.
         </span>
       </label>
     </div>
@@ -274,21 +279,19 @@ function PersonFields({
 }
 
 export default function SynastryStudio() {
+  const { profile } = useAuth();
   const svgRef = useRef<SVGSVGElement>(null);
   const [skyData, setSkyData] = useState<SkyData | null>(null);
 
-  // const [personA, setPersonA] = useState<PersonForm>(defaultPerson("Astra", "1998-04-26", "21:30"));
-  // const [personB, setPersonB] = useState<PersonForm>(defaultPerson("River", "1997-09-12", "08:15"));
-
-const [personA, setPersonA] = useState<PersonForm>({
-  name: "Lauren",
-  dateStr: "1994-01-18",
-  timeStr: "14:27",
-  place: "Nassau, New Providence, Bahamas",
-  displayPlace: "Nassau, Bahamas",
-  lat: 25.05823,
-  lon: -77.34306,
-  timeZone: "America/Nassau",
+  const [personA, setPersonA] = useState<PersonForm>({
+  name: profile?.full_name ?? "Lauren",
+  dateStr: profile?.birth?.date ?? "1994-01-18",
+  timeStr: profile?.birth?.time ?? "14:27",
+  place: profile?.birth?.city ?? "Nassau, New Providence, Bahamas",
+  displayPlace: profile?.birth?.city ?? "Nassau, Bahamas",
+  lat: profile?.birth?.lat ?? 25.05823,
+  lon: profile?.birth?.lng ?? -77.34306,
+  timeZone: profile?.birth?.timezone ?? "America/Nassau",
 });
 
 const [personB, setPersonB] = useState<PersonForm>({
@@ -440,57 +443,49 @@ const [personB, setPersonB] = useState<PersonForm>({
     }
   };
 
-  const inputCls =
-    "w-full rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-foreground/40";
+  const inputCls = "al-input";
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-24">
-        <div className="text-center mb-12">
-          <p className="font-mono text-[11px] tracking-[0.4em] uppercase text-muted-foreground mb-4 flex items-center justify-center gap-2">
-            <Heart className="w-3 h-3" /> The Astrael Studio
-          </p>
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-medium">
-            Synastry Studio
-          </h1>
-          <p className="mt-4 text-muted-foreground max-w-xl mx-auto text-sm sm:text-base">
+    <div className="al-studio">
+      <main>
+        <header className="al-studio-head">
+          <p className="al-eyebrow">Couples poster</p>
+          <h1>Synastry studio</h1>
+          <p>
             Two real charts, laid over each other. Every aspect line, every score,
             computed from the actual sky each of you was born under.
           </p>
-        </div>
+        </header>
 
         {/* mode toggle */}
-        <div className="flex justify-center mb-10">
-          <div className="inline-flex rounded-lg border border-border p-1 bg-card">
-            <button
-              onClick={() => setMode("wheel")}
-              className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-                mode === "wheel" ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <Orbit className="w-3.5 h-3.5" /> Bi-wheel chart
-            </button>
-            <button
-              onClick={() => setMode("atlas")}
-              className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-                mode === "atlas" ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <ScrollText className="w-3.5 h-3.5" /> Star Atlas
-            </button>
-          </div>
+        <div className="al-tabs mb-8 !border-b-0" role="group" aria-label="Poster style">
+          <button
+            type="button"
+            aria-pressed={mode === "wheel"}
+            onClick={() => setMode("wheel")}
+            className="al-tab inline-flex items-center gap-2"
+          >
+            <Orbit className="w-3.5 h-3.5" /> Bi-wheel chart
+          </button>
+          <button
+            type="button"
+            aria-pressed={mode === "atlas"}
+            onClick={() => setMode("atlas")}
+            className="al-tab inline-flex items-center gap-2"
+          >
+            <ScrollText className="w-3.5 h-3.5" /> Star atlas
+          </button>
         </div>
 
-        <div className="grid lg:grid-cols-[minmax(0,1fr)_420px] gap-10 items-start">
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_420px] gap-8 items-start">
           {/* poster preview */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="lg:sticky lg:top-24"
+            className="lg:sticky lg:top-24 min-w-0"
           >
-            <div className="rounded-lg overflow-hidden border border-border shadow-2xl max-w-[560px] mx-auto">
+            <div className="overflow-hidden border border-border max-w-[560px] mx-auto">
               {skyData ? (
                 mode === "wheel" ? (
                   <ProtectedArt><SynastryPoster ref={svgRef} config={config} result={result} skyData={skyData} className="w-full h-auto" /></ProtectedArt>
@@ -503,7 +498,7 @@ const [personB, setPersonB] = useState<PersonForm>({
                 </div>
               )}
             </div>
-            <p className="text-center font-mono text-[10px] tracking-[0.25em] uppercase text-muted-foreground mt-4">
+            <p className="text-center text-xs text-muted-foreground mt-3">
               {mode === "wheel"
                 ? `Live preview · ${result.aspects.length} aspects found · overall ${result.scores.overall}`
                 : `Live preview · Suns ${sunSeparation.toFixed(1)}° apart across the fixed stars`}
@@ -511,8 +506,8 @@ const [personB, setPersonB] = useState<PersonForm>({
           </motion.div>
 
           {/* controls */}
-          <div className="space-y-8">
-            <section>
+          <div className="min-w-0">
+            <section className="al-panel">
               {sectionTitle("The two of you")}
               <div className="space-y-4">
                 <PersonFields label="Person A" form={personA} onChange={setPersonA} />
@@ -520,50 +515,52 @@ const [personB, setPersonB] = useState<PersonForm>({
               </div>
             </section>
 
-            {mode === "wheel" && <ChartLayoutPicker value={chartLayout} onChange={setChartLayout} />}
-            <section>
+            <section className="al-panel">
               {sectionTitle("Aesthetic")}
-              <div className="grid grid-cols-2 gap-3">
+              {mode === "wheel" && <div className="mb-4"><ChartLayoutPicker value={chartLayout} onChange={setChartLayout} /></div>}
+              <div className="grid grid-cols-2 gap-2.5">
                 {THEMES.map((t) => (
                   <button
                     key={t.id}
+                    type="button"
+                    aria-pressed={(mode === "wheel" ? themeId : atlasThemeId) === t.id}
                     onClick={() => (mode === "wheel" ? setThemeId(t.id) : setAtlasThemeId(t.id))}
-                    className={`text-left rounded-lg border p-3 transition-all ${
+                    className={`flex flex-col text-left border bg-card p-2.5 transition-colors ${
                       (mode === "wheel" ? themeId : atlasThemeId) === t.id
-                        ? "border-foreground shadow-md"
-                        : "border-border hover:border-foreground/40"
+                        ? "border-foreground ring-1 ring-foreground"
+                        : "border-border hover:border-foreground/50"
                     }`}
                   >
                     <div
-                      className="h-12 rounded-md mb-2"
+                      className="h-12 mb-2"
                       style={{
                         background: t.bgGradient ? `linear-gradient(180deg, ${t.bgGradient.join(",")})` : t.bg,
                       }}
                     />
-                    <div className="text-sm font-medium">{t.name}</div>
+                    <div className="text-sm font-semibold">{t.name}</div>
                   </button>
                 ))}
               </div>
             </section>
 
             {mode === "wheel" && (
-            <section>
+            <section className="al-panel">
               {sectionTitle("Sky layers")}
-              <div className="space-y-2">
+              <div className="border-t border-border">
                 {LAYER_LABELS.map(({ key, label, hint }) => (
                   <label
                     key={key}
-                    className="flex items-center justify-between gap-3 rounded-md border border-border px-3 py-2.5 cursor-pointer hover:border-foreground/40 transition-colors"
+                    className="flex items-center justify-between gap-3 border-b border-border py-2.5 cursor-pointer"
                   >
                     <span>
-                      <span className="block text-sm">{label}</span>
-                      <span className="block text-[11px] text-muted-foreground">{hint}</span>
+                      <span className="block text-sm font-medium">{label}</span>
+                      <span className="block text-xs text-muted-foreground">{hint}</span>
                     </span>
                     <input
                       type="checkbox"
                       checked={layers[key]}
                       onChange={(e) => setLayers((l) => ({ ...l, [key]: e.target.checked }))}
-                      className="h-4 w-4 accent-current shrink-0"
+                      className="h-4 w-4 accent-foreground shrink-0"
                     />
                   </label>
                 ))}
@@ -572,23 +569,23 @@ const [personB, setPersonB] = useState<PersonForm>({
             )}
 
             {mode === "atlas" && (
-            <section>
+            <section className="al-panel">
               {sectionTitle("Plate layers")}
-              <div className="space-y-2">
+              <div className="border-t border-border">
                 {ATLAS_LAYER_LABELS.map(({ key, label, hint }) => (
                   <label
                     key={key}
-                    className="flex items-center justify-between gap-3 rounded-md border border-border px-3 py-2.5 cursor-pointer hover:border-foreground/40 transition-colors"
+                    className="flex items-center justify-between gap-3 border-b border-border py-2.5 cursor-pointer"
                   >
                     <span>
-                      <span className="block text-sm">{label}</span>
-                      <span className="block text-[11px] text-muted-foreground">{hint}</span>
+                      <span className="block text-sm font-medium">{label}</span>
+                      <span className="block text-xs text-muted-foreground">{hint}</span>
                     </span>
                     <input
                       type="checkbox"
                       checked={atlasLayers[key]}
                       onChange={(e) => setAtlasLayers((l) => ({ ...l, [key]: e.target.checked }))}
-                      className="h-4 w-4 accent-current shrink-0"
+                      className="h-4 w-4 accent-foreground shrink-0"
                     />
                   </label>
                 ))}
@@ -596,11 +593,11 @@ const [personB, setPersonB] = useState<PersonForm>({
             </section>
             )}
 
-            <section>
+            <section className="al-panel">
               {sectionTitle("Your words")}
-              <div className="space-y-3">
+              <div className="space-y-4">
                 <label className="block">
-                  <span className="text-xs text-muted-foreground">Title</span>
+                  <span className="al-label mb-1.5">Title</span>
                   <input
                     value={mode === "wheel" ? title : atlasTitle}
                     onChange={(e) => (mode === "wheel" ? setTitle(e.target.value) : setAtlasTitle(e.target.value))}
@@ -610,7 +607,7 @@ const [personB, setPersonB] = useState<PersonForm>({
                 </label>
                 {mode === "atlas" && (
                   <label className="block">
-                    <span className="text-xs text-muted-foreground">Subtitle</span>
+                    <span className="al-label mb-1.5">Subtitle</span>
                     <input
                       value={atlasSubtitle}
                       onChange={(e) => setAtlasSubtitle(e.target.value)}
@@ -620,22 +617,24 @@ const [personB, setPersonB] = useState<PersonForm>({
                   </label>
                 )}
                 <div>
-                  <span className="text-xs text-muted-foreground">Title lettering</span>
-                  <div className="grid grid-cols-4 gap-2 mt-1">
+                  <span className="al-label mb-1.5">Title lettering</span>
+                  <div className="grid grid-cols-4 gap-2">
                     {TITLE_FONTS.map((f) => (
                       <button
                         key={f.id}
+                        type="button"
+                        aria-pressed={(mode === "wheel" ? font : atlasFont) === f.id}
                         onClick={() => (mode === "wheel" ? setFont(f.id) : setAtlasFont(f.id))}
-                        className={`rounded-md border px-1 py-2 transition-all ${
+                        className={`border bg-card px-1 py-2 transition-colors ${
                           (mode === "wheel" ? font : atlasFont) === f.id
-                            ? "border-foreground shadow-sm"
-                            : "border-border hover:border-foreground/40"
+                            ? "border-foreground ring-1 ring-foreground"
+                            : "border-border hover:border-foreground/50"
                         }`}
                       >
                         <span style={{ fontFamily: f.css }} className="block text-base leading-none">
                           Aa
                         </span>
-                        <span className="block text-[10px] text-muted-foreground mt-1">{f.name}</span>
+                        <span className="block text-[11px] text-muted-foreground mt-1">{f.name}</span>
                       </button>
                     ))}
                   </div>
@@ -644,74 +643,74 @@ const [personB, setPersonB] = useState<PersonForm>({
             </section>
 
             {mode === "wheel" && (
-            <section>
-              {sectionTitle("Resonance Scores (Report Alignment)")}
-              <div className="rounded-lg border border-border p-4 space-y-3">
-                <label className="flex items-center justify-between cursor-pointer">
-                  <span className="text-xs text-foreground font-medium">Match Meeting of Charts report</span>
+            <section className="al-panel">
+              {sectionTitle("Resonance scores")}
+              <div className="space-y-3">
+                <label className="flex items-center justify-between gap-3 cursor-pointer">
+                  <span className="text-sm font-medium">Match the Meeting of Charts report</span>
                   <input
                     type="checkbox"
                     checked={useReportScores}
                     onChange={(e) => setUseReportScores(e.target.checked)}
-                    className="h-4 w-4 accent-current rounded"
+                    className="h-4 w-4 accent-foreground shrink-0"
                   />
                 </label>
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   Keeps the printed poster in exact agreement with the client's report ({customScores.overall}/100).
                 </p>
                 {useReportScores && (
-                  <div className="grid grid-cols-2 gap-3 pt-3 border-t border-border/60">
+                  <div className="grid grid-cols-2 gap-3 pt-3 border-t border-border">
                     <div>
-                      <span className="text-[11px] text-muted-foreground block mb-1">Overall Resonance</span>
+                      <span className="al-label mb-1.5">Overall</span>
                       <input
                         type="number"
                         value={customScores.overall}
                         onChange={(e) => setCustomScores({ ...customScores, overall: Number(e.target.value) })}
-                        className={inputCls}
+                        className={`${inputCls} al-num`}
                         min={0}
                         max={100}
                       />
                     </div>
                     <div>
-                      <span className="text-[11px] text-muted-foreground block mb-1">Warmth</span>
+                      <span className="al-label mb-1.5">Warmth</span>
                       <input
                         type="number"
                         value={customScores.warmth}
                         onChange={(e) => setCustomScores({ ...customScores, warmth: Number(e.target.value) })}
-                        className={inputCls}
+                        className={`${inputCls} al-num`}
                         min={0}
                         max={100}
                       />
                     </div>
                     <div>
-                      <span className="text-[11px] text-muted-foreground block mb-1">Spark (Attraction)</span>
+                      <span className="al-label mb-1.5">Spark (attraction)</span>
                       <input
                         type="number"
                         value={customScores.spark}
                         onChange={(e) => setCustomScores({ ...customScores, spark: Number(e.target.value) })}
-                        className={inputCls}
+                        className={`${inputCls} al-num`}
                         min={0}
                         max={100}
                       />
                     </div>
                     <div>
-                      <span className="text-[11px] text-muted-foreground block mb-1">Anchor (Stability)</span>
+                      <span className="al-label mb-1.5">Anchor (stability)</span>
                       <input
                         type="number"
                         value={customScores.anchor}
                         onChange={(e) => setCustomScores({ ...customScores, anchor: Number(e.target.value) })}
-                        className={inputCls}
+                        className={`${inputCls} al-num`}
                         min={0}
                         max={100}
                       />
                     </div>
                     <div className="col-span-2">
-                      <span className="text-[11px] text-muted-foreground block mb-1">Friction</span>
+                      <span className="al-label mb-1.5">Friction</span>
                       <input
                         type="number"
                         value={customScores.friction}
                         onChange={(e) => setCustomScores({ ...customScores, friction: Number(e.target.value) })}
-                        className={inputCls}
+                        className={`${inputCls} al-num`}
                         min={0}
                         max={100}
                       />
@@ -724,16 +723,16 @@ const [personB, setPersonB] = useState<PersonForm>({
 
             {/* the strongest aspects, shown as plain evidence */}
             {mode === "wheel" && (
-            <section>
+            <section className="al-panel">
               {sectionTitle("Why these scores")}
-              <div className="space-y-2">
+              <div className="border-t border-border">
                 {result.aspects.slice(0, 5).map((asp, i) => (
-                  <div key={i} className="rounded-md border border-border px-3 py-2.5 text-xs">
-                    <div className="font-mono tracking-wide text-muted-foreground mb-1">
+                  <div key={i} className="border-b border-border py-2.5 text-sm last:border-0">
+                    <div className="text-xs font-semibold text-al-gold mb-1">
                       {personA.name || "A"}'s {asp.a} {asp.type} {personB.name || "B"}'s {asp.b}
-                      <span className="ml-2 opacity-60">orb {asp.orb.toFixed(1)}°</span>
+                      <span className="ml-2 al-num font-normal text-muted-foreground">orb {asp.orb.toFixed(1)}°</span>
                     </div>
-                    <div className="text-foreground/90">{asp.line}</div>
+                    <div className="text-foreground">{asp.line}</div>
                   </div>
                 ))}
               </div>
@@ -741,33 +740,36 @@ const [personB, setPersonB] = useState<PersonForm>({
             )}
 
             {mode === "atlas" && (
-            <section>
+            <section className="al-panel">
               {sectionTitle("What's marked")}
-              <div className="rounded-md border border-border px-3 py-2.5 text-xs text-foreground/90 space-y-1.5">
+              <div className="text-sm text-foreground space-y-2">
                 <p>Each reticle marks a real point: the Sun's exact position, in right ascension and declination, at that person's moment of birth. It is plotted onto the same fixed star field either of you could look up at tonight.</p>
                 <p className="text-muted-foreground">The two Suns sit <span className="text-foreground">{sunSeparation.toFixed(1)}°</span> apart across the sky, computed from both birth moments, no location needed.</p>
               </div>
             </section>
             )}
 
-            <section className="pt-2 space-y-3">
+            <section className="al-panel space-y-3">
+              {sectionTitle("Take it home")}
               <button
+                type="button"
                 onClick={() => doExport("png")}
                 disabled={!skyData || exporting !== null}
-                className="w-full flex items-center justify-center gap-2 rounded-md bg-foreground text-background py-3 text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-50"
+                className="al-btn w-full"
               >
                 {exporting === "png" ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
-                Download poster PNG · 3000 px
+                Download poster (PNG, 3000 px)
               </button>
               <button
+                type="button"
                 onClick={() => doExport("pdf")}
                 disabled={!skyData || exporting !== null}
-                className="w-full flex items-center justify-center gap-2 rounded-md border border-border py-3 text-sm hover:border-foreground/50 transition-colors disabled:opacity-50"
+                className="al-btn al-ghost w-full"
               >
                 {exporting === "pdf" ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileText className="w-4 h-4" />}
-                Print ready PDF · 45 × 60 cm
+                Print ready PDF (45 × 60 cm)
               </button>
-              <p className="text-center text-[11px] text-muted-foreground">
+              <p className="text-center text-xs text-muted-foreground">
                 Rendered in your browser. Nothing is uploaded anywhere.
               </p>
             </section>

@@ -8,9 +8,9 @@ export function ChartLayoutPicker({ value, onChange }: {
   onChange: (value: ChartLayout) => void;
 }) {
   return (
-    <label className="inline-flex items-center gap-3 text-sm font-medium">
-      Chart view
-      <select className="rounded border border-current/30 bg-background text-foreground px-3 py-2"
+    <label className="inline-flex items-center gap-3">
+      <span className="al-label">Chart view</span>
+      <select className="al-input !w-auto !min-h-[2.4rem] !py-1.5 !text-[.9rem]"
         value={value} onChange={event => onChange(event.target.value as ChartLayout)}>
         <option value="diamond">Diamond</option>
         <option value="square">Square</option>

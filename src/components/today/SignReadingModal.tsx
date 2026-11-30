@@ -14,13 +14,13 @@ export function SignReadingModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "rgba(0,0,0,0.6)", backdropFilter: "blur(6px)" }} onClick={onClose}>
+      style={{ background: "rgba(0,0,0,0.55)" }} onClick={onClose}>
       <motion.div
         initial={{ opacity: 0, y: 24, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }}
         className="relative w-full max-w-lg max-h-[88vh] overflow-y-auto bg-card border border-border text-foreground"
         onClick={(e) => e.stopPropagation()}>
-        <button onClick={onClose}
-          className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center bg-foreground/10 text-muted-foreground hover:text-foreground transition-colors">
+        <button type="button" onClick={onClose} aria-label="Close"
+          className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center border border-border text-muted-foreground hover:text-foreground hover:border-foreground transition-colors">
           <X size={16} />
         </button>
 
@@ -29,8 +29,8 @@ export function SignReadingModal({
           <div className="flex items-center gap-3">
             <SignFigure signId={signId} size={56} className="text-foreground/75" />
             <div>
-              <h2 className="font-display text-3xl font-bold">{r.sign}</h2>
-              <p className="font-mono text-[11px] text-muted-foreground tracking-wider">{today}</p>
+              <h2 className="text-3xl font-extrabold tracking-tight">{r.sign}</h2>
+              <p className="text-sm text-muted-foreground">{today}</p>
             </div>
           </div>
         </div>
@@ -39,7 +39,7 @@ export function SignReadingModal({
         <div className="px-7 py-4 flex flex-wrap gap-1.5 border-b border-border">
           {transits.map((t) => (
             <span key={t.planet} title={`${t.planet} in your ${t.house}th house · ${houseTheme(t.house)}`}
-              className="font-mono text-[11px] px-2 py-1 flex items-center gap-1 bg-foreground/[0.05] text-muted-foreground">
+              className="al-num text-[11px] px-2 py-1 flex items-center gap-1 border border-border text-muted-foreground">
               <span style={{ color: getPlanetColor(t.planet) }}>{PLANET_SYMBOLS[t.planet]}</span>
               H{t.house}{t.retrograde && <span className="text-destructive">℞</span>}
               {t.dignity.mark && <span className="text-foreground/70">{t.dignity.mark}</span>}
@@ -54,14 +54,14 @@ export function SignReadingModal({
           <Block icon={<Briefcase size={15} />} label="Work" text={r.career} />
           <Block icon={<Compass size={15} />} label="Do this" text={r.advice} />
 
-          <div className="grid grid-cols-4 gap-2 pt-2">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
             <Mini label="Number" value={String(r.luckyNumber)} />
             <Mini label="Colour" value={r.luckyColor} />
             <Mini label="Mood" value={r.mood} />
             <Mini label="Best match" value={r.bestMatch} />
           </div>
 
-          <p className="font-mono text-[10px] pt-1 text-muted-foreground/70">
+          <p className="text-xs pt-1 text-muted-foreground">
             Computed from today's live transits by The Astrael. No outside service.
           </p>
         </div>
@@ -73,20 +73,20 @@ export function SignReadingModal({
 function Block({ icon, label, text }: { icon: React.ReactNode; label: string; text: string }) {
   return (
     <div>
-      <div className="flex items-center gap-2 mb-1.5 text-foreground/70">
+      <div className="al-label flex items-center gap-2 mb-1.5">
         {icon}
-        <span className="font-mono text-[11px] uppercase tracking-[0.15em]">{label}</span>
+        <span>{label}</span>
       </div>
-      <p className="font-body text-[15px] leading-relaxed text-foreground/85">{text}</p>
+      <p className="text-[15px] leading-relaxed text-foreground">{text}</p>
     </div>
   );
 }
 
 function Mini({ label, value }: { label: string; value: string }) {
   return (
-    <div className="text-center py-2.5 bg-foreground/[0.04]">
-      <p className="font-mono text-[9px] uppercase mb-0.5 text-muted-foreground">{label}</p>
-      <p className="font-display text-sm">{value}</p>
+    <div className="text-center py-2.5 px-1 border border-border bg-background">
+      <p className="text-[10px] tracking-[0.12em] uppercase mb-0.5 text-al-gold font-semibold">{label}</p>
+      <p className="text-sm font-semibold">{value}</p>
     </div>
   );
 }

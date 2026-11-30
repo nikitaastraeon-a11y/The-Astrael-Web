@@ -1,5 +1,6 @@
 import { ChartLayoutPicker, RashiDiagram, type ChartLayout } from "@/components/vedic/ChartLayout";
 import React, { useState, useMemo, useRef } from "react";
+import { useTheme } from "next-themes";
 import { NatalChartData, ZODIAC_SIGNS, formatDegree } from "@/lib/rectificationEngine";
 import { zodiacSymbolPaths } from "@/data/astroSymbols";
 import { GLYPH } from "@/components/vedic/PlanetGlyph";
@@ -51,7 +52,7 @@ export default function RectificationWheel({
   chart,
   size = 540,
   highlightedEventAspect,
-  theme = "light",
+  theme: themeProp,
   onSelectTimeDelta,
   className = "",
   selectedPlanet: selectedPlanetProp,
@@ -69,7 +70,13 @@ export default function RectificationWheel({
   const [hoveredAspect, setHoveredAspect] = useState<any | null>(null);
   const [aspectFilter, setAspectFilter] = useState<"all" | "soft" | "hard">("all");
 
+  // Follows the site theme (Navbar toggle) unless a caller forces one.
+  const { resolvedTheme } = useTheme();
+  const theme = themeProp ?? (resolvedTheme === "dark" ? "dark" : "light");
   const isLight = theme === "light";
+  // Brand dusk pink (--al-accent) for the Ascendant / MC axis, per theme.
+  const AXIS = isLight ? "#9e496b" : "#e79cbf";
+  const AXIS2 = isLight ? "#3d5276" : "#a9bcdc";
 
   const cx = size / 2;
   const cy = size / 2;
@@ -245,7 +252,7 @@ export default function RectificationWheel({
   }, [chart.aspects, selectedPlanet]);
 
   return (
-    <div className={`relative flex flex-col items-center select-none ${className}`}>
+    <div className={`relative w-full flex flex-col items-center select-none ${className}`}>
       <div className="mb-3"><ChartLayoutPicker value={layout} onChange={setLayout} /></div>
       {layout !== "circular" ? (
         <RashiDiagram layout={layout} title="Lagna" size={size} ascendantSignId={Math.floor(chart.ascendant / 30) + 1}
@@ -254,57 +261,21 @@ export default function RectificationWheel({
           }))} />
       ) : <>
       {/* Top Interactive Wheel Toolbar */}
-      <div className="w-full flex items-center justify-between mb-3 px-2 z-10">
-        <div className="flex items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => setAspectFilter("all")}
-            className={`text-[11px] font-bold px-2.5 py-1 rounded-full transition ${
-              aspectFilter === "all"
-                ? isLight
-                  ? "bg-[#111111] text-white"
-                  : "bg-sky-500 text-slate-950 font-extrabold"
-                : isLight
-                ? "bg-white text-stone-600 hover:text-[#111111] border border-stone-200"
-                : "bg-slate-800 text-slate-400 hover:text-slate-200"
-            }`}
-          >
-            All Aspects
+      <div className="w-full flex flex-wrap items-center justify-between gap-2 mb-3 z-10">
+        <div className="al-tabs" role="group" aria-label="Aspect filter">
+          <button type="button" className="al-tab" aria-pressed={aspectFilter === "all"} onClick={() => setAspectFilter("all")}>
+            All aspects
           </button>
-          <button
-            type="button"
-            onClick={() => setAspectFilter("soft")}
-            className={`text-[11px] font-bold px-2.5 py-1 rounded-full transition ${
-              aspectFilter === "soft"
-                ? "bg-emerald-600 text-white"
-                : isLight
-                ? "bg-white text-stone-600 hover:text-emerald-700 border border-stone-200"
-                : "bg-slate-800 text-slate-400 hover:text-emerald-400"
-            }`}
-          >
-            Trines & Sextiles (Soft)
+          <button type="button" className="al-tab" aria-pressed={aspectFilter === "soft"} onClick={() => setAspectFilter("soft")}>
+            Trines & sextiles (soft)
           </button>
-          <button
-            type="button"
-            onClick={() => setAspectFilter("hard")}
-            className={`text-[11px] font-bold px-2.5 py-1 rounded-full transition ${
-              aspectFilter === "hard"
-                ? "bg-rose-600 text-white"
-                : isLight
-                ? "bg-white text-stone-600 hover:text-rose-700 border border-stone-200"
-                : "bg-slate-800 text-slate-400 hover:text-rose-400"
-            }`}
-          >
-            Squares & Oppositions (Hard)
+          <button type="button" className="al-tab" aria-pressed={aspectFilter === "hard"} onClick={() => setAspectFilter("hard")}>
+            Squares & oppositions (hard)
           </button>
         </div>
 
         {selectedPlanet && (
-          <button
-            type="button"
-            onClick={() => setSelectedPlanet(null)}
-            className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-stone-200 dark:bg-slate-800 text-stone-700 dark:text-slate-300 hover:bg-stone-300 transition flex items-center gap-1"
-          >
+          <button type="button" onClick={() => setSelectedPlanet(null)} className="al-btn al-ghost al-sm">
             <span>Clear selection</span>
             <X className="w-3 h-3" />
           </button>
@@ -317,6 +288,7 @@ export default function RectificationWheel({
         height={size}
         viewBox={`0 0 ${size} ${size}`}
         className="overflow-visible"
+        style={{ width: "100%", maxWidth: size, height: "auto" }}
       >
         <defs>
           {/* Light Parchment Dial Gradient */}
@@ -328,9 +300,9 @@ export default function RectificationWheel({
 
           {/* Dark Cosmic Dial Gradient */}
           <radialGradient id="astrolabeDarkDial" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#0f172a" />
-            <stop offset="75%" stopColor="#080d1a" />
-            <stop offset="100%" stopColor="#030508" />
+            <stop offset="0%" stopColor="#1c2a42" />
+            <stop offset="75%" stopColor="#152036" />
+            <stop offset="100%" stopColor="#101a2c" />
           </radialGradient>
 
           {/* Gold Outer Astrolabe Bezel Gradient */}
@@ -375,7 +347,7 @@ export default function RectificationWheel({
           cy={cy}
           r={outerR}
           fill={isLight ? "url(#astrolabeIvoryDial)" : "url(#astrolabeDarkDial)"}
-          stroke={isLight ? "#e5ddd0" : "#1e293b"}
+          stroke={isLight ? "#e5ddd0" : "#2b3a55"}
           strokeWidth="1.5"
         />
 
@@ -451,7 +423,7 @@ export default function RectificationWheel({
           cx={cx}
           cy={cy}
           r={houseRingInnerR}
-          fill={isLight ? "#fcfaf6" : "#070a10"}
+          fill={isLight ? "#fcfaf6" : "#121c2e"}
           stroke={isLight ? "#e5dfd3" : "#1e293b"}
           strokeWidth="1"
         />
@@ -486,7 +458,7 @@ export default function RectificationWheel({
                     cx="0"
                     cy="0"
                     r={isHighlighted ? 7.5 : 6}
-                    fill={isLight ? "#ffffff" : "#090d16"}
+                    fill={isLight ? "#ffffff" : "#121c2e"}
                     stroke={asp.color}
                     strokeWidth={isHighlighted ? "1.8" : "1.2"}
                   />
@@ -548,8 +520,8 @@ export default function RectificationWheel({
                 stroke={
                   isAngle
                     ? isAscOrMc
-                      ? "#da1884" // The Astrael signature magenta
-                      : "#d97706" // Warm amber gold
+                      ? AXIS // brand dusk pink
+                      : AXIS2 // dusty night blue
                     : isLight
                     ? "#cbd5e1"
                     : "#334155"
@@ -568,8 +540,8 @@ export default function RectificationWheel({
                 fill={
                   isAngle
                     ? isAscOrMc
-                      ? "#da1884"
-                      : "#b45309"
+                      ? AXIS
+                      : AXIS2
                     : isLight
                     ? "#64748b"
                     : "#94a3b8"
@@ -600,16 +572,16 @@ export default function RectificationWheel({
                 y1={pAscInner.y}
                 x2={pAsc.x}
                 y2={pAsc.y}
-                stroke="#da1884"
+                stroke={AXIS}
                 strokeWidth="3.2"
                 strokeLinecap="round"
               />
-              <circle cx={pAsc.x} cy={pAsc.y} r={3.5} fill="#da1884" />
+              <circle cx={pAsc.x} cy={pAsc.y} r={3.5} fill={AXIS} />
               <text
                 x={pText.x}
                 y={pText.y + 4}
                 textAnchor="middle"
-                fill="#da1884"
+                fill={AXIS}
                 fontSize={10.5}
                 fontWeight="extrabold"
                 fontFamily="sans-serif"
@@ -630,7 +602,7 @@ export default function RectificationWheel({
               y={pMC.y}
               textAnchor="middle"
               dominantBaseline="middle"
-              fill="#d97706"
+              fill={AXIS}
               fontSize={10.5}
               fontWeight="bold"
               fontFamily="sans-serif"
@@ -681,8 +653,8 @@ export default function RectificationWheel({
                 cx={pt.x}
                 cy={pt.y}
                 r={size * 0.024}
-                fill={isLight ? palette.fill : "#0f172a"}
-                stroke={isSelected ? "#da1884" : palette.stroke}
+                fill={isLight ? palette.fill : "#1a2639"}
+                stroke={isSelected ? AXIS : palette.stroke}
                 strokeWidth={isSelected ? "2.6" : isHovered ? "2.2" : "1.4"}
                 filter="url(#astrolabeShadow)"
               />
@@ -725,7 +697,7 @@ export default function RectificationWheel({
           cx={cx}
           cy={cy}
           r={size * 0.09}
-          fill={isLight ? "#ffffff" : "#060910"}
+          fill={isLight ? "#ffffff" : "#121c2e"}
           stroke={isLight ? "#e5ded3" : "#1e293b"}
           strokeWidth="1.5"
           filter="url(#astrolabeShadow)"
@@ -756,7 +728,7 @@ export default function RectificationWheel({
           x={cx}
           y={cy + 8}
           textAnchor="middle"
-          fill={isLight ? "#111111" : "#38bdf8"}
+          fill={isLight ? "#2a2119" : "#efe6d6"}
           fontSize={13}
           fontFamily="monospace"
           fontWeight="extrabold"
@@ -770,23 +742,17 @@ export default function RectificationWheel({
 
       {/* Floating Interactive Planet Inspector HUD Card */}
       {selectedPlanet && (
-        <div
-          className={`mt-4 w-full max-w-lg p-4 rounded-2xl border shadow-lg transition-all animate-in fade-in slide-in-from-top-2 ${
-            isLight
-              ? "bg-white border-[#da1884]/30 text-[#111111]"
-              : "bg-slate-900 border-sky-500/30 text-white"
-          }`}
-        >
-          <div className="flex items-center justify-between pb-2 border-b border-stone-200 dark:border-slate-800">
+        <div className="mt-4 w-full max-w-lg p-4 border border-al-line bg-al-card text-foreground animate-in fade-in slide-in-from-top-2">
+          <div className="flex items-start justify-between gap-3 pb-2 border-b border-al-line">
             {(() => {
               const p = chart.planets.find((item) => item.name === selectedPlanet);
               if (!p) return null;
               return (
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-2.5 min-w-0">
                   <div
-                    className="w-8 h-8 rounded-full flex items-center justify-center p-1.5"
+                    className="w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center p-1.5"
                     style={{
-                      backgroundColor: isLight ? PLANET_PALETTES[p.name]?.fill : "#1e293b",
+                      backgroundColor: isLight ? PLANET_PALETTES[p.name]?.fill : "#1a2639",
                       border: `1.5px solid ${PLANET_PALETTES[p.name]?.stroke}`,
                     }}
                   >
@@ -794,7 +760,7 @@ export default function RectificationWheel({
                       viewBox="0 0 24 24"
                       className="w-5 h-5"
                       fill="none"
-                      stroke={PLANET_PALETTES[p.name]?.stroke}
+                      stroke={isLight ? PLANET_PALETTES[p.name]?.stroke : "#ffffff"}
                       strokeWidth="2.2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -802,20 +768,16 @@ export default function RectificationWheel({
                       {GLYPH[p.name]}
                     </svg>
                   </div>
-                  <div>
-                    <div className="font-extrabold text-sm flex items-center gap-2">
+                  <div className="min-w-0">
+                    <div className="font-bold text-sm flex flex-wrap items-center gap-2">
                       <span>{p.name}</span>
-                      <span className="text-xs px-2 py-0.5 rounded-full bg-[#fce7f3] text-[#da1884] font-mono">
+                      <span className="al-badge al-num">
                         {p.sign} {formatDegree(p.degreeInSign)}
                       </span>
-                      {p.isRetrograde && (
-                        <span className="text-[10px] font-bold uppercase text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full">
-                          Retrograde ℞
-                        </span>
-                      )}
+                      {p.isRetrograde && <span className="al-badge">Retrograde ℞</span>}
                     </div>
-                    <div className="text-xs text-stone-500 dark:text-slate-400">
-                      Located in House {p.house} • Longitude {Math.round(p.longitude * 100) / 100}°
+                    <div className="text-xs text-muted-foreground mt-0.5">
+                      Located in House {p.house} · Longitude {Math.round(p.longitude * 100) / 100}°
                     </div>
                   </div>
                 </div>
@@ -826,7 +788,8 @@ export default function RectificationWheel({
               type="button"
               data-testid="close-hud-btn"
               onClick={() => setSelectedPlanet(null)}
-              className="p-1 rounded-lg text-stone-400 hover:text-[#111111] dark:hover:text-white"
+              aria-label="Close"
+              className="p-1 text-muted-foreground hover:text-foreground"
             >
               <X className="w-4 h-4" />
             </button>
@@ -834,11 +797,9 @@ export default function RectificationWheel({
 
           {/* Active Aspects Connected to Selected Planet */}
           <div className="mt-3 space-y-1.5">
-            <div className="text-[10px] font-mono uppercase tracking-wider font-bold text-stone-500">
-              Active Aspects ({selectedPlanetAspects.length})
-            </div>
+            <div className="al-label">Active aspects ({selectedPlanetAspects.length})</div>
             {selectedPlanetAspects.length === 0 ? (
-              <div className="text-xs text-stone-400 py-1">No major Ptolemaic aspects within orb.</div>
+              <div className="text-xs text-muted-foreground py-1">No major Ptolemaic aspects within orb.</div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-36 overflow-y-auto pr-1">
                 {selectedPlanetAspects.map((asp, idx) => {
@@ -846,19 +807,13 @@ export default function RectificationWheel({
                   return (
                     <div
                       key={idx}
-                      className={`p-2 rounded-xl text-xs flex items-center justify-between border ${
-                        isLight
-                          ? "bg-[#faf9f6] border-stone-200"
-                          : "bg-slate-950 border-slate-800"
-                      }`}
+                      className="p-2 text-xs flex items-center justify-between border border-al-line bg-background"
                     >
                       <div className="font-semibold flex items-center gap-1.5">
-                        <span className="text-[#da1884] font-bold">{asp.type}</span>
+                        <span className="text-al-gold">{asp.type}</span>
                         <span>{other}</span>
                       </div>
-                      <div className="font-mono text-[11px] text-stone-500">
-                        orb {asp.orb}°
-                      </div>
+                      <div className="al-num text-[11px] text-muted-foreground">orb {asp.orb}°</div>
                     </div>
                   );
                 })}
@@ -870,12 +825,10 @@ export default function RectificationWheel({
 
       {/* Hover Info Tooltip */}
       {hoveredAspect && (
-        <div
-          className={`absolute bottom-6 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-3.5 py-2 rounded-xl border border-[#111111]/10 dark:border-slate-700 shadow-xl text-xs pointer-events-none z-30 animate-in fade-in`}
-        >
-          <span className="font-bold text-[#da1884] mr-1.5">{hoveredAspect.type}:</span>
+        <div className="absolute bottom-6 bg-al-card text-foreground px-3.5 py-2 border border-al-line shadow-sm text-xs pointer-events-none z-30 animate-in fade-in">
+          <span className="font-semibold text-al-gold mr-1.5">{hoveredAspect.type}:</span>
           <span className="font-semibold">{hoveredAspect.planet1} ↔ {hoveredAspect.planet2}</span>
-          <span className="text-stone-400 font-mono ml-2">(orb {hoveredAspect.orb}°)</span>
+          <span className="al-num text-muted-foreground ml-2">(orb {hoveredAspect.orb}°)</span>
         </div>
       )}
     </div>

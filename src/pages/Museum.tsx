@@ -9,14 +9,15 @@ const exhibits = [
   ["synastry", "Synastry", "Two charts drawn together as one artwork."],
   ["family-sky", "Family Sky", "Every birth sky in your family on one page."],
   ["zodiac-poster", "Zodiac Poster", "Your sign drawn as a constellation print."],
-  ["astro-poster", "Astro Poster", "Your birth chart as a museum-grade wheel."],
-  ["astrocartography", "Astrocartography", "Where your planets cross the map."],
+  ["chart-studio", "Vedic Chart Print", "Your Vedic chart drawn as an art print."],
+  ["astro-poster", "Astrocartography Poster", "Turn your planetary lines into a printable world map."],
+  ["astrocartography", "Astrocartography Map", "Where your planets cross the map."],
   ["aura-studio", "Aura Studio", "A portrait in the colours of your chart."],
 ] as const;
 
 export default function Museum() {
   return (
-    <PaperPage wide sky="night" title="The Astrael Museum" intro="Make a keepsake of your sky. Choose a studio and create your artwork.">
+    <PaperPage wide sky="night" title="The Astrael Museum" intro="Explore your sky and design a keepsake. Artwork previews are free. A one-time demo checkout unlocks the clean download.">
       <div className="al-shop-grid">
         {exhibits.map(([slug, title, copy]) => (
           <article key={slug} className="al-product">

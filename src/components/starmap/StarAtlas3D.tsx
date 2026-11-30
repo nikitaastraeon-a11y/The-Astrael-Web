@@ -37,7 +37,7 @@ const constellationSubtitle = (id: string, name: string) => {
 };
 const signText = (lon: number, date: Date) => {
   const sid = siderealLongitude(lon, date);
-  return `Tropical ${signFromLon(lon).name} ${Math.floor(degreeInSign(lon))}° · Sidereal ${signFromLon(sid).name} ${Math.floor(degreeInSign(sid))}°`;
+  return `Sidereal ${signFromLon(sid).name} ${Math.floor(degreeInSign(sid))}°`;
 };
 
 /** The Moon as a lit disc: real phase, terminator turned toward the Sun, faint earthshine on the dark limb. */

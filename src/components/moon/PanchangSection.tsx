@@ -3,10 +3,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Sun, Moon, Clock, AlertTriangle, Sparkles, Shield, ChevronLeft, ChevronRight } from "lucide-react";
 import { getPanchang, type PanchangInfo } from "@/lib/panchang";
 
-const QUALITY_COLORS = {
-  auspicious: { bg: "rgba(34,197,94,0.08)", border: "rgba(34,197,94,0.2)", text: "#22c55e", label: "Auspicious" },
-  inauspicious: { bg: "rgba(239,68,68,0.08)", border: "rgba(239,68,68,0.2)", text: "#ef4444", label: "Inauspicious" },
-  neutral: { bg: "rgba(148,163,184,0.08)", border: "rgba(148,163,184,0.2)", text: "#94a3b8", label: "Neutral" },
+// Quality tags in site tokens: one ink tag for good times, outlined tags for the rest.
+const QUALITY_BADGE = {
+  auspicious: { className: "al-badge al-badge--ink", label: "Auspicious" },
+  inauspicious: { className: "al-badge", label: "Inauspicious" },
+  neutral: { className: "al-badge", label: "Neutral" },
 };
 
 const formatTime = (d: Date) =>
@@ -32,47 +33,40 @@ export default function PanchangSection() {
   }, []);
 
   return (
-    <section className="max-w-6xl mx-auto px-4 pb-20">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-      >
+    <section className="mt-16 pt-10 border-t border-border">
+      <div>
         {/* Header */}
-        <div className="text-center mb-8">
-          <h2 className="font-[var(--font-display)] text-3xl md:text-4xl font-bold mb-2 tracking-wide">
-            <span className="text-[#d4af37]">🕉</span> Daily Panchang
-          </h2>
-          <p className="text-sm opacity-50 max-w-xl mx-auto">
-            Complete Hindu almanac with Yoga, Karana, and inauspicious time windows for mindful planning.
-          </p>
-        </div>
-
-        {/* Date Navigation */}
-        <div className="flex items-center justify-center gap-4 mb-8">
-          <button onClick={() => goDay(-1)} className="p-2 rounded-lg hover:bg-white/5 transition-colors">
-            <ChevronLeft className="w-5 h-5" />
-          </button>
-          <div className="text-center">
-            <p className="font-[var(--font-display)] text-xl md:text-2xl font-bold">
-              {selectedDate.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })}
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between mb-6">
+          <div className="max-w-xl">
+            <p className="al-eyebrow">Panchang</p>
+            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Daily Panchang</h2>
+            <p className="text-muted-foreground">
+              The Hindu almanac for the day: yoga, karana, and the time windows to plan around.
             </p>
-            {!isToday && (
-              <button
-                onClick={() => setSelectedDate(new Date())}
-                className="text-[10px] font-mono text-[#d4af37] hover:underline mt-1"
-              >
-                ← Back to Today
-              </button>
-            )}
           </div>
-          <button onClick={() => goDay(1)} className="p-2 rounded-lg hover:bg-white/5 transition-colors">
-            <ChevronRight className="w-5 h-5" />
-          </button>
+
+          {/* Date navigation */}
+          <div className="flex items-center gap-3">
+            <button type="button" onClick={() => goDay(-1)} aria-label="Previous day" className="w-10 h-10 shrink-0 flex items-center justify-center border border-border hover:border-foreground transition-colors">
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <div className="text-center min-w-0">
+              <p className="font-bold">
+                {selectedDate.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })}
+              </p>
+              {!isToday && (
+                <button type="button" onClick={() => setSelectedDate(new Date())} className="al-link text-xs mt-0.5">
+                  Back to today
+                </button>
+              )}
+            </div>
+            <button type="button" onClick={() => goDay(1)} aria-label="Next day" className="w-10 h-10 shrink-0 flex items-center justify-center border border-border hover:border-foreground transition-colors">
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
-        {/* Main Grid */}
+        {/* Main grid */}
         <AnimatePresence mode="wait">
           <motion.div
             key={selectedDate.toDateString()}
@@ -82,43 +76,28 @@ export default function PanchangSection() {
             transition={{ duration: 0.3 }}
             className="grid md:grid-cols-2 lg:grid-cols-3 gap-4"
           >
-            {/* Sun Times Card */}
-            <PanchangCard title="Sun & Moon" icon={<Sun className="w-4 h-4 text-[#f59e0b]" />}>
-              <div className="grid grid-cols-2 gap-3">
-                <MiniStat icon="↑" label="Sunrise" value={formatTime(panchang.sunrise)} color="#f59e0b" />
-                <MiniStat icon="↓" label="Sunset" value={formatTime(panchang.sunset)} color="#f97316" />
-                <MiniStat icon="☽" label="Tithi" value={panchang.moonPhase.vedicTithi} color="#94a3b8" />
-                <MiniStat icon="◐" label="Paksha" value={panchang.moonPhase.paksha} color="#d4af37" />
-              </div>
-              <div className="mt-3 pt-3 border-t border-white/5">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono opacity-40">Day Ruler</span>
-                  <span className="text-xs text-[#d4af37]">{panchang.dayRuler}</span>
-                </div>
-                <div className="flex items-center justify-between mt-1">
-                  <span className="text-[10px] font-mono opacity-40">Illumination</span>
-                  <span className="text-xs">{panchang.moonPhase.illumination}%</span>
-                </div>
-              </div>
+            <PanchangCard title="Sun and Moon" icon={<Sun className="w-3.5 h-3.5" />}>
+              <dl className="al-kv">
+                <div><dt>Sunrise</dt><dd className="al-num">{formatTime(panchang.sunrise)}</dd></div>
+                <div><dt>Sunset</dt><dd className="al-num">{formatTime(panchang.sunset)}</dd></div>
+                <div><dt>Tithi</dt><dd>{panchang.moonPhase.vedicTithi}</dd></div>
+                <div><dt>Paksha</dt><dd>{panchang.moonPhase.paksha}</dd></div>
+                <div><dt>Day ruler</dt><dd>{panchang.dayRuler}</dd></div>
+                <div><dt>Illumination</dt><dd className="al-num">{panchang.moonPhase.illumination}%</dd></div>
+              </dl>
             </PanchangCard>
 
-            {/* Yoga Card */}
-            <PanchangCard title="Yoga" icon={<Sparkles className="w-4 h-4 text-[#d4af37]" />}>
-              <div className="text-center py-2">
+            <PanchangCard title="Yoga" icon={<Sparkles className="w-3.5 h-3.5" />}>
+              <div className="py-1">
                 <QualityBadge quality={panchang.yogaQuality} />
-                <p className="font-[var(--font-display)] text-2xl font-bold mt-2 mb-1">
-                  {panchang.yoga}
-                </p>
-                <p className="text-[10px] font-mono opacity-40">
-                  Yoga #{panchang.yogaNumber} of 27
-                </p>
+                <p className="text-2xl font-extrabold tracking-tight mt-2 mb-0.5">{panchang.yoga}</p>
+                <p className="text-xs text-muted-foreground">Yoga {panchang.yogaNumber} of 27</p>
               </div>
-              <div className="mt-3">
-                <p className="text-[10px] font-mono opacity-40 mb-1">CYCLE POSITION</p>
-                <div className="relative h-1.5 rounded-full overflow-hidden" style={{ background: "rgba(255,255,240,0.06)" }}>
+              <div className="mt-4">
+                <span className="al-label mb-1.5">Place in the cycle</span>
+                <div className="relative h-1.5 overflow-hidden bg-border">
                   <motion.div
-                    className="absolute h-full rounded-full"
-                    style={{ background: QUALITY_COLORS[panchang.yogaQuality].text }}
+                    className="absolute h-full bg-foreground"
                     initial={{ width: 0 }}
                     animate={{ width: `${(panchang.yogaNumber / 27) * 100}%` }}
                     transition={{ duration: 0.5 }}
@@ -127,94 +106,73 @@ export default function PanchangSection() {
               </div>
             </PanchangCard>
 
-            {/* Karana Card */}
-            <PanchangCard title="Karana" icon={<Moon className="w-4 h-4 text-[#8b5cf6]" />}>
-              <div className="text-center py-2">
+            <PanchangCard title="Karana" icon={<Moon className="w-3.5 h-3.5" />}>
+              <div className="py-1">
                 <QualityBadge quality={panchang.karanaQuality} />
-                <p className="font-[var(--font-display)] text-2xl font-bold mt-2 mb-1">
-                  {panchang.karana}
-                </p>
-                <p className="text-[10px] font-mono opacity-40">
-                  Half-tithi division
-                </p>
+                <p className="text-2xl font-extrabold tracking-tight mt-2 mb-0.5">{panchang.karana}</p>
+                <p className="text-xs text-muted-foreground">Half of a tithi</p>
               </div>
-              <div
-                className="mt-3 rounded-lg p-3 text-[10px] opacity-50 leading-relaxed"
-                style={{ background: "rgba(255,255,240,0.03)" }}
-              >
-                Karana is half of a Tithi. There are 11 Karanas — 7 movable (repeat 8 times) and 4 fixed. Each carries distinct energy for activities.
-              </div>
+              <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
+                A karana is half of a tithi. There are 11: seven movable ones that repeat eight times, and four fixed.
+                Each carries its own energy for activities.
+              </p>
             </PanchangCard>
 
-            {/* Rahu Kaal */}
             <KaalCard
               title="Rahu Kaal"
-              subtitle="Avoid new ventures"
-              icon={<AlertTriangle className="w-4 h-4 text-[#ef4444]" />}
+              subtitle="Avoid starting new ventures"
+              icon={<AlertTriangle className="w-3.5 h-3.5" />}
               kaal={panchang.rahuKaal}
-              color="#ef4444"
+              color=""
               now={now}
               isToday={isToday}
             />
 
-            {/* Gulika Kaal */}
             <KaalCard
               title="Gulika Kaal"
               subtitle="Avoid auspicious work"
-              icon={<Shield className="w-4 h-4 text-[#f97316]" />}
+              icon={<Shield className="w-3.5 h-3.5" />}
               kaal={panchang.gulikaKaal}
-              color="#f97316"
+              color=""
               now={now}
               isToday={isToday}
             />
 
-            {/* Yamaghanda + Abhijit */}
-            <PanchangCard title="Special Times" icon={<Clock className="w-4 h-4 text-[#22c55e]" />}>
+            <PanchangCard title="Special times" icon={<Clock className="w-3.5 h-3.5" />}>
               <div className="space-y-3">
                 <TimeBlock
                   label="Yamaghanda"
                   sublabel="Inauspicious"
                   start={panchang.yamaghanda.start}
                   end={panchang.yamaghanda.end}
-                  color="#f97316"
+                  color=""
                   quality="inauspicious"
                 />
-                <div className="border-t border-white/5" />
+                <div className="border-t border-border" />
                 <TimeBlock
                   label="Abhijit Muhurta"
-                  sublabel="Most Auspicious"
+                  sublabel="Most auspicious"
                   start={panchang.abhijitMuhurta.start}
                   end={panchang.abhijitMuhurta.end}
-                  color="#22c55e"
+                  color=""
                   quality="auspicious"
                 />
-                <p className="text-[10px] opacity-40 leading-relaxed">
-                  Abhijit is the most auspicious muhurta of the day — ideal for starting anything important.
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  Abhijit is the most auspicious muhurta of the day, a good time to start anything important.
                 </p>
               </div>
             </PanchangCard>
           </motion.div>
         </AnimatePresence>
 
-        {/* Tithi Significance */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="mt-6 rounded-2xl p-5"
-          style={{ background: "rgba(212,175,55,0.04)", border: "1px solid rgba(212,175,55,0.1)" }}
-        >
-          <div className="flex items-start gap-3">
-            <span className="text-xl">✦</span>
-            <div>
-              <p className="text-sm text-[#d4af37] font-medium mb-1">
-                {panchang.moonPhase.vedicTithi} — {panchang.moonPhase.paksha} Paksha
-              </p>
-              <p className="text-xs opacity-60 leading-relaxed">{panchang.moonPhase.significance}</p>
-            </div>
-          </div>
-        </motion.div>
-      </motion.div>
+        {/* Tithi significance */}
+        <div className="mt-4 al-panel !border-l-2 !border-l-al-gold">
+          <p className="font-semibold mb-1">
+            {panchang.moonPhase.vedicTithi} · {panchang.moonPhase.paksha} Paksha
+          </p>
+          <p className="text-sm text-muted-foreground leading-relaxed">{panchang.moonPhase.significance}</p>
+        </div>
+      </div>
     </section>
   );
 }
@@ -223,46 +181,26 @@ export default function PanchangSection() {
 
 function PanchangCard({ title, icon, children }: { title: string; icon: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div
-      className="rounded-2xl p-5"
-      style={{ background: "rgba(255,255,240,0.02)", border: "1px solid rgba(255,255,240,0.06)" }}
-    >
-      <div className="flex items-center gap-2 mb-4">
+    <div className="al-panel !mt-0">
+      <p className="al-panel-title flex items-center gap-2">
         {icon}
-        <span className="text-sm font-mono tracking-wider uppercase opacity-60">{title}</span>
-      </div>
+        {title}
+      </p>
       {children}
     </div>
   );
 }
 
-function MiniStat({ icon, label, value, color }: { icon: string; label: string; value: string; color: string }) {
-  return (
-    <div className="rounded-lg p-2.5 text-center" style={{ background: "rgba(255,255,240,0.03)" }}>
-      <span className="text-sm" style={{ color }}>{icon}</span>
-      <p className="text-[9px] font-mono opacity-40 mt-0.5">{label}</p>
-      <p className="text-xs mt-0.5">{value}</p>
-    </div>
-  );
-}
-
 function QualityBadge({ quality }: { quality: "auspicious" | "inauspicious" | "neutral" }) {
-  const c = QUALITY_COLORS[quality];
-  return (
-    <span
-      className="inline-block text-[10px] font-mono tracking-wider uppercase px-3 py-1 rounded-full"
-      style={{ background: c.bg, border: `1px solid ${c.border}`, color: c.text }}
-    >
-      {c.label}
-    </span>
-  );
+  const c = QUALITY_BADGE[quality];
+  return <span className={c.className}>{c.label}</span>;
 }
 
 function KaalCard({
-  title, subtitle, icon, kaal, color, now, isToday,
+  title, subtitle, icon, kaal, now, isToday,
 }: {
   title: string; subtitle: string; icon: React.ReactNode;
-  kaal: { start: Date; end: Date }; color: string; now: number; isToday: boolean;
+  kaal: { start: Date; end: Date }; color?: string; now: number; isToday: boolean;
 }) {
   const isActive = isToday && now >= kaal.start.getTime() && now < kaal.end.getTime();
   const progress = isToday
@@ -270,38 +208,22 @@ function KaalCard({
     : 0;
 
   return (
-    <div
-      className="rounded-2xl p-5"
-      style={{
-        background: isActive ? `${color}08` : "rgba(255,255,240,0.02)",
-        border: isActive ? `1px solid ${color}30` : "1px solid rgba(255,255,240,0.06)",
-      }}
-    >
-      <div className="flex items-center gap-2 mb-4">
+    <div className={`al-panel !mt-0 ${isActive ? "!border-foreground" : ""}`}>
+      <p className="al-panel-title flex flex-wrap items-center gap-2">
         {icon}
-        <div>
-          <span className="text-sm font-mono tracking-wider uppercase opacity-60">{title}</span>
-          {isActive && (
-            <span className="ml-2 text-[8px] font-mono tracking-wider uppercase px-1.5 py-0.5 rounded-full" style={{ background: `${color}20`, color }}>
-              ACTIVE NOW
-            </span>
-          )}
-        </div>
-      </div>
-      <div className="text-center py-2">
-        <p className="font-[var(--font-display)] text-xl font-bold mb-1">
-          {formatTime(kaal.start)} – {formatTime(kaal.end)}
-        </p>
-        <p className="text-[10px] opacity-40">{subtitle}</p>
-      </div>
+        {title}
+        {isActive && <span className="al-badge al-badge--ink !tracking-normal !normal-case">Now</span>}
+      </p>
+      <p className="al-num text-lg font-bold">
+        {formatTime(kaal.start)} – {formatTime(kaal.end)}
+      </p>
+      <p className="text-xs text-muted-foreground">{subtitle}</p>
       {isToday && (
-        <div className="mt-3">
-          <div className="relative h-1.5 rounded-full overflow-hidden" style={{ background: "rgba(255,255,240,0.06)" }}>
-            <div
-              className="absolute h-full rounded-full transition-all duration-1000"
-              style={{ background: color, width: `${progress * 100}%` }}
-            />
-          </div>
+        <div className="mt-4 relative h-1.5 overflow-hidden bg-border">
+          <div
+            className="absolute h-full bg-foreground transition-all duration-1000"
+            style={{ width: `${progress * 100}%` }}
+          />
         </div>
       )}
     </div>
@@ -309,18 +231,18 @@ function KaalCard({
 }
 
 function TimeBlock({
-  label, sublabel, start, end, color, quality,
+  label, sublabel, start, end,
 }: {
-  label: string; sublabel: string; start: Date; end: Date; color: string;
+  label: string; sublabel: string; start: Date; end: Date; color?: string;
   quality: "auspicious" | "inauspicious";
 }) {
   return (
-    <div className="flex items-center justify-between">
+    <div className="flex items-center justify-between gap-3">
       <div>
-        <p className="text-xs">{label}</p>
-        <p className="text-[10px]" style={{ color }}>{sublabel}</p>
+        <p className="text-sm font-semibold">{label}</p>
+        <p className="text-xs text-muted-foreground">{sublabel}</p>
       </div>
-      <p className="text-sm font-mono">{formatTime(start)} – {formatTime(end)}</p>
+      <p className="al-num text-sm text-right">{formatTime(start)} – {formatTime(end)}</p>
     </div>
   );
 }

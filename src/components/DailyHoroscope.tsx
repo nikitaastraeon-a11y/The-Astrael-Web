@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { motion } from "framer-motion";
-import { Star, Heart, Briefcase, Sparkles, Loader2, AlertCircle } from "lucide-react";
+import { Star, Heart, Briefcase, Loader2, AlertCircle } from "lucide-react";
 import { usePlanetaryPositions } from "@/hooks/usePlanetaryPositions";
 import { buildReading } from "@/lib/readings";
 import { SIGN_NAMES } from "@/lib/vedic";
@@ -60,7 +60,7 @@ const DailyHoroscope = ({ signId, signName }: DailyHoroscopeProps) => {
         animate={{ opacity: 1 }}
       >
         <Loader2 size={24} className="text-muted-foreground animate-spin mb-4" />
-        <p className="font-mono text-xs tracking-[0.15em] uppercase text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           Reading the stars for {signName}...
         </p>
       </motion.div>
@@ -70,12 +70,12 @@ const DailyHoroscope = ({ signId, signName }: DailyHoroscopeProps) => {
   if (error || !horoscope) {
     return (
       <motion.div
-        className="mb-16 flex flex-col items-center justify-center py-12 border border-border rounded-sm"
+        className="mb-16 flex flex-col items-center justify-center py-12 border border-border bg-card"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
       >
         <AlertCircle size={20} className="text-muted-foreground mb-3" />
-        <p className="font-mono text-xs tracking-wider text-muted-foreground mb-4">
+        <p className="text-sm text-muted-foreground mb-4">
           {error || "Horoscope unavailable"}
         </p>
         <button
@@ -84,9 +84,10 @@ const DailyHoroscope = ({ signId, signName }: DailyHoroscopeProps) => {
             localStorage.removeItem(cacheKey);
             window.location.reload();
           }}
-          className="font-mono text-xs tracking-wider px-4 py-2 border border-border text-foreground hover:bg-secondary/50 transition-colors"
+          type="button"
+          className="al-btn al-ghost al-sm"
         >
-          Try Again
+          Try again
         </button>
       </motion.div>
     );
@@ -99,31 +100,26 @@ const DailyHoroscope = ({ signId, signName }: DailyHoroscopeProps) => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.3 }}
     >
-      <div className="flex items-center gap-3 mb-2">
-        <Sparkles size={14} className="text-muted-foreground" />
-        <p className="font-mono text-sm tracking-[0.2em] uppercase text-muted-foreground">
-          Today's Horoscope
-        </p>
-      </div>
-      <p className="font-mono text-xs tracking-wider text-muted-foreground mb-4">
-        {today}
-      </p>
-      <p className="font-mono text-xs tracking-wider text-muted-foreground/60 mb-8">
+      <p className="al-eyebrow mb-2">{today}</p>
+      <h2 className="text-[1.6rem] font-extrabold tracking-tight text-foreground mb-1">
+        Today's horoscope
+      </h2>
+      <p className="text-sm text-muted-foreground mb-8">
         Based on current Vedic planetary transits
       </p>
 
       {/* Transit highlight */}
       {horoscope.transitHighlight && (
         <motion.div
-          className="mb-10 p-4 border border-border bg-secondary/20"
+          className="mb-10 al-panel"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4 }}
         >
-          <p className="font-mono text-xs tracking-[0.15em] uppercase text-muted-foreground mb-2">
-            ✦ Transit Highlight
+          <p className="al-label mb-2">
+            Transit highlight
           </p>
-          <p className="font-body text-base text-foreground leading-relaxed">
+          <p className="text-base text-foreground leading-relaxed">
             {horoscope.transitHighlight}
           </p>
         </motion.div>
@@ -132,12 +128,12 @@ const DailyHoroscope = ({ signId, signName }: DailyHoroscopeProps) => {
       {/* General reading */}
       <div className="mb-10">
         <div className="flex items-center gap-2 mb-4">
-          <Star size={14} className="text-foreground opacity-60" />
-          <p className="font-mono text-xs tracking-[0.15em] uppercase text-foreground">
+          <Star size={14} className="text-al-gold" />
+          <p className="al-label">
             General
           </p>
         </div>
-        <p className="font-body text-base text-muted-foreground leading-relaxed max-w-2xl">
+        <p className="text-base text-foreground/85 leading-relaxed max-w-2xl">
           {horoscope.general}
         </p>
       </div>
@@ -146,47 +142,47 @@ const DailyHoroscope = ({ signId, signName }: DailyHoroscopeProps) => {
       <div className="grid md:grid-cols-2 gap-10 mb-10">
         <div>
           <div className="flex items-center gap-2 mb-4">
-            <Heart size={14} className="text-foreground opacity-60" />
-            <p className="font-mono text-xs tracking-[0.15em] uppercase text-foreground">
+            <Heart size={14} className="text-al-gold" />
+            <p className="al-label">
               Love
             </p>
           </div>
-          <p className="font-body text-base text-muted-foreground leading-relaxed">
+          <p className="text-base text-foreground/85 leading-relaxed">
             {horoscope.love}
           </p>
         </div>
         <div>
           <div className="flex items-center gap-2 mb-4">
-            <Briefcase size={14} className="text-foreground opacity-60" />
-            <p className="font-mono text-xs tracking-[0.15em] uppercase text-foreground">
+            <Briefcase size={14} className="text-al-gold" />
+            <p className="al-label">
               Career
             </p>
           </div>
-          <p className="font-body text-base text-muted-foreground leading-relaxed">
+          <p className="text-base text-foreground/85 leading-relaxed">
             {horoscope.career}
           </p>
         </div>
       </div>
 
       {/* Quick stats */}
-      <div className="grid grid-cols-2 md:grid-cols-4 border border-border">
+      <div className="grid grid-cols-2 md:grid-cols-4 border-l border-t border-border bg-card">
         {[
-          { label: "Lucky Number", value: horoscope.luckyNumber.toString() },
-          { label: "Lucky Color", value: horoscope.luckyColor },
+          { label: "Lucky number", value: horoscope.luckyNumber.toString() },
+          { label: "Lucky colour", value: horoscope.luckyColor },
           { label: "Mood", value: horoscope.mood },
-          { label: "Best Match", value: horoscope.compatibility },
+          { label: "Best match", value: horoscope.compatibility },
         ].map((stat, i) => (
           <motion.div
             key={stat.label}
-            className={`p-5 text-center ${i < 3 ? "border-r border-border" : ""}`}
+            className="p-5 text-center border-r border-b border-border"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 + i * 0.1 }}
           >
-            <p className="font-mono text-xs tracking-[0.15em] uppercase text-muted-foreground mb-2">
+            <p className="al-label text-[.68rem] mb-2">
               {stat.label}
             </p>
-            <p className="font-display text-lg text-foreground">{stat.value}</p>
+            <p className="text-lg font-bold text-foreground">{stat.value}</p>
           </motion.div>
         ))}
       </div>

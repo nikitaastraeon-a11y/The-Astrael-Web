@@ -1,3 +1,5 @@
+import { zodiacSigns } from "../data/zodiacData";
+import { etsyListings } from "../data/etsySnapshot";
 // Per-route SEO: title, description and whether search engines may index it.
 // Used at runtime by <RouteSeo/> and at build time for sitemap.xml (vite.config.ts).
 // No browser APIs here, so the build can import it.
@@ -45,20 +47,35 @@ export const ROUTE_SEO: Record<string, Seo> = {
 };
 
 const NOT_FOUND: Seo = { title: t("Page not found"), description: "This page does not exist.", index: false };
-const STUDIO_TOOLS = ["/carousel-studio", "/moodboard-studio", "/aura-claude", "/star-universe"];
+const privatePages: Record<string, [string, string]> = {
+  "/star-universe": ["Star universe", "Explore the celestial sphere in three dimensions."],
+  "/carousel-studio": ["Carousel studio", "Compose a series of artwork panels."],
+  "/aura-claude": ["Aura portrait studio", "Design a personalised aura portrait."],
+  "/dashboard/people": ["Saved people", "Manage the people saved to your account."],
+  "/dashboard/people/new": ["Add a person", "Save someone’s birth details."],
+  "/dashboard/orders": ["Your orders", "View your reading and artwork orders."],
+  "/dashboard/library": ["Your library", "Open your saved letters, readings and artwork."],
+  "/dashboard/profile": ["Your profile", "Manage your account and birth details."],
+};
+for (const [path, [title, description]] of Object.entries(privatePages)) {
+  ROUTE_SEO[path] = { title: t(title), description, index: false };
+}
 
-export function seoFor(path: string, productTitle?: string, productDescription?: string): Seo {
+export function seoFor(path: string): Seo {
   const p = path.replace(/\/+$/, "") || "/";
-  if (ROUTE_SEO[p]) return ROUTE_SEO[p];
-  if (p.startsWith("/shop/")) return productTitle ? { title: t(productTitle), description: productDescription ?? "" } : NOT_FOUND;
-  if (p.startsWith("/zodiac/")) {
-    const sign = decodeURIComponent(p.slice(8));
-    return { title: t(`${sign[0]?.toUpperCase()}${sign.slice(1)} horoscope`), description: `Today's Vedic horoscope and traits for ${sign}.` };
+  if (Object.prototype.hasOwnProperty.call(ROUTE_SEO, p)) return ROUTE_SEO[p];
+  if (p.startsWith("/shop/")) {
+    const product = etsyListings.find(item => p === "/shop/" + item.id);
+    if (product) return { title: t(product.title), description: product.description };
   }
-  if (p.startsWith("/dashboard/")) return ROUTE_SEO["/dashboard"];
-  if (STUDIO_TOOLS.includes(p)) return { title: t("Studio"), description: ROUTE_SEO["/"].description, index: false };
+  if (p.startsWith("/zodiac/")) {
+    const sign = zodiacSigns.find(item => p === "/zodiac/" + item.id);
+    if (sign) return { title: t(sign.name + " Moon sign horoscope"), description: `Read today’s Vedic horoscope for the Moon in ${sign.name}, ruled by ${sign.rulingPlanet}.` };
+  }
+  if (/^\/dashboard\/people\/[^/]+$/.test(p)) return { title: t("Saved birth details"), description: "Review a saved person’s details.", index: false };
+  if (/^\/dashboard\/orders\/[^/]+$/.test(p)) return { title: t("Order details"), description: "View the details of your order.", index: false };
   return NOT_FOUND;
 }
 
-/** Public paths for sitemap.xml. */
-export const SITEMAP_PATHS = Object.entries(ROUTE_SEO).filter(([, s]) => s.index !== false).map(([p]) => p);
+export const SEO_PATHS = [...Object.keys(ROUTE_SEO), ...zodiacSigns.map(sign => "/zodiac/" + sign.id), ...etsyListings.map(item => "/shop/" + item.id)];
+export const SITEMAP_PATHS = SEO_PATHS.filter(path => seoFor(path).index !== false);

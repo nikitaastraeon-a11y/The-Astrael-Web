@@ -175,7 +175,7 @@ const StarUniverse = () => {
                       {p.name}
                       {p.is_retrograde && <span style={{ color: "#ff6b6b", fontSize: "10px" }}>℞</span>}
                     </span>
-                    <span style={{ color: "rgba(150,170,200,0.3)", fontSize: "11px" }}>{p.celestial_sign}</span>
+                    <span style={{ color: "rgba(150,170,200,0.3)", fontSize: "11px" }}>{p.sign}</span>
                 </button>
               ))}
             </div>

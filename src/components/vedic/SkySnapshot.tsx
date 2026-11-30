@@ -192,8 +192,8 @@ const DetailPanel = ({ info, planet, ascendant, houseOfSign }: {
 }) => {
   if (!info) {
     return (
-      <p className="font-mono text-[12.5px] tracking-[0.04em] text-muted-foreground text-center pt-3.5">
-        Hover the zodiac belt, a planet, the Lagna or Earth to read it →
+      <p className="text-sm text-muted-foreground text-center pt-3.5">
+        Hover the zodiac belt, a planet, the Lagna or Earth to read it.
       </p>
     );
   }
@@ -203,11 +203,11 @@ const DetailPanel = ({ info, planet, ascendant, houseOfSign }: {
     return (
       <div>
         <div className="flex items-center justify-between mb-1">
-          <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-muted-foreground">Zodiac Sign</span>
-          <span className="font-mono text-[12px] text-foreground border border-border px-2 py-0.5">House {houseOfSign(s)}</span>
+          <span className="al-label">Zodiac sign</span>
+          <span className="al-badge">House {houseOfSign(s)}</span>
         </div>
-        <p className="font-display text-2xl text-foreground leading-tight">{SIGN_NAMES[s]}</p>
-        <p className="font-body text-[13px] text-muted-foreground mt-1">
+        <p className="text-2xl font-extrabold tracking-tight text-foreground leading-tight">{SIGN_NAMES[s]}</p>
+        <p className="text-sm text-muted-foreground mt-1">
           {ELEMENT[s]} sign · ruled by {RULER[s]} · spans this sign's 30° of the belt
         </p>
       </div>
@@ -225,16 +225,16 @@ const DetailPanel = ({ info, planet, ascendant, houseOfSign }: {
         </div>
         <div className="min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-display text-xl text-foreground leading-none">{planet.name}</span>
-            {planet.is_retrograde && <span className="font-mono text-[10px] uppercase text-muted-foreground border border-border px-1.5 py-0.5">℞</span>}
+            <span className="text-xl font-extrabold tracking-tight text-foreground leading-none">{planet.name}</span>
+            {planet.is_retrograde && <span className="al-badge" title="Retrograde">℞ Retrograde</span>}
             {dig.type !== "neutral" && (
-              <span className={`font-mono text-[10px] uppercase border px-1.5 py-0.5 ${DIG_TONE[dig.type]}`}>{dig.mark} {dig.label}</span>
+              <span className={`al-badge ${DIG_TONE[dig.type]}`}>{dig.mark} {dig.label}</span>
             )}
           </div>
-          <p className="font-body text-[14px] text-foreground mt-1.5">
+          <p className="text-sm text-foreground mt-1.5">
             {planet.sign} {planet.degree_in_sign != null ? `${planet.degree_in_sign.toFixed(1)}°` : ""} · House {planet.house}
           </p>
-          <p className="font-body text-[13px] text-muted-foreground leading-snug mt-1">{MEANING[planet.name]}</p>
+          <p className="text-sm text-muted-foreground leading-snug mt-1">{MEANING[planet.name]}</p>
         </div>
       </div>
     );
@@ -244,11 +244,11 @@ const DetailPanel = ({ info, planet, ascendant, houseOfSign }: {
     const deg = ascendant.degree_in_sign != null ? `${ascendant.degree_in_sign.toFixed(1)}°` : "";
     return (
       <div>
-        <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-muted-foreground">Ascendant · Lagna</span>
-        <p className="font-display text-2xl text-foreground leading-tight mt-1">
+        <span className="al-label">Ascendant · Lagna</span>
+        <p className="text-2xl font-extrabold tracking-tight text-foreground leading-tight mt-1">
           {SIGN_NAMES[ascendant.sign_id]} {deg} rising
         </p>
-        <p className="font-body text-[13px] text-muted-foreground leading-snug mt-1.5">
+        <p className="text-sm text-muted-foreground leading-snug mt-1.5">
           The sign on your eastern horizon at birth. It becomes your 1st house: your body,
           temperament and the lens you meet the world through. Every other house counts from here.
         </p>
@@ -258,8 +258,8 @@ const DetailPanel = ({ info, planet, ascendant, houseOfSign }: {
 
   return (
     <div>
-      <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-muted-foreground">Geocentric View · You</span>
-      <p className="font-body text-[13px] text-muted-foreground leading-snug mt-1.5">
+      <span className="al-label">Geocentric view · You</span>
+      <p className="text-sm text-muted-foreground leading-snug mt-1.5">
         Vedic astrology is drawn from Earth, your exact spot, looking out. Every planet here
         sits where it truly appeared in your sky, against the band of the zodiac.
       </p>

@@ -1,3 +1,4 @@
+import { searchCities } from "@/lib/birthsky/geocode";
 import { useState, useCallback, useRef, useMemo } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { formBirth } from "@/lib/demoStore";
@@ -12,7 +13,6 @@ import { downloadPosterPng, downloadPosterPdf } from "@/lib/astroposter/export";
 import { WORLD_CITIES, classifyCity, VERDICT_LABEL, type City } from "@/lib/astroposter/cities";
 import { astraeonApi, AstroCartographyResponse } from "@/lib/astraeonApi";
 
-const GEO_OPEN = "https://geocoding-api.open-meteo.com/v1/search";
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 interface Birth {
@@ -75,7 +75,7 @@ function TextField({ label, value, onChange, placeholder }: { label: string; val
 }
 function Segment<T extends string>({ opts, val, set }: { opts: { id: T; name: string }[]; val: T; set: (v: T) => void }) {
   return (
-    <div className="al-tabs">
+    <div className="al-chips">
       {opts.map(o => (
         <button key={o.id} type="button" onClick={() => set(o.id)} aria-pressed={val === o.id}
           className="al-tab flex-1 min-w-[64px] px-2">
@@ -118,8 +118,8 @@ export default function AstroPoster() {
   // Personalize text
   const [title, setTitle] = useState("Astrocartography");
   const [name, setName] = useState(() => profile?.full_name ?? DEFAULT.name);
-  const [birthLine, setBirthLine] = useState("April 26, 1998 · Mumbai, India");
-  const [coordsLine, setCoordsLine] = useState(fmtCoords(DEFAULT.lat, DEFAULT.lng));
+  const [birthLine, setBirthLine] = useState(() => `${MONTHS[birth.month - 1]} ${birth.day}, ${birth.year} · ${birth.city}`);
+  const [coordsLine, setCoordsLine] = useState(() => fmtCoords(birth.lat, birth.lng));
   const [customLine, setCustomLine] = useState("");
   const [legend, setLegend] = useState<LegendMode>("bottom");
 
@@ -137,8 +137,7 @@ export default function AstroPoster() {
   // ── Birth-city autocomplete ────────────────────────────────────────────────
   const searchCity = async (q: string, into: (r: GeoResult[]) => void) => {
     try {
-      const res = await fetch(`${GEO_OPEN}?name=${encodeURIComponent(q)}&count=6&language=en&format=json`);
-      const d = await res.json(); into(d.results ?? []);
+      into(await searchCities(q));
     } catch { /* ignore */ }
   };
   const handleCity = (v: string) => {
@@ -288,7 +287,7 @@ export default function AstroPoster() {
                 </div>
                 <p className="text-xs text-muted-foreground mt-2 leading-snug">{ACG_THEMES.find(t => t.id === themeId)?.tagline}</p>
               </div>
-              <div><Label>Orientation</Label><Segment opts={ORIENTATIONS} val={orientation} set={setOrientation} /></div>
+              <div><Label>Orientation</Label><Segment opts={ORIENTATIONS} val={orientation} set={setOrientation as (v: string) => void} /></div>
               <div>
                 <Label>Paper size · {DPI} DPI</Label>
                 <div className="grid grid-cols-4 gap-2">
@@ -308,7 +307,7 @@ export default function AstroPoster() {
 
             {/* Framing */}
             <Section title="Framing & margin">
-              <div><Label>Mat / margin</Label><Segment opts={MATS} val={matStyle} set={setMatStyle} /></div>
+              <div><Label>Mat / margin</Label><Segment opts={MATS} val={matStyle} set={setMatStyle as (v: string) => void} /></div>
               <Check label="Hairline frame around map" val={frameRule} set={setFrameRule} />
               <p className="text-xs text-muted-foreground leading-snug">A mat leaves clean paper around the map so it sits well in a frame, and makes room for text below.</p>
             </Section>
@@ -321,7 +320,7 @@ export default function AstroPoster() {
               {data && (
                 <div>
                   <Label>Show planets</Label>
-                  <div className="al-tabs">
+                  <div className="al-chips">
                     <button type="button" onClick={() => setOnly([])} aria-pressed={only.length === 0} className="al-tab">All</button>
                     {planets.map(p => {
                       const on = only.length === 0 || only.includes(p);
@@ -343,7 +342,7 @@ export default function AstroPoster() {
               <TextField label="Coordinates line" value={coordsLine} onChange={setCoordsLine} placeholder="19.08° N, 72.88° E" />
               <TextField label="Custom line (quote, dedication…)" value={customLine} onChange={setCustomLine} placeholder="Optional" />
               <p className="text-xs text-muted-foreground">Leave a field empty to hide it. Use a Medium/Wide mat to give text room.</p>
-              <div><Label>Planet sign & degrees</Label><Segment opts={LEGENDS} val={legend} set={setLegend} /></div>
+              <div><Label>Planet sign & degrees</Label><Segment opts={LEGENDS} val={legend} set={setLegend as (v: string) => void} /></div>
             </Section>
 
             {/* Cities */}
@@ -365,7 +364,7 @@ export default function AstroPoster() {
                   )}
                   <div>
                     <Label>World cities</Label>
-                    <div className="al-tabs max-h-44 overflow-y-auto">
+                    <div className="al-chips max-h-44 overflow-y-auto">
                       {WORLD_CITIES.map(c => {
                         const on = enabledCities.has(c.name);
                         return (

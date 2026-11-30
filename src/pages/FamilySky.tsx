@@ -1,7 +1,10 @@
+import SavedSubjectPicker from "@/components/SavedSubjectPicker";
+import { useAuth } from "@/contexts/AuthContext";
+import { studioBirth } from "@/lib/studioBirth";
 import { useEffect, useMemo, useRef, useState } from "react";
 import ProtectedArt from "@/components/ProtectedArt";
 import { motion } from "framer-motion";
-import { Download, FileText, Loader2, MapPin, Plus, X, Users } from "lucide-react";
+import { Download, FileText, Loader2, MapPin, Plus, X } from "lucide-react";
 import FamilyPoster, {
   type FamilyConfig,
   type FamilyLayout,
@@ -84,14 +87,21 @@ function sectionTitle(text: string) {
   );
 }
 
+function subjectFromProfile(name: string, birth: NonNullable<ReturnType<typeof studioBirth>>) {
+  return { name, birthDate: birth.birthDate, birthTime: birth.birthTime, lat: birth.lat, lon: birth.lng,
+    timezone: birth.timezone, utc: birth.utc, cityLabel: birth.city, locationLabel: birth.city };
+}
+
 export default function FamilySky() {
+  const { profile } = useAuth();
   const svgRef = useRef<SVGSVGElement>(null);
   const [data, setData] = useState<SkyData | null>(null);
 
-  const [subjects, setSubjects] = useState<SubjectForm[]>([
-    newSubject("Mira", 12, 6, 1990),
-    newSubject("Arjun", 3, 11, 1988),
-  ]);
+  const [subjects, setSubjects] = useState<SubjectForm[]>(() => {
+    const first = newSubject(profile?.full_name ?? "Mira", 12, 6, 1990);
+    const birth = studioBirth(profile?.birth);
+    return [birth ? { ...first, ...subjectFromProfile(first.name, birth) } : first, newSubject("Arjun", 3, 11, 1988)];
+  });
 
   // look
   const [themeId, setThemeId] = useState("midnight");
@@ -283,6 +293,7 @@ export default function FamilySky() {
                       </button>
                     </div>
                     <div className="space-y-3">
+                      <SavedSubjectPicker onPick={(name, birth) => update(s.id, subjectFromProfile(name, birth))} />
                       <label className="block">
                         <span className="al-label mb-1.5">Name</span>
                         <input
@@ -388,7 +399,7 @@ export default function FamilySky() {
                     type="button"
                     aria-pressed={themeId === t.id}
                     onClick={() => setThemeId(t.id)}
-                    className={`text-left border bg-card p-2.5 transition-colors ${
+                    className={`flex flex-col text-left border bg-card p-2.5 transition-colors ${
                       themeId === t.id ? "border-foreground ring-1 ring-foreground" : "border-border hover:border-foreground/50"
                     }`}
                   >

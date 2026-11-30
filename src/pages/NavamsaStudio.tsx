@@ -63,7 +63,6 @@ export default function NavamsaStudio() {
 
   const preset = NAVAMSA_PRESETS.find((p) => p.id === selectedPresetId) || NAVAMSA_PRESETS[0];
   const theme = NAVAMSA_THEMES[currentTheme];
-  const isDark = currentTheme !== "kashi_archival" && currentTheme !== "modern_alabaster";
 
   // ── High-Res SVG Export ──
   const downloadSVG = async (svgId = "navamsa-svg-chart") => {
@@ -122,644 +121,110 @@ export default function NavamsaStudio() {
   };
 
   // ── Copy SVG Code ──
-  const copySVGCode = (svgId = "navamsa-svg-chart") => {
+  const copySVGCode = async (svgId = "navamsa-svg-chart") => {
     const svgEl = document.getElementById(svgId);
     if (!svgEl) return;
     const svgData = new XMLSerializer().serializeToString(svgEl);
+    if (!(await unlockArtwork(svgData))) return;
     navigator.clipboard.writeText(svgData).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
     });
   };
 
-  const isAstrael = currentTheme === "the_astrael";
+  const VIEW_MODES: { key: ViewMode; label: string; icon: typeof Maximize2 }[] = [
+    { key: "studio", label: "Studio", icon: Maximize2 },
+    { key: "gallery", label: "Five designs", icon: LayoutGrid },
+    { key: "dual_d1_d9", label: "D1 and D9 side by side", icon: Columns },
+  ];
+
+  const displayOptions = [
+    { label: "Planet glyphs", sub: "Astronomical symbols instead of two-letter names", val: showGlyphs, set: setShowGlyphs },
+    { label: "Degrees and retrograde marks", sub: "Exact degree values inside the houses", val: showDegrees, set: setShowDegrees },
+    { label: "Bhava names", sub: "H1 to H12 and the Lagna tag", val: showBhavaNames, set: setShowBhavaNames },
+    { label: "Kendra and trikona shading", sub: "A soft tint on the Vishnu and Lakshmi houses", val: showKendraShading, set: setShowKendraShading },
+    { label: "Drishti aspect rays", sub: "Vedic aspect lines when a graha is selected", val: showAspectRays, set: setShowAspectRays },
+    { label: "Lotus watermark", sub: "A twelve-petalled yantra behind the chart", val: showMandala, set: setShowMandala },
+    { label: "Vargottama rings", sub: "Mark planets in the same sign in D1 and D9", val: showVargottamaGlow, set: setShowVargottamaGlow },
+    { label: "Hand-drawn strokes", sub: "Natural ink lines with a slight curve", val: organicStrokes, set: setOrganicStrokes },
+    { label: "Drafting guidelines", sub: "Faint secondary marks from the hand sketch", val: showGhostLines, set: setShowGhostLines },
+  ];
 
   return (
-    <div
-      className={`min-h-screen transition-colors duration-300 relative ${
-        isAstrael
-          ? "bg-[#253120] text-stone-100"
-          : isDark
-          ? "bg-[#090A10] text-stone-100"
-          : "bg-[#F7F5EE] text-stone-900"
-      }`}
-      style={
-        isAstrael
-          ? {
-              backgroundImage:
-                "radial-gradient(circle at 50% 10%, rgba(222, 117, 56, 0.45) 0%, rgba(164, 92, 48, 0.24) 28%, rgba(63, 77, 55, 0.25) 55%, rgba(37, 49, 32, 0.95) 85%), #253120",
-            }
-          : undefined
-      }
-    >
+    <main className="al-studio">
+      <header className="al-studio-head">
+        <p className="al-eyebrow">Navamsa · D9</p>
+        <h1>The Navamsa studio</h1>
+        <p>
+          Explore sample Vedic birth charts, trace a planet through its ninth division, and choose a
+          layout for your chart.
+        </p>
+      </header>
 
-      <main className="pt-24 pb-24 px-4 sm:px-6 md:px-10 max-w-[1440px] mx-auto">
-        {/* Top Editorial Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 mb-8 border-b border-stone-200/50 dark:border-stone-800/80">
-          <div>
-            <div className="flex flex-wrap items-center gap-2.5 mb-2.5">
-              <span className="font-mono text-[10px] tracking-[0.25em] uppercase font-bold px-2.5 py-0.5 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30">
-                {isAstrael ? "THE ASTRAEL · ATELIER EDITION" : "The Astrael Vedic Studio"}
-              </span>
-              <span className="font-mono text-[11px] text-stone-400">
-                Harmonic D-9 · Organic Hand-Drafted Geometry
-              </span>
-            </div>
-            
-            {isAstrael ? (
-              <div>
-                <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-light tracking-tight leading-[1.1]">
-                  The Navamsa <span className="italic font-normal text-[#FFA96B]">studio.</span>
-                </h1>
-                <p className="mt-3 text-stone-300 text-sm md:text-base font-light max-w-2xl leading-relaxed">
-                  Explore sample Vedic birth charts, trace a planet through its ninth division,
-                  and choose a layout for your chart.
-                </p>
-              </div>
-            ) : (
-              <div>
-                <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-light tracking-tight">
-                  Navamsa Chart Designs
-                </h1>
-                <p className="mt-2 text-stone-500 dark:text-stone-400 text-sm md:text-base font-light max-w-2xl leading-relaxed">
-                  Explore authentic Vedic North Indian diamond geometry reimagined across luxury
-                  editorial designs — highlighting Vargottama planets, Jaimini Karakas, and marriage dharma.
-                </p>
-              </div>
-            )}
-          </div>
-
-          {/* View Mode Switcher */}
-          <div className="flex items-center gap-1.5 p-1 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-100/80 dark:bg-stone-900/60 shrink-0">
+      {/* View mode + chart layout */}
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between mb-6">
+        <div className="al-tabs !mb-0 !border-b-0" role="group" aria-label="View">
+          {VIEW_MODES.map(({ key, label, icon: Icon }) => (
             <button
-              onClick={() => setViewMode("studio")}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-mono tracking-wider uppercase transition-all ${
-                viewMode === "studio"
-                  ? "bg-white dark:bg-stone-800 text-stone-950 dark:text-white shadow font-semibold"
-                  : "text-stone-500 hover:text-stone-900 dark:hover:text-stone-200"
-              }`}
+              key={key}
+              type="button"
+              className="al-tab inline-flex items-center gap-2"
+              aria-pressed={viewMode === key}
+              onClick={() => setViewMode(key)}
             >
-              <Maximize2 className="w-3.5 h-3.5" />
-              <span>Studio View</span>
+              <Icon className="w-3.5 h-3.5" aria-hidden />
+              <span>{label}</span>
             </button>
-
-            <button
-              onClick={() => setViewMode("gallery")}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-mono tracking-wider uppercase transition-all ${
-                viewMode === "gallery"
-                  ? "bg-white dark:bg-stone-800 text-stone-950 dark:text-white shadow font-semibold"
-                  : "text-stone-500 hover:text-stone-900 dark:hover:text-stone-200"
-              }`}
-            >
-              <LayoutGrid className="w-3.5 h-3.5" />
-              <span>5 Designs Gallery</span>
-            </button>
-
-            <button
-              onClick={() => setViewMode("dual_d1_d9")}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-mono tracking-wider uppercase transition-all ${
-                viewMode === "dual_d1_d9"
-                  ? "bg-white dark:bg-stone-800 text-stone-950 dark:text-white shadow font-semibold"
-                  : "text-stone-500 hover:text-stone-900 dark:hover:text-stone-200"
-              }`}
-            >
-              <Columns className="w-3.5 h-3.5" />
-              <span>D1 vs D9 Dual</span>
-            </button>
-          </div>
+          ))}
         </div>
+        <ChartLayoutPicker value={layout} onChange={setLayout} />
+      </div>
 
-        <div className="mb-4"><ChartLayoutPicker value={layout} onChange={setLayout} /></div>
-
-        {/* Preset Selector Bar */}
-        <div className="mb-8 p-4 rounded-xl border border-stone-200 dark:border-stone-800 bg-white/60 dark:bg-stone-900/40 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="font-mono text-xs uppercase tracking-wider text-stone-400 shrink-0">
-              Archetype Preset:
-            </span>
-            <div className="flex flex-wrap gap-2">
-              {NAVAMSA_PRESETS.map((p) => {
-                const isSelected = p.id === selectedPresetId;
-                return (
-                  <button
-                    key={p.id}
-                    onClick={() => {
-                      setSelectedPresetId(p.id);
-                      setActivePlanet(null);
-                    }}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all ${
-                      isSelected
-                        ? "bg-amber-500 text-stone-950 font-semibold shadow"
-                        : "bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-stone-700"
-                    }`}
-                  >
-                    {p.title}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="text-xs font-mono text-stone-400 flex items-center gap-2">
-            <Compass className="w-3.5 h-3.5 text-amber-500" />
-            <span>{preset.birthSummary}</span>
-          </div>
+      {/* Sample chart picker */}
+      <section className="al-panel mb-8">
+        <h2>Sample chart</h2>
+        <div className="al-tabs !mb-0 !border-b-0" role="group" aria-label="Sample chart">
+          {NAVAMSA_PRESETS.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              className="al-tab"
+              aria-pressed={p.id === selectedPresetId}
+              onClick={() => {
+                setSelectedPresetId(p.id);
+                setActivePlanet(null);
+              }}
+            >
+              {p.title}
+            </button>
+          ))}
         </div>
+        <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
+          <Compass className="w-3.5 h-3.5 shrink-0 text-al-gold" aria-hidden />
+          <span>{preset.birthSummary}</span>
+        </p>
+      </section>
 
-        {/* ── Mode 1: Studio View ── */}
-        {viewMode === "studio" && (
-          <div className="space-y-8">
-            {/* Theme Selector Strip */}
-            <NavamsaThemeSelector
-              currentTheme={currentTheme}
-              onSelectTheme={setCurrentTheme}
-            />
+      {/* ── Mode 1: Studio View ── */}
+      {viewMode === "studio" && (
+        <div className="space-y-8">
+          <NavamsaThemeSelector currentTheme={currentTheme} onSelectTheme={setCurrentTheme} />
 
-            {/* Main Interactive Workspace (2 Columns) */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              {/* Left Column: Centerpiece Navamsa Chart SVG */}
-              <div className="lg:col-span-7 flex flex-col items-center">
-                <div
-                  className="w-full max-w-[620px] p-6 rounded-2xl border transition-all duration-300 flex flex-col items-center shadow-2xl relative"
-                  style={{
-                    backgroundColor: theme.palette.cardBg,
-                    borderColor: theme.palette.cardBorder,
-                  }}
-                >
-                  {/* Subtle Badge Above Chart */}
-                  <div className="w-full flex items-center justify-between mb-4 pb-3 border-b border-stone-200/40 dark:border-stone-800/60">
-                    <div>
-                      <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-amber-500 block">
-                        डी-९ नवमांश चक्र · Navamsa D9
-                      </span>
-                      <h3 className="font-serif text-lg font-medium">{preset.title}</h3>
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-[11px] px-2.5 py-1 rounded border border-stone-300 dark:border-stone-700 text-stone-500 dark:text-stone-300">
-                        {theme.name}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Master SVG Chart Component */}
-                  <div className="w-full flex justify-center py-2">
-                    <NavamsaChartSVG layout={layout}
-                      id="navamsa-svg-chart"
-                      preset={preset}
-                      themeKey={currentTheme}
-                      activeHouse={activeHouse}
-                      activePlanet={activePlanet}
-                      onSelectHouse={setActiveHouse}
-                      onSelectPlanet={setActivePlanet}
-                      showGlyphs={showGlyphs}
-                      showDegrees={showDegrees}
-                      showBhavaNames={showBhavaNames}
-                      showKendraTrikonaShading={showKendraShading}
-                      showAspectRays={showAspectRays}
-                      showMandala={showMandala}
-                      showVargottamaGlow={showVargottamaGlow}
-                      organicStrokes={organicStrokes}
-                      grainIntensity={grainIntensity}
-                      showGhostLines={showGhostLines}
-                      size={540}
-                    />
-                  </div>
-
-                  {/* Chart Footnote / Hints */}
-                  <div className="w-full mt-4 pt-3 flex flex-wrap items-center justify-between text-[11px] font-mono text-stone-400 border-t border-stone-200/40 dark:border-stone-800/60">
-                    <div className="flex items-center gap-3">
-                      <span>▲ Exalted</span>
-                      <span>◈ Vargottama</span>
-                      <span>★ Pushkara</span>
-                      <span>℞ Retrograde</span>
-                    </div>
-                    <span>Tap any house or graha to inspect</span>
-                  </div>
-                </div>
-
-                {/* Export & Actions Toolbar */}
-                <div className="w-full max-w-[620px] mt-5 flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => downloadSVG("navamsa-svg-chart")}
-                      className="flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-mono uppercase tracking-wider bg-stone-200 dark:bg-stone-800 hover:bg-stone-300 dark:hover:bg-stone-700 transition"
-                      title="Download Crisp Scalable Vector Graphic"
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      <span>Export SVG</span>
-                    </button>
-
-                    <button
-                      onClick={() => downloadPNG("navamsa-svg-chart")}
-                      disabled={exporting}
-                      className="flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-mono uppercase tracking-wider bg-amber-500 text-stone-950 hover:bg-amber-400 font-semibold transition disabled:opacity-50"
-                      title="Render and Download Ultra-HD 4K Raster Image"
-                    >
-                      <FileImage className="w-3.5 h-3.5" />
-                      <span>{exporting ? "Rendering 4K..." : "Export 4K PNG"}</span>
-                    </button>
-                  </div>
-
-                  <button
-                    onClick={() => copySVGCode("navamsa-svg-chart")}
-                    className="flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-mono uppercase tracking-wider border border-stone-300 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800 transition"
-                    title="Copy full SVG markup to clipboard"
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 text-emerald-500" />
-                        <span className="text-emerald-500 font-semibold">Copied!</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3.5 h-3.5" />
-                        <span>Copy SVG Code</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
-
-              {/* Right Column: House Inspector HUD & Customizer Controls */}
-              <div className="lg:col-span-5 space-y-6">
-                {/* House & Planet Dossier HUD */}
-                <NavamsaHouseInspector
-                  preset={preset}
-                  themeKey={currentTheme}
-                  activeHouse={activeHouse}
-                  activePlanet={activePlanet}
-                  onSelectHouse={setActiveHouse}
-                  onSelectPlanet={setActivePlanet}
-                />
-
-                {/* Display & Astrological Toggles */}
-                <div
-                  className={`p-5 rounded-xl border ${
-                    isDark
-                      ? "bg-[#10121C]/80 border-stone-800"
-                      : "bg-white/90 border-stone-200"
-                  }`}
-                >
-                  <div className="flex items-center gap-2 pb-3 mb-3 border-b border-stone-200 dark:border-stone-800">
-                    <Sliders className="w-4 h-4 text-amber-500" />
-                    <h4 className="font-serif font-medium text-base">
-                      Chart Display Options
-                    </h4>
-                  </div>
-
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between p-2 rounded-lg bg-amber-500/10 border border-amber-500/20 mb-3">
-                      <div>
-                        <p className="text-xs font-mono font-semibold text-amber-400">
-                          Organic Hand-Drawn Strokes
-                        </p>
-                        <p className="text-[11px] text-stone-300 font-light">
-                          Natural hand-drafted lines with ink tooth &amp; slight curve (no AI straight lines)
-                        </p>
-                      </div>
-                      <button
-                        onClick={() => setOrganicStrokes(!organicStrokes)}
-                        className={`w-9 h-5 flex items-center rounded-full p-0.5 transition-colors ${
-                          organicStrokes ? "bg-amber-500 justify-end" : "bg-stone-700 justify-start"
-                        }`}
-                      >
-                        <span className="w-4 h-4 rounded-full bg-white shadow-md transform transition" />
-                      </button>
-                    </div>
-
-                    <div className="flex items-center justify-between p-2 rounded-lg border border-stone-200 dark:border-stone-800 mb-3">
-                      <div>
-                        <p className="text-xs font-mono font-medium">Analog Film Grain</p>
-                        <p className="text-[11px] text-stone-400 font-light">
-                          Tactile textured grain overlay from Astrael palette
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-1 bg-stone-200 dark:bg-stone-800 p-0.5 rounded-lg text-[10px] font-mono">
-                        {(["none", "subtle", "heavy"] as const).map((lvl) => (
-                          <button
-                            key={lvl}
-                            onClick={() => setGrainIntensity(lvl)}
-                            className={`px-2 py-0.5 rounded uppercase ${
-                              grainIntensity === lvl
-                                ? "bg-amber-500 text-stone-950 font-bold shadow"
-                                : "text-stone-400 hover:text-stone-200"
-                            }`}
-                          >
-                            {lvl}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-between p-2 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800/60 cursor-pointer transition mb-1"
-                      onClick={() => setShowGhostLines(!showGhostLines)}>
-                      <div>
-                        <p className="text-xs font-mono font-medium">Artisanal Ghost Guidelines</p>
-                        <p className="text-[11px] text-stone-400 font-light">
-                          Faint secondary drafting marks from hand sketches
-                        </p>
-                      </div>
-                      <span
-                        className={`w-9 h-5 flex items-center rounded-full p-0.5 transition-colors ${
-                          showGhostLines ? "bg-amber-500 justify-end" : "bg-stone-300 dark:bg-stone-700 justify-start"
-                        }`}
-                      >
-                        <span className="w-4 h-4 rounded-full bg-white shadow-md transform transition" />
-                      </span>
-                    </div>
-
-                    {[
-                      {
-                        label: "Monoline Planet Glyphs",
-                        sub: "Astronomical symbol vs 2-letter abbreviation",
-                        val: showGlyphs,
-                        set: setShowGlyphs,
-                      },
-                      {
-                        label: "Degree & Retrograde Tags",
-                        sub: "Show exact degree values in houses",
-                        val: showDegrees,
-                        set: setShowDegrees,
-                      },
-                      {
-                        label: "Bhava Sanskrit Titles",
-                        sub: "Display H1-H12 and Lagna tags",
-                        val: showBhavaNames,
-                        set: setShowBhavaNames,
-                      },
-                      {
-                        label: "Kendra & Trikona Sacred Shading",
-                        sub: "Gentle luminescence on Vishnu & Lakshmi houses",
-                        val: showKendraShading,
-                        set: setShowKendraShading,
-                      },
-                      {
-                        label: "Drishti Aspect Ray Beams",
-                        sub: "Show Vedic aspect trajectories when graha is selected",
-                        val: showAspectRays,
-                        set: setShowAspectRays,
-                      },
-                      {
-                        label: "Central Yantra Lotus Watermark",
-                        sub: "Sacred 12-petaled cosmic geometry watermark",
-                        val: showMandala,
-                        set: setShowMandala,
-                      },
-                      {
-                        label: "Vargottama Aura Rings",
-                        sub: "Highlight planets in same sign across D1 & D9",
-                        val: showVargottamaGlow,
-                        set: setShowVargottamaGlow,
-                      },
-                    ].map((opt) => (
-                      <div
-                        key={opt.label}
-                        onClick={() => opt.set(!opt.val)}
-                        className="flex items-center justify-between p-2 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800/60 cursor-pointer transition"
-                      >
-                        <div>
-                          <p className="text-xs font-mono font-medium">{opt.label}</p>
-                          <p className="text-[11px] text-stone-400 font-light">{opt.sub}</p>
-                        </div>
-                        <span
-                          className={`w-9 h-5 flex items-center rounded-full p-0.5 transition-colors ${
-                            opt.val ? "bg-amber-500 justify-end" : "bg-stone-300 dark:bg-stone-700 justify-start"
-                          }`}
-                        >
-                          <span className="w-4 h-4 rounded-full bg-white shadow-md transform transition" />
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Preset Astrological Key Highlights */}
-                <div
-                  className={`p-5 rounded-xl border ${
-                    isDark
-                      ? "bg-[#10121C]/80 border-stone-800"
-                      : "bg-white/90 border-stone-200"
-                  }`}
-                >
-                  <div className="flex items-center gap-2 mb-3">
-                    <BookOpen className="w-4 h-4 text-purple-400" />
-                    <h4 className="font-serif font-medium text-base">
-                      Navamsa Blueprint Highlights
-                    </h4>
-                  </div>
-                  <ul className="space-y-2 text-xs font-light text-stone-300 dark:text-stone-300 text-stone-600 leading-relaxed">
-                    {preset.keyHighlights.map((hl, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <span className="text-amber-500 font-mono text-sm leading-none mt-0.5">•</span>
-                        <span>{hl}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* ── Mode 2: 5 Designs Gallery (Side-by-side comparison) ── */}
-        {viewMode === "gallery" && (
-          <div className="space-y-6">
-            <div className="p-4 rounded-xl border border-stone-200 dark:border-stone-800 bg-white/70 dark:bg-stone-900/40 flex items-center justify-between">
-              <div>
-                <h3 className="font-serif text-xl font-medium">
-                  Five Aesthetics of the Same Navamsa Chart
-                </h3>
-                <p className="text-xs text-stone-400 font-light mt-0.5">
-                  Rendering preset "{preset.title}" across each bespoke The Astrael design style.
-                </p>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => downloadPNG("gallery-chart-imperial_obsidian")}
-                  className="px-3 py-1.5 rounded-lg text-xs font-mono uppercase bg-amber-500 text-stone-950 font-semibold hover:bg-amber-400 transition"
-                >
-                  Export All
-                </button>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
-              {(Object.keys(NAVAMSA_THEMES) as NavamsaThemeKey[]).map((tKey) => {
-                const tObj = NAVAMSA_THEMES[tKey];
-                const tIsDark = tKey !== "kashi_archival" && tKey !== "modern_alabaster";
-
-                return (
-                  <div
-                    key={tKey}
-                    className="p-5 rounded-2xl border transition-all duration-300 flex flex-col justify-between shadow-xl"
-                    style={{
-                      backgroundColor: tObj.palette.cardBg,
-                      borderColor: tObj.palette.cardBorder,
-                      color: tIsDark ? "#F8F6F0" : "#1F1C18",
-                    }}
-                  >
-                    <div>
-                      {/* Card Header */}
-                      <div className="flex items-center justify-between pb-3 mb-3 border-b border-stone-300/30 dark:border-stone-800/60">
-                        <div>
-                          <span className="font-mono text-[9px] uppercase tracking-widest text-amber-500">
-                            {tObj.era}
-                          </span>
-                          <h4 className="font-serif text-lg font-medium">{tObj.name}</h4>
-                        </div>
-                        <button
-                          onClick={() => {
-                            setCurrentTheme(tKey);
-                            setViewMode("studio");
-                          }}
-                          className="px-2.5 py-1 rounded text-[11px] font-mono border border-stone-300 dark:border-stone-700 hover:bg-amber-500 hover:text-stone-950 hover:border-amber-500 transition"
-                        >
-                          Open in Studio
-                        </button>
-                      </div>
-
-                      {/* SVG Chart Preview */}
-                      <div className="flex justify-center py-2">
-                        <NavamsaChartSVG layout={layout}
-                          id={`gallery-chart-${tKey}`}
-                          preset={preset}
-                          themeKey={tKey}
-                          activeHouse={activeHouse}
-                          activePlanet={activePlanet}
-                          onSelectHouse={setActiveHouse}
-                          onSelectPlanet={setActivePlanet}
-                          showGlyphs={showGlyphs}
-                          showDegrees={showDegrees}
-                          showBhavaNames={showBhavaNames}
-                          showKendraTrikonaShading={showKendraShading}
-                          showAspectRays={false}
-                          showMandala={true}
-                          showVargottamaGlow={true}
-                          organicStrokes={tKey === "the_astrael" ? true : organicStrokes}
-                          grainIntensity={tKey === "the_astrael" ? "heavy" : grainIntensity}
-                          showGhostLines={showGhostLines}
-                          size={380}
-                        />
-                      </div>
-                    </div>
-
-                    <div className="mt-4 pt-3 border-t border-stone-200/40 dark:border-stone-800/60 flex items-center justify-between">
-                      <p className="text-[11.5px] font-light text-stone-400 line-clamp-1">
-                        {tObj.tagline}
-                      </p>
-                      <button
-                        onClick={() => downloadPNG(`gallery-chart-${tKey}`)}
-                        className="text-stone-400 hover:text-amber-500 transition p-1"
-                        title="Export 4K PNG of this design"
-                      >
-                        <Download className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        {/* ── Mode 3: D1 (Rashi) vs D9 (Navamsa) Synchronized Dual View ── */}
-        {viewMode === "dual_d1_d9" && (
-          <div className="space-y-6">
-            <div className="p-4 rounded-xl border border-stone-200 dark:border-stone-800 bg-white/70 dark:bg-stone-900/40">
-              <h3 className="font-serif text-xl font-medium">
-                The Sacred Complement: Rashi (D1) & Navamsa (D9)
-              </h3>
-              <p className="text-xs text-stone-400 font-light mt-1 max-w-3xl leading-relaxed">
-                In classical Jyotish, D1 represents the tree (outer worldly manifestation), while D9
-                represents the fruit (inner soul strength, marital harmony, and destiny after age 28).
-                Planets in identical signs are <strong>Vargottama</strong> and act with sovereign power.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-              {/* Left: D1 Rashi Chart Representation */}
-              <div
-                className="p-6 rounded-2xl border transition-all duration-300 shadow-xl"
-                style={{
-                  backgroundColor: theme.palette.cardBg,
-                  borderColor: theme.palette.cardBorder,
-                }}
-              >
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-stone-200/40 dark:border-stone-800/60">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] gap-6 items-start">
+            {/* Chart */}
+            <div className="min-w-0">
+              <figure className="al-canvas flex-col !items-stretch gap-4">
+                <figcaption className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-border">
                   <div>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-amber-500 block">
-                      डी-१ राशि चक्र · Birth Kundli
-                    </span>
-                    <h4 className="font-serif text-lg font-medium">Physical World & Body (D1)</h4>
+                    <span className="al-label">Navamsa · D9</span>
+                    <h2 className="text-xl font-extrabold tracking-tight mt-1">{preset.title}</h2>
                   </div>
-                  <span className="font-mono text-xs px-2.5 py-1 rounded border border-stone-300 dark:border-stone-700 text-stone-400">
-                    Lagna: {ZODIAC_SIGNS[preset.d1AscendantSignId]?.name}
-                  </span>
-                </div>
+                  <span className="al-badge">{theme.name}</span>
+                </figcaption>
 
-                {/* D1 SVG Representation */}
-                <div className="flex justify-center py-2">
+                <div className="flex justify-center">
                   <NavamsaChartSVG layout={layout}
-                    id="d1-dual-chart"
-                    preset={{
-                      ...preset,
-                      d9AscendantSignId: preset.d1AscendantSignId,
-                      planets: preset.planets.map((p) => {
-                        const d1House =
-                          (((p.rashiSignId - preset.d1AscendantSignId + 12) % 12) + 1);
-                        return {
-                          ...p,
-                          navamsaHouse: d1House,
-                          navamsaSignId: p.rashiSignId,
-                        };
-                      }),
-                    }}
-                    themeKey={currentTheme}
-                    activeHouse={activeHouse}
-                    activePlanet={activePlanet}
-                    onSelectHouse={setActiveHouse}
-                    onSelectPlanet={setActivePlanet}
-                    showGlyphs={showGlyphs}
-                    showDegrees={showDegrees}
-                    showBhavaNames={showBhavaNames}
-                    showKendraTrikonaShading={showKendraShading}
-                    showAspectRays={false}
-                    showMandala={showMandala}
-                    showVargottamaGlow={showVargottamaGlow}
-                    organicStrokes={organicStrokes}
-                    grainIntensity={grainIntensity}
-                    showGhostLines={showGhostLines}
-                    size={460}
-                  />
-                </div>
-              </div>
-
-              {/* Right: D9 Navamsa Chart */}
-              <div
-                className="p-6 rounded-2xl border transition-all duration-300 shadow-xl"
-                style={{
-                  backgroundColor: theme.palette.cardBg,
-                  borderColor: theme.palette.cardBorder,
-                }}
-              >
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-stone-200/40 dark:border-stone-800/60">
-                  <div>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-purple-400 block">
-                      डी-९ नवमांश चक्र · Soul Harmonic
-                    </span>
-                    <h4 className="font-serif text-lg font-medium">Inner Essence & Fruit (D9)</h4>
-                  </div>
-                  <span className="font-mono text-xs px-2.5 py-1 rounded border border-stone-300 dark:border-stone-700 text-stone-400">
-                    Navamsa Lagna: {ZODIAC_SIGNS[preset.d9AscendantSignId]?.name}
-                  </span>
-                </div>
-
-                {/* D9 SVG Representation */}
-                <div className="flex justify-center py-2">
-                  <NavamsaChartSVG layout={layout}
-                    id="d9-dual-chart"
+                    id="navamsa-svg-chart"
                     preset={preset}
                     themeKey={currentTheme}
                     activeHouse={activeHouse}
@@ -776,124 +241,365 @@ export default function NavamsaStudio() {
                     organicStrokes={organicStrokes}
                     grainIntensity={grainIntensity}
                     showGhostLines={showGhostLines}
+                    size={540}
+                  />
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-3 border-t border-border text-xs text-muted-foreground">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span>▲ Exalted</span>
+                    <span>◈ Vargottama</span>
+                    <span>★ Pushkara</span>
+                    <span>℞ Retrograde</span>
+                  </div>
+                  <span>Tap any house or graha to inspect it</span>
+                </div>
+              </figure>
+
+              {/* Export */}
+              <div className="al-studio-actions !mt-4">
+                <button
+                  type="button"
+                  onClick={() => downloadPNG("navamsa-svg-chart")}
+                  disabled={exporting}
+                  className="al-btn"
+                  title="Render and download a high-resolution PNG"
+                >
+                  <FileImage className="w-4 h-4" aria-hidden />
+                  <span>{exporting ? "Rendering…" : "Download 4K PNG"}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => downloadSVG("navamsa-svg-chart")}
+                  className="al-btn al-ghost"
+                  title="Download a scalable vector file"
+                >
+                  <Download className="w-4 h-4" aria-hidden />
+                  <span>Download SVG</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => copySVGCode("navamsa-svg-chart")}
+                  className="al-link !inline-flex items-center gap-1.5 text-sm"
+                  title="Copy the SVG markup to the clipboard"
+                >
+                  {copied ? <Check className="w-3.5 h-3.5" aria-hidden /> : <Copy className="w-3.5 h-3.5" aria-hidden />}
+                  <span>{copied ? "Copied" : "Copy SVG code"}</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Inspector + options */}
+            <div className="min-w-0">
+              <NavamsaHouseInspector
+                preset={preset}
+                themeKey={currentTheme}
+                activeHouse={activeHouse}
+                activePlanet={activePlanet}
+                onSelectHouse={setActiveHouse}
+                onSelectPlanet={setActivePlanet}
+              />
+
+              <section className="al-panel">
+                <h2 className="flex items-center gap-2">
+                  <Sliders className="w-3.5 h-3.5" aria-hidden />
+                  Chart display options
+                </h2>
+
+                <div className="pb-3 mb-1 border-b border-border">
+                  <p className="text-sm font-semibold">Film grain</p>
+                  <p className="text-xs text-muted-foreground mb-2">A tactile grain over the artwork</p>
+                  <div className="al-tabs !mb-0 !border-b-0" role="group" aria-label="Film grain">
+                    {(["none", "subtle", "heavy"] as const).map((lvl) => (
+                      <button
+                        key={lvl}
+                        type="button"
+                        className="al-tab capitalize"
+                        aria-pressed={grainIntensity === lvl}
+                        onClick={() => setGrainIntensity(lvl)}
+                      >
+                        {lvl}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  {displayOptions.map((opt) => (
+                    <button
+                      key={opt.label}
+                      type="button"
+                      role="switch"
+                      aria-checked={opt.val}
+                      onClick={() => opt.set(!opt.val)}
+                      className="w-full flex items-center justify-between gap-4 py-2.5 text-left border-b border-border last:border-b-0"
+                    >
+                      <span>
+                        <span className="block text-sm font-semibold">{opt.label}</span>
+                        <span className="block text-xs text-muted-foreground">{opt.sub}</span>
+                      </span>
+                      <Switch on={opt.val} />
+                    </button>
+                  ))}
+                </div>
+              </section>
+
+              <section className="al-panel">
+                <h2 className="flex items-center gap-2">
+                  <BookOpen className="w-3.5 h-3.5" aria-hidden />
+                  Navamsa highlights
+                </h2>
+                <ul className="space-y-2 text-sm leading-relaxed">
+                  {preset.keyHighlights.map((hl, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <span className="text-al-gold leading-none mt-1" aria-hidden>•</span>
+                      <span>{hl}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── Mode 2: Five designs gallery ── */}
+      {viewMode === "gallery" && (
+        <div className="space-y-6">
+          <div className="al-panel !flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h3>Five looks for the same chart</h3>
+              <p className="text-sm text-muted-foreground">
+                “{preset.title}” drawn in each of The Astrael’s design styles.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => downloadPNG("gallery-chart-imperial_obsidian")}
+              className="al-btn al-sm shrink-0"
+            >
+              Export all
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            {(Object.keys(NAVAMSA_THEMES) as NavamsaThemeKey[]).map((tKey) => {
+              const tObj = NAVAMSA_THEMES[tKey];
+              return (
+                <article key={tKey} className="al-panel !mt-0 flex flex-col justify-between gap-4 min-w-0">
+                  <div className="flex items-start justify-between gap-3 pb-3 border-b border-border">
+                    <div>
+                      <span className="al-label">{tObj.era}</span>
+                      <h3 className="!text-lg !mb-0 mt-1">{tObj.name}</h3>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCurrentTheme(tKey);
+                        setViewMode("studio");
+                      }}
+                      className="al-btn al-ghost al-sm shrink-0"
+                    >
+                      Open in studio
+                    </button>
+                  </div>
+
+                  <div className="flex justify-center">
+                    <NavamsaChartSVG layout={layout}
+                      id={`gallery-chart-${tKey}`}
+                      preset={preset}
+                      themeKey={tKey}
+                      activeHouse={activeHouse}
+                      activePlanet={activePlanet}
+                      onSelectHouse={setActiveHouse}
+                      onSelectPlanet={setActivePlanet}
+                      showGlyphs={showGlyphs}
+                      showDegrees={showDegrees}
+                      showBhavaNames={showBhavaNames}
+                      showKendraTrikonaShading={showKendraShading}
+                      showAspectRays={false}
+                      showMandala={true}
+                      showVargottamaGlow={true}
+                      organicStrokes={tKey === "the_astrael" ? true : organicStrokes}
+                      grainIntensity={tKey === "the_astrael" ? "heavy" : grainIntensity}
+                      showGhostLines={showGhostLines}
+                      size={380}
+                    />
+                  </div>
+
+                  <div className="pt-3 border-t border-border flex items-center justify-between gap-3">
+                    <p className="text-xs text-muted-foreground line-clamp-1">{tObj.tagline}</p>
+                    <button
+                      type="button"
+                      onClick={() => downloadPNG(`gallery-chart-${tKey}`)}
+                      className="p-1 text-muted-foreground hover:text-foreground transition-colors"
+                      title="Download a 4K PNG of this design"
+                      aria-label={`Download ${tObj.name} as PNG`}
+                    >
+                      <Download className="w-4 h-4" />
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* ── Mode 3: D1 (Rashi) vs D9 (Navamsa) ── */}
+      {viewMode === "dual_d1_d9" && (
+        <div className="space-y-6">
+          <div className="al-panel">
+            <h3>Rashi (D1) and Navamsa (D9)</h3>
+            <p className="text-sm text-muted-foreground max-w-3xl">
+              In classical Jyotish, D1 is the tree (how life shows up in the world) and D9 is the fruit
+              (inner strength, marriage and what ripens after about 28). A planet in the same sign in
+              both is <strong className="text-foreground">Vargottama</strong> and acts with extra strength.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+            {[
+              {
+                id: "d1-dual-chart",
+                label: "D1 · Birth chart",
+                title: "Body and the outer world",
+                badge: `Lagna: ${ZODIAC_SIGNS[preset.d1AscendantSignId]?.name}`,
+                preset: {
+                  ...preset,
+                  d9AscendantSignId: preset.d1AscendantSignId,
+                  planets: preset.planets.map((p) => {
+                    const d1House = (((p.rashiSignId - preset.d1AscendantSignId + 12) % 12) + 1);
+                    return { ...p, navamsaHouse: d1House, navamsaSignId: p.rashiSignId };
+                  }),
+                },
+                rays: false,
+              },
+              {
+                id: "d9-dual-chart",
+                label: "D9 · Navamsa",
+                title: "Inner nature and its fruit",
+                badge: `Navamsa Lagna: ${ZODIAC_SIGNS[preset.d9AscendantSignId]?.name}`,
+                preset,
+                rays: showAspectRays,
+              },
+            ].map((c) => (
+              <figure key={c.id} className="al-canvas flex-col !items-stretch gap-4">
+                <figcaption className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-border">
+                  <div>
+                    <span className="al-label">{c.label}</span>
+                    <h3 className="text-lg font-extrabold tracking-tight mt-1">{c.title}</h3>
+                  </div>
+                  <span className="al-badge">{c.badge}</span>
+                </figcaption>
+                <div className="flex justify-center">
+                  <NavamsaChartSVG layout={layout}
+                    id={c.id}
+                    preset={c.preset}
+                    themeKey={currentTheme}
+                    activeHouse={activeHouse}
+                    activePlanet={activePlanet}
+                    onSelectHouse={setActiveHouse}
+                    onSelectPlanet={setActivePlanet}
+                    showGlyphs={showGlyphs}
+                    showDegrees={showDegrees}
+                    showBhavaNames={showBhavaNames}
+                    showKendraTrikonaShading={showKendraShading}
+                    showAspectRays={c.rays}
+                    showMandala={showMandala}
+                    showVargottamaGlow={showVargottamaGlow}
+                    organicStrokes={organicStrokes}
+                    grainIntensity={grainIntensity}
+                    showGhostLines={showGhostLines}
                     size={460}
                   />
                 </div>
-              </div>
-            </div>
+              </figure>
+            ))}
+          </div>
 
-            {/* Vargottama Bridge Table */}
-            <div
-              className={`p-6 rounded-xl border ${
-                isDark ? "bg-[#10121C]/80 border-stone-800" : "bg-white/90 border-stone-200"
-              }`}
-            >
-              <div className="flex items-center gap-2 mb-4">
-                <Crown className="w-4 h-4 text-amber-500" />
-                <h4 className="font-serif text-lg font-medium">
-                  Vargottama & Dignity Shifts from D1 to D9
-                </h4>
-              </div>
-
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs font-mono">
-                  <thead>
-                    <tr className="border-b border-stone-200 dark:border-stone-800 text-stone-400">
-                      <th className="py-2.5">Graha</th>
-                      <th className="py-2.5">D1 Rashi Sign</th>
-                      <th className="py-2.5">D9 Navamsa Sign</th>
-                      <th className="py-2.5">Vargottama Status</th>
-                      <th className="py-2.5">Navamsa Dignity</th>
-                      <th className="py-2.5">Jaimini Karaka</th>
+          {/* Vargottama bridge table */}
+          <section>
+            <h2 className="text-2xl font-extrabold tracking-tight mb-4">From D1 to D9: Vargottama and dignity</h2>
+            <div className="al-table-wrap">
+              <table className="al-table">
+                <thead>
+                  <tr>
+                    <th>Graha</th>
+                    <th>D1 sign</th>
+                    <th>D9 sign</th>
+                    <th>Vargottama</th>
+                    <th>Navamsa dignity</th>
+                    <th>Jaimini karaka</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {preset.planets.map((pl) => (
+                    <tr key={pl.name}>
+                      <td className="font-semibold whitespace-nowrap">
+                        <span className="mr-1.5" aria-hidden>{pl.symbol}</span>
+                        {pl.name}
+                      </td>
+                      <td>
+                        {ZODIAC_SIGNS[pl.rashiSignId]?.name} <span className="al-num text-muted-foreground">({pl.rashiDegree.toFixed(1)}°)</span>
+                      </td>
+                      <td>
+                        {ZODIAC_SIGNS[pl.navamsaSignId]?.name} <span className="al-num text-muted-foreground">(H{pl.navamsaHouse})</span>
+                      </td>
+                      <td>
+                        {pl.isVargottama ? <span className="al-badge">◈ Vargottama</span> : <span className="text-muted-foreground">—</span>}
+                      </td>
+                      <td className={pl.dignity === "exalted" ? "font-semibold" : ""}>{pl.dignityLabel}</td>
+                      <td className="text-muted-foreground">{pl.karakaTitle || "—"}</td>
                     </tr>
-                  </thead>
-                  <tbody className="divide-y divide-stone-100 dark:divide-stone-800/60">
-                    {preset.planets.map((pl) => (
-                      <tr key={pl.name} className="hover:bg-stone-50 dark:hover:bg-stone-800/40">
-                        <td className="py-2.5 font-semibold flex items-center gap-1.5">
-                          <span>{pl.symbol}</span>
-                          <span>{pl.name}</span>
-                        </td>
-                        <td className="py-2.5 text-stone-300 dark:text-stone-300 text-stone-600">
-                          {ZODIAC_SIGNS[pl.rashiSignId]?.name} ({pl.rashiDegree.toFixed(1)}°)
-                        </td>
-                        <td className="py-2.5 text-stone-300 dark:text-stone-300 text-stone-600">
-                          {ZODIAC_SIGNS[pl.navamsaSignId]?.name} (H{pl.navamsaHouse})
-                        </td>
-                        <td className="py-2.5">
-                          {pl.isVargottama ? (
-                            <span className="px-2 py-0.5 rounded bg-amber-500/10 text-amber-500 border border-amber-500/20 font-bold">
-                              ◈ Vargottama
-                            </span>
-                          ) : (
-                            <span className="text-stone-500">—</span>
-                          )}
-                        </td>
-                        <td className="py-2.5">
-                          <span className={pl.dignity === "exalted" ? "text-emerald-400 font-bold" : ""}>
-                            {pl.dignityLabel}
-                          </span>
-                        </td>
-                        <td className="py-2.5 text-stone-400">
-                          {pl.karakaTitle || "—"}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                  ))}
+                </tbody>
+              </table>
             </div>
-          </div>
-        )}
-
-        {/* ── Editorial Astrology Education Section ── */}
-        <div className="mt-16 pt-12 border-t border-stone-200 dark:border-stone-800 grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div>
-            <div className="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-500 flex items-center justify-center mb-3">
-              <Compass className="w-4 h-4" />
-            </div>
-            <h4 className="font-serif text-lg font-medium mb-2">
-              North Indian Kundli Geometry
-            </h4>
-            <p className="text-xs text-stone-400 font-light leading-relaxed">
-              In the diamond view, the twelve houses keep their places as the signs change with the ascendant. The outer square represents Earthly manifestation, the central
-              four diamonds represent the Kendra pillars of life (Vishnu Sthanas), and the four corners
-              hold the triangles of Dharma, Moksha, and desire.
-            </p>
-          </div>
-
-          <div>
-            <div className="w-8 h-8 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center mb-3">
-              <Heart className="w-4 h-4" />
-            </div>
-            <h4 className="font-serif text-lg font-medium mb-2">
-              The Navamsa (D9) as Soul & Spouse
-            </h4>
-            <p className="text-xs text-stone-400 font-light leading-relaxed">
-              Dividing each zodiac sign into 9 harmonic parts of 3°20' each (108 total in the zodiac),
-              the Navamsa chart reveals what endures after youthful struggles dissolve. It governs the
-              second half of life, the spiritual destiny, and reveals the true temperament and spiritual
-              bond of your marriage partner.
-            </p>
-          </div>
-
-          <div>
-            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-3">
-              <Crown className="w-4 h-4" />
-            </div>
-            <h4 className="font-serif text-lg font-medium mb-2">
-              Vargottama & Pushkara Navamsa
-            </h4>
-            <p className="text-xs text-stone-400 font-light leading-relaxed">
-              When a planet occupies the same sign in both D1 and D9, it achieves <em>Vargottama</em>
-              status, acting with the resilience and nobility of an exalted planet. Similarly, planets
-              situated in <em>Pushkara Navamsa</em> degrees are nourished by supreme cosmic grace, providing
-              healing even in challenging houses.
-            </p>
-          </div>
+          </section>
         </div>
-      </main>
-    </div>
+      )}
+
+      {/* ── About the Navamsa ── */}
+      <section className="mt-16 pt-10 border-t border-border grid grid-cols-1 md:grid-cols-3 gap-8">
+        {[
+          {
+            icon: Compass,
+            title: "North Indian chart geometry",
+            body: "In the diamond view, the twelve houses keep their places as the signs change with the ascendant. The outer square is the world of form, the four central diamonds are the kendra pillars of life (Vishnu sthanas), and the corner triangles hold dharma, moksha and desire.",
+          },
+          {
+            icon: Heart,
+            title: "The Navamsa as soul and spouse",
+            body: "Each sign is divided into nine parts of 3°20' (108 in the whole zodiac). The Navamsa shows what endures once the struggles of youth fall away: the second half of life, spiritual direction, and the nature of the bond with a marriage partner.",
+          },
+          {
+            icon: Crown,
+            title: "Vargottama and Pushkara Navamsa",
+            body: "A planet in the same sign in D1 and D9 is Vargottama and acts with the steadiness of an exalted planet. Planets in Pushkara Navamsa degrees are nourished and can bring healing even from difficult houses.",
+          },
+        ].map(({ icon: Icon, title, body }) => (
+          <div key={title}>
+            <Icon className="w-5 h-5 text-al-gold mb-3" aria-hidden />
+            <h3 className="text-lg font-extrabold tracking-tight mb-2">{title}</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">{body}</p>
+          </div>
+        ))}
+      </section>
+    </main>
   );
 }
 
+/** Square on/off switch in site tokens (no rounded pills outside buttons). */
+function Switch({ on }: { on: boolean }) {
+  return (
+    <span
+      aria-hidden
+      className={`inline-flex w-9 h-5 shrink-0 items-center border p-0.5 transition-colors ${
+        on ? "justify-end border-foreground bg-foreground" : "justify-start border-border bg-background"
+      }`}
+    >
+      <span className={`w-3.5 h-3.5 ${on ? "bg-background" : "bg-muted-foreground/50"}`} />
+    </span>
+  );
+}

@@ -60,7 +60,7 @@ const NorthIndianChart: React.FC<ChartProps> = ({
 
   return (
     <div className="flex flex-col items-center w-full">
-      <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-muted-foreground mb-4">
+      <p className="al-label mb-4 text-center">
         {title}
       </p>
 
@@ -152,41 +152,41 @@ const NorthIndianChart: React.FC<ChartProps> = ({
       </svg>
 
       {showDetail && (
-        <div className="mt-4 w-full max-w-[360px] min-h-[66px] border border-border glass-card px-4 py-3.5">
+        <div className="mt-4 w-full max-w-[360px] min-h-[66px] border border-border bg-card px-4 py-3.5">
           {active ? (
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="font-mono text-[11px] tracking-[0.12em] uppercase text-muted-foreground">
+                <span className="al-label">
                   House {active}{active === 1 && " · Lagna"}
                 </span>
-                <span className="font-body text-[15px] text-foreground font-medium">
-                  {SIGN_NAMES[activeSign]} <span className="text-muted-foreground text-[12px]">({activeSign})</span>
+                <span className="text-[.95rem] text-foreground font-semibold">
+                  {SIGN_NAMES[activeSign]} <span className="text-muted-foreground text-xs font-normal">({activeSign})</span>
                 </span>
               </div>
               {activePlanets.length ? (
                 <div className="flex flex-wrap gap-x-4 gap-y-1.5">
                   {activePlanets.map((p) => (
-                    <span key={p.name} className="font-body text-[14px] text-foreground inline-flex items-center gap-1.5">
+                    <span key={p.name} className="text-sm text-foreground inline-flex items-center gap-1.5">
                       <svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         strokeWidth={1.7} strokeLinecap="round" className="text-foreground">
                         {GLYPH[p.name]}
                       </svg>
                       {p.name}
                       {p.degree_in_sign != null && (
-                        <span className="text-muted-foreground font-mono text-[12px]">{p.degree_in_sign.toFixed(1)}°</span>
+                        <span className="text-muted-foreground al-num text-xs">{p.degree_in_sign.toFixed(1)}°</span>
                       )}
                       {p.is_retrograde && <span className="text-muted-foreground">℞</span>}
                     </span>
                   ))}
                 </div>
               ) : (
-                <span className="font-body text-[14px] text-muted-foreground">No planets here</span>
+                <span className="text-sm text-muted-foreground">No planets here</span>
               )}
             </div>
           ) : (
             <div className="flex items-center justify-center h-full py-2">
-              <span className="font-mono text-[11px] tracking-[0.12em] uppercase text-muted-foreground">
-                Hover or tap a house to read it →
+              <span className="text-sm text-muted-foreground">
+                Hover or tap a house to read it
               </span>
             </div>
           )}

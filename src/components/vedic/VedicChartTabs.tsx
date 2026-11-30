@@ -40,14 +40,14 @@ const toDMS = (deg: number) => {
 const pad2 = (n: number) => String(n).padStart(2, "0");
 
 const Row = ({ label, value }: { label: string; value?: string | number }) => (
-  <div className="flex justify-between items-baseline gap-4 py-3.5 border-b border-border/70 last:border-0">
-    <span className="font-mono text-[11px] tracking-[0.12em] uppercase text-muted-foreground shrink-0">{label}</span>
-    <span className="font-body text-[15px] text-foreground font-medium text-right">{value ?? "—"}</span>
+  <div className="flex justify-between items-baseline gap-4 py-2.5 border-b border-border last:border-0 text-[.92rem]">
+    <span className="text-muted-foreground shrink-0">{label}</span>
+    <span className="text-foreground font-semibold text-right">{value ?? "—"}</span>
   </div>
 );
 
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
-  <p className="font-mono text-[11px] tracking-[0.2em] uppercase text-foreground/70 mb-5 pb-2.5 border-b border-border">{children}</p>
+  <p className="al-label mb-3">{children}</p>
 );
 
 // ── Main Component ──────────────────────────────────────────────────────────
@@ -63,30 +63,26 @@ const VedicChartTabs = ({ kundliData, birth }: Props) => {
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
 
       {/* Tab bar */}
-      <div className="flex border border-border mb-8 max-w-3xl mx-auto">
+      <div className="al-tabs mb-8" role="group" aria-label="Chart views">
         {TABS.map(tab => (
-          <button key={tab.id} onClick={() => setActive(tab.id)}
-            className={`flex-1 flex items-center justify-center gap-2 py-4 font-mono text-[13px] tracking-[0.08em] uppercase transition-colors ${
-              active === tab.id
-                ? "bg-foreground text-background"
-                : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
-            }`}>
-            <span className="text-base">{tab.icon}</span>
-            <span>{tab.label}</span>
+          <button key={tab.id} type="button" onClick={() => setActive(tab.id)}
+            aria-pressed={active === tab.id}
+            className="al-tab">
+            {tab.label}
           </button>
         ))}
       </div>
 
-      <div className="max-w-5xl mx-auto">
+      <div>
         <AnimatePresence mode="wait">
           <motion.div key={active}
             initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2 }}>
-            {active === "charts"  && <ChartsTab  chart={chart} navamsa={navamsa} />}
+            {active === "charts"  && <><p className="text-sm text-muted-foreground mb-4 max-w-xl">The Navamsa (D9) is a second chart drawn from your first, read for relationships and inner strength.</p><ChartsTab  chart={chart} navamsa={navamsa} /></>}
             {active === "sky"     && <SkyTab     chart={chart} ascSignId={chart.ascendant?.sign_id ?? 1} />}
             {active === "basic"   && <BasicTab   chart={chart} birth={birth} kundliData={kundliData} />}
             {active === "planets" && <PlanetsTab chart={chart} />}
-            {active === "dasha"   && <DashaExplorer dasha={dasha} />}
+            {active === "dasha"   && <><p className="text-sm text-muted-foreground mb-4 max-w-xl">Your Vimshottari daśā is the timeline of planetary periods that shape each stage of your life.</p><DashaExplorer dasha={dasha} /></>}
           </motion.div>
         </AnimatePresence>
       </div>
@@ -120,7 +116,7 @@ const ChartsTab = ({ chart, navamsa }: { chart: any; navamsa: any }) => {
           { title: "Lagna · D1", placements: planets, asc: ascSignId, bhavas: houses },
           { title: "Navamsa · D9", placements: navPlanets, asc: navAscId, bhavas: navHouses },
         ].map(({ title, placements, asc, bhavas }) => (
-          <div key={title} className="border border-border glass-card p-5 flex flex-col items-center">
+          <div key={title} className="al-canvas !p-4 flex-col">
             {layout === "diamond" ? (
               <NorthIndianChart planets={placements} houses={bhavas} ascendantSignId={asc}
                 title={title} spotlight={spot} />
@@ -134,8 +130,8 @@ const ChartsTab = ({ chart, navamsa }: { chart: any; navamsa: any }) => {
 
       {/* Interactions — right rail */}
       <div className="space-y-4 order-1 lg:order-2 lg:sticky lg:top-24">
-        <div className="border border-border glass-card p-4">
-          <p className="font-mono text-[11px] tracking-[0.13em] uppercase text-muted-foreground mb-3 text-center lg:text-left">
+        <div className="al-panel">
+          <p className="al-label mb-3">
             Select a planet to read its placement
           </p>
           <div className="grid grid-cols-5 lg:grid-cols-3 gap-2">
@@ -146,10 +142,10 @@ const ChartsTab = ({ chart, navamsa }: { chart: any; navamsa: any }) => {
                   onClick={() => setSpot(isSel ? null : name)}
                   className={`flex flex-col items-center gap-1 py-2.5 border transition-all duration-200 ${
                     isSel ? "border-foreground bg-foreground text-background"
-                          : "border-border text-foreground hover:border-foreground/50 hover:bg-secondary/40"
+                          : "border-border bg-card text-foreground hover:border-foreground"
                   }`}>
                   <PlanetGlyph name={name} size={24} strokeWidth={1.6} />
-                  <span className="font-mono text-[9px] tracking-[0.1em] uppercase">{name.slice(0, 3)}</span>
+                  <span className="text-[.7rem] font-semibold">{name.slice(0, 3)}</span>
                 </button>
               );
             })}
@@ -159,9 +155,9 @@ const ChartsTab = ({ chart, navamsa }: { chart: any; navamsa: any }) => {
         <AnimatePresence mode="wait">
           {sel
             ? <SpotlightCard key={sel.name} planet={sel} />
-            : <div key="hint" className="border border-dashed border-border/70 px-4 py-8 text-center">
-                <span className="font-mono text-[11px] tracking-[0.1em] text-muted-foreground/70">
-                  Select a planet above to read it →
+            : <div key="hint" className="border border-dashed border-border px-4 py-8 text-center">
+                <span className="text-sm text-muted-foreground">
+                  Select a planet above to read it
                 </span>
               </div>}
         </AnimatePresence>
@@ -175,20 +171,21 @@ const ChartsTab = ({ chart, navamsa }: { chart: any; navamsa: any }) => {
 const SkyTab = ({ chart, ascSignId }: { chart: any; ascSignId: number }) => {
   const planets = chart.planets ?? [];
   const ascIndex = ascSignId - 1;
+  const [layout, setLayout] = useState<ChartLayout>("circular");
   return (
     <div className="space-y-6">
 
       {/* Your rising sign — locked to the real ascendant */}
-      <div className="border border-border glass-card p-6 md:p-8 grid lg:grid-cols-[0.8fr_1.2fr] gap-8 lg:gap-12 items-center">
+      <div className="al-panel !p-5 md:!p-8 grid lg:grid-cols-[0.8fr_1.2fr] gap-8 lg:gap-12 items-center">
         <div className="text-center lg:text-left">
-          <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-muted-foreground mb-3">
-            ✦ your rising sign · lagna
+          <p className="al-label mb-3">
+            Your rising sign · Lagna
           </p>
-          <h3 className="font-display text-4xl md:text-5xl font-bold text-foreground leading-tight mb-1">
+          <h3 className="!text-[clamp(2rem,4vw,2.8rem)] !font-extrabold !tracking-[-0.02em] text-foreground !leading-[1.05] !mb-1">
             {SIGN_NAMES[ascIndex + 1]}
           </h3>
-          <p className="font-mono text-[11px] tracking-[0.15em] uppercase text-muted-foreground mb-5">rising · ascendant</p>
-          <p className="font-body text-[15px] text-foreground/75 leading-[1.8] max-w-sm mx-auto lg:mx-0">
+          <p className="text-sm text-muted-foreground mb-5">Rising sign, the ascendant</p>
+          <p className="text-[1rem] text-muted-foreground leading-[1.6] max-w-sm mx-auto lg:mx-0">
             Standing at your birthplace and looking east, this is the sign that was
             climbing over the horizon the minute you were born. It sets the frame your
             whole chart is built on.
@@ -198,21 +195,25 @@ const SkyTab = ({ chart, ascSignId }: { chart: any; ascSignId: number }) => {
       </div>
 
       {/* The geocentric sky snapshot */}
-      <div className="border border-border glass-card p-6 md:p-8 grid lg:grid-cols-[1.2fr_0.8fr] gap-8 lg:gap-12 items-center">
-        <SkySnapshot planets={planets} ascendant={chart.ascendant ?? { sign_id: ascSignId }} />
+      <div className="al-panel !p-5 md:!p-8 grid lg:grid-cols-[1.2fr_0.8fr] gap-8 lg:gap-12 items-center">
+        <div>
+          <ChartLayoutPicker value={layout} onChange={setLayout} />
+          {layout === "circular" ? <SkySnapshot planets={planets} ascendant={chart.ascendant ?? { sign_id: ascSignId }} /> :
+            <RashiDiagram layout={layout} planets={planets} ascendantSignId={ascSignId} title="Birth sky" />}
+        </div>
         <div className="text-center lg:text-left">
-          <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-muted-foreground mb-3">
-            ✦ the sky above your birthplace
+          <p className="al-label mb-3">
+            The sky above your birthplace
           </p>
-          <h3 className="font-display text-4xl md:text-5xl font-bold text-foreground leading-tight mb-5">
-            How the sky <span className="font-semibold text-foreground">actually</span> looked
+          <h3 className="!text-[clamp(2rem,4vw,2.8rem)] !font-extrabold !tracking-[-0.02em] text-foreground !leading-[1.05] !mb-5">
+            How the sky actually looked
           </h3>
-          <p className="font-body text-[15px] text-foreground/75 leading-[1.8] max-w-sm mx-auto lg:mx-0 mb-4">
-            Earth at the centre, the zodiac belt around it, and every planet exactly
-            where it stood that moment. Hover anything to read it.
+          <p className="text-[1rem] text-muted-foreground leading-[1.6] max-w-sm mx-auto lg:mx-0 mb-4">
+            {layout === "circular" ? "Earth sits at the centre, with the zodiac belt around it. Select a planet or sign to explore its placement." :
+              "Each compartment holds one sign. Asc marks the sign rising at birth, and the letters show the grahas in each sign."}
           </p>
-          <p className="font-mono text-[11px] tracking-[0.12em] uppercase text-muted-foreground/70">
-            ↳ flattened into the 12 houses you see in <span className="text-foreground">Charts</span>
+          <p className="text-sm text-muted-foreground">
+            Flattened into the 12 houses you see in <span className="font-semibold text-foreground">Charts</span>.
           </p>
         </div>
       </div>
@@ -234,20 +235,20 @@ const SpotlightCard = ({ planet }: { planet: any }) => {
     <motion.div
       initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.25 }}
-      className="border border-border glass-card p-5">
+      className="al-panel">
 
       <div className="flex items-center gap-3.5 mb-4">
         <div className="shrink-0 w-14 h-14 border border-border flex items-center justify-center">
           <PlanetGlyph name={planet.name} size={30} strokeWidth={1.4} />
         </div>
         <div className="min-w-0">
-          <h3 className="font-display text-2xl font-bold text-foreground leading-none mb-1.5">{planet.name}</h3>
+          <h3 className="text-foreground !leading-none !mb-1.5">{planet.name}</h3>
           <div className="flex items-center gap-1.5 flex-wrap">
             {planet.is_retrograde && (
-              <span className="font-mono text-[9px] tracking-[0.1em] uppercase text-muted-foreground border border-border px-1.5 py-0.5">℞</span>
+              <span className="al-badge" title="Retrograde">℞ Retrograde</span>
             )}
             {dig.type !== "neutral" && (
-              <span className={`font-mono text-[9px] tracking-[0.1em] uppercase border px-1.5 py-0.5 ${DIGNITY_TONE[dig.type]}`}>
+              <span className={`al-badge ${DIGNITY_TONE[dig.type]}`}>
                 {dig.mark} {dig.label}
               </span>
             )}
@@ -255,7 +256,7 @@ const SpotlightCard = ({ planet }: { planet: any }) => {
         </div>
       </div>
 
-      <p className="font-body text-[14px] text-foreground/80 leading-[1.6] mb-4">{MEANING[planet.name]}</p>
+      <p className="text-[.92rem] text-muted-foreground leading-[1.6] mb-4">{MEANING[planet.name]}</p>
 
       <div className="grid grid-cols-2 gap-x-4 gap-y-3.5">
         <Stat label="Sign" value={`${planet.sign} (${planet.sign_id})`} />
@@ -264,11 +265,11 @@ const SpotlightCard = ({ planet }: { planet: any }) => {
         <Stat label="Nakshatra" value={planet.nakshatra ?? "—"} />
       </div>
 
-      <div className="mt-4 pt-3.5 border-t border-border/60">
-        <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-muted-foreground">Aspects houses</span>
+      <div className="mt-4 pt-3.5 border-t border-border">
+        <span className="al-label">Aspects houses</span>
         <div className="flex flex-wrap gap-1.5 mt-2">
           {asp.map((h: number) => (
-            <span key={h} className="font-mono text-[12px] text-foreground border border-border min-w-[28px] h-7 px-1.5 flex items-center justify-center">{h}</span>
+            <span key={h} className="al-num text-[.8rem] text-foreground border border-border min-w-[28px] h-7 px-1.5 flex items-center justify-center">{h}</span>
           ))}
         </div>
       </div>
@@ -278,8 +279,8 @@ const SpotlightCard = ({ planet }: { planet: any }) => {
 
 const Stat = ({ label, value }: { label: string; value: string }) => (
   <div>
-    <p className="font-mono text-[10px] tracking-[0.15em] uppercase text-muted-foreground mb-1">{label}</p>
-    <p className="font-body text-[15px] text-foreground font-medium leading-tight">{value}</p>
+    <p className="al-label mb-1">{label}</p>
+    <p className="text-[.95rem] text-foreground font-semibold leading-tight">{value}</p>
   </div>
 );
 
@@ -288,9 +289,9 @@ const Stat = ({ label, value }: { label: string; value: string }) => (
 const BasicTab = ({ chart, birth, kundliData }: { chart: any; birth: BirthData; kundliData: any }) => {
   const asc = chart.ascendant ?? {};
   return (
-    <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
-      <div className="border border-border p-6">
-        <SectionTitle>Birth Info</SectionTitle>
+    <div className="grid md:grid-cols-2 gap-6 max-w-4xl">
+      <div className="al-panel !mt-0">
+        <SectionTitle>Birth details</SectionTitle>
         {kundliData?.name && <Row label="Name" value={kundliData.name} />}
         <Row label="Date" value={`${pad2(birth.day)}/${pad2(birth.month)}/${birth.year}`} />
         <Row label="Time" value={`${pad2(birth.hour12)}:${pad2(birth.minute)} ${birth.isPM ? "PM" : "AM"}`} />
@@ -298,7 +299,7 @@ const BasicTab = ({ chart, birth, kundliData }: { chart: any; birth: BirthData; 
         <Row label="Timezone"  value={birth.tz_str} />
         <Row label="Ayanamsha" value={chart.ayanamsha != null ? `${chart.ayanamsha}° (Lahiri)` : undefined} />
       </div>
-      <div className="border border-border p-6">
+      <div className="al-panel !mt-0">
         <SectionTitle>Lagna (Ascendant)</SectionTitle>
         <Row label="Sign"        value={asc.sign} />
         <Row label="Degree"      value={asc.degree_in_sign != null ? toDMS(asc.degree_in_sign) : undefined} />
@@ -320,12 +321,12 @@ const toDM = (deg: number) => {
 const PlanetsTab = ({ chart }: { chart: any }) => {
   const planets = chart.planets ?? [];
   return (
-    <div className="border border-border overflow-x-auto">
-      <table className="w-full min-w-[600px]">
+    <div className="al-table-wrap !mb-0">
+      <table className="al-table min-w-[600px]">
         <thead>
-          <tr className="border-b border-border bg-secondary/30">
+          <tr>
             {["Planet", "Sign", "Degree", "House", "Nakshatra", "Pada"].map(h => (
-              <th key={h} className="text-left py-3.5 px-4 font-mono text-[11px] tracking-[0.12em] uppercase text-muted-foreground">
+              <th key={h}>
                 {h}
               </th>
             ))}
@@ -333,25 +334,25 @@ const PlanetsTab = ({ chart }: { chart: any }) => {
         </thead>
         <tbody>
           {planets.map((p: any, i: number) => (
-            <tr key={i} className="border-b border-border/70 last:border-0 hover:bg-secondary/20 transition-colors">
-              <td className="py-4 px-4">
-                <span className="font-body text-[15px] text-foreground font-semibold flex items-center gap-2.5">
+            <tr key={i}>
+              <td>
+                <span className="text-foreground font-semibold flex items-center gap-2.5">
                   <PlanetGlyph name={p.name} size={20} strokeWidth={1.7} className="text-foreground shrink-0" />
                   {p.name}
-                  {p.is_retrograde && <span className="font-mono text-[11px] text-muted-foreground">℞</span>}
+                  {p.is_retrograde && <span className="text-xs text-muted-foreground" title="Retrograde">℞</span>}
                 </span>
               </td>
-              <td className="py-4 px-4 font-body text-[15px] text-foreground">{p.sign}</td>
-              <td className="py-4 px-4 font-mono text-[13px] text-muted-foreground">
+              <td>{p.sign}</td>
+              <td className="al-num text-muted-foreground">
                 {p.degree_in_sign != null ? toDM(p.degree_in_sign) : "—"}
               </td>
-              <td className="py-4 px-4">
-                <span className="font-mono text-[14px] text-foreground font-semibold inline-flex items-center justify-center w-7 h-7 border border-border">
+              <td>
+                <span className="al-num text-foreground font-semibold inline-flex items-center justify-center w-7 h-7 border border-border">
                   {p.house ?? "—"}
                 </span>
               </td>
-              <td className="py-4 px-4 font-body text-[14px] text-foreground">{p.nakshatra ?? "—"}</td>
-              <td className="py-4 px-4 font-mono text-[14px] text-foreground">{p.pada ?? "—"}</td>
+              <td>{p.nakshatra ?? "—"}</td>
+              <td className="al-num">{p.pada ?? "—"}</td>
             </tr>
           ))}
         </tbody>

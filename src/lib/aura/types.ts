@@ -2,6 +2,7 @@ export type AuraColorId =
   | "indigo"
   | "blue"
   | "gold"
+  | "yellow"
   | "green"
   | "pink"
   | "red"

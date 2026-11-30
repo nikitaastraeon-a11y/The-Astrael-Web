@@ -127,8 +127,8 @@ export default function HumanDesignStudio() {
           day,
           hour,
           minute,
-          lat: formData.lat || 40.7128,
-          lng: formData.lng || -74.006,
+          lat: formData.lat ?? 40.7128,
+          lng: formData.lng ?? -74.006,
           tz_str: formData.timezone || "AUTO",
         });
 
@@ -150,8 +150,8 @@ export default function HumanDesignStudio() {
         birthTime: formData.birthTime,
         birthPlace: formData.birthPlace,
         coordinates: {
-          lat: formData.lat || 40.7128,
-          lng: formData.lng || -74.006,
+          lat: formData.lat ?? 40.7128,
+          lng: formData.lng ?? -74.006,
         },
         timezone: formData.timezone || "UTC",
         utcTime: `${formData.birthDate} ${formData.birthTime}:00 UTC`,

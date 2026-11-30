@@ -1,12 +1,13 @@
 import React from "react";
 import { NavamsaThemeKey, NAVAMSA_THEMES } from "./navamsaData";
-import { Check, Sparkles } from "lucide-react";
+import { Check } from "lucide-react";
 
 interface NavamsaThemeSelectorProps {
   currentTheme: NavamsaThemeKey;
   onSelectTheme: (theme: NavamsaThemeKey) => void;
 }
 
+/** Design-style picker. The cards are site panels; only the swatches show the artwork palettes. */
 export const NavamsaThemeSelector: React.FC<NavamsaThemeSelectorProps> = ({
   currentTheme,
   onSelectTheme,
@@ -14,60 +15,44 @@ export const NavamsaThemeSelector: React.FC<NavamsaThemeSelectorProps> = ({
   const themeList = Object.values(NAVAMSA_THEMES);
 
   return (
-    <div className="w-full">
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center gap-2">
-          <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-          <span className="font-mono text-xs uppercase tracking-[0.2em] font-medium text-stone-400">
-            Select Navamsa Design Style ({themeList.length} Variations)
-          </span>
-        </div>
-        <span className="font-mono text-[11px] text-stone-500">
-          Vedic North Indian Architecture
-        </span>
+    <section className="w-full">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+        <span className="al-label">Design style ({themeList.length})</span>
+        <span className="text-xs text-muted-foreground">North Indian chart artwork</span>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {themeList.map((theme) => {
           const isSelected = currentTheme === theme.id;
           return (
             <button
               key={theme.id}
+              type="button"
+              aria-pressed={isSelected}
               onClick={() => onSelectTheme(theme.id)}
-              className={`group relative text-left p-3.5 rounded-xl border transition-all duration-300 flex flex-col justify-between ${
-                isSelected
-                  ? "border-amber-400/90 bg-stone-900/90 shadow-lg scale-[1.02] ring-1 ring-amber-400/50"
-                  : "border-stone-200 dark:border-stone-800 bg-white/70 dark:bg-stone-900/40 hover:border-stone-400 dark:hover:border-stone-700 hover:shadow-md"
+              className={`relative min-w-0 text-left p-3.5 border bg-card text-foreground transition-colors flex flex-col justify-between ${
+                isSelected ? "border-foreground ring-1 ring-inset ring-foreground" : "border-border hover:border-foreground"
               }`}
             >
-              {/* Top Row: Theme Name + Checkmark */}
               <div className="flex items-start justify-between gap-2 mb-2">
-                <div>
-                  <span className="font-mono text-[9px] uppercase tracking-widest text-amber-500 block mb-0.5">
-                    {theme.era}
-                  </span>
-                  <h4 className="font-serif font-medium text-[15px] leading-snug">
-                    {theme.name}
-                  </h4>
+                <div className="min-w-0">
+                  <span className="al-label !text-[.62rem] mb-1">{theme.era}</span>
+                  <span className="block font-bold text-[15px] leading-snug">{theme.name}</span>
                 </div>
                 {isSelected && (
-                  <span className="w-5 h-5 rounded-full bg-amber-500 text-stone-950 flex items-center justify-center shrink-0 shadow">
+                  <span className="w-5 h-5 bg-foreground text-background flex items-center justify-center shrink-0" aria-hidden>
                     <Check className="w-3 h-3 stroke-[3]" />
                   </span>
                 )}
               </div>
 
-              {/* Tagline */}
-              <p className="text-[11px] text-stone-500 dark:text-stone-400 font-light line-clamp-2 mb-3">
-                {theme.tagline}
-              </p>
+              <p className="text-xs text-muted-foreground line-clamp-2 mb-3">{theme.tagline}</p>
 
-              {/* Color Swatch Dots */}
-              <div className="flex items-center gap-1.5 pt-2 border-t border-stone-100 dark:border-stone-800/80">
+              <div className="flex items-center gap-1.5 pt-2 border-t border-border" aria-hidden>
                 {theme.sampleColors.map((color, i) => (
                   <span
                     key={i}
-                    className="w-3.5 h-3.5 rounded-full border border-black/10 shadow-sm shrink-0"
+                    className="w-4 h-4 border border-border shrink-0"
                     style={{ backgroundColor: color }}
                   />
                 ))}
@@ -76,9 +61,8 @@ export const NavamsaThemeSelector: React.FC<NavamsaThemeSelectorProps> = ({
           );
         })}
       </div>
-    </div>
+    </section>
   );
 };
 
 export default NavamsaThemeSelector;
-

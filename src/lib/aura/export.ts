@@ -38,8 +38,6 @@ export function generateFileName(
  * Renders a full high-resolution canvas offscreen and initiates download
  */
 export async function downloadHighResAuraArtwork(options: ExportOptions): Promise<void> {
-  const { customer: _c, ...design } = options;
-  if (!(await unlockArtwork("aura:" + JSON.stringify(design) + JSON.stringify(_c)))) return;
   const {
     mode,
     auraConfig,
@@ -49,6 +47,9 @@ export async function downloadHighResAuraArtwork(options: ExportOptions): Promis
     customWidth = 2400,
     customHeight = 3200,
   } = options;
+
+  const design = { mode, config: mode === "card" ? auraConfig : portraitConfig, customer };
+  if (!(await unlockArtwork("aura:" + JSON.stringify(design)))) return;
 
   const offscreen = document.createElement("canvas");
   offscreen.width = customWidth;

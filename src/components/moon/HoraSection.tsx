@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sun, Moon, Clock, ChevronDown, ChevronUp } from "lucide-react";
+import { Sun, Moon, ChevronDown, ChevronUp } from "lucide-react";
 import { getDayHoras, getCurrentHora, getWeekHoraHighlights, PLANET_INFO, type HoraEntry } from "@/lib/hora";
 
 const DAY_LABELS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -20,68 +20,44 @@ export default function HoraSection() {
     d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true });
 
   return (
-    <section className="max-w-6xl mx-auto px-4 pb-20">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-      >
+    <section className="mt-16 pt-10 border-t border-border">
+      <div>
         {/* Header */}
-        <div className="text-center mb-8">
-          <h2 className="font-[var(--font-display)] text-3xl md:text-4xl font-bold mb-2 tracking-wide">
-            <span className="text-[#d4af37]">☉</span> Planetary Hora
-          </h2>
-          <p className="text-sm opacity-50 max-w-xl mx-auto">
-            Each hour of the day is governed by a planet. Choose auspicious horas to align your activities with cosmic energy.
+        <div className="max-w-xl mb-6">
+          <p className="al-eyebrow">Hora</p>
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Planetary hours</h2>
+          <p className="text-muted-foreground">
+            Each hour of the day is ruled by a planet. Choose a good hora to line up what you do with the sky.
           </p>
         </div>
 
-        {/* Current Hora Banner */}
+        {/* Current hora */}
         {currentHora && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="rounded-2xl p-5 mb-8 text-center"
-            style={{
-              background: `linear-gradient(135deg, ${currentHora.color}15, ${currentHora.color}08)`,
-              border: `1px solid ${currentHora.color}30`,
-            }}
-          >
-            <p className="text-[10px] font-mono tracking-[0.2em] uppercase opacity-50 mb-1">
-              CURRENT HORA
-            </p>
-            <div className="flex items-center justify-center gap-3 mb-2">
-              <span className="text-3xl" style={{ color: currentHora.color }}>{currentHora.symbol}</span>
-              <span className="text-2xl font-light">{currentHora.planet} Hora</span>
-              {currentHora.isDay ? (
-                <Sun className="w-4 h-4 opacity-40" />
-              ) : (
-                <Moon className="w-4 h-4 opacity-40" />
-              )}
+          <div className="al-panel !border-foreground mb-6 !flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <span className="al-label mb-1">Current hora</span>
+              <div className="flex items-center gap-3">
+                <span className="text-3xl text-al-gold" aria-hidden>{currentHora.symbol}</span>
+                <span className="text-2xl font-extrabold tracking-tight">{currentHora.planet} hora</span>
+                {currentHora.isDay ? (
+                  <Sun className="w-4 h-4 text-muted-foreground" aria-label="Day" />
+                ) : (
+                  <Moon className="w-4 h-4 text-muted-foreground" aria-label="Night" />
+                )}
+              </div>
+              <p className="text-sm text-muted-foreground mt-1 max-w-md">{currentHora.significance}</p>
             </div>
-            <p className="text-xs opacity-50">
+            <p className="al-num text-sm sm:text-right shrink-0">
               {formatTime(currentHora.startTime)} – {formatTime(currentHora.endTime)}
             </p>
-            <p className="text-xs mt-2 opacity-60 max-w-md mx-auto">
-              ✦ {currentHora.significance}
-            </p>
-          </motion.div>
+          </div>
         )}
 
-        {/* View Toggle */}
-        <div className="flex justify-center gap-2 mb-6">
+        {/* View toggle */}
+        <div className="al-tabs !mb-6 !border-b-0" role="group" aria-label="Hora view">
           {(["today", "week"] as View[]).map((v) => (
-            <button
-              key={v}
-              onClick={() => setView(v)}
-              className={`px-5 py-2 rounded-full text-xs font-mono tracking-wider uppercase transition-all ${
-                view === v
-                  ? "bg-[#d4af37]/15 text-[#d4af37] border border-[#d4af37]/30"
-                  : "border border-white/10 opacity-50 hover:opacity-80"
-              }`}
-            >
-              {v === "today" ? "Today's Horas" : "Weekly Overview"}
+            <button key={v} type="button" className="al-tab" aria-pressed={view === v} onClick={() => setView(v)}>
+              {v === "today" ? "Today’s horas" : "This week"}
             </button>
           ))}
         </div>
@@ -94,32 +70,23 @@ export default function HoraSection() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
             >
-              {/* Day Info */}
-              <div className="flex items-center justify-between mb-4 px-2">
-                <div className="flex items-center gap-2">
-                  <span className="text-lg" style={{ color: PLANET_INFO[dayInfo.dayRuler]?.color }}>
-                    {dayInfo.dayRulerSymbol}
-                  </span>
-                  <span className="text-sm font-light">
-                    Day Ruler: <span className="text-[#d4af37]">{dayInfo.dayRuler}</span>
-                  </span>
-                </div>
-                <div className="text-[10px] font-mono opacity-40">
-                  ↑ {formatTime(dayInfo.sunrise)} · ↓ {formatTime(dayInfo.sunset)}
-                </div>
+              {/* Day info */}
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4 text-sm">
+                <p>
+                  <span className="text-al-gold mr-1.5" aria-hidden>{dayInfo.dayRulerSymbol}</span>
+                  Day ruler: <strong>{dayInfo.dayRuler}</strong>
+                </p>
+                <p className="al-num text-xs text-muted-foreground">
+                  Sunrise {formatTime(dayInfo.sunrise)} · Sunset {formatTime(dayInfo.sunset)}
+                </p>
               </div>
 
-              <div className="grid md:grid-cols-2 gap-6">
-                {/* Day Horas */}
-                <div
-                  className="rounded-2xl p-5"
-                  style={{ background: "rgba(255,255,240,0.02)", border: "1px solid rgba(255,255,240,0.06)" }}
-                >
-                  <div className="flex items-center gap-2 mb-4">
-                    <Sun className="w-4 h-4 text-[#d4af37]" />
-                    <span className="text-sm font-mono tracking-wider uppercase opacity-60">Day Horas</span>
-                  </div>
-                  <div className="space-y-1">
+              <div className="grid md:grid-cols-2 gap-4">
+                <div className="al-panel !mt-0">
+                  <p className="al-panel-title flex items-center gap-2">
+                    <Sun className="w-3.5 h-3.5" /> Day horas
+                  </p>
+                  <div>
                     {dayInfo.dayHoras.map((h, i) => (
                       <HoraRow
                         key={i}
@@ -134,16 +101,11 @@ export default function HoraSection() {
                   </div>
                 </div>
 
-                {/* Night Horas */}
-                <div
-                  className="rounded-2xl p-5"
-                  style={{ background: "rgba(255,255,240,0.02)", border: "1px solid rgba(255,255,240,0.06)" }}
-                >
-                  <div className="flex items-center gap-2 mb-4">
-                    <Moon className="w-4 h-4 text-[#94a3b8]" />
-                    <span className="text-sm font-mono tracking-wider uppercase opacity-60">Night Horas</span>
-                  </div>
-                  <div className="space-y-1">
+                <div className="al-panel !mt-0">
+                  <p className="al-panel-title flex items-center gap-2">
+                    <Moon className="w-3.5 h-3.5" /> Night horas
+                  </p>
+                  <div>
                     {dayInfo.nightHoras.map((h, i) => (
                       <HoraRow
                         key={i}
@@ -166,61 +128,44 @@ export default function HoraSection() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
                 {weekHighlights.map((day, i) => {
                   const isToday = day.date.toDateString() === now.toDateString();
-                  const rulerInfo = PLANET_INFO[day.dayRuler];
                   return (
-                    <motion.div
+                    <div
                       key={i}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: i * 0.05 }}
-                      className={`rounded-xl p-4 text-center ${isToday ? "ring-1 ring-[#d4af37]/40" : ""}`}
-                      style={{
-                        background: isToday ? "rgba(212,175,55,0.08)" : "rgba(255,255,240,0.02)",
-                        border: "1px solid rgba(255,255,240,0.06)",
-                      }}
+                      className={`p-3 text-center border bg-card ${isToday ? "border-foreground ring-1 ring-inset ring-foreground" : "border-border"}`}
                     >
-                      <p className="text-[10px] font-mono opacity-40 mb-1">
-                        {DAY_LABELS[day.date.getDay()]}
-                      </p>
-                      <p className="text-xs opacity-60 mb-2">
+                      <span className="al-label">{DAY_LABELS[day.date.getDay()]}</span>
+                      <p className="text-xs text-muted-foreground mb-2">
                         {day.date.toLocaleDateString("en-US", { month: "short", day: "numeric" })}
                       </p>
-                      <span className="text-2xl block mb-1" style={{ color: rulerInfo?.color }}>
-                        {day.symbol}
-                      </span>
-                      <p className="text-xs font-light">{day.dayRuler}</p>
-                      <div className="mt-3 pt-2 border-t border-white/5">
-                        <p className="text-[9px] font-mono opacity-30 mb-0.5">BEST HORA</p>
-                        <p className="text-[10px]" style={{ color: day.bestHora.color }}>
-                          {day.bestHora.symbol} {day.bestHora.planet}
+                      <span className="text-2xl block mb-1 text-al-gold" aria-hidden>{day.symbol}</span>
+                      <p className="text-sm font-semibold">{day.dayRuler}</p>
+                      <div className="mt-3 pt-2 border-t border-border">
+                        <p className="text-[.68rem] text-muted-foreground mb-0.5">Best hora</p>
+                        <p className="text-xs font-semibold">
+                          <span className="text-al-gold" aria-hidden>{day.bestHora.symbol}</span> {day.bestHora.planet}
                         </p>
-                        <p className="text-[9px] opacity-40">
+                        <p className="al-num text-[.68rem] text-muted-foreground">
                           {day.bestHora.startTime.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true })}
                         </p>
                       </div>
-                    </motion.div>
+                    </div>
                   );
                 })}
               </div>
 
-              {/* Planet Guide */}
-              <div
-                className="rounded-2xl p-5 mt-6"
-                style={{ background: "rgba(255,255,240,0.02)", border: "1px solid rgba(255,255,240,0.06)" }}
-              >
-                <h4 className="text-sm font-mono tracking-wider uppercase opacity-50 mb-4">
-                  Planetary Hora Guide
-                </h4>
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {/* Planet guide */}
+              <div className="al-panel mt-6">
+                <p className="al-panel-title">What each hora is good for</p>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6">
                   {Object.entries(PLANET_INFO).map(([planet, info]) => (
-                    <div key={planet} className="flex gap-3 p-3 rounded-lg" style={{ background: `${info.color}08` }}>
-                      <span className="text-xl" style={{ color: info.color }}>{info.symbol}</span>
+                    <div key={planet} className="flex gap-3 py-3 border-b border-border">
+                      <span className="text-xl text-al-gold w-6 text-center shrink-0" aria-hidden>{info.symbol}</span>
                       <div>
-                        <p className="text-xs font-medium" style={{ color: info.color }}>{planet}</p>
-                        <p className="text-[10px] opacity-50 mt-0.5 leading-relaxed">{info.goodFor}</p>
+                        <p className="text-sm font-semibold">{planet}</p>
+                        <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">{info.goodFor}</p>
                       </div>
                     </div>
                   ))}
@@ -229,14 +174,13 @@ export default function HoraSection() {
             </motion.div>
           )}
         </AnimatePresence>
-      </motion.div>
+      </div>
     </section>
   );
 }
 
 function HoraRow({
   hora,
-  index,
   isCurrent,
   isExpanded,
   onToggle,
@@ -250,30 +194,21 @@ function HoraRow({
   formatTime: (d: Date) => string;
 }) {
   return (
-    <div
-      className={`rounded-lg transition-all cursor-pointer ${
-        isCurrent ? "ring-1" : "hover:bg-white/3"
-      }`}
-      style={{
-        background: isCurrent ? `${hora.color}12` : undefined,
-        borderColor: isCurrent ? `${hora.color}40` : undefined,
-        ...(isCurrent ? { ringColor: `${hora.color}40` } : {}),
-      }}
-      onClick={onToggle}
-    >
-      <div className="flex items-center gap-3 px-3 py-2">
-        <span className="text-sm" style={{ color: hora.color }}>{hora.symbol}</span>
-        <span className="text-xs flex-1">{hora.planet}</span>
-        <span className="text-[10px] font-mono opacity-40">
+    <div className={`border-b border-border last:border-b-0 ${isCurrent ? "bg-background" : ""}`}>
+      <button
+        type="button"
+        aria-expanded={isExpanded}
+        onClick={onToggle}
+        className="w-full flex items-center gap-3 px-2 py-2 text-left hover:bg-background transition-colors"
+      >
+        <span className="text-sm w-4 text-center text-al-gold" aria-hidden>{hora.symbol}</span>
+        <span className={`text-sm flex-1 ${isCurrent ? "font-bold" : ""}`}>{hora.planet}</span>
+        <span className="al-num text-xs text-muted-foreground">
           {formatTime(hora.startTime)} – {formatTime(hora.endTime)}
         </span>
-        {isCurrent && (
-          <span className="text-[8px] font-mono tracking-wider uppercase px-1.5 py-0.5 rounded-full bg-[#d4af37]/20 text-[#d4af37]">
-            NOW
-          </span>
-        )}
-        {isExpanded ? <ChevronUp className="w-3 h-3 opacity-30" /> : <ChevronDown className="w-3 h-3 opacity-30" />}
-      </div>
+        {isCurrent && <span className="al-badge al-badge--ink !text-[.65rem] !px-1.5 !py-0">Now</span>}
+        {isExpanded ? <ChevronUp className="w-3.5 h-3.5 text-muted-foreground" /> : <ChevronDown className="w-3.5 h-3.5 text-muted-foreground" />}
+      </button>
       <AnimatePresence>
         {isExpanded && (
           <motion.div
@@ -282,8 +217,8 @@ function HoraRow({
             exit={{ height: 0, opacity: 0 }}
             className="overflow-hidden"
           >
-            <p className="text-[10px] opacity-50 px-3 pb-2 leading-relaxed">
-              ✦ Best for: {hora.significance}
+            <p className="text-xs text-muted-foreground px-2 pb-2 pl-9 leading-relaxed">
+              Good for: {hora.significance}
             </p>
           </motion.div>
         )}

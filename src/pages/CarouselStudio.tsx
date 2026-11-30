@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { Download, ArrowRight, Sparkles, Layers, ChevronRight, Check } from "lucide-react";
+import { Download, ArrowRight } from "lucide-react";
 import html2canvas from "html2canvas";
 import { toast } from "sonner";
 
@@ -315,37 +315,31 @@ export default function CarouselStudio() {
   const currentData = ZODIAC_DATA[currentSign] || ZODIAC_DATA.aries;
 
   return (
-    <div className="min-h-screen bg-[#111113] text-[#ededef] flex flex-col">
+    <div className="al-studio">
+      <header className="al-studio-head">
+        <p className="al-eyebrow">Studio · 4:5 carousel</p>
+        <h1>Carousel studio</h1>
+        <p>
+          Build a three-slide zodiac season carousel for Instagram: a moodboard cover, the
+          season's energy and a closing mantra. Pick a sign, edit the words, export each slide.
+        </p>
+      </header>
 
-      <div className="flex-1 flex overflow-hidden pt-16">
-        {/* Left Sidebar Controls */}
-        <aside className="w-[420px] bg-[#18181b] border-r border-[#27272a] flex flex-col h-[calc(100vh-64px)] z-20">
-          <div className="p-5 border-b border-[#27272a] flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#c49a8a]" />
-              <h1 className="font-serif text-lg tracking-wide">Editorial Studio</h1>
-            </div>
-            <span className="text-[10px] tracking-widest font-mono uppercase bg-[#27272a] text-[#a1a1aa] px-2 py-0.5 rounded">
-              4:5 CAROUSEL
-            </span>
-          </div>
-
-          <div className="flex-1 overflow-y-auto p-5 space-y-6">
+      <div className="al-studio-grid">
+        {/* Controls */}
+        <aside className="min-w-0">
+          <div className="al-panel space-y-6">
             {/* Zodiac Selector */}
             <div>
-              <label className="text-[11px] font-mono tracking-widest uppercase text-[#a1a1aa] block mb-2.5">
-                Select Zodiac Sign
-              </label>
-              <div className="grid grid-cols-4 gap-1.5">
+              <p className="al-label mb-2.5">Zodiac sign</p>
+              <div className="al-chips">
                 {Object.keys(ZODIAC_DATA).map((s) => (
                   <button
                     key={s}
+                    type="button"
                     onClick={() => selectSign(s)}
-                    className={`py-1.5 text-xs rounded transition-all capitalize font-medium ${
-                      currentSign === s
-                        ? "bg-white text-black font-semibold shadow"
-                        : "bg-[#222226] text-[#a1a1aa] hover:bg-[#2e2e33] hover:text-white"
-                    }`}
+                    aria-pressed={currentSign === s}
+                    className="al-tab capitalize"
                   >
                     {s}
                   </button>
@@ -355,179 +349,158 @@ export default function CarouselStudio() {
 
             {/* Slide Selector */}
             <div>
-              <label className="text-[11px] font-mono tracking-widest uppercase text-[#a1a1aa] block mb-2.5">
-                Carousel Slide View
-              </label>
-              <div className="grid grid-cols-3 gap-1.5">
-                <button
-                  onClick={() => setSlideNum(1)}
-                  className={`py-2 text-xs rounded border transition-all ${
-                    slideNum === 1
-                      ? "bg-[#2b2b30] border-[#52525b] text-white font-medium"
-                      : "bg-[#202024] border-[#27272a] text-[#888] hover:text-white"
-                  }`}
-                >
-                  01 · Moodboard
-                </button>
-                <button
-                  onClick={() => setSlideNum(2)}
-                  className={`py-2 text-xs rounded border transition-all ${
-                    slideNum === 2
-                      ? "bg-[#2b2b30] border-[#52525b] text-white font-medium"
-                      : "bg-[#202024] border-[#27272a] text-[#888] hover:text-white"
-                  }`}
-                >
-                  02 · Energy
-                </button>
-                <button
-                  onClick={() => setSlideNum(3)}
-                  className={`py-2 text-xs rounded border transition-all ${
-                    slideNum === 3
-                      ? "bg-[#2b2b30] border-[#52525b] text-white font-medium"
-                      : "bg-[#202024] border-[#27272a] text-[#888] hover:text-white"
-                  }`}
-                >
-                  03 · Mantra
-                </button>
+              <p className="al-label mb-2.5">Slide</p>
+              <div className="al-chips">
+                {([[1, "01 · Moodboard"], [2, "02 · Energy"], [3, "03 · Mantra"]] as const).map(([n, label]) => (
+                  <button
+                    key={n}
+                    type="button"
+                    onClick={() => setSlideNum(n)}
+                    aria-pressed={slideNum === n}
+                    className="al-tab flex-1 whitespace-nowrap"
+                  >
+                    {label}
+                  </button>
+                ))}
               </div>
             </div>
 
             {/* Inputs based on current slide */}
             {slideNum === 1 && (
-              <div className="space-y-4 pt-2 border-t border-[#27272a]">
+              <div className="space-y-4 pt-5 border-t border-border">
                 <div>
-                  <label className="text-xs text-[#a1a1aa] block mb-1">Studio / Brand Header</label>
+                  <label className="al-label mb-1.5">Studio / brand header</label>
                   <input
                     type="text"
                     value={brand}
                     onChange={(e) => setBrand(e.target.value)}
-                    className="w-full bg-[#121214] border border-[#2e2e33] rounded px-3 py-2 text-xs text-white focus:outline-none focus:border-[#666]"
+                    className="al-input"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-xs text-[#a1a1aa] block mb-1">Sign (Sans-serif)</label>
+                    <label className="al-label mb-1.5">Sign (sans)</label>
                     <input
                       type="text"
                       value={signWord}
                       onChange={(e) => setSignWord(e.target.value)}
-                      className="w-full bg-[#121214] border border-[#2e2e33] rounded px-3 py-2 text-xs text-white focus:outline-none focus:border-[#666]"
+                      className="al-input"
                     />
                   </div>
                   <div>
-                    <label className="text-xs text-[#a1a1aa] block mb-1">Suffix (Editorial Serif)</label>
+                    <label className="al-label mb-1.5">Suffix (serif)</label>
                     <input
                       type="text"
                       value={suffixWord}
                       onChange={(e) => setSuffixWord(e.target.value)}
-                      className="w-full bg-[#121214] border border-[#2e2e33] rounded px-3 py-2 text-xs text-white focus:outline-none focus:border-[#666]"
+                      className="al-input"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-xs text-[#a1a1aa] block mb-1">Start Date</label>
+                    <label className="al-label mb-1.5">Start date</label>
                     <input
                       type="text"
                       value={dateStart}
                       onChange={(e) => setDateStart(e.target.value)}
-                      className="w-full bg-[#121214] border border-[#2e2e33] rounded px-3 py-2 text-xs text-white focus:outline-none focus:border-[#666]"
+                      className="al-input"
                     />
                   </div>
                   <div>
-                    <label className="text-xs text-[#a1a1aa] block mb-1">End Date</label>
+                    <label className="al-label mb-1.5">End date</label>
                     <input
                       type="text"
                       value={dateEnd}
                       onChange={(e) => setDateEnd(e.target.value)}
-                      className="w-full bg-[#121214] border border-[#2e2e33] rounded px-3 py-2 text-xs text-white focus:outline-none focus:border-[#666]"
+                      className="al-input"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="text-xs text-[#a1a1aa] block mb-1">Woven Tag Quote</label>
+                  <label className="al-label mb-1.5">Woven tag quote</label>
                   <textarea
                     rows={2}
                     value={tagText}
                     onChange={(e) => setTagText(e.target.value)}
-                    className="w-full bg-[#121214] border border-[#2e2e33] rounded px-3 py-2 text-xs text-white focus:outline-none focus:border-[#666]"
+                    className="al-input"
                   />
                 </div>
               </div>
             )}
 
             {slideNum === 2 && (
-              <div className="space-y-4 pt-2 border-t border-[#27272a]">
+              <div className="space-y-4 pt-5 border-t border-border">
                 <div>
-                  <label className="text-xs text-[#a1a1aa] block mb-1">Headline</label>
+                  <label className="al-label mb-1.5">Headline</label>
                   <input
                     type="text"
                     value={slide2Head}
                     onChange={(e) => setSlide2Head(e.target.value)}
-                    className="w-full bg-[#121214] border border-[#2e2e33] rounded px-3 py-2 text-xs text-white focus:outline-none"
+                    className="al-input"
                   />
                 </div>
                 <div>
-                  <label className="text-xs text-[#a1a1aa] block mb-1">Theme 1</label>
+                  <label className="al-label mb-1.5">Theme 1</label>
                   <input
                     type="text"
                     value={theme1.title}
                     onChange={(e) => setTheme1({ ...theme1, title: e.target.value })}
-                    className="w-full bg-[#121214] border border-[#2e2e33] rounded px-3 py-1.5 text-xs text-white mb-1.5 focus:outline-none"
+                    className="al-input mb-2"
                   />
                   <textarea
                     rows={2}
                     value={theme1.desc}
                     onChange={(e) => setTheme1({ ...theme1, desc: e.target.value })}
-                    className="w-full bg-[#121214] border border-[#2e2e33] rounded px-3 py-1.5 text-xs text-white focus:outline-none"
+                    className="al-input"
                   />
                 </div>
               </div>
             )}
 
             {slideNum === 3 && (
-              <div className="space-y-4 pt-2 border-t border-[#27272a]">
+              <div className="space-y-4 pt-5 border-t border-border">
                 <div>
-                  <label className="text-xs text-[#a1a1aa] block mb-1">Mantra Quote</label>
+                  <label className="al-label mb-1.5">Mantra quote</label>
                   <textarea
                     rows={4}
                     value={mantraText}
                     onChange={(e) => setMantraText(e.target.value)}
-                    className="w-full bg-[#121214] border border-[#2e2e33] rounded px-3 py-2 text-xs text-white focus:outline-none"
+                    className="al-input"
                   />
                 </div>
               </div>
             )}
-          </div>
 
-          {/* Action Bar */}
-          <div className="p-4 border-t border-[#27272a] bg-[#18181b]">
-            <button
-              onClick={exportCurrentSlide}
-              disabled={isExporting}
-              className="w-full bg-white hover:bg-neutral-200 text-black py-2.5 px-4 rounded font-medium text-xs flex items-center justify-center gap-2 transition-all shadow"
-            >
-              <Download className="w-4 h-4" />
-              {isExporting ? "Rendering 1080x1350..." : "Export High-Res 4:5 PNG"}
-            </button>
+            {/* Action */}
+            <div className="pt-5 border-t border-border">
+              <button
+                type="button"
+                onClick={exportCurrentSlide}
+                disabled={isExporting}
+                className="al-btn w-full"
+              >
+                <Download className="w-4 h-4" />
+                {isExporting ? "Rendering 1080 × 1350…" : "Export slide as PNG"}
+              </button>
+            </div>
           </div>
         </aside>
 
         {/* Canvas Preview Area */}
-        <main className="flex-1 bg-[#09090b] flex flex-col items-center justify-center p-8 overflow-auto relative">
-          <div className="absolute top-4 flex items-center gap-3 bg-[#18181b]/80 backdrop-blur px-4 py-1.5 rounded-full border border-white/10 text-xs text-[#a1a1aa]">
-            <span>Instagram Portrait (1080 × 1350)</span>
-            <span className="opacity-30">•</span>
-            <span>Live Scaled Preview</span>
-          </div>
+        <section className="min-w-0" aria-label="Slide preview">
+          <p className="al-label mb-3">
+            Instagram portrait · <span className="al-num">1080 × 1350</span> · live preview
+          </p>
+          <div className="al-canvas overflow-x-auto justify-start sm:justify-center">
 
           {/* The Canvas Frame (Captured at 2x) */}
           <div
             ref={canvasRef}
-            className="w-[500px] h-[625px] bg-[#f2efe9] relative overflow-hidden shadow-2xl flex flex-col select-none"
+            className="w-[500px] h-[625px] shrink-0 bg-[#f2efe9] relative overflow-hidden border border-border flex flex-col select-none"
             style={{ fontFamily: "'Inter', sans-serif" }}
           >
             {/* Texture */}
@@ -680,7 +653,8 @@ export default function CarouselStudio() {
               </div>
             )}
           </div>
-        </main>
+          </div>
+        </section>
       </div>
     </div>
   );

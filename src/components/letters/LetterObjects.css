@@ -1,0 +1,110 @@
+/* Letters edition pieces. They are objects, so they keep paper colours in both themes;
+   the desk under them changes with the theme. Text scales with each object's width. */
+
+.lo-obj {
+  --paper: #fbf8f1; --ink: #1d2433; --soft: #6b7183; --blue: #3d5276; --pink: #9e496b; --rule: #e4ddcf;
+  container-type: inline-size;
+  position: relative; width: 100%;
+  background: var(--paper); color: var(--ink);
+  box-shadow: 0 1px 1px rgb(30 25 15 / .08), 0 10px 24px -12px rgb(30 25 15 / .35);
+}
+.lo-obj::after { /* paper grain */
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .38 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+.lo-in { position: relative; height: 100%; padding: 9cqw 8cqw; font-size: 5.4cqw; line-height: 1.35; display: flex; flex-direction: column; }
+.lo-kicker { font-size: .62em; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--blue); }
+.lo-month { font-size: 1.45em; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; margin: .25em 0 .6em; }
+.lo-sign { font-family: 'Great Vibes', cursive; font-size: 1.6em; color: var(--blue); margin-top: auto; }
+.lo-lines { display: grid; gap: .55em; margin: .4em 0 .8em; }
+.lo-lines i { display: block; height: .32em; border-radius: 1em; background: var(--rule); }
+.lo-lines i:nth-child(3n) { width: 82%; }
+.lo-lines i:last-child { width: 55%; }
+.lo-legend { display: flex; align-items: center; gap: .35em; flex-wrap: wrap; font-size: .62em; color: var(--soft); margin-top: auto; }
+.lo-legend span { width: .9em; height: .9em; border-radius: 50%; margin-left: .4em; }
+.lo-legend span:first-child { margin-left: 0; }
+
+/* Letter */
+.lo-letter { aspect-ratio: .72; }
+.lo-letter .lo-in { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 6.4cqw; }
+.lo-letter .lo-kicker { font-family: var(--font-ui, system-ui); font-size: .5em; }
+.lo-dear { font-size: 1.2em; margin: 1.1em 0 .4em; }
+.lo-text { margin-bottom: .5em; }
+.lo-stamp { position: absolute; top: 7cqw; right: 7cqw; display: grid; place-items: center; width: 13cqw; height: 15cqw; border: 1.5px dotted var(--blue); color: var(--pink); }
+
+/* Timing calendar */
+.lo-calendar { aspect-ratio: .8; }
+.lo-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: .22em; text-align: center; font-size: .72em; font-variant-numeric: tabular-nums; }
+.lo-grid b { font-size: .8em; color: var(--soft); font-weight: 600; }
+.lo-grid span { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; }
+.lo-calendar .is-good, .lo-legend .is-good { background: var(--blue); color: var(--paper); font-weight: 700; }
+.lo-calendar .is-caution, .lo-legend .is-caution { box-shadow: inset 0 0 0 1.5px var(--pink); color: var(--pink); font-weight: 700; }
+
+/* Hora guide */
+.lo-hora { aspect-ratio: .68; }
+.lo-hora .lo-in { font-size: 7.4cqw; }
+.lo-hora ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .1em; }
+.lo-hora li { display: grid; grid-template-columns: 1.4em 2.6em 1fr; align-items: center; padding: .28em 0; border-bottom: 1px solid var(--rule); font-size: .78em; font-variant-numeric: tabular-nums; }
+.lo-hora em { font-style: normal; color: var(--soft); text-align: right; }
+.lo-glyph { color: var(--pink); font-size: 1.15em; }
+
+/* Constellation print */
+.lo-print { aspect-ratio: .75; background: #18243a; color: #f3ead4; }
+.lo-print::after { mix-blend-mode: screen; opacity: .25; }
+.lo-print .lo-in { padding: 7cqw; align-items: center; text-align: center; box-shadow: inset 0 0 0 3cqw #18243a, inset 0 0 0 calc(3cqw + 1px) #f3ead44d; }
+.lo-print img { width: 100%; flex: 1; min-height: 0; object-fit: contain; mix-blend-mode: screen; opacity: .92; }
+.lo-print-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5em; margin-top: .3em; line-height: 1; }
+.lo-print-sub { font-size: .5em; letter-spacing: .2em; text-transform: uppercase; color: #fbe9be; margin-top: .5em; }
+
+/* Sticker sheet */
+.lo-stickers { aspect-ratio: .8; background: #fff; }
+.lo-stickers .lo-in { padding: 7cqw; }
+.lo-sticker-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3cqw; }
+.lo-sticker-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .15)); }
+.lo-sticker-grid img:nth-child(2) { transform: rotate(6deg); }
+.lo-sticker-grid img:nth-child(3) { transform: rotate(-5deg); }
+
+/* Saturday letter */
+.lo-weekly { aspect-ratio: .8; }
+.lo-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: .35em; align-items: end; height: 4.2em; margin-bottom: .6em; }
+.lo-week span { display: grid; gap: .25em; justify-items: center; height: 100%; align-content: end; }
+.lo-week i { width: 100%; border-radius: .25em .25em 0 0; }
+.lo-week b { font-size: .62em; color: var(--soft); }
+.lo-week .is-action i { height: 3.2em; background: var(--pink); }
+.lo-week .is-steady i { height: 2em; background: var(--blue); }
+.lo-week .is-rest i { height: .9em; background: var(--rule); }
+.lo-legend .is-action { background: var(--pink); }
+.lo-legend .is-steady { background: var(--blue); }
+.lo-legend .is-rest { background: var(--rule); }
+.lo-weekly .lo-legend { margin-top: 0; margin-bottom: .7em; }
+
+/* Question card */
+.lo-question { aspect-ratio: 1; background: #f6eef0; }
+.lo-question .lo-in { font-size: 6.4cqw; }
+.lo-q { font-weight: 700; margin: .5em 0; line-height: 1.25; }
+.lo-a { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.1em; line-height: 1.3; }
+.lo-question .lo-sign { font-size: 1.4em; }
+
+/* ---------- The desk ---------- */
+.lo-flatlay {
+  position: relative; margin: 0; aspect-ratio: 16 / 11; overflow: hidden;
+  background:
+    radial-gradient(ellipse at 30% 20%, #ffffff80, transparent 55%),
+    linear-gradient(160deg, #cfe2ee, #b9d3e4 60%, #a9c7dc);
+}
+.dark .lo-flatlay { background: radial-gradient(ellipse at 30% 20%, #ffffff14, transparent 55%), linear-gradient(160deg, #26364f, #1c2a40 60%, #16223a); }
+.lo-place { position: absolute; left: var(--x); top: var(--y); width: var(--w); transform: rotate(var(--r)); transition: opacity .24s ease-out, transform .24s ease-out; }
+.lo-place.is-off { opacity: 0; transform: rotate(var(--r)) translateY(6%); pointer-events: none; }
+.lo-place--letter   { --x: 5%;  --y: 6%;  --w: 27%; --r: -4deg; z-index: 3; }
+.lo-place--calendar { --x: 31%; --y: 11%; --w: 25%; --r: 2.5deg; z-index: 4; }
+.lo-place--print    { --x: 58%; --y: 5%;  --w: 22%; --r: 4deg; z-index: 2; }
+.lo-place--hora     { --x: 79%; --y: 17%; --w: 17%; --r: -3deg; z-index: 3; }
+.lo-place--stickers { --x: 9%;  --y: 57%; --w: 21%; --r: 5deg; z-index: 2; }
+.lo-place--weekly   { --x: 38%; --y: 55%; --w: 22%; --r: -2deg; z-index: 5; }
+.lo-place--question { --x: 66%; --y: 59%; --w: 19%; --r: 3deg; z-index: 5; }
+.lo-flatlay figcaption {
+  position: absolute; right: 2.5%; bottom: 3%; z-index: 6;
+  font-size: .68rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #1f3552b3;
+}
+.dark .lo-flatlay figcaption { color: #d5ddefb3; }
+@media (prefers-reduced-motion: reduce) { .lo-place { transition: none; } }

@@ -1,3 +1,4 @@
+import { searchCities } from "@/lib/birthsky/geocode";
 import { useState, useCallback } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { formBirth } from "@/lib/demoStore";
@@ -16,7 +17,6 @@ import { astraeonApi, AstroCartographyResponse, ACGFeature } from "@/lib/astraeo
 
 // Natural Earth 110m — served from CDN, lightweight (~70 KB)
 const GEO_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
-const GEO_OPEN = "https://geocoding-api.open-meteo.com/v1/search";
 
 // ── Mode descriptor cards ───────────────────────────────────────────────────
 
@@ -84,9 +84,7 @@ export default function AstroCartography() {
   const searchCity = async (q: string) => {
     setSearching(true);
     try {
-      const res = await fetch(`${GEO_OPEN}?name=${encodeURIComponent(q)}&count=6&language=en&format=json`);
-      const d = await res.json();
-      setSug(d.results ?? []);
+      setSug(await searchCities(q));
       setShowSug(true);
     } finally { setSearching(false); }
   };
@@ -274,7 +272,7 @@ export default function AstroCartography() {
             {data && (
               <div>
                 <p className="al-label mb-3">Filter planet</p>
-                <div className="al-tabs">
+                <div className="al-chips">
                   <button
                     type="button"
                     onClick={() => setActive(null)}

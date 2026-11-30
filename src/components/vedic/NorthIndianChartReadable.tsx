@@ -54,7 +54,7 @@ const NorthIndianChartReadable: React.FC<ChartProps> = ({
 
   return (
     <div className="flex flex-col items-center w-full">
-      <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-muted-foreground mb-4">
+      <p className="al-label mb-4 text-center">
         {title}
       </p>
 

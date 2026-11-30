@@ -261,7 +261,7 @@ export function generateAuraPortrait(options: PortraitRenderOptions): void {
 
     // 5. BLEND THE SURROUNDING AURA ONTO THE MAIN CANVAS
     ctx.save();
-    ctx.globalCompositeOperation = portraitConfig.blendMode || "screen";
+    ctx.globalCompositeOperation = (portraitConfig.blendMode || "screen") as GlobalCompositeOperation;
     ctx.drawImage(auraLayer, innerX, innerY);
     ctx.restore();
   }

@@ -1,3 +1,4 @@
+import { useAuth } from "@/contexts/AuthContext";
 import { useRef, useState } from "react";
 import ProtectedArt from "@/components/ProtectedArt";
 import { motion } from "framer-motion";
@@ -19,17 +20,16 @@ const DEFAULT_MILESTONES: Milestone[] = [
 
 function sectionTitle(text: string) {
   return (
-    <h3 className="font-mono text-[11px] tracking-[0.3em] uppercase text-muted-foreground mb-3">
-      {text}
-    </h3>
+    <h2 className="al-panel-title">{text}</h2>
   );
 }
 
 export default function OurStory() {
+  const { profile } = useAuth();
   const svgRef = useRef<SVGSVGElement>(null);
 
   const [title, setTitle] = useState("Our Story");
-  const [couple, setCouple] = useState("Ava & Noah");
+  const [couple, setCouple] = useState(profile?.full_name ?? "Ava & Noah");
   const [footer, setFooter] = useState("and the story is still being written");
   const [themeId, setThemeId] = useState("oxblood");
   const [font, setFont] = useState<TitleFontId>("serif");
@@ -68,73 +68,70 @@ export default function OurStory() {
     }
   };
 
-  const inputCls =
-    "w-full rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-foreground/40";
+  const inputCls = "al-input";
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-24">
-        <div className="text-center mb-12">
-          <p className="font-mono text-[11px] tracking-[0.4em] uppercase text-muted-foreground mb-4">
-            The Astrael Studio
-          </p>
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-medium">Our Story in the Stars</h1>
-          <p className="mt-4 text-muted-foreground max-w-xl mx-auto text-sm sm:text-base">
+    <div className="al-studio">
+      <main>
+        <header className="al-studio-head">
+          <p className="al-eyebrow">Anniversary poster</p>
+          <h1>Our story in the stars</h1>
+          <p>
             Every date that mattered, with the real moon that shone that night.
             An anniversary keepsake computed for your two lives.
           </p>
-        </div>
+        </header>
 
-        <div className="grid lg:grid-cols-[minmax(0,1fr)_420px] gap-10 items-start">
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_420px] gap-8 items-start">
           {/* preview */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="lg:sticky lg:top-24"
+            className="lg:sticky lg:top-24 min-w-0"
           >
-            <div className="rounded-lg overflow-hidden border border-border shadow-2xl max-w-[560px] mx-auto">
+            <div className="overflow-hidden border border-border max-w-[560px] mx-auto">
               <ProtectedArt><OurStoryPoster ref={svgRef} config={config} className="w-full h-auto" /></ProtectedArt>
             </div>
-            <p className="text-center font-mono text-[10px] tracking-[0.25em] uppercase text-muted-foreground mt-4">
-              Live preview · real lunar phases · rendered in your browser
+            <p className="text-center text-xs text-muted-foreground mt-3">
+              Live preview with the real lunar phase of each date
             </p>
           </motion.div>
 
           {/* controls */}
-          <div className="space-y-8">
-            <section>
+          <div className="min-w-0">
+            <section className="al-panel">
               {sectionTitle("Aesthetic")}
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-2.5">
                 {THEMES.map((t) => (
                   <button
                     key={t.id}
+                    type="button"
+                    aria-pressed={themeId === t.id}
                     onClick={() => setThemeId(t.id)}
-                    className={`text-left rounded-lg border p-3 transition-all ${
-                      themeId === t.id ? "border-foreground shadow-md" : "border-border hover:border-foreground/40"
+                    className={`flex flex-col text-left border bg-card p-2.5 transition-colors ${
+                      themeId === t.id ? "border-foreground ring-1 ring-foreground" : "border-border hover:border-foreground/50"
                     }`}
                   >
                     <div
-                      className="h-12 rounded-md mb-2"
+                      className="h-12 mb-2"
                       style={{ background: t.bgGradient ? `linear-gradient(180deg, ${t.bgGradient.join(",")})` : t.bg }}
                     />
-                    <div className="text-sm font-medium">{t.name}</div>
+                    <div className="text-sm font-semibold">{t.name}</div>
                   </button>
                 ))}
               </div>
             </section>
 
-            <section>
+            <section id="dates" className="al-panel scroll-mt-24">
               {sectionTitle("Milestones")}
-              <div className="space-y-3">
+              <div className="space-y-4">
                 {milestones.map((m, i) => (
-                  <div key={m.id} className="rounded-lg border border-border p-3">
+                  <div key={m.id} className="border border-border bg-background p-3">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="font-mono text-[10px] tracking-[0.25em] uppercase text-muted-foreground">
-                        Moment {i + 1}
-                      </span>
+                      <span className="text-sm font-semibold">Moment {i + 1}</span>
                       {milestones.length > 1 && (
-                        <button onClick={() => removeMilestone(m.id)} className="text-muted-foreground hover:text-foreground">
+                        <button type="button" onClick={() => removeMilestone(m.id)} aria-label={`Remove moment ${i + 1}`} className="text-muted-foreground hover:text-foreground">
                           <X className="w-3.5 h-3.5" />
                         </button>
                       )}
@@ -142,6 +139,7 @@ export default function OurStory() {
                     <div className="space-y-2">
                       <input
                         type="date"
+                        aria-label={`Milestone ${i + 1} date`}
                         value={m.date}
                         onChange={(e) => setMilestone(m.id, { date: e.target.value })}
                         className={inputCls}
@@ -158,8 +156,9 @@ export default function OurStory() {
                 ))}
                 {milestones.length < 7 && (
                   <button
+                    type="button"
                     onClick={addMilestone}
-                    className="w-full flex items-center justify-center gap-2 rounded-md border border-dashed border-border py-2.5 text-sm text-muted-foreground hover:border-foreground/50 hover:text-foreground transition-colors"
+                    className="al-btn al-ghost al-sm"
                   >
                     <Plus className="w-4 h-4" /> Add a moment
                   </button>
@@ -167,56 +166,58 @@ export default function OurStory() {
               </div>
             </section>
 
-            <section>
+            <section className="al-panel">
               {sectionTitle("Node style")}
-              <div className="space-y-2">
-                <label className="flex items-center justify-between gap-3 rounded-md border border-border px-3 py-2.5 cursor-pointer hover:border-foreground/40 transition-colors">
+              <div className="border-t border-border">
+                <label className="flex items-center justify-between gap-3 border-b border-border py-2.5 cursor-pointer">
                   <span>
-                    <span className="block text-sm">Real moon phase markers</span>
-                    <span className="block text-[11px] text-muted-foreground">The exact moon that shone each night</span>
+                    <span className="block text-sm font-medium">Real moon phase markers</span>
+                    <span className="block text-xs text-muted-foreground">The exact moon that shone each night</span>
                   </span>
-                  <input type="checkbox" checked={showMoon} onChange={(e) => setShowMoon(e.target.checked)} className="h-4 w-4 accent-current shrink-0" />
+                  <input type="checkbox" checked={showMoon} onChange={(e) => setShowMoon(e.target.checked)} className="h-4 w-4 accent-foreground shrink-0" />
                 </label>
-                <label className="flex items-center justify-between gap-3 rounded-md border border-border px-3 py-2.5 cursor-pointer hover:border-foreground/40 transition-colors">
+                <label className="flex items-center justify-between gap-3 border-b border-border py-2.5 cursor-pointer">
                   <span>
-                    <span className="block text-sm">Show the astrology line</span>
-                    <span className="block text-[11px] text-muted-foreground">Phase name and the sign the Moon was in</span>
+                    <span className="block text-sm font-medium">Show the astrology line</span>
+                    <span className="block text-xs text-muted-foreground">Phase name and the sign the Moon was in</span>
                   </span>
-                  <input type="checkbox" checked={showSigns} onChange={(e) => setShowSigns(e.target.checked)} className="h-4 w-4 accent-current shrink-0" />
+                  <input type="checkbox" checked={showSigns} onChange={(e) => setShowSigns(e.target.checked)} className="h-4 w-4 accent-foreground shrink-0" />
                 </label>
               </div>
             </section>
 
-            <section>
+            <section className="al-panel">
               {sectionTitle("Your words")}
-              <div className="space-y-3">
+              <div className="space-y-4">
                 <label className="block">
-                  <span className="text-xs text-muted-foreground">Headline</span>
+                  <span className="al-label mb-1.5">Headline</span>
                   <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={28} className={inputCls} />
                 </label>
                 <label className="block">
-                  <span className="text-xs text-muted-foreground flex items-center gap-1">
+                  <span className="al-label mb-1.5 !flex items-center gap-1">
                     <Heart className="w-3 h-3" /> Couple
                   </span>
                   <input value={couple} onChange={(e) => setCouple(e.target.value)} maxLength={30} className={inputCls} />
                 </label>
                 <label className="block">
-                  <span className="text-xs text-muted-foreground">Closing line</span>
+                  <span className="al-label mb-1.5">Closing line</span>
                   <input value={footer} onChange={(e) => setFooter(e.target.value)} maxLength={46} className={inputCls} />
                 </label>
                 <div>
-                  <span className="text-xs text-muted-foreground">Headline lettering</span>
-                  <div className="grid grid-cols-4 gap-2 mt-1">
+                  <span className="al-label mb-1.5">Headline lettering</span>
+                  <div className="grid grid-cols-4 gap-2">
                     {TITLE_FONTS.map((f) => (
                       <button
                         key={f.id}
+                        type="button"
+                        aria-pressed={font === f.id}
                         onClick={() => setFont(f.id)}
-                        className={`rounded-md border px-1 py-2 transition-all ${
-                          font === f.id ? "border-foreground shadow-sm" : "border-border hover:border-foreground/40"
+                        className={`border bg-card px-1 py-2 transition-colors ${
+                          font === f.id ? "border-foreground ring-1 ring-foreground" : "border-border hover:border-foreground/50"
                         }`}
                       >
                         <span style={{ fontFamily: f.css }} className="block text-base leading-none">Aa</span>
-                        <span className="block text-[10px] text-muted-foreground mt-1">{f.name}</span>
+                        <span className="block text-[11px] text-muted-foreground mt-1">{f.name}</span>
                       </button>
                     ))}
                   </div>
@@ -224,24 +225,27 @@ export default function OurStory() {
               </div>
             </section>
 
-            <section className="pt-2 space-y-3">
+            <section className="al-panel space-y-3">
+              {sectionTitle("Take it home")}
               <button
+                type="button"
                 onClick={() => doExport("png")}
                 disabled={exporting !== null}
-                className="w-full flex items-center justify-center gap-2 rounded-md bg-foreground text-background py-3 text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-50"
+                className="al-btn w-full"
               >
                 {exporting === "png" ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
-                Download poster PNG · 3000 px
+                Download poster (PNG, 3000 px)
               </button>
               <button
+                type="button"
                 onClick={() => doExport("pdf")}
                 disabled={exporting !== null}
-                className="w-full flex items-center justify-center gap-2 rounded-md border border-border py-3 text-sm hover:border-foreground/50 transition-colors disabled:opacity-50"
+                className="al-btn al-ghost w-full"
               >
                 {exporting === "pdf" ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileText className="w-4 h-4" />}
-                Print ready PDF · 45 × 60 cm
+                Print ready PDF (45 × 60 cm)
               </button>
-              <p className="text-center text-[11px] text-muted-foreground">
+              <p className="text-center text-xs text-muted-foreground">
                 Rendered in your browser. Nothing is uploaded anywhere.
               </p>
             </section>

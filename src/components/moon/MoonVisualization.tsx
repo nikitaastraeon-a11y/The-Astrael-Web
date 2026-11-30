@@ -4,9 +4,11 @@ interface MoonVisualizationProps {
   phase: number; // 0-1
   size?: number;
   className?: string;
+  /** Fade/scale in on mount. Off for small repeated moons (calendar cells). */
+  animated?: boolean;
 }
 
-export function MoonVisualization({ phase, size = 200, className = "" }: MoonVisualizationProps) {
+export function MoonVisualization({ phase, size = 200, className = "", animated = true }: MoonVisualizationProps) {
   // Calculate the shadow position based on phase
   // phase 0 = new moon (fully dark), 0.5 = full moon (fully lit)
   const r = size / 2;
@@ -42,7 +44,7 @@ export function MoonVisualization({ phase, size = 200, className = "" }: MoonVis
   return (
     <motion.div
       className={`relative ${className}`}
-      initial={{ scale: 0.8, opacity: 0 }}
+      initial={animated ? { scale: 0.8, opacity: 0 } : false}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
     >

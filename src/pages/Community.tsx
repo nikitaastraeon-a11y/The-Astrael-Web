@@ -15,7 +15,7 @@ export function WaitlistForm(){
     if(!entries().some(x=>x.email===email))writeDemo("app-waitlist",[...entries(),{email,name}]);
     setJoined(email);
   };
-  const saved=joined || (profile && entries().some(x=>x.email===profile.email) && profile.email);
-  return saved?<p role="status" className="al-note">Your waitlist entry for {saved} is saved in this browser.</p>:<form className="al-form" onSubmit={submit}><ContactForm/><button className="al-btn">Join the app waitlist</button></form>;
+  const saved=profile ? entries().some(x=>x.email===profile.email) && profile.email : joined;
+  return saved?<p role="status" className="al-note">Your waitlist entry for {saved} is saved in this browser.</p>:<form className="al-form" onSubmit={submit}>{profile ? <label>Email address<input name="email" type="email" value={profile.email} readOnly /></label> : <ContactForm/>}<button className="al-btn">Join the app waitlist</button></form>;
 }
 export function Waitlist(){return <PaperPage sky="day" title="Join The Astrael app waitlist" intro="The birds will bring word when The Astrael is ready for your phone."><WaitlistForm/></PaperPage>;}

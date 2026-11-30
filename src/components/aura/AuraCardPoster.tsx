@@ -72,7 +72,7 @@ export const AuraCardPoster: React.FC<AuraCardPosterProps> = ({
 
   return (
     <div
-      className={`relative mx-auto w-full max-w-[560px] select-none rounded-xl overflow-hidden border border-border/70 shadow-2xl transition-all duration-300 ${
+      className={`relative mx-auto w-full max-w-[560px] select-none overflow-hidden border border-border transition-all duration-300 ${
         isDark ? "bg-[#0c0d10] text-[#f0f0f4]" : "bg-[#f9f7f3] text-[#1c1b18]"
       } ${className}`}
       style={{
@@ -120,7 +120,7 @@ export const AuraCardPoster: React.FC<AuraCardPosterProps> = ({
                     </p>
                   )}
                   {t?.showAuraCode && (
-                    <p className="font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.25em] uppercase text-amber-700 dark:text-amber-300/90 mt-1">
+                    <p className={`font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.25em] uppercase mt-1 ${isDark ? "text-[#fcd34d]" : "text-[#b45309]"}`}>
                       {t.auraCodeText || `Aura Code: ${defaultAuraCode}`}
                     </p>
                   )}

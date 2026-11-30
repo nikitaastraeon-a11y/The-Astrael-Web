@@ -1,7 +1,6 @@
 import React from "react";
 import { AURA_PALETTE } from "@/lib/aura/palette";
 import type { AuraPresetItem } from "@/lib/aura/types";
-import { Sparkles } from "lucide-react";
 
 export const TEST_AURA_PRESETS: AuraPresetItem[] = [
   {
@@ -247,9 +246,9 @@ export const AuraPresetsGallery: React.FC<AuraPresetsGalleryProps> = ({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="font-mono text-xs tracking-[0.25em] uppercase text-muted-foreground flex items-center gap-1.5">
-          <Sparkles size={12} /> Curated Test Archetypes (10 Profiles · Full 9-Graha & Tri-Color)
-        </h3>
+        <h2 className="text-[1.35rem] font-bold tracking-tight text-foreground">
+          Start from an archetype
+        </h2>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
@@ -263,28 +262,30 @@ export const AuraPresetsGallery: React.FC<AuraPresetsGalleryProps> = ({
             <button
               key={p.id}
               onClick={() => onSelectPreset(p)}
-              className={`p-3 rounded-lg border text-left transition-all relative overflow-hidden group ${
+              type="button"
+              aria-pressed={isSelected}
+              className={`p-3 border text-left transition-colors relative overflow-hidden group bg-card ${
                 isSelected
-                  ? "border-foreground bg-secondary/80 shadow-md ring-1 ring-foreground/30"
-                  : "border-border hover:border-foreground/40 bg-card/70"
+                  ? "border-foreground ring-1 ring-foreground"
+                  : "border-border hover:border-foreground"
               }`}
             >
               {/* Top color swatch bar */}
-              <div className="flex h-2.5 rounded-full overflow-hidden mb-2.5 border border-black/10">
+              <div className="flex h-2.5 overflow-hidden mb-2.5">
                 <div className="w-1/2 h-full" style={{ backgroundColor: pCol.hex }} />
                 <div className="w-1/3 h-full" style={{ backgroundColor: sCol.hex }} />
                 <div className="w-1/6 h-full" style={{ backgroundColor: aCol.hex }} />
               </div>
 
-              <div className="font-serif font-medium text-xs text-foreground group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+              <div className="font-semibold text-sm text-foreground">
                 {p.archetype}
               </div>
 
-              <div className="font-mono text-[9px] text-muted-foreground uppercase tracking-wider mt-1">
+              <div className="al-label text-[.68rem] mt-1">
                 {p.spectrumMode === "full-planetary" ? "9-Graha Full" : "Tri-Color"} · {p.movement}
               </div>
 
-              <div className="text-[10px] text-muted-foreground/80 line-clamp-2 mt-1.5 leading-snug">
+              <div className="text-xs text-muted-foreground line-clamp-2 mt-1.5 leading-snug">
                 {p.description}
               </div>
             </button>

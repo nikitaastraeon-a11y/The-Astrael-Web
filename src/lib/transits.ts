@@ -10,7 +10,7 @@
  * does astronomy — it only interprets positions that already came back from the API.
  */
 import { type PlanetPosition } from "@/hooks/usePlanetaryPositions";
-import { SIGN_NAMES, dignityOf, MEANING, type Dignity } from "@/lib/vedic";
+import { SIGN_NAMES, grahaContact, dignityOf, MEANING, type Dignity } from "@/lib/vedic";
 
 export const PLANET_SYMBOLS: Record<string, string> = {
   Sun: "☉", Moon: "☽", Mars: "♂", Mercury: "☿",
@@ -27,82 +27,27 @@ export const NATURE_COLORS: Record<string, string> = {
   challenging: "#f87171",
 };
 
-const ASPECT_DEFS = [
-  { name: "Conjunction", symbol: "☌", angle: 0, orb: 8, nature: "strong" },
-  { name: "Sextile", symbol: "⚹", angle: 60, orb: 6, nature: "harmonious" },
-  { name: "Square", symbol: "□", angle: 90, orb: 7, nature: "challenging" },
-  { name: "Trine", symbol: "△", angle: 120, orb: 8, nature: "harmonious" },
-  { name: "Opposition", symbol: "☍", angle: 180, orb: 8, nature: "challenging" },
-] as const;
-
-export interface Aspect {
-  planet: string;
-  aspectName: string;
-  symbol: string;
-  exactAngle: number;
-  orb: number;
-  nature: string;
+function contact(a: PlanetPosition, b: PlanetPosition) {
+  const kind = grahaContact({ name: a.name, lon: a.absolute_degree }, { name: b.name, lon: b.absolute_degree });
+  if (!kind) return null;
+  return kind === "conjunction"
+    ? { aspectName: "Same sign", symbol: "☌", nature: "strong" }
+    : { aspectName: "Graha drishti", symbol: "◈", nature: "harmonious" };
 }
 
-/** Aspects formed by one planet against all the others (used by PlanetDetailCard). */
-export function computeAspects(target: PlanetPosition, allPlanets: PlanetPosition[]): Aspect[] {
-  const aspects: Aspect[] = [];
-  for (const other of allPlanets) {
-    if (other.name === target.name) continue;
-    let diff = Math.abs(target.tropical_degree - other.tropical_degree);
-    if (diff > 180) diff = 360 - diff;
-
-    for (const asp of ASPECT_DEFS) {
-      const orb = Math.abs(diff - asp.angle);
-      if (orb <= asp.orb) {
-        aspects.push({
-          planet: other.name,
-          aspectName: asp.name,
-          symbol: asp.symbol,
-          exactAngle: diff,
-          orb: Math.round(orb * 100) / 100,
-          nature: asp.nature,
-        });
-        break;
-      }
-    }
-  }
-  return aspects.sort((a, b) => a.orb - b.orb);
+export function computeAspects(target: PlanetPosition, allPlanets: PlanetPosition[]) {
+  return allPlanets.flatMap(other => {
+    const aspect = target.name === other.name ? null : contact(target, other);
+    return aspect ? [{ planet: other.name, ...aspect }] : [];
+  });
 }
 
-export interface AspectEvent {
-  a: string;
-  b: string;
-  aspectName: string;
-  symbol: string;
-  nature: string;
-  orb: number;
-}
-
-/** Every distinct planet-pair aspect today, tightest orb first (the events feed). */
-export function allAspects(planets: PlanetPosition[]): AspectEvent[] {
-  const events: AspectEvent[] = [];
-  for (let i = 0; i < planets.length; i++) {
-    for (let j = i + 1; j < planets.length; j++) {
-      let diff = Math.abs(planets[i].tropical_degree - planets[j].tropical_degree);
-      if (diff > 180) diff = 360 - diff;
-      for (const asp of ASPECT_DEFS) {
-        const orb = Math.abs(diff - asp.angle);
-        if (orb <= asp.orb) {
-          events.push({
-            a: planets[i].name,
-            b: planets[j].name,
-            aspectName: asp.name,
-            symbol: asp.symbol,
-            nature: asp.nature,
-            orb: Math.round(orb * 100) / 100,
-          });
-          break;
-        }
-      }
-    }
-  }
-  return events.sort((a, b) => a.orb - b.orb);
+/** Whole-sign conjunctions and drishti, with each pair shown once. */
+export function allAspects(planets: PlanetPosition[]) {
+  return planets.flatMap((first, index) => planets.slice(index + 1).flatMap(second => {
+    const aspect = contact(first, second);
+    return aspect ? [{ a: first.name, b: second.name, ...aspect }] : [];
+  }));
 }
 
 /** Planets currently retrograde. */

@@ -7,7 +7,7 @@ import {
   NavamsaThemeKey,
   NAVAMSA_THEMES,
 } from "./navamsaData";
-import { Sparkles, Eye, Shield, Compass, Heart, Crown, Award, ChevronRight } from "lucide-react";
+import { Crown, Award } from "lucide-react";
 
 interface NavamsaHouseInspectorProps {
   preset: NavamsaChartPreset;
@@ -26,8 +26,7 @@ export const NavamsaHouseInspector: React.FC<NavamsaHouseInspectorProps> = ({
   onSelectHouse,
   onSelectPlanet,
 }) => {
-  const theme = NAVAMSA_THEMES[themeKey] || NAVAMSA_THEMES.imperial_obsidian;
-  const isDark = themeKey !== "kashi_archival" && themeKey !== "modern_alabaster";
+  // Page chrome follows the site theme; themeKey only styles the chart artwork.
 
   // Default to House 1 or House of active planet if no house explicitly selected
   const displayHouse = activePlanet
@@ -50,191 +49,123 @@ export const NavamsaHouseInspector: React.FC<NavamsaHouseInspectorProps> = ({
   const isDusthana = [6, 8, 12].includes(displayHouse);
 
   return (
-    <div
-      className={`rounded-xl border p-5 transition-all duration-300 shadow-xl`}
-      style={{
-        backgroundColor: theme.palette.cardBg,
-        borderColor: theme.palette.cardBorder,
-        color: isDark ? "#F8F6F0" : "#1C1917",
-      }}
-    >
-      {/* Header: House Number & Classification */}
-      <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-stone-200/30 dark:border-stone-800/60">
-        <div className="flex items-center gap-2.5">
-          <span
-            className="flex items-center justify-center w-8 h-8 rounded-lg font-serif text-lg font-semibold"
-            style={{
-              backgroundColor: themeKey === "the_astrael" ? "rgba(222,117,56,0.2)" : isDark ? "rgba(212,175,55,0.15)" : "rgba(184,57,43,0.1)",
-              color: themeKey === "the_astrael" ? "#FFA96B" : isDark ? "#F4E295" : "#B8392B",
-            }}
-          >
+    <section className="al-panel">
+      {/* Header: house number and classification */}
+      <div className="flex flex-wrap items-start justify-between gap-3 pb-3.5 mb-4 border-b border-border">
+        <div className="flex items-center gap-3 min-w-0">
+          <span className="al-num flex items-center justify-center w-9 h-9 shrink-0 border border-foreground text-lg font-bold">
             {displayHouse}
           </span>
-          <div>
-            <h3 className="font-serif text-lg leading-tight font-medium">
+          <div className="min-w-0">
+            <h3 className="!mb-0">
               {bhava.sanskrit} · {bhava.english.split("·")[0]}
             </h3>
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-stone-400">
-              {sign.name} ({sign.sanskrit}) · Ruled by {sign.lord}
+            <p className="text-xs text-muted-foreground">
+              {sign.name} ({sign.sanskrit}) · ruled by {sign.lord}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5">
-          {isKendra && (
-            <span className="font-mono text-[9px] uppercase tracking-wider px-2 py-0.5 rounded border border-amber-500/30 bg-amber-500/10 text-amber-500">
-              Vishnu Kendra
-            </span>
-          )}
-          {isTrikona && !isKendra && (
-            <span className="font-mono text-[9px] uppercase tracking-wider px-2 py-0.5 rounded border border-purple-500/30 bg-purple-500/10 text-purple-400">
-              Lakshmi Trikona
-            </span>
-          )}
-          {isDusthana && (
-            <span className="font-mono text-[9px] uppercase tracking-wider px-2 py-0.5 rounded border border-stone-500/30 bg-stone-500/10 text-stone-400">
-              Moksha Dusthana
-            </span>
-          )}
+        <div className="flex flex-wrap items-center gap-1.5">
+          {isKendra && <span className="al-badge">Vishnu kendra</span>}
+          {isTrikona && !isKendra && <span className="al-badge">Lakshmi trikona</span>}
+          {isDusthana && <span className="al-badge">Moksha dusthana</span>}
         </div>
       </div>
 
-      {/* Navamsa Dharma & Spouse Interpretation */}
-      <div
-        className="rounded-lg p-3.5 mb-4 text-[12.5px] leading-relaxed border"
-        style={{
-          backgroundColor: isDark ? "rgba(255,255,255,0.025)" : "rgba(0,0,0,0.02)",
-          borderColor: isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.06)",
-        }}
-      >
-        <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] mb-1.5 text-stone-400">
-          <Sparkles className="w-3 h-3 text-amber-400" />
-          <span>Navamsa D9 Fruit & Soul Blueprint</span>
-        </div>
-        <p className="text-stone-300 dark:text-stone-300 text-stone-600 font-light">
-          {bhava.theme}
-        </p>
+      {/* What this house means in the Navamsa */}
+      <div className="mb-4 pl-3 border-l-2 border-al-gold">
+        <span className="al-label mb-1">In the Navamsa</span>
+        <p className="text-sm text-muted-foreground">{bhava.theme}</p>
       </div>
 
-      {/* Planets situated in this House */}
+      {/* Planets in this house */}
       <div className="space-y-3">
-        <div className="flex items-center justify-between">
-          <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-stone-400">
-            Occupying Grahas ({planetsInHouse.length})
-          </span>
-          <span className="font-mono text-[10px] text-stone-500">
-            Tap a planet to trace aspects
-          </span>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <span className="al-label">Grahas here ({planetsInHouse.length})</span>
+          <span className="text-xs text-muted-foreground">Tap a planet to trace its aspects</span>
         </div>
 
         {planetsInHouse.length === 0 ? (
-          <div className="py-6 text-center text-stone-400 text-xs font-mono border border-dashed rounded-lg border-stone-300 dark:border-stone-800">
-            No planets in House {displayHouse} in Navamsa · Governed by {sign.lord}
+          <div className="py-6 px-3 text-center text-sm text-muted-foreground border border-dashed border-border">
+            No planets in house {displayHouse} of the Navamsa · governed by {sign.lord}
           </div>
         ) : (
           planetsInHouse.map((planet) => {
             const isSelected = activePlanet === planet.name;
             return (
-              <div
+              <button
                 key={planet.name}
+                type="button"
+                aria-pressed={isSelected}
                 onClick={() => onSelectPlanet(isSelected ? null : planet.name)}
-                className={`p-3 rounded-lg border cursor-pointer transition-all duration-200 ${
-                  isSelected
-                    ? "border-amber-400/80 bg-amber-500/10 shadow-md"
-                    : isDark
-                    ? "border-stone-800 bg-stone-900/40 hover:border-stone-700 hover:bg-stone-800/40"
-                    : "border-stone-200 bg-stone-50/80 hover:border-stone-300 hover:bg-stone-100"
+                className={`block w-full text-left p-3 border bg-background transition-colors ${
+                  isSelected ? "border-foreground ring-1 ring-inset ring-foreground" : "border-border hover:border-foreground"
                 }`}
               >
-                <div className="flex items-center justify-between mb-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                   <div className="flex items-center gap-2">
-                    <span className="text-lg font-serif">{planet.symbol}</span>
-                    <span className="font-serif font-medium text-base">
-                      {planet.name}
-                    </span>
-                    <span className="font-mono text-[11px] text-stone-400">
-                      ({planet.sanskrit})
-                    </span>
-                    {planet.isRetrograde && (
-                      <span className="font-mono text-[10px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-400 font-semibold">
-                        ℞
-                      </span>
-                    )}
+                    <span className="text-lg" aria-hidden>{planet.symbol}</span>
+                    <span className="font-bold">{planet.name}</span>
+                    <span className="text-xs text-muted-foreground">({planet.sanskrit})</span>
+                    {planet.isRetrograde && <span className="al-badge" title="Retrograde">℞</span>}
                   </div>
 
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     {planet.isVargottama && (
-                      <span className="flex items-center gap-1 font-mono text-[9px] uppercase tracking-wider px-2 py-0.5 rounded bg-yellow-500/20 text-yellow-400 border border-yellow-500/30">
-                        <Crown className="w-2.5 h-2.5" />
+                      <span className="al-badge">
+                        <Crown className="w-3 h-3" aria-hidden />
                         Vargottama
                       </span>
                     )}
-                    {planet.dignity === "exalted" && (
-                      <span className="font-mono text-[9px] uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-                        ▲ Exalted
-                      </span>
-                    )}
-                    {planet.isPushkara && (
-                      <span className="font-mono text-[9px] uppercase tracking-wider px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">
-                        ★ Pushkara
-                      </span>
-                    )}
+                    {planet.dignity === "exalted" && <span className="al-badge">▲ Exalted</span>}
+                    {planet.isPushkara && <span className="al-badge">★ Pushkara</span>}
                   </div>
                 </div>
 
-                {/* Degrees, Nakshatra & Karaka */}
-                <div className="grid grid-cols-2 gap-2 text-[11px] font-mono mb-2 text-stone-400">
+                <dl className="grid grid-cols-2 gap-2 text-xs mb-2">
                   <div>
-                    <span className="text-stone-500">Degree: </span>
-                    <span className="text-stone-300 dark:text-stone-200">
-                      {planet.rashiDegree.toFixed(1)}° ({sign.name})
-                    </span>
+                    <dt className="text-muted-foreground">Degree</dt>
+                    <dd className="al-num">{planet.rashiDegree.toFixed(1)}° ({sign.name})</dd>
                   </div>
                   <div>
-                    <span className="text-stone-500">Nakshatra: </span>
-                    <span className="text-stone-300 dark:text-stone-200">
-                      {planet.nakshatra} (P{planet.pada})
-                    </span>
+                    <dt className="text-muted-foreground">Nakshatra</dt>
+                    <dd>{planet.nakshatra} (pada {planet.pada})</dd>
                   </div>
                   {planet.karaka && (
-                    <div className="col-span-2 flex items-center gap-1.5 pt-1 border-t border-stone-200 dark:border-stone-800/80">
-                      <Award className="w-3 h-3 text-amber-400 shrink-0" />
-                      <span className="text-stone-300 dark:text-stone-200">
-                        {planet.karakaTitle}
-                      </span>
+                    <div className="col-span-2 flex items-center gap-1.5 pt-1.5 border-t border-border">
+                      <Award className="w-3 h-3 text-al-gold shrink-0" aria-hidden />
+                      <dd>{planet.karakaTitle}</dd>
                     </div>
                   )}
-                </div>
+                </dl>
 
-                {/* Specific Planetary Fruit */}
-                <p className="text-[11.5px] leading-relaxed text-stone-300 dark:text-stone-300 text-stone-600 italic">
-                  "{planet.navamsaFruit}"
-                </p>
-              </div>
+                <p className="text-sm leading-relaxed text-muted-foreground">{planet.navamsaFruit}</p>
+              </button>
             );
           })
         )}
       </div>
 
-      {/* House Selector Quick Tabs */}
-      <div className="mt-5 pt-3.5 border-t border-stone-200 dark:border-stone-800">
-        <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-stone-400 block mb-2">
-          Jump to Bhava (1–12)
-        </span>
-        <div className="grid grid-cols-6 gap-1.5">
+      {/* Jump to a house */}
+      <div className="mt-5 pt-3.5 border-t border-border">
+        <span className="al-label mb-2">Go to house</span>
+        <div className="grid grid-cols-6 gap-1.5" role="group" aria-label="Go to house">
           {Array.from({ length: 12 }, (_, i) => i + 1).map((h) => {
             const isCurr = displayHouse === h;
             const hasPlanets = preset.planets.some((p) => p.navamsaHouse === h);
             return (
               <button
                 key={h}
+                type="button"
+                aria-pressed={isCurr}
                 onClick={() => onSelectHouse(h)}
-                className={`py-1.5 rounded text-xs font-mono transition-colors ${
+                className={`al-num min-h-9 py-1.5 text-xs border transition-colors ${
                   isCurr
-                    ? "bg-amber-500 text-stone-900 font-bold shadow"
+                    ? "bg-foreground text-background border-foreground font-bold"
                     : hasPlanets
-                    ? "bg-stone-200 dark:bg-stone-800 text-stone-800 dark:text-stone-200 hover:bg-stone-300 dark:hover:bg-stone-700"
-                    : "bg-stone-100 dark:bg-stone-900/60 text-stone-400 hover:text-stone-300"
+                    ? "bg-card text-foreground border-border font-semibold hover:border-foreground"
+                    : "bg-card text-muted-foreground border-border hover:border-foreground"
                 }`}
               >
                 H{h}
@@ -243,9 +174,8 @@ export const NavamsaHouseInspector: React.FC<NavamsaHouseInspectorProps> = ({
           })}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
 export default NavamsaHouseInspector;
-

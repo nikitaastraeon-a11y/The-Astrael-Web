@@ -8,18 +8,21 @@ export const regions = {
   GB:{name:"the United Kingdom",currency:"GBP",rate:0.8}, CA:{name:"Canada",currency:"CAD",rate:1.4},
   AU:{name:"Australia",currency:"AUD",rate:1.55}, NZ:{name:"New Zealand",currency:"NZD",rate:1.7},
   AE:{name:"the UAE",currency:"AED",rate:3.67}, SG:{name:"Singapore",currency:"SGD",rate:1.35},
+  JP:{name:"Japan",currency:"JPY",rate:150}, CH:{name:"Switzerland",currency:"CHF",rate:0.89},
+  MY:{name:"Malaysia",currency:"MYR",rate:4.43}, ZA:{name:"South Africa",currency:"ZAR",rate:18.3},
   EU:{name:"the euro area",currency:"EUR",rate:0.92}, OTHER:{name:"your country",currency:"USD",rate:1}
 } as const;
 export type Region = keyof typeof regions;
-const EURO = new Set("AT BE CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK".split(" "));
+const EURO = new Set("AT BE BG CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK".split(" "));
 /** ISO country code (e.g. "IN", "DE") to the pricing region. */
 export function regionForCountry(code:string|null|undefined):Region {
   const cc=(code||"").toUpperCase();
-  if(cc in regions && cc!=="EU" && cc!=="OTHER") return cc as Region;
+  if(Object.prototype.hasOwnProperty.call(regions, cc) && cc!=="EU" && cc!=="OTHER") return cc as Region;
   return EURO.has(cc) ? "EU" : "OTHER";
 }
 const tzCountry:[RegExp,string][]=[
   [/^Asia\/(Kolkata|Calcutta)$/,"IN"],[/^Europe\/(London|Belfast)$/,"GB"],[/^Australia\//,"AU"],[/^Pacific\/Auckland$/,"NZ"],
+  [/^Asia\/Tokyo$/,"JP"],[/^Europe\/Zurich$/,"CH"],[/^Asia\/Kuala_Lumpur$/,"MY"],[/^Africa\/Johannesburg$/,"ZA"],
   [/^Asia\/Dubai$/,"AE"],[/^Asia\/Singapore$/,"SG"],
   [/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns|Montreal)$/,"CA"],
   [/^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Indiana\/.+|Kentucky\/.+)|Pacific\/Honolulu)$/,"US"],
@@ -31,35 +34,33 @@ export function browserRegion():Region {
     const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";
     const hit=tzCountry.find(([re])=>re.test(tz));
     if(hit) return regionForCountry(hit[1]);
-    return regionForCountry((navigator.languages?.[0]||navigator.language||"").split("-")[1]);
+    return regionForCountry(new Intl.Locale(navigator.languages?.[0] || navigator.language).region);
   } catch { return "OTHER"; }
 }
-interface GeoCache { region:Region; source:"ip"|"browser"; at:number }
-const GEO_TTL=12*60*60*1000;
-/** Region to price in right now (sync): the cached IP result, else the browser guess. */
-export function initialRegion():Region {
-  const forced=import.meta.env.VITE_MOCK_IP_COUNTRY as string|undefined;
-  if(forced) return regionForCountry(forced);
-  const geo=readDemo<GeoCache|null>("geo",null);
-  return geo && geo.region in regions ? geo.region : browserRegion();
+/** A future edge host may inject an IP country into the initial HTML. The demo uses
+ * VITE_MOCK_IP_COUNTRY or the device region without sending an IP to a third party. */
+export function initialRegion(): Region {
+  const country = import.meta.env.VITE_MOCK_IP_COUNTRY ||
+    (typeof document !== "undefined" && document.querySelector<HTMLMetaElement>('meta[name="astrael-country"]')?.content);
+  return country ? regionForCountry(country) : browserRegion();
 }
-let lookup:Promise<Region>|null=null;
-/**
- * Looks up the visitor's country from their IP address once per 12 hours.
- * Frontend-only stand-in: https://api.country.is (free, no key, returns {country}).
- * Swap for the backend's /geo endpoint (Vercel x-vercel-ip-country) when it exists.
- */
-export function detectRegion():Promise<Region> {
-  const geo=readDemo<GeoCache|null>("geo",null);
-  if(import.meta.env.VITE_MOCK_IP_COUNTRY || (geo?.source==="ip" && Date.now()-geo.at<GEO_TTL)) return Promise.resolve(initialRegion());
-  lookup ??= fetch("https://api.country.is/",{signal:AbortSignal.timeout(4000)})
-    .then(r=>r.ok?r.json():Promise.reject(r.status))
-    .then((d:{country?:string})=>{const region=regionForCountry(d.country);writeDemo<GeoCache>("geo",{region,source:"ip",at:Date.now()});return region;})
-    .catch(()=>browserRegion())
-    .finally(()=>{lookup=null;});
-  return lookup;
+
+const fractionDigits = (region: Region) =>
+  new Intl.NumberFormat("en", { style: "currency", currency: regions[region].currency }).resolvedOptions().maximumFractionDigits ?? 2;
+
+/** Convert each catalog price once, rounding to the displayed currency's smallest unit. */
+export function priceMinorUnits(usd: number, region: Region): number {
+  const cents = Math.round(usd * 100);
+  const rateHundredths = Math.round(regions[region].rate * 100);
+  return Math.round(cents * rateHundredths * 10 ** fractionDigits(region) / 10000);
 }
-export const formatPrice=(usd:number,country:Region)=>new Intl.NumberFormat(undefined,{style:"currency",currency:regions[country].currency}).format(Math.round(usd*regions[country].rate*100)/100);
+
+export function formatMinorUnits(amount: number, region: Region): string {
+  return new Intl.NumberFormat(undefined, { style: "currency", currency: regions[region].currency })
+    .format(amount / 10 ** fractionDigits(region));
+}
+
+export const formatPrice = (usd: number, region: Region) => formatMinorUnits(priceMinorUnits(usd, region), region);
 export interface CartLine { id:string; quantity:number }
 export interface Item {id:string; title:string; priceUsd:number}
 /** The three Letters plans (from the old membership tiers). Buying any plan also unlocks "letters". */

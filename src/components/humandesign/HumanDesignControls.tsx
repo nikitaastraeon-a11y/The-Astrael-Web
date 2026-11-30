@@ -1,3 +1,5 @@
+import { useAuth } from "@/contexts/AuthContext";
+import { searchCities } from "@/lib/birthsky/geocode";
 import React, { useState } from "react";
 import {
   HumanDesignChartData,
@@ -38,7 +40,6 @@ interface HumanDesignControlsProps {
   isCalculating?: boolean;
 }
 
-const GEO_API = "https://geocoding-api.open-meteo.com/v1/search";
 
 export const HumanDesignControls: React.FC<HumanDesignControlsProps> = ({
   currentData,
@@ -50,11 +51,13 @@ export const HumanDesignControls: React.FC<HumanDesignControlsProps> = ({
   onCopyJSON,
   isCalculating = false,
 }) => {
+  const { profile } = useAuth();
+  const birth = profile?.birth;
   // Form fields
-  const [name, setName] = useState(currentData.name || "Aria Winter");
-  const [date, setDate] = useState(currentData.birthDate || "1994-11-18");
-  const [time, setTime] = useState(currentData.birthTime || "16:22");
-  const [placeQuery, setPlaceQuery] = useState(currentData.birthPlace || "New York, NY, USA");
+  const [name, setName] = useState(profile?.full_name || currentData.name || "Aria Winter");
+  const [date, setDate] = useState(birth?.date || currentData.birthDate || "1994-11-18");
+  const [time, setTime] = useState(birth?.time || currentData.birthTime || "16:22");
+  const [placeQuery, setPlaceQuery] = useState(birth?.city || currentData.birthPlace || "New York, NY, USA");
 
   // Geocoding autocompletion state
   const [geoResults, setGeoResults] = useState<any[]>([]);
@@ -63,7 +66,7 @@ export const HumanDesignControls: React.FC<HumanDesignControlsProps> = ({
     lat: number;
     lng: number;
     tz?: string;
-  } | null>(currentData.coordinates ? { ...currentData.coordinates, tz: currentData.timezone } : null);
+  } | null>(birth ? { lat: birth.lat, lng: birth.lng, tz: birth.timezone } : currentData.coordinates ? { ...currentData.coordinates, tz: currentData.timezone } : null);
 
   const [copiedJson, setCopiedJson] = useState(false);
 
@@ -76,11 +79,7 @@ export const HumanDesignControls: React.FC<HumanDesignControlsProps> = ({
     }
     try {
       setSearchingGeo(true);
-      const res = await fetch(`${GEO_API}?name=${encodeURIComponent(q)}&count=5&language=en&format=json`);
-      if (res.ok) {
-        const json = await res.json();
-        setGeoResults(json.results || []);
-      }
+      setGeoResults(await searchCities(q));
     } catch {
       // Graceful fallback
     } finally {

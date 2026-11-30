@@ -1,3 +1,4 @@
+import { useAuth } from "@/contexts/AuthContext";
 /**
  * /aura-claude — the accurate Aura Studio.
  *
@@ -20,7 +21,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { unlockArtwork } from "@/lib/commerce";
 import ProtectedArt from "@/components/ProtectedArt";
-import { Download, Loader2, Sparkles, Upload, AlertCircle } from "lucide-react";
+import { Download, Loader2, Upload, AlertCircle } from "lucide-react";
 import { searchCities, labelForGeoResult, type GeoResult } from "@/lib/birthsky/geocode";
 import { fetchAuraSignature, type AuraSignature } from "@/lib/aura/signature";
 import { AURA_PALETTE } from "@/lib/aura/palette";
@@ -36,12 +37,16 @@ const hexOf = (id: string) => (AURA_PALETTE as any)[id]?.hex ?? "#B8BEC8";
 const nameOf = (id: string) => (AURA_PALETTE as any)[id]?.name ?? id;
 
 export default function AuraClaudeStudio() {
+  const { profile } = useAuth();
   // ── birth data ───────────────────────────────────────────────────────────
-  const [name, setName] = useState("");
-  const [dateStr, setDateStr] = useState("2000-11-29");
-  const [timeStr, setTimeStr] = useState("02:18");
-  const [cityInput, setCityInput] = useState("");
-  const [place, setPlace] = useState<GeoResult | null>(null);
+  const [name, setName] = useState(profile?.full_name ?? "");
+  const [dateStr, setDateStr] = useState(profile?.birth?.date ?? "2000-11-29");
+  const [timeStr, setTimeStr] = useState(profile?.birth?.time ?? "02:18");
+  const [cityInput, setCityInput] = useState(profile?.birth?.city ?? "");
+  const [place, setPlace] = useState<GeoResult | null>(() => {
+    const birth = profile?.birth;
+    return birth ? { name: birth.city, latitude: birth.lat, longitude: birth.lng, timezone: birth.timezone } : null;
+  });
   const [suggestions, setSuggestions] = useState<GeoResult[]>([]);
   const [showSug, setShowSug] = useState(false);
 
@@ -174,40 +179,31 @@ export default function AuraClaudeStudio() {
   const ready = !!sig;
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-24">
-        <div className="text-center mb-10">
-          <p className="font-mono text-[11px] tracking-[0.4em] uppercase text-muted-foreground mb-3 flex items-center justify-center gap-2">
-            <Sparkles className="w-3.5 h-3.5 text-amber-500/80" /> The Astrael Studio
-          </p>
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight">
-            Aura Signature
-          </h1>
-          <p className="mt-3 text-muted-foreground max-w-2xl mx-auto text-sm leading-relaxed">
+    <div className="al-studio">
+        <header className="al-studio-head">
+          <p className="al-eyebrow">Studio · Aura signature</p>
+          <h1>Aura signature</h1>
+          <p>
             The palette is computed from the real birth chart, not chosen. It matches
             the client's written reading to the decimal.
           </p>
-          <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-muted-foreground/70 mt-2">
-            Symbolic interpretation of real astronomy · not a measured physical field
+          <p className="al-note mt-4">
+            A symbolic interpretation of real astronomy, not a measured physical field.
           </p>
+        </header>
+
+        <div className="al-chips mb-8" role="group" aria-label="Studio mode">
+          {(["card", "portrait"] as const).map((m) => (
+            <button key={m} type="button" onClick={() => setMode(m)} aria-pressed={mode === m}
+              className="al-tab">
+              {m === "card" ? "Aura card" : "Aura portrait"}
+            </button>
+          ))}
         </div>
 
-        <div className="flex justify-center mb-8">
-          <div className="inline-flex rounded-lg border border-border p-1 bg-card">
-            {(["card", "portrait"] as const).map((m) => (
-              <button key={m} onClick={() => setMode(m)}
-                className={`px-5 py-2.5 rounded-md text-sm font-medium transition-all ${
-                  mode === m ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground"
-                }`}>
-                {m === "card" ? "Aura Card" : "Aura Portrait"}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid lg:grid-cols-[1fr_400px] gap-8">
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_400px] gap-6 items-start">
           {/* ── preview ───────────────────────────────────────────────── */}
-          <div className="rounded-xl border border-border bg-card p-5 min-h-[560px] flex flex-col">
+          <div className="border border-border bg-card p-5 min-h-[560px] flex flex-col min-w-0">
             <div className="flex-1 flex items-center justify-center">
               {!sig ? (
                 <p className="text-sm text-muted-foreground text-center max-w-xs">
@@ -226,7 +222,7 @@ export default function AuraClaudeStudio() {
                 <div className="w-full max-w-[440px] relative">
                   <ProtectedArt><div ref={holderRef} /></ProtectedArt>
                   {(rendering || cutStatus === "working") && (
-                    <div className="absolute inset-0 grid place-items-center bg-background/55 backdrop-blur-[1px]">
+                    <div className="absolute inset-0 grid place-items-center bg-background/60">
                       <span className="flex items-center gap-2 text-xs text-muted-foreground">
                         <Loader2 className="w-4 h-4 animate-spin" />
                         {cutStatus === "working" ? "Separating her from the room…" : "Rendering…"}
@@ -237,13 +233,14 @@ export default function AuraClaudeStudio() {
               )}
             </div>
             {sig && (mode === "card" || photo) && (
-              <div className="flex items-center justify-between pt-4 mt-4 border-t border-border">
-                <span className="font-mono text-[11px] tracking-[0.18em] text-muted-foreground">
-                  {sig.auraCode} · SEED {sig.seed}
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-4 mt-4 border-t border-border">
+                <span className="al-num text-xs text-muted-foreground">
+                  {sig.auraCode} · seed {sig.seed}
                 </span>
                 <button
+                  type="button"
                   onClick={download}
-                  className="flex items-center gap-2 px-4 py-2 rounded-md bg-foreground text-background text-sm font-medium"
+                  className="al-btn al-ghost al-sm"
                 >
                   <Download className="w-4 h-4" /> Download
                 </button>
@@ -252,11 +249,9 @@ export default function AuraClaudeStudio() {
           </div>
 
           {/* ── controls ──────────────────────────────────────────────── */}
-          <div className="space-y-5">
-            <section className="rounded-xl border border-border bg-card p-5 space-y-3">
-              <h2 className="font-mono text-[11px] tracking-[0.22em] uppercase text-muted-foreground">
-                Birth details
-              </h2>
+          <div className="min-w-0 space-y-4">
+            <section className="al-panel space-y-3">
+              <h2>Birth details</h2>
               <Field label="Name">
                 <input value={name} onChange={(e) => setName(e.target.value)}
                   placeholder="Client name" className={inputCls} />
@@ -283,7 +278,7 @@ export default function AuraClaudeStudio() {
                     className={inputCls}
                   />
                   {showSug && suggestions.length > 0 && (
-                    <ul className="absolute z-20 mt-1 w-full max-h-56 overflow-auto rounded-md border border-border bg-popover shadow-lg">
+                    <ul className="absolute z-20 mt-1 w-full max-h-56 overflow-auto border border-border bg-card">
                       {suggestions.map((r, i) => (
                         <li key={i}>
                           <button
@@ -292,7 +287,8 @@ export default function AuraClaudeStudio() {
                               setCityInput(labelForGeoResult(r));
                               setShowSug(false);
                             }}
-                            className="w-full text-left px-3 py-2 text-sm hover:bg-accent"
+                            type="button"
+                            className="w-full text-left px-3 py-2 text-sm hover:bg-secondary"
                           >
                             {labelForGeoResult(r)}
                           </button>
@@ -305,9 +301,10 @@ export default function AuraClaudeStudio() {
               <button
                 onClick={derive}
                 disabled={deriving || !place}
-                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-foreground text-background text-sm font-medium disabled:opacity-40"
+                type="button"
+                className="al-btn w-full"
               >
-                {deriving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
+                {deriving && <Loader2 className="w-4 h-4 animate-spin" />}
                 {deriving ? "Reading the chart…" : "Derive aura from chart"}
               </button>
               {error && (
@@ -320,18 +317,13 @@ export default function AuraClaudeStudio() {
             {sig && <DerivedPanel sig={sig} />}
 
             {sig && mode === "card" && (
-              <section className="rounded-xl border border-border bg-card p-5 space-y-4">
-                <h2 className="font-mono text-[11px] tracking-[0.22em] uppercase text-muted-foreground">
-                  Card
-                </h2>
-                <div className="flex gap-2">
+              <section className="al-panel space-y-4">
+                <h2>Card</h2>
+                <div className="al-chips">
                   {(["dark", "light"] as const).map((t) => (
-                    <button key={t} onClick={() => setCardOpts({ ...cardOpts, theme: t })}
-                      className={`flex-1 px-3 py-2 rounded-md text-sm border transition-colors ${
-                        cardOpts.theme === t
-                          ? "border-foreground bg-foreground text-background"
-                          : "border-border text-muted-foreground hover:text-foreground"
-                      }`}>
+                    <button key={t} type="button" onClick={() => setCardOpts({ ...cardOpts, theme: t })}
+                      aria-pressed={cardOpts.theme === t}
+                      className="al-tab flex-1">
                       {t === "dark" ? "Ink" : "Paper"}
                     </button>
                   ))}
@@ -348,11 +340,9 @@ export default function AuraClaudeStudio() {
             )}
 
             {sig && mode === "portrait" && (
-              <section className="rounded-xl border border-border bg-card p-5 space-y-4">
-                <h2 className="font-mono text-[11px] tracking-[0.22em] uppercase text-muted-foreground">
-                  Portrait
-                </h2>
-                <label className="flex items-center justify-center gap-2 px-4 py-6 rounded-md border border-dashed border-border cursor-pointer text-sm text-muted-foreground hover:bg-accent/40">
+              <section className="al-panel space-y-4">
+                <h2>Portrait</h2>
+                <label className="flex items-center justify-center gap-2 px-4 py-6 border border-dashed border-border bg-background cursor-pointer text-sm text-muted-foreground hover:border-foreground">
                   <Upload className="w-4 h-4" />
                   {photo ? "Replace photograph" : "Upload photograph"}
                   <input type="file" accept="image/*" className="hidden" onChange={onUpload} />
@@ -386,18 +376,16 @@ export default function AuraClaudeStudio() {
             )}
           </div>
         </div>
-      </main>
     </div>
   );
 }
 
-const inputCls =
-  "w-full px-3 py-2 rounded-md border border-border bg-background text-sm outline-none focus:ring-2 focus:ring-amber-500/30";
+const inputCls = "al-input";
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <label className="block text-[11px] tracking-[0.14em] uppercase text-muted-foreground mb-1.5">
+      <label className="al-label mb-1.5">
         {label}
       </label>
       {children}
@@ -412,10 +400,10 @@ function Slider({ label, value, min, max, onChange }: {
     <div>
       <div className="flex justify-between text-xs mb-1.5">
         <span>{label}</span>
-        <span className="text-muted-foreground">{value}%</span>
+        <span className="al-num text-muted-foreground">{value}%</span>
       </div>
       <input type="range" min={min} max={max} value={value}
-        onChange={(e) => onChange(Number(e.target.value))} className="w-full" />
+        onChange={(e) => onChange(Number(e.target.value))} className="w-full accent-foreground" />
     </div>
   );
 }
@@ -448,19 +436,17 @@ function TextPanel({ kind, value, onChange }: {
   ];
 
   return (
-    <section className="rounded-xl border border-border bg-card p-5 space-y-4">
+    <section className="al-panel space-y-4">
       <div className="flex items-baseline justify-between">
-        <h2 className="font-mono text-[11px] tracking-[0.22em] uppercase text-muted-foreground">
-          Text
-        </h2>
-        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground/70">
+        <h2>Text</h2>
+        <span className="text-xs text-muted-foreground">
           {kind === "card" ? "on the card" : "on the mount"}
         </span>
       </div>
 
       {rows.filter((r) => !(r.cardOnly && kind !== "card")).map((r) => (
         <div key={String(r.key)} className="space-y-1.5">
-          <label className="flex items-center gap-2 text-[11px] tracking-[0.14em] uppercase text-muted-foreground">
+          <label className="al-label flex items-center gap-2">
             <input
               type="checkbox"
               checked={Boolean(value[r.show])}
@@ -468,7 +454,7 @@ function TextPanel({ kind, value, onChange }: {
             />
             {r.label}
             {r.key === "disclosure" && !value.showDisclosure && (
-              <span className="normal-case tracking-normal text-amber-600/90 text-[11px]">
+              <span className="normal-case tracking-normal text-al-accent text-[11px]">
                 hidden
               </span>
             )}
@@ -511,15 +497,15 @@ function TextPanel({ kind, value, onChange }: {
 function SignatureBars({ sig }: { sig: AuraSignature }) {
   return (
     <div className="w-full max-w-sm mx-auto">
-      <div className="flex h-4 rounded overflow-hidden shadow-sm">
+      <div className="flex h-4 overflow-hidden">
         {sig.signature.map((s) => (
           <div key={s.id} style={{ flex: s.share, background: hexOf(s.id) }} />
         ))}
       </div>
-      <p className="font-mono text-[11px] tracking-[0.2em] text-muted-foreground mt-3">
+      <p className="al-num text-xs text-muted-foreground mt-3">
         {sig.auraCode}
       </p>
-      <p className="font-display italic text-xl mt-3">{sig.archetype}</p>
+      <p className="text-xl font-bold mt-3">{sig.archetype}</p>
     </div>
   );
 }
@@ -528,12 +514,10 @@ function SignatureBars({ sig }: { sig: AuraSignature }) {
 function DerivedPanel({ sig }: { sig: AuraSignature }) {
   const roles = useMemo(() => sig.signature, [sig]);
   return (
-    <section className="rounded-xl border border-border bg-card p-5 space-y-5">
-      <div className="flex items-baseline justify-between">
-        <h2 className="font-mono text-[11px] tracking-[0.22em] uppercase text-muted-foreground">
-          Derived signature
-        </h2>
-        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground/70">
+    <section className="al-panel space-y-5">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2>Derived signature</h2>
+        <span className="text-xs text-muted-foreground">
           computed, not chosen
         </span>
       </div>
@@ -548,14 +532,14 @@ function DerivedPanel({ sig }: { sig: AuraSignature }) {
       <div className="space-y-3">
         {roles.map((s) => (
           <div key={s.id} className="flex items-center gap-3">
-            <span className="w-7 h-7 rounded-full shrink-0 ring-1 ring-black/10"
+            <span className="w-7 h-7 rounded-full shrink-0"
               style={{ background: hexOf(s.id) }} />
             <div className="flex-1 min-w-0">
               <div className="flex justify-between items-baseline">
-                <span className="text-[10px] tracking-[0.16em] uppercase text-muted-foreground">
+                <span className="al-label text-[.68rem]">
                   {s.role}
                 </span>
-                <span className="text-sm">{s.share.toFixed(0)}%</span>
+                <span className="al-num text-sm">{s.share.toFixed(0)}%</span>
               </div>
               <div className="text-sm truncate">{nameOf(s.id)}</div>
             </div>
@@ -568,17 +552,17 @@ function DerivedPanel({ sig }: { sig: AuraSignature }) {
           <div key={c.name} className="flex items-center gap-2.5">
             <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: hexOf(c.colour) }} />
             <span className="text-xs w-24 shrink-0">{c.name}</span>
-            <div className="flex-1 h-1 rounded bg-muted overflow-hidden">
-              <div className="h-full rounded" style={{ width: `${c.score}%`, background: hexOf(c.colour) }} />
+            <div className="flex-1 h-1 bg-secondary overflow-hidden">
+              <div className="h-full" style={{ width: `${c.score}%`, background: hexOf(c.colour) }} />
             </div>
-            <span className="text-[11px] text-muted-foreground w-7 text-right">
+            <span className="al-num text-[11px] text-muted-foreground w-7 text-right">
               {c.score.toFixed(0)}
             </span>
           </div>
         ))}
       </div>
 
-      <p className="text-[11px] text-muted-foreground/80 leading-relaxed pt-2 border-t border-border">
+      <p className="text-xs text-muted-foreground leading-relaxed pt-2 border-t border-border">
         Atmakaraka {sig.atmakaraka} · chart lord {sig.ascendantLord}. Colours follow
         traditional graha and elemental correspondence. They are a symbolic reading,
         not a measurement.

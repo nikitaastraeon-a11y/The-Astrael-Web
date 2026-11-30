@@ -234,64 +234,54 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
   };
 
   const inputCls =
-    "w-full rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-foreground/40";
+    "al-input";
 
   return (
     <div className="space-y-6">
       {/* Control Tabs */}
-      <div className="flex items-center justify-between border-b border-border/80 pb-2">
-        <div className="flex gap-1.5 overflow-x-auto py-1">
+      <div className="flex items-start justify-between gap-3 border-b border-border pb-4">
+        <div className="al-chips">
           {mode === "portrait" && (
             <button
               onClick={() => setActiveTab("photo")}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-mono tracking-wider uppercase transition-colors shrink-0 ${
-                activeTab === "photo"
-                  ? "bg-foreground text-background font-semibold"
-                  : "text-muted-foreground hover:text-foreground hover:bg-secondary/40"
-              }`}
+              type="button"
+              aria-pressed={activeTab === "photo"}
+              className="al-tab flex items-center gap-1.5 shrink-0"
             >
               <FileImage size={13} /> Aura Portrait
             </button>
           )}
           <button
             onClick={() => setActiveTab("colors")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-mono tracking-wider uppercase transition-colors shrink-0 ${
-              activeTab === "colors"
-                ? "bg-foreground text-background font-semibold"
-                : "text-muted-foreground hover:text-foreground hover:bg-secondary/40"
-            }`}
+            type="button"
+              aria-pressed={activeTab === "colors"}
+              className="al-tab flex items-center gap-1.5 shrink-0"
           >
             <Palette size={13} /> Palette
           </button>
           <button
             onClick={() => setActiveTab("dynamics")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-mono tracking-wider uppercase transition-colors shrink-0 ${
-              activeTab === "dynamics"
-                ? "bg-foreground text-background font-semibold"
-                : "text-muted-foreground hover:text-foreground hover:bg-secondary/40"
-            }`}
+            type="button"
+              aria-pressed={activeTab === "dynamics"}
+              className="al-tab flex items-center gap-1.5 shrink-0"
           >
             <Compass size={13} /> Energy
           </button>
           {mode === "card" && (
             <button
               onClick={() => setActiveTab("text")}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-mono tracking-wider uppercase transition-colors shrink-0 ${
-                activeTab === "text"
-                  ? "bg-foreground text-background font-semibold"
-                  : "text-muted-foreground hover:text-foreground hover:bg-secondary/40"
-              }`}
+              type="button"
+              aria-pressed={activeTab === "text"}
+              className="al-tab flex items-center gap-1.5 shrink-0"
             >
               <Type size={13} /> Card Text
             </button>
           )}
           <button
             onClick={() => setActiveTab("customer")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-mono tracking-wider uppercase transition-colors shrink-0 ${
-              activeTab === "customer"
-                ? "bg-foreground text-background font-semibold"
-                : "text-muted-foreground hover:text-foreground hover:bg-secondary/40"
-            }`}
+            type="button"
+              aria-pressed={activeTab === "customer"}
+              className="al-tab flex items-center gap-1.5 shrink-0"
           >
             <User size={13} /> Details
           </button>
@@ -300,19 +290,20 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
         {/* Regenerate Seed button */}
         <button
           onClick={onRegenerateSeed}
-          className="flex items-center gap-1 text-xs font-mono text-muted-foreground hover:text-foreground p-1.5 rounded border border-border/60 hover:border-foreground/40 transition-colors shrink-0"
+          type="button"
+          className="al-btn al-ghost al-sm shrink-0"
           title="Regenerate organic composition with new seed"
         >
           <RefreshCw size={13} />
-          <span className="hidden sm:inline">New Seed</span>
+          <span className="hidden sm:inline">New seed</span>
         </button>
       </div>
 
       {/* ----------------- TAB: PHOTO & AURA BACKGROUND (MODE B) ----------------- */}
       {activeTab === "photo" && mode === "portrait" && (
-        <div className="space-y-6 animate-fadeIn">
+        <div className="space-y-6 ">
           {/* Upload Box */}
-          <div className="rounded-lg border border-dashed border-border p-5 text-center bg-card/40">
+          <div className="border border-dashed border-border p-5 text-center bg-background">
             <input
               ref={fileInputRef}
               type="file"
@@ -321,15 +312,16 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
               className="hidden"
             />
             <div className="flex flex-col items-center gap-2.5">
-              <div className="w-10 h-10 rounded-full bg-secondary/60 flex items-center justify-center text-muted-foreground">
+              <div className="w-10 h-10 border border-border bg-background flex items-center justify-center text-muted-foreground">
                 <Upload size={18} />
               </div>
               <div>
                 <button
                   onClick={() => fileInputRef.current?.click()}
-                  className="px-4 py-2 rounded-md bg-foreground text-background text-xs font-medium hover:opacity-90 transition-opacity"
+                  type="button"
+                  className="al-btn al-ghost al-sm"
                 >
-                  {portraitConfig.imageSrc ? "Replace Portrait Photo" : "Upload Portrait Photo"}
+                  {portraitConfig.imageSrc ? "Replace portrait photo" : "Upload portrait photo"}
                 </button>
                 <p className="text-[11px] text-muted-foreground mt-1.5">
                   Natural identity & face are 100% preserved
@@ -339,7 +331,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
           </div>
 
           {/* Polaroid Frame Toggle */}
-          <div className="rounded-lg border border-border p-3.5 flex items-center justify-between bg-card/60">
+          <div className="border border-border bg-background p-3.5 flex items-center justify-between">
             <div>
               <span className="text-xs font-medium text-foreground block">
                 Polaroid Studio Frame
@@ -359,9 +351,9 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
           </div>
 
           {/* Background Aura Chromotherapy Controls */}
-          <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-4 space-y-4">
+          <div className="border border-border bg-background p-4 space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono tracking-wider uppercase text-amber-700 dark:text-amber-300 font-semibold flex items-center gap-1.5">
+              <span className="al-label flex items-center gap-1.5">
                 <Sparkles size={13} /> Background Aura Color Flooding
               </span>
             </div>
@@ -373,7 +365,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
                 <span className="text-muted-foreground">Background Aura Intensity</span>
-                <span className="font-mono">{portraitConfig.backgroundAuraIntensity}%</span>
+                <span className="al-num">{portraitConfig.backgroundAuraIntensity}%</span>
               </div>
               <input
                 type="range"
@@ -386,7 +378,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
                     backgroundAuraIntensity: Number(e.target.value),
                   })
                 }
-                className="w-full h-1.5 rounded-lg bg-secondary accent-foreground cursor-pointer"
+                className="w-full h-1.5 bg-secondary accent-foreground cursor-pointer"
               />
             </div>
 
@@ -394,7 +386,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
                 <span className="text-muted-foreground">Background Color Spread</span>
-                <span className="font-mono">{portraitConfig.backgroundAuraSpread}%</span>
+                <span className="al-num">{portraitConfig.backgroundAuraSpread}%</span>
               </div>
               <input
                 type="range"
@@ -407,7 +399,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
                     backgroundAuraSpread: Number(e.target.value),
                   })
                 }
-                className="w-full h-1.5 rounded-lg bg-secondary accent-foreground cursor-pointer"
+                className="w-full h-1.5 bg-secondary accent-foreground cursor-pointer"
               />
             </div>
 
@@ -415,7 +407,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
                 <span className="text-muted-foreground">Top Crown / Sky Arch Strength</span>
-                <span className="font-mono">{portraitConfig.crownHaloStrength}%</span>
+                <span className="al-num">{portraitConfig.crownHaloStrength}%</span>
               </div>
               <input
                 type="range"
@@ -428,7 +420,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
                     crownHaloStrength: Number(e.target.value),
                   })
                 }
-                className="w-full h-1.5 rounded-lg bg-secondary accent-foreground cursor-pointer"
+                className="w-full h-1.5 bg-secondary accent-foreground cursor-pointer"
               />
             </div>
 
@@ -436,7 +428,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
                 <span className="text-muted-foreground">Left Field Aura Wash</span>
-                <span className="font-mono">{portraitConfig.leftFieldStrength}%</span>
+                <span className="al-num">{portraitConfig.leftFieldStrength}%</span>
               </div>
               <input
                 type="range"
@@ -449,7 +441,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
                     leftFieldStrength: Number(e.target.value),
                   })
                 }
-                className="w-full h-1.5 rounded-lg bg-secondary accent-foreground cursor-pointer"
+                className="w-full h-1.5 bg-secondary accent-foreground cursor-pointer"
               />
             </div>
 
@@ -457,7 +449,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
                 <span className="text-muted-foreground">Right Field Aura Wash</span>
-                <span className="font-mono">{portraitConfig.rightFieldStrength}%</span>
+                <span className="al-num">{portraitConfig.rightFieldStrength}%</span>
               </div>
               <input
                 type="range"
@@ -470,14 +462,14 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
                     rightFieldStrength: Number(e.target.value),
                   })
                 }
-                className="w-full h-1.5 rounded-lg bg-secondary accent-foreground cursor-pointer"
+                className="w-full h-1.5 bg-secondary accent-foreground cursor-pointer"
               />
             </div>
           </div>
 
           {/* Portrait Mask & Layer Controls */}
-          <div className="rounded-lg border border-border p-4 space-y-4 bg-card/60">
-            <div className="font-mono text-[11px] tracking-[0.25em] uppercase text-muted-foreground">
+          <div className="border border-border bg-background p-4 space-y-4">
+            <div className="al-label">
               Subject Aura Layering
             </div>
 
@@ -507,7 +499,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
                 <span className="text-muted-foreground">Head Radiance Halo</span>
-                <span className="font-mono">{portraitConfig.headAuraStrength}%</span>
+                <span className="al-num">{portraitConfig.headAuraStrength}%</span>
               </div>
               <input
                 type="range"
@@ -520,7 +512,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
                     headAuraStrength: Number(e.target.value),
                   })
                 }
-                className="w-full h-1.5 rounded-lg bg-secondary accent-foreground cursor-pointer"
+                className="w-full h-1.5 bg-secondary accent-foreground cursor-pointer"
               />
             </div>
 
@@ -528,7 +520,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
                 <span className="text-muted-foreground">Shoulder Aura Flares</span>
-                <span className="font-mono">{portraitConfig.shoulderAuraStrength}%</span>
+                <span className="al-num">{portraitConfig.shoulderAuraStrength}%</span>
               </div>
               <input
                 type="range"
@@ -541,15 +533,15 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
                     shoulderAuraStrength: Number(e.target.value),
                   })
                 }
-                className="w-full h-1.5 rounded-lg bg-secondary accent-foreground cursor-pointer"
+                className="w-full h-1.5 bg-secondary accent-foreground cursor-pointer"
               />
             </div>
 
             {/* Center Void / Face Isolation Controls */}
-            <div className="space-y-1.5 p-3 rounded-lg border border-primary/20 bg-secondary/30">
+            <div className="space-y-1.5 p-3 border border-border bg-background">
               <div className="flex justify-between text-xs">
                 <span className="font-medium text-foreground">Center Void Width (Keeps Face Empty)</span>
-                <span className="font-mono">{portraitConfig.centerVoidRadius ?? 70}%</span>
+                <span className="al-num">{portraitConfig.centerVoidRadius ?? 70}%</span>
               </div>
               <input
                 type="range"
@@ -562,7 +554,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
                     centerVoidRadius: Number(e.target.value),
                   })
                 }
-                className="w-full h-1.5 rounded-lg bg-secondary accent-foreground cursor-pointer"
+                className="w-full h-1.5 bg-secondary accent-foreground cursor-pointer"
               />
               <span className="text-[10px] text-muted-foreground block">
                 Higher values keep a wider center corridor completely free of aura.
@@ -572,7 +564,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
                 <span className="text-muted-foreground">Center Void Height</span>
-                <span className="font-mono">{portraitConfig.centerVoidHeight ?? 85}%</span>
+                <span className="al-num">{portraitConfig.centerVoidHeight ?? 85}%</span>
               </div>
               <input
                 type="range"
@@ -585,7 +577,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
                     centerVoidHeight: Number(e.target.value),
                   })
                 }
-                className="w-full h-1.5 rounded-lg bg-secondary accent-foreground cursor-pointer"
+                className="w-full h-1.5 bg-secondary accent-foreground cursor-pointer"
               />
             </div>
 
@@ -593,7 +585,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
                 <span className="text-muted-foreground">Vintage Polaroid Film Grain</span>
-                <span className="font-mono">{portraitConfig.filmGrainStrength}%</span>
+                <span className="al-num">{portraitConfig.filmGrainStrength}%</span>
               </div>
               <input
                 type="range"
@@ -606,7 +598,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
                     filmGrainStrength: Number(e.target.value),
                   })
                 }
-                className="w-full h-1.5 rounded-lg bg-secondary accent-foreground cursor-pointer"
+                className="w-full h-1.5 bg-secondary accent-foreground cursor-pointer"
               />
             </div>
           </div>
@@ -615,11 +607,11 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
 
       {/* ----------------- TAB: COLORS ----------------- */}
       {activeTab === "colors" && (
-        <div className="space-y-6 animate-fadeIn">
+        <div className="space-y-6 ">
           {/* Style Presets */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-muted-foreground">
+              <span className="al-label">
                 Artistic Style Preset
               </span>
             </div>
@@ -628,9 +620,9 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
                 <button
                   key={p.id}
                   onClick={() => setAuraConfig({ ...auraConfig, stylePreset: p.id })}
-                  className={`p-2.5 rounded-lg border text-left transition-all ${
+                  className={`p-2.5 border text-left transition-all ${
                     auraConfig.stylePreset === p.id
-                      ? "border-foreground bg-secondary/60 shadow-xs"
+                      ? "border-foreground bg-secondary/60 "
                       : "border-border hover:border-foreground/40 bg-card"
                   }`}
                 >
@@ -644,18 +636,18 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
           </div>
 
           {/* Spectrum Mode Toggle (3-Color Focused vs Full 9-Graha Spectrum) */}
-          <div className="rounded-lg border border-border p-3.5 space-y-2.5 bg-card/60">
+          <div className="border border-border bg-background p-3.5 space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono tracking-wider uppercase text-foreground font-semibold flex items-center gap-1.5">
-                <Sparkles size={13} className="text-amber-500" /> Aura Color System
+              <span className="al-label flex items-center gap-1.5">
+                <Sparkles size={13} className="text-al-gold" /> Aura Color System
               </span>
             </div>
             <div className="grid grid-cols-2 gap-2">
               <button
                 onClick={() => setAuraConfig({ ...auraConfig, auraSpectrumMode: "full-planetary" })}
-                className={`p-2.5 rounded-lg border text-left transition-all ${
+                className={`p-2.5 border text-left transition-all ${
                   auraConfig.auraSpectrumMode === "full-planetary"
-                    ? "border-foreground bg-secondary/80 font-medium shadow-xs"
+                    ? "border-foreground bg-secondary/80 font-medium "
                     : "border-border text-muted-foreground hover:border-foreground/40 bg-card"
                 }`}
               >
@@ -666,9 +658,9 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
               </button>
               <button
                 onClick={() => setAuraConfig({ ...auraConfig, auraSpectrumMode: "tri-color" })}
-                className={`p-2.5 rounded-lg border text-left transition-all ${
+                className={`p-2.5 border text-left transition-all ${
                   auraConfig.auraSpectrumMode !== "full-planetary"
-                    ? "border-foreground bg-secondary/80 font-medium shadow-xs"
+                    ? "border-foreground bg-secondary/80 font-medium "
                     : "border-border text-muted-foreground hover:border-foreground/40 bg-card"
                 }`}
               >
@@ -682,10 +674,10 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
 
           {/* If Full 9-Graha Spectrum Mode is Active */}
           {auraConfig.auraSpectrumMode === "full-planetary" ? (
-            <div className="rounded-lg border border-border p-4 space-y-4 bg-card/60">
+            <div className="border border-border bg-background p-4 space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-foreground font-medium block">
+                  <span className="al-label">
                     9 Vedic Grahas (Planetary Aura Strengths)
                   </span>
                   <span className="text-[10px] text-muted-foreground">
@@ -738,7 +730,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
                             },
                           })
                         }
-                        className="w-full h-1.5 rounded-lg bg-secondary accent-foreground cursor-pointer"
+                        className="w-full h-1.5 bg-secondary accent-foreground cursor-pointer"
                       />
                     </div>
                   );
@@ -749,16 +741,16 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
             /* 3-Color Focused Mode */
             <>
               {/* Primary Color */}
-              <div className="rounded-lg border border-border p-3.5 space-y-3 bg-card/60">
+              <div className="border border-border bg-background p-3.5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono tracking-wider uppercase text-foreground font-medium flex items-center gap-1.5">
+                  <span className="al-label flex items-center gap-1.5">
                     <span
                       className="w-3 h-3 rounded-full border border-black/20 inline-block"
                       style={{ backgroundColor: AURA_PALETTE[auraConfig.primaryColor].hex }}
                     />
                     Primary Aura Color
                   </span>
-                  <span className="font-mono text-xs text-muted-foreground">
+                  <span className="al-num text-xs text-muted-foreground">
                     {auraConfig.primaryStrength}%
                   </span>
                 </div>
@@ -785,22 +777,22 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
                     onChange={(e) =>
                       setAuraConfig({ ...auraConfig, primaryStrength: Number(e.target.value) })
                     }
-                    className="w-full h-1.5 rounded-lg bg-secondary accent-foreground cursor-pointer"
+                    className="w-full h-1.5 bg-secondary accent-foreground cursor-pointer"
                   />
                 </div>
               </div>
 
               {/* Secondary Color */}
-              <div className="rounded-lg border border-border p-3.5 space-y-3 bg-card/60">
+              <div className="border border-border bg-background p-3.5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono tracking-wider uppercase text-foreground font-medium flex items-center gap-1.5">
+                  <span className="al-label flex items-center gap-1.5">
                     <span
                       className="w-3 h-3 rounded-full border border-black/20 inline-block"
                       style={{ backgroundColor: AURA_PALETTE[auraConfig.secondaryColor].hex }}
                     />
                     Secondary Aura Color
                   </span>
-                  <span className="font-mono text-xs text-muted-foreground">
+                  <span className="al-num text-xs text-muted-foreground">
                     {auraConfig.secondaryStrength}%
                   </span>
                 </div>
@@ -827,22 +819,22 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
                     onChange={(e) =>
                       setAuraConfig({ ...auraConfig, secondaryStrength: Number(e.target.value) })
                     }
-                    className="w-full h-1.5 rounded-lg bg-secondary accent-foreground cursor-pointer"
+                    className="w-full h-1.5 bg-secondary accent-foreground cursor-pointer"
                   />
                 </div>
               </div>
 
               {/* Accent Color */}
-              <div className="rounded-lg border border-border p-3.5 space-y-3 bg-card/60">
+              <div className="border border-border bg-background p-3.5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono tracking-wider uppercase text-foreground font-medium flex items-center gap-1.5">
+                  <span className="al-label flex items-center gap-1.5">
                     <span
                       className="w-3 h-3 rounded-full border border-black/20 inline-block"
                       style={{ backgroundColor: AURA_PALETTE[auraConfig.accentColor].hex }}
                     />
                     Accent Aura Color
                   </span>
-                  <span className="font-mono text-xs text-muted-foreground">
+                  <span className="al-num text-xs text-muted-foreground">
                     {auraConfig.accentStrength}%
                   </span>
                 </div>
@@ -869,7 +861,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
                     onChange={(e) =>
                       setAuraConfig({ ...auraConfig, accentStrength: Number(e.target.value) })
                     }
-                    className="w-full h-1.5 rounded-lg bg-secondary accent-foreground cursor-pointer"
+                    className="w-full h-1.5 bg-secondary accent-foreground cursor-pointer"
                   />
                 </div>
               </div>
@@ -877,7 +869,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
           )}
 
           {/* Quick Palette Overview Pills */}
-          <div className="flex items-center justify-between p-3 rounded-lg border border-border bg-secondary/20">
+          <div className="flex items-center justify-between p-3 border border-border bg-secondary/20">
             <div className="text-xs text-muted-foreground">Active Aura Harmony</div>
             <div className="flex items-center gap-2 font-mono text-xs font-medium">
               <span className="flex items-center gap-1">
@@ -910,10 +902,10 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
 
       {/* ----------------- TAB: DYNAMICS & CHAKRAS ----------------- */}
       {activeTab === "dynamics" && (
-        <div className="space-y-6 animate-fadeIn">
+        <div className="space-y-6 ">
           {/* Movement Selection */}
           <div>
-            <div className="font-mono text-[11px] tracking-[0.25em] uppercase text-muted-foreground mb-2">
+            <div className="al-label mb-2">
               Aura Movement
             </div>
             <select
@@ -934,7 +926,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
           {/* Chakra Multi-Select */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-muted-foreground">
+              <span className="al-label">
                 Chakra Energy Emphasis
               </span>
               <span className="text-[11px] text-muted-foreground">
@@ -960,7 +952,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
                         });
                       }
                     }}
-                    className={`flex items-center justify-between p-2.5 rounded-md border text-left transition-all ${
+                    className={`flex items-center justify-between p-2.5 border text-left transition-all ${
                       isSelected
                         ? "border-foreground bg-secondary/80 font-medium"
                         : "border-border hover:border-foreground/40 bg-card text-muted-foreground"
@@ -978,8 +970,8 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
           </div>
 
           {/* Fine Tuning Sliders */}
-          <div className="rounded-lg border border-border p-4 space-y-4 bg-card/60">
-            <div className="font-mono text-[11px] tracking-[0.25em] uppercase text-muted-foreground">
+          <div className="border border-border bg-background p-4 space-y-4">
+            <div className="al-label">
               Energetic Field Controls
             </div>
 
@@ -987,7 +979,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
                 <span className="text-muted-foreground">Aura Intensity</span>
-                <span className="font-mono">{auraConfig.intensity}%</span>
+                <span className="al-num">{auraConfig.intensity}%</span>
               </div>
               <input
                 type="range"
@@ -997,7 +989,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
                 onChange={(e) =>
                   setAuraConfig({ ...auraConfig, intensity: Number(e.target.value) })
                 }
-                className="w-full h-1.5 rounded-lg bg-secondary accent-foreground cursor-pointer"
+                className="w-full h-1.5 bg-secondary accent-foreground cursor-pointer"
               />
             </div>
 
@@ -1005,7 +997,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
                 <span className="text-muted-foreground">Aura Spread</span>
-                <span className="font-mono">{auraConfig.spread}%</span>
+                <span className="al-num">{auraConfig.spread}%</span>
               </div>
               <input
                 type="range"
@@ -1015,7 +1007,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
                 onChange={(e) =>
                   setAuraConfig({ ...auraConfig, spread: Number(e.target.value) })
                 }
-                className="w-full h-1.5 rounded-lg bg-secondary accent-foreground cursor-pointer"
+                className="w-full h-1.5 bg-secondary accent-foreground cursor-pointer"
               />
             </div>
 
@@ -1023,7 +1015,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
                 <span className="text-muted-foreground">Aura Opacity</span>
-                <span className="font-mono">{auraConfig.opacity}%</span>
+                <span className="al-num">{auraConfig.opacity}%</span>
               </div>
               <input
                 type="range"
@@ -1033,7 +1025,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
                 onChange={(e) =>
                   setAuraConfig({ ...auraConfig, opacity: Number(e.target.value) })
                 }
-                className="w-full h-1.5 rounded-lg bg-secondary accent-foreground cursor-pointer"
+                className="w-full h-1.5 bg-secondary accent-foreground cursor-pointer"
               />
             </div>
 
@@ -1041,7 +1033,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
                 <span className="text-muted-foreground">Hand-Drawn Stroke Intensity</span>
-                <span className="font-mono">{auraConfig.handDrawnIntensity}%</span>
+                <span className="al-num">{auraConfig.handDrawnIntensity}%</span>
               </div>
               <input
                 type="range"
@@ -1051,7 +1043,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
                 onChange={(e) =>
                   setAuraConfig({ ...auraConfig, handDrawnIntensity: Number(e.target.value) })
                 }
-                className="w-full h-1.5 rounded-lg bg-secondary accent-foreground cursor-pointer"
+                className="w-full h-1.5 bg-secondary accent-foreground cursor-pointer"
               />
             </div>
 
@@ -1059,7 +1051,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
                 <span className="text-muted-foreground">Scanned Paper & Pastel Grain</span>
-                <span className="font-mono">{auraConfig.textureStrength}%</span>
+                <span className="al-num">{auraConfig.textureStrength}%</span>
               </div>
               <input
                 type="range"
@@ -1069,7 +1061,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
                 onChange={(e) =>
                   setAuraConfig({ ...auraConfig, textureStrength: Number(e.target.value) })
                 }
-                className="w-full h-1.5 rounded-lg bg-secondary accent-foreground cursor-pointer"
+                className="w-full h-1.5 bg-secondary accent-foreground cursor-pointer"
               />
             </div>
           </div>
@@ -1078,10 +1070,10 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
 
       {/* ----------------- TAB: GRANULAR CARD TEXT (MODE A) ----------------- */}
       {activeTab === "text" && mode === "card" && (
-        <div className="space-y-6 animate-fadeIn">
+        <div className="space-y-6 ">
           {/* Quick Preset Buttons */}
           <div className="flex items-center justify-between pb-1">
-            <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-muted-foreground">
+            <span className="al-label">
               Aura Card Text Elements
             </span>
             <div className="flex gap-2">
@@ -1096,7 +1088,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
                     showFooter: true,
                   })
                 }
-                className="text-[11px] font-mono text-muted-foreground hover:text-foreground underline underline-offset-2"
+                type="button" className="al-link text-xs"
               >
                 Show All
               </button>
@@ -1111,7 +1103,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
                     showFooter: false,
                   })
                 }
-                className="text-[11px] font-mono text-muted-foreground hover:text-foreground underline underline-offset-2"
+                type="button" className="al-link text-xs"
               >
                 Hide All
               </button>
@@ -1119,7 +1111,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
           </div>
 
           {/* 1. Header / Top Seal Text */}
-          <div className="rounded-lg border border-border p-3.5 space-y-2.5 bg-card/60">
+          <div className="border border-border bg-background p-3.5 space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-foreground flex items-center gap-1.5">
                 Top Header / Seal Text
@@ -1143,7 +1135,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
           </div>
 
           {/* 2. Customer Name / Main Title */}
-          <div className="rounded-lg border border-border p-3.5 space-y-2.5 bg-card/60">
+          <div className="border border-border bg-background p-3.5 space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-foreground flex items-center gap-1.5">
                 Customer Name / Title
@@ -1167,7 +1159,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
           </div>
 
           {/* 3. Archetype Title */}
-          <div className="rounded-lg border border-border p-3.5 space-y-2.5 bg-card/60">
+          <div className="border border-border bg-background p-3.5 space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-foreground flex items-center gap-1.5">
                 Aura Archetype Line
@@ -1191,7 +1183,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
           </div>
 
           {/* 4. Aura Code Line */}
-          <div className="rounded-lg border border-border p-3.5 space-y-2.5 bg-card/60">
+          <div className="border border-border bg-background p-3.5 space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-foreground flex items-center gap-1.5">
                 Aura Code Line
@@ -1215,7 +1207,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
           </div>
 
           {/* 5. 3-Color Spectrum Matrix */}
-          <div className="rounded-lg border border-border p-3.5 flex items-center justify-between bg-card/60">
+          <div className="border border-border bg-background p-3.5 flex items-center justify-between">
             <div>
               <span className="text-xs font-medium text-foreground block">
                 3-Color Spectrum Breakdown Grid
@@ -1233,7 +1225,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
           </div>
 
           {/* 6. Footer Metadata */}
-          <div className="rounded-lg border border-border p-3.5 space-y-2.5 bg-card/60">
+          <div className="border border-border bg-background p-3.5 space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-foreground flex items-center gap-1.5">
                 Footer Seed & Movement Line
@@ -1260,18 +1252,19 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
 
       {/* ----------------- TAB: CUSTOMER & VEDIC ----------------- */}
       {activeTab === "customer" && (
-        <div className="space-y-6 animate-fadeIn">
+        <div className="space-y-6 ">
           {/* Vedic Calculation Banner */}
-          <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-4 space-y-3">
+          <div className="border border-border bg-background p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono tracking-wider uppercase text-amber-700 dark:text-amber-300 font-semibold flex items-center gap-1.5">
+              <span className="al-label flex items-center gap-1.5">
                 <Wand2 size={13} /> Vedic Chart Aura Mapping
               </span>
               <button
                 onClick={handleAutoCalculateVedic}
-                className="px-2.5 py-1 rounded bg-amber-600 dark:bg-amber-500 text-white font-mono text-[11px] tracking-wider uppercase hover:opacity-90 transition-opacity"
+                type="button"
+                className="al-btn al-sm"
               >
-                Auto-Calculate
+                Auto-calculate
               </button>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
@@ -1281,7 +1274,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
           </div>
 
           {/* Customer Fields */}
-          <div className="rounded-lg border border-border p-4 space-y-3 bg-card/60">
+          <div className="border border-border bg-background p-4 space-y-3">
             <label className="block">
               <span className="text-xs text-muted-foreground">Customer Name</span>
               <input
@@ -1348,7 +1341,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
                 />
 
                 {showSug && suggestions.length > 0 && (
-                  <div className="absolute z-20 left-0 right-0 top-full mt-1.5 rounded-md border border-border bg-background shadow-lg max-h-56 overflow-y-auto">
+                  <div className="absolute z-20 left-0 right-0 top-full mt-1.5 border border-border bg-card max-h-56 overflow-y-auto">
                     {suggestions.map((r, i) => (
                       <button
                         key={`${r.name}-${i}`}
@@ -1381,14 +1374,14 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
 
           {/* Card Presentation Theme */}
           {mode === "card" && (
-            <div className="rounded-lg border border-border p-4 space-y-3 bg-card/60">
-              <div className="font-mono text-[11px] tracking-[0.25em] uppercase text-muted-foreground">
+            <div className="border border-border bg-background p-4 space-y-3">
+              <div className="al-label">
                 Card Presentation Style
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <button
                   onClick={() => setAuraConfig({ ...auraConfig, cardDisplayMode: "full-card" })}
-                  className={`p-2.5 rounded-md border text-center text-xs transition-all ${
+                  className={`p-2.5 border text-center text-xs transition-all ${
                     auraConfig.cardDisplayMode === "full-card"
                       ? "border-foreground bg-secondary/80 font-medium"
                       : "border-border text-muted-foreground hover:border-foreground/40"
@@ -1398,7 +1391,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
                 </button>
                 <button
                   onClick={() => setAuraConfig({ ...auraConfig, cardDisplayMode: "artwork-only" })}
-                  className={`p-2.5 rounded-md border text-center text-xs transition-all ${
+                  className={`p-2.5 border text-center text-xs transition-all ${
                     auraConfig.cardDisplayMode === "artwork-only"
                       ? "border-foreground bg-secondary/80 font-medium"
                       : "border-border text-muted-foreground hover:border-foreground/40"
@@ -1426,7 +1419,7 @@ export const AuraControls: React.FC<AuraControlsProps> = ({
                           cardTheme: t.id as AuraConfig["cardTheme"],
                         })
                       }
-                      className={`px-3 py-2 rounded-md border text-xs text-left transition-all ${
+                      className={`px-3 py-2 border text-xs text-left transition-all ${
                         auraConfig.cardTheme === t.id
                           ? "border-foreground bg-secondary/80 font-medium"
                           : "border-border text-muted-foreground hover:border-foreground/40"

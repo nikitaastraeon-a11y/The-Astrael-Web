@@ -71,7 +71,7 @@ function eclipticToEquatorial(eclLon: number): { ra: number; dec: number } {
   return { ra, dec };
 }
 
-const CACHE_KEY = "planetary_positions_cache";
+const CACHE_KEY = "the-astrael.positions.v2." + (import.meta.env.VITE_ASTRO_DATA_MODE || "live");
 const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes for near-real-time
 const REFRESH_INTERVAL = 5 * 60 * 1000; // auto-refresh every 5 minutes
 
@@ -102,14 +102,14 @@ export function usePlanetaryPositions() {
     const now = new Date();
     try {
       const data = await astraeonApi.chart({
-        year: now.getFullYear(),
-        month: now.getMonth() + 1,
-        day: now.getDate(),
-        hour: now.getHours(),
-        minute: now.getMinutes(),
+        year: now.getUTCFullYear(),
+        month: now.getUTCMonth() + 1,
+        day: now.getUTCDate(),
+        hour: now.getUTCHours(),
+        minute: now.getUTCMinutes(),
         lat: 51.5,
         lng: -0.12,
-        tz_str: "AUTO",
+        tz_str: "UTC",
       });
 
       const mapped: PlanetPosition[] = (data.planets || []).map((p: any) => {

@@ -4,7 +4,7 @@ import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 /**
  * DatePicker — type a date directly (DD/MM/YYYY) or pick it in a stepped grid:
  * Year → Month → Day, each laid out as a no-scroll grid. Built for birthdates
- * (deep year ranges) and styled for the B&W theme.
+ * (deep year ranges) and styled with the site tokens (works in light and dark).
  */
 
 const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -96,7 +96,7 @@ const DatePicker = ({ value, onChange, yearMin = 1900, yearMax = 2030 }: Props) 
 
   const years = Array.from({ length: 16 }, (_, i) => yearPage + i).filter((y) => y <= yearMax);
 
-  const btn = "font-mono text-[13px] flex items-center justify-center transition-colors";
+  const btn = "text-[.88rem] tabular-nums flex items-center justify-center transition-colors";
 
   return (
     <div className="relative" ref={ref}>
@@ -110,29 +110,29 @@ const DatePicker = ({ value, onChange, yearMin = 1900, yearMax = 2030 }: Props) 
         onBlur={(e) => commitText(e.target.value)}
         onKeyDown={(e) => { if (e.key === "Enter") { commitText(text); setOpen(false); } }}
         onFocus={openPicker}
-        className="w-full bg-secondary/40 border border-border pl-3.5 pr-10 py-3 font-mono text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-foreground/60 focus:bg-secondary/60 transition-colors"
+        className="al-input !pr-10 placeholder:text-muted-foreground"
       />
       <button type="button" onClick={() => (open ? setOpen(false) : openPicker())}
-        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground/70 hover:text-foreground transition-colors"
+        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
         aria-label="Open calendar">
         <CalendarDays size={15} />
       </button>
 
       {/* popover */}
       {open && (
-        <div className="absolute z-30 left-0 right-0 top-full mt-1.5 border border-border bg-card shadow-lg p-3 min-w-[280px]">
+        <div className="absolute z-30 left-0 right-0 top-full mt-1.5 border border-border bg-card shadow-sm p-3 min-w-[280px]">
 
           {/* step indicator */}
           <div className="flex items-center justify-center gap-1.5 mb-3">
             {(["years", "months", "days"] as View[]).map((v, i) => (
               <div key={v} className="flex items-center gap-1.5">
                 <button type="button" onClick={() => setView(v)}
-                  className={`font-mono text-[9px] tracking-[0.12em] uppercase transition-colors ${
-                    view === v ? "text-foreground" : "text-muted-foreground/50 hover:text-muted-foreground"
+                  className={`text-xs font-semibold tabular-nums transition-colors ${
+                    view === v ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                   }`}>
                   {v === "years" ? value.year : v === "months" ? MONTHS_SHORT[value.month - 1] : pad(value.day)}
                 </button>
-                {i < 2 && <span className="text-muted-foreground/30 text-[9px]">›</span>}
+                {i < 2 && <span className="text-muted-foreground text-xs" aria-hidden="true">›</span>}
               </div>
             ))}
           </div>
@@ -146,7 +146,7 @@ const DatePicker = ({ value, onChange, yearMin = 1900, yearMax = 2030 }: Props) 
                   className="text-muted-foreground hover:text-foreground disabled:opacity-30 transition-colors">
                   <ChevronLeft size={15} />
                 </button>
-                <span className="font-mono text-[10px] tracking-[0.15em] uppercase text-muted-foreground">
+                <span className="al-label tabular-nums">
                   {yearPage} – {Math.min(yearPage + 15, yearMax)}
                 </span>
                 <button type="button" onClick={() => setYearPage((p) => Math.min(yearMax - 15, p + 16))}
@@ -160,7 +160,7 @@ const DatePicker = ({ value, onChange, yearMin = 1900, yearMax = 2030 }: Props) 
                   <button key={y} type="button" onClick={() => pickYear(y)}
                     className={`${btn} py-2 border ${
                       y === value.year ? "bg-foreground text-background border-foreground"
-                        : "border-transparent text-foreground hover:bg-secondary/70 hover:border-border"
+                        : "border-transparent text-foreground hover:border-border"
                     }`}>{y}</button>
                 ))}
               </div>
@@ -174,7 +174,7 @@ const DatePicker = ({ value, onChange, yearMin = 1900, yearMax = 2030 }: Props) 
                 <button key={m} type="button" onClick={() => pickMonth(i + 1)}
                   className={`${btn} py-2.5 border ${
                     i + 1 === value.month ? "bg-foreground text-background border-foreground"
-                      : "border-transparent text-foreground hover:bg-secondary/70 hover:border-border"
+                      : "border-transparent text-foreground hover:border-border"
                   }`}>{m}</button>
               ))}
             </div>
@@ -185,7 +185,7 @@ const DatePicker = ({ value, onChange, yearMin = 1900, yearMax = 2030 }: Props) 
             <>
               <div className="grid grid-cols-7 gap-1 mb-1">
                 {WEEKDAYS.map((w, i) => (
-                  <span key={i} className="font-mono text-[9px] text-muted-foreground/50 text-center py-1">{w}</span>
+                  <span key={i} className="text-[.7rem] font-semibold text-muted-foreground text-center py-1">{w}</span>
                 ))}
               </div>
               <div className="grid grid-cols-7 gap-1">
@@ -196,7 +196,7 @@ const DatePicker = ({ value, onChange, yearMin = 1900, yearMax = 2030 }: Props) 
                   <button key={d} type="button" onClick={() => pickDay(d)}
                     className={`${btn} aspect-square border ${
                       d === value.day ? "bg-foreground text-background border-foreground"
-                        : "border-transparent text-foreground hover:bg-secondary/70 hover:border-border"
+                        : "border-transparent text-foreground hover:border-border"
                     }`}>{d}</button>
                 ))}
               </div>

@@ -393,7 +393,6 @@ export const NavamsaChartSVG: React.FC<NavamsaChartSVGProps> = ({
       style={{
         maxWidth: "100%",
         height: "auto",
-        filter: "drop-shadow(0 20px 48px rgba(0,0,0,0.42))",
       }}
       xmlns="http://www.w3.org/2000/svg"
     >

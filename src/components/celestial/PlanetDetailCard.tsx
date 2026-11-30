@@ -55,10 +55,6 @@ export function PlanetDetailCard({
           <p style={{ color: "rgba(200,210,220,0.8)" }}>{planet.absolute_degree.toFixed(2)}°</p>
         </div>
         <div>
-          <span style={{ color: "rgba(150,170,200,0.4)" }}>Sidereal</span>
-          <p style={{ color: "rgba(200,210,220,0.8)" }}>{planet.absolute_degree.toFixed(2)}°</p>
-        </div>
-        <div>
           <span style={{ color: "rgba(150,170,200,0.4)" }}>Vedic Sign</span>
           <p style={{ color: "rgba(200,210,220,0.8)" }}>{planet.sign} {planet.degree_in_sign.toFixed(1)}°</p>
         </div>
@@ -90,7 +86,6 @@ export function PlanetDetailCard({
               <div className="flex items-center gap-2">
                 <span style={{ color: NATURE_COLORS[a.nature], fontSize: "14px" }}>{a.symbol}</span>
                 <span style={{ color: NATURE_COLORS[a.nature] }}>{a.aspectName}</span>
-                <span style={{ color: "rgba(150,170,200,0.35)" }}>orb {a.orb}°</span>
               </div>
             </div>
           ))}

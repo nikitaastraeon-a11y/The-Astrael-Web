@@ -1,6 +1,8 @@
+import { useAuth } from "@/contexts/AuthContext";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { ChevronDown, Sparkles } from "lucide-react";
+import type { DemoProfile } from "@/lib/demoStore";
 import Navbar from "@/components/Navbar";
 import Grain from "@/components/sky/Grain";
 import LocationAutocomplete, { type LocationData } from "@/components/birthsky/LocationAutocomplete";
@@ -33,16 +35,20 @@ function toInstant(b: Birth): Date {
   return new Date(Date.UTC(y, (m || 1) - 1, d || 1, hh || 0, mm || 0) - offset * 3600000);
 }
 
-function fromParams(p: URLSearchParams): Birth {
+function fromParams(p: URLSearchParams, profile: DemoProfile | null): Birth {
+  if (!["d", "t", "lat", "lon", "place", "name", "tz"].some((key) => p.has(key)) && profile?.birth) {
+    const { date, time, city, lat, lng, timezone } = profile.birth;
+    return { name: profile.full_name, date, time, place: { city, label: city, lat, lon: lng, timezone, utcOffset: 0 } };
+  }
   const lat = Number(p.get("lat")), lon = Number(p.get("lon"));
-  const hasPlace = p.get("lat") !== null && Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90;
+  const hasPlace = p.has("lat") && p.has("lon") && Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90;
   const place = hasPlace
     ? { city: p.get("place") ?? "", label: p.get("place") ?? formatCoords(lat, lon), lat, lon, timezone: p.get("tz") ?? "UTC", utcOffset: 0 }
     : DELHI;
   const now = nowIn(place.timezone);
   const date = /^\d{4}-\d{2}-\d{2}$/.test(p.get("d") ?? "") ? p.get("d")! : now.date;
   const time = /^\d{2}:\d{2}$/.test(p.get("t") ?? "") ? p.get("t")! : now.time;
-  return { name: (p.get("name") ?? "").slice(0, 60), date, time, place };
+  return { name: (p.get("name") ?? (!p.toString() ? profile?.full_name : "") ?? "").slice(0, 60), date, time, place };
 }
 
 const prettyDate = (iso: string) => {
@@ -51,8 +57,9 @@ const prettyDate = (iso: string) => {
 };
 
 export default function StarMap() {
+  const { profile } = useAuth();
   const [params, setParams] = useSearchParams();
-  const [birth, setBirth] = useState<Birth>(() => fromParams(params));
+  const [birth, setBirth] = useState<Birth>(() => fromParams(params, profile));
   const [draft, setDraft] = useState<Birth>(birth);
   const [mode, setMode] = useState<ViewMode>("earth");
   const [sunAlt, setSunAlt] = useState(-90);

@@ -1,3 +1,5 @@
+import { useAuth } from "@/contexts/AuthContext";
+import { studioBirth } from "@/lib/studioBirth";
 import { useEffect, useMemo, useRef, useState } from "react";
 import ProtectedArt from "@/components/ProtectedArt";
 import { motion } from "framer-motion";
@@ -46,25 +48,27 @@ function sectionTitle(text: string) {
 }
 
 export default function BirthSky() {
+  const { profile } = useAuth();
+  const [savedBirth] = useState(() => studioBirth(profile?.birth));
   const svgRef = useRef<SVGSVGElement>(null);
   const [data, setData] = useState<SkyData | null>(null);
 
   // birth details - Norah Schoenfelder (05/19/2025 10:00am CT, Lincoln, NE)
-  const [birthDate, setBirthDate] = useState<DateValue>({ day: 19, month: 5, year: 2025 });
-  const [birthTime, setBirthTime] = useState<TimeValue>({ hour12: 10, minute: 0, isPM: false });
-  const [cityLabel, setCityLabel] = useState("Lincoln, NE, United States");
-  const [timezone, setTimezone] = useState("America/Chicago");
-  const [lat, setLat] = useState(40.8136);
-  const [lon, setLon] = useState(-96.7026);
-  const [utcOffset, setUtcOffset] = useState(-5);
-  const [locationLabel, setLocationLabel] = useState("Lincoln, NE, United States");
+  const [birthDate, setBirthDate] = useState<DateValue>(savedBirth?.birthDate ?? { day: 19, month: 5, year: 2025 });
+  const [birthTime, setBirthTime] = useState<TimeValue>(savedBirth?.birthTime ?? { hour12: 10, minute: 0, isPM: false });
+  const [cityLabel, setCityLabel] = useState(savedBirth?.city ?? "Lincoln, NE, United States");
+  const [timezone, setTimezone] = useState(savedBirth?.timezone ?? "America/Chicago");
+  const [lat, setLat] = useState(savedBirth?.lat ?? 40.8136);
+  const [lon, setLon] = useState(savedBirth?.lng ?? -96.7026);
+  const [utcOffset, setUtcOffset] = useState(savedBirth?.utc ?? -5);
+  const [locationLabel, setLocationLabel] = useState(savedBirth?.city ?? "Lincoln, NE, United States");
 
   // look
   const [themeId, setThemeId] = useState("navy");
   const [frame, setFrame] = useState<FrameId>("circle");
   const [font, setFont] = useState<TitleFontId>("modern");
   const [title, setTitle] = useState("The day my heart was yours");
-  const [names, setNames] = useState("");
+  const [names, setNames] = useState(profile?.full_name ?? "");
   const [subtitle, setSubtitle] = useState("");
   const [quote, setQuote] = useState("");
   const [use24h, setUse24h] = useState(false);
@@ -254,7 +258,7 @@ export default function BirthSky() {
                   type="button"
                   aria-pressed={themeId === t.id}
                   onClick={() => setThemeId(t.id)}
-                  className={`text-left border bg-card p-2.5 transition-colors ${
+                  className={`flex flex-col text-left border bg-card p-2.5 transition-colors ${
                     themeId === t.id
                       ? "border-foreground ring-1 ring-foreground"
                       : "border-border hover:border-foreground/50"
@@ -345,7 +349,7 @@ export default function BirthSky() {
                       type="button"
                       onClick={() => setUse24h(!use24h)}
                       aria-label={use24h ? "Show 12 hour time on the poster" : "Show 24 hour time on the poster"}
-                      className="al-num normal-case tracking-normal text-[11px] leading-none px-1.5 py-1 border border-border text-foreground hover:border-foreground transition-colors"
+                      className="al-num normal-case tracking-normal text-[11px] leading-none px-1.5 py-1 -my-1.5 border border-border text-foreground hover:border-foreground transition-colors"
                     >
                       {use24h ? "24h" : "12h"}
                     </button>

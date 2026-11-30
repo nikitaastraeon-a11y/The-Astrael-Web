@@ -1,3 +1,7 @@
+import { useTheme } from "next-themes";
+import { useAuth } from "@/contexts/AuthContext";
+import { studioBirth } from "@/lib/studioBirth";
+import { searchCities } from "@/lib/birthsky/geocode";
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
@@ -16,8 +20,6 @@ import {
   Info,
   ChevronRight,
   ShieldCheck,
-  Sun,
-  Moon,
   Users,
   Heart,
 } from "lucide-react";
@@ -39,29 +41,31 @@ import {
   SAMPLE_BELIZE_PRESET,
 } from "@/lib/rectificationEngine";
 
-const GEO_API = "https://geocoding-api.open-meteo.com/v1/search";
 
 export default function RectificationStudio() {
+  const { profile } = useAuth();
+  const [savedBirth] = useState(() => studioBirth(profile?.birth));
   // Theme state: "light" (The Astrael waitlist editorial default) vs "dark"
-  const [theme, setTheme] = useState<"light" | "dark">("light");
-  const isLight = theme === "light";
+  // Follows the site theme (Navbar toggle); the studio has no switch of its own.
+  const { resolvedTheme } = useTheme();
+  const isLight = resolvedTheme !== "dark";
 
   // Native profile state
-  const [clientName, setClientName] = useState("Belize Case Study");
-  const [year, setYear] = useState(SAMPLE_BELIZE_PRESET.birth.year);
-  const [month, setMonth] = useState(SAMPLE_BELIZE_PRESET.birth.month);
-  const [day, setDay] = useState(SAMPLE_BELIZE_PRESET.birth.day);
-  const [originalTimeStr, setOriginalTimeStr] = useState(SAMPLE_BELIZE_PRESET.birth.timeStr);
-  const [city, setCity] = useState(SAMPLE_BELIZE_PRESET.birth.city);
-  const [lat, setLat] = useState(SAMPLE_BELIZE_PRESET.birth.lat);
-  const [lng, setLng] = useState(SAMPLE_BELIZE_PRESET.birth.lng);
-  const [tzOffset, setTzOffset] = useState(SAMPLE_BELIZE_PRESET.birth.tzOffset);
+  const [clientName, setClientName] = useState(profile?.full_name ?? "Belize Case Study");
+  const [year, setYear] = useState(savedBirth?.birthDate.year ?? SAMPLE_BELIZE_PRESET.birth.year);
+  const [month, setMonth] = useState(savedBirth?.birthDate.month ?? SAMPLE_BELIZE_PRESET.birth.month);
+  const [day, setDay] = useState(savedBirth?.birthDate.day ?? SAMPLE_BELIZE_PRESET.birth.day);
+  const [originalTimeStr, setOriginalTimeStr] = useState(savedBirth?.time ?? SAMPLE_BELIZE_PRESET.birth.timeStr);
+  const [city, setCity] = useState(savedBirth?.city ?? SAMPLE_BELIZE_PRESET.birth.city);
+  const [lat, setLat] = useState(savedBirth?.lat ?? SAMPLE_BELIZE_PRESET.birth.lat);
+  const [lng, setLng] = useState(savedBirth?.lng ?? SAMPLE_BELIZE_PRESET.birth.lng);
+  const [tzOffset, setTzOffset] = useState(savedBirth?.utc ?? SAMPLE_BELIZE_PRESET.birth.tzOffset);
 
   // Active time currently displayed on the chart
-  const [activeSeconds, setActiveSeconds] = useState(() => parseTimeToSeconds(SAMPLE_BELIZE_PRESET.birth.timeStr));
+  const [activeSeconds, setActiveSeconds] = useState(() => parseTimeToSeconds(originalTimeStr));
 
   // Events list
-  const [events, setEvents] = useState<LifeEvent[]>(SAMPLE_BELIZE_PRESET.events);
+  const [events, setEvents] = useState<LifeEvent[]>(profile ? [] : SAMPLE_BELIZE_PRESET.events);
 
   // Calculation parameters
   const [settings, setSettings] = useState<RectificationSettings>({
@@ -83,7 +87,7 @@ export default function RectificationStudio() {
 
   // URL Query parameter for 3000x2250 listing video recording
   const [searchParams] = useSearchParams();
-  const isListing = searchParams.get("listing") === "true";
+  const isListing = revealed && searchParams.get("listing") === "true";
   const [selectedPlanet, setSelectedPlanet] = useState<string | null>(null);
 
   // Dynamic luxury cursor state for automated recording
@@ -363,9 +367,7 @@ export default function RectificationStudio() {
       return;
     }
     try {
-      const res = await fetch(`${GEO_API}?name=${encodeURIComponent(q)}&count=5&language=en&format=json`);
-      const data = await res.json();
-      setCitySuggestions(data.results || []);
+      setCitySuggestions(await searchCities(q));
     } catch {
       setCitySuggestions([]);
     }
@@ -390,6 +392,7 @@ export default function RectificationStudio() {
 
   // Lock rectified time into local session storage
   const handleLockTime = (timeStr: string) => {
+    if (!hasAccess(rectification.id)) return;
     setLockedTime(timeStr);
     localStorage.setItem(
       "astraeon_rectified_birth",
@@ -513,7 +516,6 @@ export default function RectificationStudio() {
                 <RectificationWheel
                   chart={activeChart}
                   size={820}
-                  theme={theme}
                   selectedPlanet={selectedPlanet}
                   onSelectPlanet={setSelectedPlanet}
                 />
@@ -548,7 +550,6 @@ export default function RectificationStudio() {
                 originalSeconds={parseTimeToSeconds(originalTimeStr)}
                 onChangeSeconds={setActiveSeconds}
                 onReset={handleResetToOriginal}
-                theme={theme}
               />
             </div>
 
@@ -588,7 +589,7 @@ export default function RectificationStudio() {
 
               {/* Candidate Cards */}
               <div className="space-y-4">
-                {recommended && (
+                {revealed && recommended && (
                   <>
                     <CandidateCard
                       candidate={recommended}
@@ -596,7 +597,6 @@ export default function RectificationStudio() {
                       isActive={activeChart.timeStr === recommended.resultTime}
                       onApplyToChart={() => handleApplyCandidate(recommended)}
                       onResetTime={handleResetToOriginal}
-                      theme={theme}
                     />
                     {intervals.slice(0, 2).map((cand) => (
                       <CandidateCard
@@ -604,7 +604,6 @@ export default function RectificationStudio() {
                         candidate={cand}
                         isActive={activeChart.timeStr === cand.resultTime}
                         onApplyToChart={() => handleApplyCandidate(cand)}
-                        theme={theme}
                       />
                     ))}
                   </>
@@ -617,12 +616,11 @@ export default function RectificationStudio() {
                   events={events.slice(0, 4)}
                   onAddEvent={(ev) => setEvents([...events, ev])}
                   onRemoveEvent={(id) => setEvents(events.filter((e) => e.id !== id))}
-                  theme={theme}
                 />
               </div>
 
               {/* Lock Time Banner */}
-              {recommended && (
+              {revealed && recommended && (
                 <div className="rounded-2xl p-6 flex items-center justify-between border bg-gradient-to-r from-[#fff9fb] via-white to-[#fff5f9] border-[#da1884]/30 shadow-sm">
                   <div>
                     <div className="text-base font-extrabold flex items-center gap-2">
@@ -701,499 +699,308 @@ export default function RectificationStudio() {
   }
 
   return (
-    <div
-      className={`min-h-screen transition-colors duration-300 font-sans ${
-        isLight
-          ? "bg-[#faf9f6] text-[#111111] antialiased selection:bg-[#fce7f3] selection:text-[#da1884]"
-          : "bg-[#07090e] text-slate-100"
-      }`}
-    >
+    <div className="al-studio">
+      <header className="al-studio-head">
+        <p className="al-eyebrow">Birth time rectification</p>
+        <h1>Never wonder about your birth time again. Rectified to the exact second.</h1>
+        <p>
+          A 4-minute hospital clock difference alters an entire rising sign and misaligns predictive transits.
+          The Astrael reverses the clock from your verified life events (marriages, moves, promotions, surgeries)
+          using symbolic solar arc directions and house event formulas.
+        </p>
+        <div className="al-studio-actions">
+          {/* Reset to Belize Demo */}
+          <button
+            type="button"
+            className="al-btn al-ghost"
+            onClick={() => {
+              setClientName(SAMPLE_BELIZE_PRESET.name);
+              setYear(SAMPLE_BELIZE_PRESET.birth.year);
+              setMonth(SAMPLE_BELIZE_PRESET.birth.month);
+              setDay(SAMPLE_BELIZE_PRESET.birth.day);
+              setOriginalTimeStr(SAMPLE_BELIZE_PRESET.birth.timeStr);
+              setCity(SAMPLE_BELIZE_PRESET.birth.city);
+              setLat(SAMPLE_BELIZE_PRESET.birth.lat);
+              setLng(SAMPLE_BELIZE_PRESET.birth.lng);
+              setTzOffset(SAMPLE_BELIZE_PRESET.birth.tzOffset);
+              setEvents(SAMPLE_BELIZE_PRESET.events);
+              setActiveSeconds(parseTimeToSeconds(SAMPLE_BELIZE_PRESET.birth.timeStr));
+            }}
+          >
+            Belize 1994 preset
+          </button>
+        </div>
+      </header>
 
-      {/* Main Studio Viewport */}
-      <main className="max-w-[1680px] w-full mx-auto p-4 sm:p-6 lg:p-8 pt-24 space-y-6">
-        {/* Top Editorial Banner with The Astrael Personality */}
-        <div
-          className={`rounded-2xl p-6 sm:p-8 border transition-all ${
-            isLight
-              ? "bg-gradient-to-b from-[#fffdfa] via-white to-[#fbf9f4] border-[#111111]/10 shadow-xs"
-              : "bg-[#0b0e17] border-slate-800"
-          }`}
-        >
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="max-w-3xl space-y-3">
-              {/* Top Eyebrow Badges */}
-              <div className="flex flex-wrap items-center gap-2">
-                <div
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border ${
-                    isLight
-                      ? "bg-[#ffeda8] text-[#111111] border-[#ffeda8]"
-                      : "bg-sky-500/10 text-sky-400 border-sky-500/20"
-                  }`}
-                >
-                  <span className="text-[#da1884]">✦</span>
-                  <span>The Astrael Precision Lab · By Nikita</span>
+      {/* 2-Column Studio Grid */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        {/* Left Column: Astrological Wheel + Time Scrubber (7 Cols) */}
+        <div className="xl:col-span-7 space-y-4 min-w-0">
+          {/* Chart Wheel Container */}
+          <div className="al-canvas flex-col">
+            <RectificationWheel
+              chart={activeChart}
+              size={510}
+              selectedPlanet={selectedPlanet}
+              onSelectPlanet={setSelectedPlanet}
+            />
+
+            {/* Chart Corner Diagnostics */}
+            <div className="w-full flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs mt-4 pt-3 border-t border-al-line text-muted-foreground">
+              <div className="flex items-center gap-4">
+                <div>
+                  Asc <span className="al-num font-bold text-foreground">{formatDegree(activeChart.ascendant)}</span>
                 </div>
-
-                <div
-                  className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold border ${
-                    isLight
-                      ? "bg-[#fce7f3] text-[#da1884] border-[#da1884]/20"
-                      : "bg-rose-500/10 text-rose-300 border-rose-500/20"
-                  }`}
-                >
-                  <span>💅</span>
-                  <span>Precision is Sexy · Sub-Second BTR</span>
-                </div>
-
-                <div
-                  className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold border ${
-                    isLight
-                      ? "bg-stone-100 text-stone-700 border-stone-200"
-                      : "bg-slate-800 text-slate-300 border-slate-700"
-                  }`}
-                >
-                  <span>⏱</span>
-                  <span>Solves Rounded Hospital Clocks</span>
+                <div>
+                  MC <span className="al-num font-bold text-foreground">{formatDegree(activeChart.mc)}</span>
                 </div>
               </div>
 
-              {/* Main Headline with Pink Highlighter */}
-              <h1 className="text-2xl sm:text-4xl lg:text-[40px] font-extrabold tracking-tight leading-tight">
-                NEVER WONDER ABOUT YOUR BIRTH TIME AGAIN.{" "}
-                <span className="relative inline-block bg-[#fce7f3] text-[#da1884] px-2.5 py-0.5 rounded-sm">
-                  RECTIFIED TO THE EXACT SECOND.
-                </span>
-              </h1>
-
-              <p className={`text-sm sm:text-base max-w-2xl leading-relaxed ${isLight ? "text-stone-600" : "text-slate-400"}`}>
-                A 4-minute hospital clock difference alters an entire rising sign and misaligns predictive transits.
-                The Astrael reverses the clock from your verified life events (marriages, moves, promotions, surgeries)
-                using symbolic solar arc directions and house event formulas.
-              </p>
-            </div>
-
-            {/* Quick Actions & Client Switcher */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              {/* Theme Toggle (Light Editorial vs Obsidian Dark) */}
-              <button
-                type="button"
-                onClick={() => setTheme(isLight ? "dark" : "light")}
-                className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold border transition ${
-                  isLight
-                    ? "bg-white hover:bg-stone-100 text-[#111111] border-stone-200 shadow-2xs"
-                    : "bg-slate-900 hover:bg-slate-800 text-slate-200 border-slate-700"
-                }`}
-                title="Toggle Studio Theme"
-              >
-                {isLight ? <Moon className="w-4 h-4 text-purple-600" /> : <Sun className="w-4 h-4 text-amber-400" />}
-                <span>{isLight ? "Dark Mode" : "Light Editorial"}</span>
-              </button>
-
-              {/* Reset to Belize Demo */}
-              <button
-                type="button"
-                onClick={() => {
-                  setClientName(SAMPLE_BELIZE_PRESET.name);
-                  setYear(SAMPLE_BELIZE_PRESET.birth.year);
-                  setMonth(SAMPLE_BELIZE_PRESET.birth.month);
-                  setDay(SAMPLE_BELIZE_PRESET.birth.day);
-                  setOriginalTimeStr(SAMPLE_BELIZE_PRESET.birth.timeStr);
-                  setCity(SAMPLE_BELIZE_PRESET.birth.city);
-                  setLat(SAMPLE_BELIZE_PRESET.birth.lat);
-                  setLng(SAMPLE_BELIZE_PRESET.birth.lng);
-                  setTzOffset(SAMPLE_BELIZE_PRESET.birth.tzOffset);
-                  setEvents(SAMPLE_BELIZE_PRESET.events);
-                  setActiveSeconds(parseTimeToSeconds(SAMPLE_BELIZE_PRESET.birth.timeStr));
-                }}
-                className={`text-xs font-bold px-3.5 py-2 rounded-xl border transition shadow-2xs ${
-                  isLight
-                    ? "bg-[#ffeda8] hover:bg-[#ffe58f] text-[#111111] border-[#ffeda8]"
-                    : "bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-800"
-                }`}
-              >
-                Belize 1994 Preset
-              </button>
+              <div className="flex items-center gap-2">
+                <span className="capitalize">{settings.houseSystem} houses</span>
+                <span>·</span>
+                <span className="capitalize">{settings.zodiac} zodiac</span>
+              </div>
             </div>
           </div>
+
+          {/* Interactive 24-Hour Time Scrubber */}
+          <TimeScrubber
+            seconds={activeSeconds}
+            dateStr={activeChart.dateStr}
+            originalSeconds={parseTimeToSeconds(originalTimeStr)}
+            onChangeSeconds={setActiveSeconds}
+            onReset={handleResetToOriginal}
+          />
         </div>
 
-        {/* 2-Column Studio Grid */}
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-          {/* Left Column: Astrological Wheel + Time Scrubber (7 Cols) */}
-          <div className="xl:col-span-7 space-y-4">
-            {/* Chart Wheel Container */}
-            <div
-              className={`rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center relative transition-all border ${
-                isLight
-                  ? "bg-[#faf8f4] border-[#e8e4dc] shadow-sm"
-                  : "bg-[#0b0e17] border-slate-800/80 shadow-2xl"
-              } min-h-[590px]`}
-            >
-              {/* Subtle background glow */}
-              <div
-                className={`absolute inset-0 pointer-events-none rounded-3xl ${
-                  isLight
-                    ? "bg-[radial-gradient(circle_at_center,rgba(218,24,132,0.03)_0%,transparent_70%)]"
-                    : "bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.06)_0%,transparent_70%)]"
-                }`}
-              />
-
-              <RectificationWheel
-                chart={activeChart}
-                size={510}
-                theme={theme}
-                selectedPlanet={selectedPlanet}
-                onSelectPlanet={setSelectedPlanet}
-              />
-
-              {/* Chart Corner Diagnostics */}
-              <div
-                className={`w-full flex flex-wrap items-center justify-between text-xs font-mono mt-4 pt-3 border-t ${
-                  isLight ? "border-stone-200 text-stone-600" : "border-slate-800/60 text-slate-400"
-                }`}
-              >
-                <div className="flex items-center gap-4">
-                  <div>
-                    <span className="opacity-70">Asc:</span>{" "}
-                    <span className={`font-bold ${isLight ? "text-[#da1884]" : "text-sky-300"}`}>
-                      {formatDegree(activeChart.ascendant)}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="opacity-70">MC:</span>{" "}
-                    <span className={`font-bold ${isLight ? "text-[#b45309]" : "text-amber-300"}`}>
-                      {formatDegree(activeChart.mc)}
-                    </span>
-                  </div>
+        {/* Right Column: Rectification Deck & Results (5 Cols) */}
+        <div className="xl:col-span-5 space-y-4 min-w-0">
+          {/* Native Info */}
+          <div className="al-panel">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="min-w-0">
+                <p className="al-label mb-1">Birth details</p>
+                <div className="font-bold text-base flex flex-wrap items-center gap-2">
+                  <span className="truncate">{clientName}</span>
+                  <span className="al-badge al-num">
+                    {day < 10 ? `0${day}` : day}.{month < 10 ? `0${month}` : month}.{year}
+                  </span>
                 </div>
-
-                <div className="flex items-center gap-3 opacity-75">
-                  <span className="capitalize">{settings.houseSystem} Houses</span>
-                  <span>•</span>
-                  <span className="capitalize">{settings.zodiac} Zodiac</span>
+                <div className="text-xs text-muted-foreground flex flex-wrap items-center gap-1.5 mt-1">
+                  <MapPin className="w-3.5 h-3.5 text-al-gold" />
+                  <span>{city}</span>
+                  <span>·</span>
+                  <span className="al-num">{originalTimeStr.slice(0, 5)}</span>
                 </div>
               </div>
+
+              <button type="button" onClick={() => setShowCityPicker(!showCityPicker)} className="al-btn al-ghost al-sm">
+                Edit birth info
+              </button>
             </div>
 
-            {/* Interactive 24-Hour Time Scrubber */}
-            <TimeScrubber
-              seconds={activeSeconds}
-              dateStr={activeChart.dateStr}
-              originalSeconds={parseTimeToSeconds(originalTimeStr)}
-              onChangeSeconds={setActiveSeconds}
-              onReset={handleResetToOriginal}
-              theme={theme}
-            />
+            {/* Edit Birth Info Drawer */}
+            {showCityPicker && (
+              <div className="mt-4 p-4 space-y-3 border border-al-line bg-background animate-in fade-in">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label className="al-label mb-1">Date</label>
+                    <input
+                      type="date"
+                      value={`${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`}
+                      onChange={(e) => {
+                        const parts = e.target.value.split("-").map(Number);
+                        if (parts.length === 3) {
+                          setYear(parts[0]);
+                          setMonth(parts[1]);
+                          setDay(parts[2]);
+                        }
+                      }}
+                      className="al-input"
+                    />
+                  </div>
+                  <div>
+                    <label className="al-label mb-1">Approx time</label>
+                    <input
+                      type="time"
+                      step="1"
+                      value={originalTimeStr}
+                      onChange={(e) => {
+                        setOriginalTimeStr(e.target.value);
+                        setActiveSeconds(parseTimeToSeconds(e.target.value));
+                      }}
+                      className="al-input"
+                    />
+                  </div>
+                  <div>
+                    <label className="al-label mb-1">City search</label>
+                    <input
+                      type="text"
+                      placeholder="Search birthplace..."
+                      value={cityQuery}
+                      onChange={(e) => handleCitySearch(e.target.value)}
+                      className="al-input"
+                    />
+                  </div>
+                </div>
+
+                {citySuggestions.length > 0 && (
+                  <div className="max-h-36 overflow-y-auto border border-al-line bg-al-card">
+                    {citySuggestions.map((s, idx) => (
+                      <div
+                        key={idx}
+                        onClick={() => handleSelectCity(s)}
+                        className="px-3 py-2 text-sm cursor-pointer border-b border-al-line last:border-b-0 hover:bg-al-line/40"
+                      >
+                        {s.name}, {s.admin1}, {s.country}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Settings Toolbar: Events, Interval, Step, School */}
+            <div className="mt-4 pt-4 border-t border-al-line grid grid-cols-2 sm:grid-cols-3 items-end gap-3 text-sm">
+              <div>
+                <span className="al-label mb-1">Events</span>
+                <span className="al-num font-bold text-base leading-9">{events.length}</span>
+              </div>
+
+              <label className="block">
+                <span className="al-label mb-1">Interval</span>
+                <select
+                  value={settings.intervalMinutes}
+                  onChange={(e) => setSettings({ ...settings, intervalMinutes: Number(e.target.value) })}
+                  className="al-input !min-h-[2.25rem] !py-1 !text-sm"
+                >
+                  <option value={5}>5 minutes</option>
+                  <option value={10}>10 minutes</option>
+                  <option value={15}>15 minutes</option>
+                  <option value={30}>30 minutes</option>
+                  <option value={60}>60 minutes</option>
+                </select>
+              </label>
+
+              <label className="block">
+                <span className="al-label mb-1">Step</span>
+                <select
+                  value={settings.stepSeconds}
+                  onChange={(e) => setSettings({ ...settings, stepSeconds: Number(e.target.value) })}
+                  className="al-input !min-h-[2.25rem] !py-1 !text-sm"
+                >
+                  <option value={1}>1 second</option>
+                  <option value={5}>5 seconds</option>
+                  <option value={10}>10 seconds</option>
+                  <option value={30}>30 seconds</option>
+                </select>
+              </label>
+
+              <label className="block">
+                <span className="al-label mb-1">School</span>
+                <select
+                  value={settings.school}
+                  onChange={(e) => setSettings({ ...settings, school: e.target.value as any })}
+                  className="al-input !min-h-[2.25rem] !py-1 !text-sm"
+                >
+                  <option value="mix">Mix</option>
+                  <option value="shestopalov">SPb</option>
+                  <option value="solar_arc">Classic</option>
+                  <option value="vedic">Vedic KP</option>
+                </select>
+              </label>
+
+              {/* Recalculate button */}
+              <button
+                type="button"
+                onClick={calculateRectification}
+                disabled={isScanning}
+                className="al-btn al-ghost al-sm justify-self-start sm:col-span-2 sm:justify-self-end"
+                title="Run Rectification Scan"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${isScanning ? "animate-spin" : ""}`} />
+                Recalculate
+              </button>
+            </div>
           </div>
 
-          {/* Right Column: Rectification Deck & Results (5 Cols) */}
-          <div className="xl:col-span-5 space-y-4">
-            {/* Native Info Header Badge */}
-            <div
-              className={`rounded-2xl p-5 border transition-all ${
-                isLight ? "bg-white border-[#111111]/10 shadow-xs" : "bg-[#0b0e17] border-slate-800"
-              }`}
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div
-                    className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm ${
-                      isLight ? "bg-[#ffeda8] text-[#111111]" : "bg-amber-500/20 text-amber-400"
-                    }`}
-                  >
-                    ☉
-                  </div>
-                  <div className="min-w-0">
-                    <div className="font-extrabold text-sm sm:text-base text-[#111111] dark:text-slate-100 truncate flex items-center gap-2">
-                      <span>{clientName}</span>
-                      <span className="text-xs px-2 py-0.5 rounded-full bg-stone-100 dark:bg-slate-800 text-stone-600 dark:text-slate-400 font-mono">
-                        {day < 10 ? `0${day}` : day}.{month < 10 ? `0${month}` : month}.{year}
-                      </span>
-                    </div>
-                    <div className="text-xs text-stone-500 dark:text-slate-400 truncate flex items-center gap-1 mt-0.5">
-                      <MapPin className="w-3.5 h-3.5 text-stone-400" />
-                      <span>{city}</span>
-                      <span>•</span>
-                      <span className="font-mono">{originalTimeStr.slice(0, 5)}</span>
-                    </div>
-                  </div>
-                </div>
-
+          {/* Candidates Deck (Recommended Time + Intervals) */}
+          <div className="space-y-3">
+            {recommended && !revealed ? (
+              <div className="al-panel text-center space-y-3">
+                <p className="al-label">Your rectified birth time is ready</p>
+                <p className="al-num text-2xl font-bold tracking-widest blur-[6px] select-none" aria-hidden="true">00:00:00</p>
+                <p className="text-sm text-muted-foreground">Pay once and reveal your rectified birth time with every candidate interval.</p>
                 <button
                   type="button"
-                  onClick={() => setShowCityPicker(!showCityPicker)}
-                  className={`text-xs font-bold px-3 py-1.5 rounded-lg border transition ${
-                    isLight
-                      ? "bg-stone-100 hover:bg-stone-200 text-[#111111] border-stone-200"
-                      : "bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700"
-                  }`}
+                  onClick={async () => { if (await requestPurchase(rectification)) setRevealed(true); }}
+                  className="al-btn w-full"
                 >
-                  Edit Birth Info
+                  Pay {formatPrice(rectification.priceUsd, region)} and reveal birth time
                 </button>
               </div>
+            ) : recommended ? (
+              <>
+                {/* Top Optimal Recommendation */}
+                <CandidateCard
+                  candidate={recommended}
+                  isRecommended
+                  isActive={activeChart.timeStr === recommended.resultTime}
+                  onApplyToChart={() => handleApplyCandidate(recommended)}
+                  onResetTime={handleResetToOriginal}
+                />
 
-              {/* Edit Birth Info Drawer */}
-              {showCityPicker && (
-                <div
-                  className={`mt-4 p-4 rounded-xl space-y-3 pt-3 animate-in fade-in text-xs border ${
-                    isLight ? "bg-[#faf9f6] border-stone-200" : "bg-slate-900 border-slate-800"
-                  }`}
-                >
-                  <div className="grid grid-cols-3 gap-2">
-                    <div>
-                      <label className="text-[10px] font-mono text-stone-500 block mb-1">Date</label>
-                      <input
-                        type="date"
-                        value={`${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`}
-                        onChange={(e) => {
-                          const parts = e.target.value.split("-").map(Number);
-                          if (parts.length === 3) {
-                            setYear(parts[0]);
-                            setMonth(parts[1]);
-                            setDay(parts[2]);
-                          }
-                        }}
-                        className={`w-full rounded-lg p-2 border ${
-                          isLight
-                            ? "bg-white border-stone-300 text-[#111111]"
-                            : "bg-slate-950 border-slate-800 text-slate-200"
-                        }`}
-                      />
-                    </div>
-                    <div>
-                      <label className="text-[10px] font-mono text-stone-500 block mb-1">Approx Time</label>
-                      <input
-                        type="time"
-                        step="1"
-                        value={originalTimeStr}
-                        onChange={(e) => {
-                          setOriginalTimeStr(e.target.value);
-                          setActiveSeconds(parseTimeToSeconds(e.target.value));
-                        }}
-                        className={`w-full rounded-lg p-2 border ${
-                          isLight
-                            ? "bg-white border-stone-300 text-[#111111]"
-                            : "bg-slate-950 border-slate-800 text-slate-200"
-                        }`}
-                      />
-                    </div>
-                    <div>
-                      <label className="text-[10px] font-mono text-stone-500 block mb-1">City Search</label>
-                      <input
-                        type="text"
-                        placeholder="Search birthplace..."
-                        value={cityQuery}
-                        onChange={(e) => handleCitySearch(e.target.value)}
-                        className={`w-full rounded-lg p-2 border ${
-                          isLight
-                            ? "bg-white border-stone-300 text-[#111111]"
-                            : "bg-slate-950 border-slate-800 text-slate-200"
-                        }`}
-                      />
-                    </div>
-                  </div>
-
-                  {citySuggestions.length > 0 && (
-                    <div
-                      className={`rounded-lg p-1 space-y-1 max-h-36 overflow-y-auto border ${
-                        isLight ? "bg-white border-stone-200" : "bg-slate-950 border-slate-800"
-                      }`}
-                    >
-                      {citySuggestions.map((s, idx) => (
-                        <div
-                          key={idx}
-                          onClick={() => handleSelectCity(s)}
-                          className={`p-1.5 rounded cursor-pointer ${
-                            isLight ? "hover:bg-stone-100 text-[#111111]" : "hover:bg-slate-800 text-slate-300"
-                          }`}
-                        >
-                          {s.name}, {s.admin1}, {s.country}
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* Settings Toolbar: Events, Interval, Step, School */}
-              <div
-                className={`flex flex-wrap items-center justify-between text-xs font-mono pt-3 border-t mt-3 gap-2 ${
-                  isLight ? "border-stone-200 text-stone-600" : "border-slate-800/80 text-slate-300"
-                }`}
-              >
-                <div className="flex items-center gap-1.5">
-                  <span className="opacity-70">Events</span>
-                  <span className="font-extrabold text-[#da1884]">{events.length}</span>
-                </div>
-
-                <div className="flex items-center gap-1.5">
-                  <span className="opacity-70">Interval</span>
-                  <select
-                    value={settings.intervalMinutes}
-                    onChange={(e) => setSettings({ ...settings, intervalMinutes: Number(e.target.value) })}
-                    className={`rounded px-2 py-0.5 font-bold border focus:outline-none ${
-                      isLight
-                        ? "bg-[#faf9f6] border-stone-300 text-[#111111]"
-                        : "bg-slate-900 border-slate-800 text-sky-400"
-                    }`}
-                  >
-                    <option value={5}>5 minutes</option>
-                    <option value={10}>10 minutes</option>
-                    <option value={15}>15 minutes</option>
-                    <option value={30}>30 minutes</option>
-                    <option value={60}>60 minutes</option>
-                  </select>
-                </div>
-
-                <div className="flex items-center gap-1.5">
-                  <span className="opacity-70">Step</span>
-                  <select
-                    value={settings.stepSeconds}
-                    onChange={(e) => setSettings({ ...settings, stepSeconds: Number(e.target.value) })}
-                    className={`rounded px-2 py-0.5 font-bold border focus:outline-none ${
-                      isLight
-                        ? "bg-[#faf9f6] border-stone-300 text-[#111111]"
-                        : "bg-slate-900 border-slate-800 text-sky-400"
-                    }`}
-                  >
-                    <option value={1}>1 second</option>
-                    <option value={5}>5 seconds</option>
-                    <option value={10}>10 seconds</option>
-                    <option value={30}>30 seconds</option>
-                  </select>
-                </div>
-
-                <div className="flex items-center gap-1.5">
-                  <span className="opacity-70">School</span>
-                  <select
-                    value={settings.school}
-                    onChange={(e) => setSettings({ ...settings, school: e.target.value as any })}
-                    className={`rounded px-2 py-0.5 font-bold border focus:outline-none capitalize ${
-                      isLight
-                        ? "bg-[#faf9f6] border-stone-300 text-[#111111]"
-                        : "bg-slate-900 border-slate-800 text-sky-400"
-                    }`}
-                  >
-                    <option value="mix">Mix</option>
-                    <option value="shestopalov">SPb</option>
-                    <option value="solar_arc">Classic</option>
-                    <option value="vedic">Vedic KP</option>
-                  </select>
-                </div>
-
-                {/* Recalculate button */}
-                <button
-                  type="button"
-                  onClick={calculateRectification}
-                  disabled={isScanning}
-                  className={`p-1.5 font-bold rounded-lg transition ml-auto flex items-center gap-1 shadow-xs ${
-                    isLight
-                      ? "bg-[#111111] text-white hover:bg-[#da1884]"
-                      : "bg-sky-500 hover:bg-sky-400 text-slate-950"
-                  }`}
-                  title="Run Rectification Scan"
-                >
-                  <RefreshCw className={`w-3.5 h-3.5 ${isScanning ? "animate-spin" : ""}`} />
-                </button>
-              </div>
-            </div>
-
-            {/* Candidates Deck (Recommended Time + Intervals) */}
-            <div className="space-y-3">
-              {recommended && !revealed ? (
-                <div className={`rounded-2xl p-6 border text-center space-y-3 ${isLight ? "bg-white border-[#111111]/10" : "bg-[#0b0e17] border-slate-800"}`}>
-                  <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-stone-400">Your rectified birth time is ready</p>
-                  <p className="text-2xl font-bold tracking-widest blur-[6px] select-none" aria-hidden="true">00:00:00</p>
-                  <p className="text-xs text-stone-500">Pay once and reveal your rectified birth time with every candidate interval.</p>
-                  <button
-                    type="button"
-                    onClick={async () => { if (await requestPurchase(rectification)) setRevealed(true); }}
-                    className={`w-full rounded-xl py-3 text-sm font-bold ${isLight ? "bg-[#111111] text-white" : "bg-white text-[#111111]"}`}
-                  >
-                    Pay {formatPrice(rectification.priceUsd, region)} and reveal birth time
-                  </button>
-                </div>
-              ) : recommended ? (
-                <>
-                  {/* Top Optimal Recommendation */}
+                {/* Secondary Intervals */}
+                {intervals.map((cand) => (
                   <CandidateCard
-                    candidate={recommended}
-                    isRecommended
-                    isActive={activeChart.timeStr === recommended.resultTime}
-                    onApplyToChart={() => handleApplyCandidate(recommended)}
-                    onResetTime={handleResetToOriginal}
-                    theme={theme}
+                    key={cand.intervalName}
+                    candidate={cand}
+                    isActive={activeChart.timeStr === cand.resultTime}
+                    onApplyToChart={() => handleApplyCandidate(cand)}
                   />
-
-                  {/* Secondary Intervals */}
-                  {intervals.map((cand) => (
-                    <CandidateCard
-                      key={cand.intervalName}
-                      candidate={cand}
-                      isActive={activeChart.timeStr === cand.resultTime}
-                      onApplyToChart={() => handleApplyCandidate(cand)}
-                      theme={theme}
-                    />
-                  ))}
-                </>
-              ) : (
-                <div className="text-center py-8 text-stone-400 text-xs">
-                  Running rectification sweep across interval...
-                </div>
-              )}
-            </div>
-
-            {/* Life Events Manager Box */}
-            <div
-              className={`rounded-2xl p-5 border transition-all ${
-                isLight ? "bg-white border-[#111111]/10 shadow-xs" : "bg-[#0b0e17] border-slate-800"
-              }`}
-            >
-              <EventManager
-                events={events}
-                onAddEvent={(ev) => setEvents([...events, ev])}
-                onRemoveEvent={(id) => setEvents(events.filter((e) => e.id !== id))}
-                theme={theme}
-              />
-            </div>
-
-            {/* Lock Time & Export Banner */}
-            {recommended && (
-              <div
-                className={`rounded-2xl p-5 flex items-center justify-between border shadow-sm transition-all ${
-                  isLight
-                    ? "bg-gradient-to-r from-[#fff9fb] via-white to-[#fff5f9] border-[#da1884]/30"
-                    : "bg-gradient-to-r from-sky-950/40 to-slate-900/60 border-sky-500/20"
-                }`}
-              >
-                <div>
-                  <div className="text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
-                    <span className="text-[#da1884]">✦</span> Lock Calibrated Birth Time
-                  </div>
-                  <div className={`text-[11px] sm:text-xs mt-0.5 ${isLight ? "text-stone-600" : "text-slate-400"}`}>
-                    Synchronize <span className="font-mono font-bold text-[#da1884]">{recommended.resultTime}</span> across
-                    The Astrael Kundli, Transits, Dasha & Astroposters.
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  data-testid="lock-time-btn"
-                  onClick={() => handleLockTime(recommended.resultTime)}
-                  className={`px-4 py-2 rounded-xl font-bold text-xs transition flex items-center gap-1.5 shadow-xs ${
-                    lockedTime === recommended.resultTime
-                      ? "bg-emerald-600 text-white"
-                      : "bg-[#111111] hover:bg-[#da1884] text-white"
-                  }`}
-                >
-                  <CheckCircle2 className="w-4 h-4" />
-                  {lockedTime === recommended.resultTime ? "Calibrated & Saved" : "Lock Time"}
-                </button>
+                ))}
+              </>
+            ) : (
+              <div className="text-center py-8 text-muted-foreground text-sm">
+                Running rectification sweep across interval...
               </div>
             )}
           </div>
+
+          {/* Life Events Manager Box */}
+          <div className="al-panel">
+            <EventManager
+              events={events}
+              onAddEvent={(ev) => setEvents([...events, ev])}
+              onRemoveEvent={(id) => setEvents(events.filter((e) => e.id !== id))}
+            />
+          </div>
+
+          {/* Lock Time & Export Banner */}
+          {revealed && recommended && (
+            <div className="al-panel space-y-4">
+              <div>
+                <p className="al-label mb-1">Lock calibrated birth time</p>
+                <p className="text-sm text-muted-foreground">
+                  Synchronize <span className="al-num font-bold text-foreground">{recommended.resultTime}</span> across
+                  The Astrael Kundli, Transits, Dasha & Astroposters.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                data-testid="lock-time-btn"
+                onClick={() => handleLockTime(recommended.resultTime)}
+                className={`al-btn w-full ${lockedTime === recommended.resultTime ? "al-ghost" : ""}`}
+              >
+                <CheckCircle2 className="w-4 h-4" />
+                {lockedTime === recommended.resultTime ? "Calibrated & saved" : "Lock time"}
+              </button>
+            </div>
+          )}
         </div>
-      </main>
+      </div>
     </div>
   );
 }

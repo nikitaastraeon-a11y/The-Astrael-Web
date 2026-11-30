@@ -6,7 +6,7 @@ interface TimeScrubberProps {
   seconds: number;
   dateStr: string;
   originalSeconds: number;
-  onChangeSeconds: (sec: number) => void;
+  onChangeSeconds: React.Dispatch<React.SetStateAction<number>>;
   onReset: () => void;
   className?: string;
 }
@@ -67,7 +67,7 @@ export default function TimeScrubber({
   return (
     <div className={`al-panel select-none ${className}`}>
       {/* 24-Hour Timeline Bar */}
-      <div className="flex items-center justify-between gap-1 overflow-x-auto pb-2.5 scrollbar-none border-b border-al-line mb-3.5">
+      <div className="grid grid-cols-12 md:grid-cols-[repeat(24,minmax(0,1fr))] gap-0.5 pb-2.5 border-b border-al-line mb-3.5">
         {Array.from({ length: 24 }, (_, i) => {
           const isActive = i === hours;
           return (
@@ -76,7 +76,7 @@ export default function TimeScrubber({
               type="button"
               onClick={() => handleHourClick(i)}
               aria-pressed={isActive}
-              className={`al-num flex-shrink-0 min-w-[1.75rem] px-1.5 py-1 text-xs transition-colors ${
+              className={`al-num min-w-0 px-0 py-1 text-xs text-center transition-colors ${
                 isActive
                   ? "bg-al-ink text-al-paper font-bold"
                   : "text-muted-foreground hover:text-foreground hover:bg-al-line/40"

@@ -118,12 +118,12 @@ const App = () => (
               <Route path="/first-sky" element={<FirstSky />} />
               <Route path="/zodiac-poster" element={<ZodiacPoster />} />
               <Route path="/moon-phase" element={<MoonPhase />} />
-              <Route path="/aura" element={<AuraStudio />} />
+              <Route path="/aura" element={<Navigate to="/aura-studio" replace />} />
               <Route path="/aura-claude" element={<AuraClaudeStudio />} />
               <Route path="/aura-studio" element={<AuraStudio />} />
-              <Route path="/aura-generator" element={<AuraStudio />} />
+              <Route path="/aura-generator" element={<Navigate to="/aura-studio" replace />} />
               <Route path="/carousel-studio" element={<CarouselStudio />} />
-              <Route path="/moodboard-studio" element={<CarouselStudio />} />
+              <Route path="/moodboard-studio" element={<Navigate to="/carousel-studio" replace />} />
               <Route path="/rectification" element={<RectificationStudio />} />
               <Route path="/chart-studio" element={<ChartStudio />} />
               <Route path="/charts" element={<NavamsaStudio />} />

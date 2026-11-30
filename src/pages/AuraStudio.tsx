@@ -1,3 +1,4 @@
+import { useAuth } from "@/contexts/AuthContext";
 import React, { useState } from "react";
 import ProtectedArt from "@/components/ProtectedArt";
 import { motion } from "framer-motion";
@@ -6,7 +7,6 @@ import {
   FileImage,
   Loader2,
   ScrollText,
-  Sparkles,
 } from "lucide-react";
 import { AuraCardPoster } from "@/components/aura/AuraCardPoster";
 import { AuraControls } from "@/components/aura/AuraControls";
@@ -23,19 +23,20 @@ import type {
 } from "@/lib/aura/types";
 
 export default function AuraStudio() {
+  const { profile } = useAuth();
   const [mode, setMode] = useState<AuraStudioMode>("card");
   const [exporting, setExporting] = useState<"png" | "jpg" | "pdf" | null>(null);
 
   // Customer Information
   const [customer, setCustomer] = useState<CustomerInfo>({
-    name: "Nikita",
-    dateStr: "1998-04-26",
-    timeStr: "21:30",
-    place: "Delhi, India",
-    displayPlace: "Delhi, India",
-    lat: 28.6139,
-    lon: 77.209,
-    timeZone: "Asia/Kolkata",
+    name: profile?.full_name ?? "Nikita",
+    dateStr: profile?.birth?.date ?? "1998-04-26",
+    timeStr: profile?.birth?.time ?? "21:30",
+    place: profile?.birth?.city ?? "Delhi, India",
+    displayPlace: profile?.birth?.city ?? "Delhi, India",
+    lat: profile?.birth?.lat ?? 28.6139,
+    lon: profile?.birth?.lng ?? 77.209,
+    timeZone: profile?.birth?.timezone ?? "Asia/Kolkata",
   });
 
   // Aura Generation Parameters with Granular Text Configuration
@@ -74,7 +75,7 @@ export default function AuraStudio() {
       showHeader: true,
       headerText: "THE ASTRAEL · VEDIC ENERGETIC STUDY",
       showName: true,
-      nameText: "NIKITA",
+      nameText: customer.name.toUpperCase(),
       showArchetype: true,
       archetypeText: "The Intuitive Observer",
       showAuraCode: true,
@@ -158,60 +159,47 @@ export default function AuraStudio() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground selection:bg-amber-500/20 selection:text-foreground">
-
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-24">
-        {/* Studio Header */}
-        <div className="text-center mb-10">
-          <p className="font-mono text-[11px] tracking-[0.4em] uppercase text-muted-foreground mb-3 flex items-center justify-center gap-2">
-            <Sparkles className="w-3.5 h-3.5 text-amber-500/80" /> The Astrael Studio · Vedic Energetics
+    <div className="al-studio">
+        <header className="al-studio-head">
+          <p className="al-eyebrow">Studio · Vedic energetics</p>
+          <h1>Vedic aura generator</h1>
+          <p>
+            Hand-drawn mixed-media aura studies and chromatic aura photography portraits:
+            pastel, pencil, watercolour washes and background aura colour.
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight">
-            Vedic Aura Generator
-          </h1>
-          <p className="mt-3 text-muted-foreground max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
-            Hand-drawn mixed-media aura studies and authentic chromatic aura photography portraits.
-            Genuine pastel, pencil, watercolor washes, and background aura color flooding.
+          <p className="al-note mt-4">
+            A symbolic visual interpretation of Vedic parameters. Spiritual art, not a measurement.
           </p>
-          <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-muted-foreground/70 mt-2">
-            * Symbolic visual interpretation based on Vedic parameters · Non-measurement spiritual art
-          </p>
-        </div>
+        </header>
 
         {/* Mode Selector (Mode A: Aura Card vs Mode B: Aura Portrait) */}
-        <div className="flex justify-center mb-10">
-          <div className="inline-flex rounded-lg border border-border p-1 bg-card shadow-sm">
-            <button
-              onClick={() => setMode("card")}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-medium transition-all ${
-                mode === "card"
-                  ? "bg-foreground text-background shadow-xs font-semibold"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <ScrollText className="w-4 h-4" /> Mode A · Aura Card
-            </button>
-            <button
-              onClick={() => setMode("portrait")}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-medium transition-all ${
-                mode === "portrait"
-                  ? "bg-foreground text-background shadow-xs font-semibold"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <FileImage className="w-4 h-4" /> Mode B · Aura Portrait (Photo)
-            </button>
-          </div>
+        <div className="al-chips mb-8" role="group" aria-label="Studio mode">
+          <button
+            type="button"
+            onClick={() => setMode("card")}
+            aria-pressed={mode === "card"}
+            className="al-tab flex items-center gap-2"
+          >
+            <ScrollText className="w-4 h-4" /> Aura card
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode("portrait")}
+            aria-pressed={mode === "portrait"}
+            className="al-tab flex items-center gap-2"
+          >
+            <FileImage className="w-4 h-4" /> Aura portrait (photo)
+          </button>
         </div>
 
         {/* Main Work Area: 2-Column Responsive Layout */}
-        <div className="grid lg:grid-cols-[minmax(0,1fr)_440px] gap-10 items-start">
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_440px] gap-6 items-start">
           {/* Left Column: Live Canvas Poster Preview */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="lg:sticky lg:top-24 space-y-4"
+            className="lg:sticky lg:top-24 space-y-4 min-w-0"
           >
             {/* Poster Element */}
             <ProtectedArt>
@@ -225,50 +213,50 @@ export default function AuraStudio() {
 
             {/* Poster Info & Status */}
             <div className="text-center space-y-1">
-              <p className="font-mono text-[11px] tracking-[0.25em] uppercase text-muted-foreground">
-                Live Procedural Preview · Seed #{auraConfig.seed}
+              <p className="al-label">
+                Live preview · Seed <span className="al-num">#{auraConfig.seed}</span>
               </p>
-              <p className="text-xs text-muted-foreground/80">
+              <p className="text-xs text-muted-foreground">
                 {auraConfig.primaryColor.toUpperCase()} · {auraConfig.secondaryColor.toUpperCase()} · {auraConfig.accentColor.toUpperCase()} ({auraConfig.movement})
               </p>
             </div>
 
             {/* Export Action Buttons */}
-            <div className="pt-2 space-y-2.5 max-w-[560px] mx-auto">
+            <div className="pt-2 flex flex-wrap justify-center gap-3 max-w-[560px] mx-auto">
               <button
                 onClick={() => handleExport("png")}
                 disabled={exporting !== null}
-                className="w-full flex items-center justify-center gap-2 rounded-md bg-foreground text-background py-3.5 text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-50 shadow-md"
+                className="al-btn"
               >
                 {exporting === "png" ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
                 ) : (
                   <Download className="w-4 h-4" />
                 )}
-                Download High-Res PNG (300 DPI · 2400 × 3200)
+                Download PNG (300 DPI)
               </button>
 
               <button
                 onClick={() => handleExport("jpg")}
                 disabled={exporting !== null}
-                className="w-full flex items-center justify-center gap-2 rounded-md border border-border py-3 text-sm font-medium hover:border-foreground/50 transition-colors disabled:opacity-50 bg-card"
+                className="al-btn al-ghost"
               >
                 {exporting === "jpg" ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
                 ) : (
                   <Download className="w-4 h-4" />
                 )}
-                Download Print JPG (High Quality)
+                Download print JPG
               </button>
 
-              <p className="text-center text-[10px] text-muted-foreground/70 font-mono tracking-wider uppercase">
-                Rendered directly in your browser. 100% private.
+              <p className="w-full text-center text-xs text-muted-foreground">
+                2400 × 3200 px, rendered in your browser. Nothing is uploaded.
               </p>
             </div>
           </motion.div>
 
           {/* Right Column: Controls Panel */}
-          <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
+          <div className="al-panel min-w-0">
             <AuraControls
               mode={mode}
               auraConfig={auraConfig}
@@ -283,13 +271,12 @@ export default function AuraStudio() {
         </div>
 
         {/* Bottom Section: 10 Test Presets Quality Gallery */}
-        <div className="mt-16 pt-10 border-t border-border/80">
+        <div className="mt-16 pt-10 border-t border-border">
           <AuraPresetsGallery
             onSelectPreset={handleSelectPreset}
             currentArchetype={auraConfig.archetype}
           />
         </div>
-      </main>
     </div>
   );
 }

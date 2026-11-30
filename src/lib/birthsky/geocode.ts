@@ -9,7 +9,7 @@ export interface GeoResult {
 }
 
 const countryZones: Record<string,string> = {India:"Asia/Kolkata",UK:"Europe/London",France:"Europe/Paris",Germany:"Europe/Berlin",Italy:"Europe/Rome",Spain:"Europe/Madrid",Netherlands:"Europe/Amsterdam",Switzerland:"Europe/Zurich",Sweden:"Europe/Stockholm",Greece:"Europe/Athens","Türkiye":"Europe/Istanbul",Russia:"Europe/Moscow",UAE:"Asia/Dubai","Saudi Arabia":"Asia/Riyadh",Singapore:"Asia/Singapore",Malaysia:"Asia/Kuala_Lumpur",Thailand:"Asia/Bangkok",Japan:"Asia/Tokyo","South Korea":"Asia/Seoul",China:"Asia/Shanghai",Australia:"Australia/Sydney","New Zealand":"Pacific/Auckland",USA:"America/New_York",Canada:"America/Toronto",Mexico:"America/Mexico_City",Brazil:"America/Sao_Paulo",Argentina:"America/Argentina/Buenos_Aires","South Africa":"Africa/Johannesburg",Kenya:"Africa/Nairobi",Egypt:"Africa/Cairo",Nigeria:"Africa/Lagos",Nepal:"Asia/Kathmandu","Sri Lanka":"Asia/Colombo",Bangladesh:"Asia/Dhaka",Pakistan:"Asia/Karachi",Afghanistan:"Asia/Kabul"};
-const cityZones: Record<string,string> = {"Los Angeles":"America/Los_Angeles","San Francisco":"America/Los_Angeles",Seattle:"America/Los_Angeles",Chicago:"America/Chicago",Houston:"America/Chicago",Vancouver:"America/Vancouver","Hong Kong":"Asia/Hong_Kong",Melbourne:"Australia/Melbourne"};
+const cityZones: Record<string,string> = {"Singapore":"Asia/Singapore","Los Angeles":"America/Los_Angeles","San Francisco":"America/Los_Angeles",Seattle:"America/Los_Angeles",Chicago:"America/Chicago",Houston:"America/Chicago",Vancouver:"America/Vancouver","Hong Kong":"Asia/Hong_Kong",Melbourne:"Australia/Melbourne"};
 export async function searchCities(query:string):Promise<GeoResult[]> {
   const q=query.trim().toLowerCase();
   if (q.length<2) return [];
