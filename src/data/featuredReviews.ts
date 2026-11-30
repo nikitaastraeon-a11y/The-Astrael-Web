@@ -1,0 +1,32 @@
+// Hand-picked from etsyReviews.json for the home page review wall.
+// Words are verbatim (only line breaks joined); all are 5-star. "Sign in with Apple user"
+// shows as "Verified buyer". To add one, copy it from etsyReviews.json unchanged.
+export const featuredReviews: { name: string; text: string }[] = [
+  { name: "Verified buyer", text: "Nikita responds so quickly and with such kindness to every question, even the silly ones! The report was thoughtful, detailed, and delivered very quickly. I’m really happy with the experience, and I’ve already recommended Nikita to some friends." },
+  { name: "Liliia", text: "So much of this felt incredibly accurate. I had so many “wow, that’s exactly me” moments while reading, especially with some of the more specific details. I really loved this reading." },
+  { name: "Sarlascht", text: "Very insightful and helpful. It opened my eyes to aspects of myself I had not fully acknowledged before, and it encouraged me to honestly face some difficult truths. Highly recommended." },
+  { name: "Crystal", text: "This chart gave me a much deeper understanding of myself. The insights were truly profound. Highly recommend it!" },
+  { name: "Gaye", text: "The best astro cartography reading I have ever received. Highly informative, detailed, well explained and beautifully presented. Highly recommended." },
+  { name: "magpierobin", text: "I am a repeat customer. NIkita’s reading and analysis helped me to navigate life. She responded quickly and is so kind. I highly recommend her services." },
+  { name: "Jiaranai", text: "The astrocartography reading was very detailed and clear. It helped me understand why moving abroad has made my career and job search more challenging. Everything makes much more sense now. Thank you." },
+  { name: "Angie", text: "I really love this reading! While reading there were parts where I resonated so much with. It really explains why I behave in certain ways due to my previous life. You won’t regret getting this!" },
+  { name: "theresa", text: "The quality is outstanding ive never had a reading so organized and detailed. This item went ABOVE AND BEYOND my expectations." },
+  { name: "Mandie", text: "Nikita’s readings are full of great insight and information that I will be turning to time and time again." },
+  { name: "Eshara", text: "Exactly what I needed. I was close but, now I can read my birth chart with better accuracy. Nikita provided fast & efficient delivery. I highly recommend." },
+  { name: "Alisha", text: "Thank you for the beautifully detailed analysis. I feel more certain now of what to look for to find a career that's right for me :)" },
+  { name: "Alisha", text: "Thank you. The reading reaffirmed some things I've always felt, and it inspired me to make the changes I need to make." },
+  { name: "Cassandra", text: "Really interesting to read through! She sends a very thorough analysis and even dove deeper into the specific places I asked her about that I was interested in." },
+  { name: "Crystal", text: "This beautiful, custom birth chart made the most wonderful gift to my mother... It was very special for us both!" },
+  { name: "Crystal", text: "These birth charts are personalized for each individual. I purchased this chart for my 81 year old friend, and it was adjusted for his stage in life. Great care and consideration went into creating it. We were deeply impressed." },
+  { name: "Sarlascht", text: "The Destiny Matrix reading truly amazed me. It felt like a deep inner cleansing, with so many insights suddenly becoming clear. Thank you!" },
+  { name: "Jessica", text: "Such an interesting reading with so much information - lots of food for thought! Worth every penny, and delivered quickly! Thank you Nikita!" },
+  { name: "s", text: "A tremendous amount of time and consideration went into the reading. Thank you, I have already returned for another reading!" },
+  { name: "Tina", text: "Such an interesting detailed read, with a quick handy calendar guide. I be buying some more reports:)" },
+  { name: "Gaye", text: "Excellent as always. Highly informative, well presented and explained. Great PDF booklet for future referencing." },
+  { name: "Elyzza", text: "I love the detail you gave and what the lines represent and the strengths of the location for the lines. The amount of detail you input honestly allows a clear understanding of the astrocartography reading." },
+  { name: "Sarlascht", text: "The reading was truly interesting and insightful. I found the session engaging and valuable for understanding the themes of the coming months." },
+  { name: "Jiaranai", text: "Very detailed and clear career reading. It helped me understand myself better and gave me a clearer direction for my career. Thank you so much! ❤️" },
+  { name: "Carla", text: "I was not expecting such a detailed yet helpful reading! I'm really appreciative" },
+  { name: "Lily", text: "Thank you so much for the thoughtfulness and thoroughness. It is beautiful!" },
+  { name: "Crystal", text: "Very detailed and informative! I would recommend having this chart done. It is written with such care and consideration." },
+];

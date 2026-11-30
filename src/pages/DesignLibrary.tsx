@@ -30,6 +30,9 @@ const atmospheres: [Atmosphere, string, string][] = [
   ["dust", "Violet dust", "A curling seam of dark dust moves behind a fixed field of stars."],
 ];
 const logoStudies = [
+  ["aureole", "Aureole", "A slender halo passes behind an eight-point star. The open ends of the ring leave the longest rays free."],
+  ["benediction", "Benediction", "A broad star sends three fine rays downward. Its light falls toward the person looking up."],
+  ["guiding-flame", "Guiding flame", "One long ray bends into a trail of light. The guiding star and the path beneath it are a single shape."],
   ["herald", "Herald", "An eight-point star whose lowest ray falls long toward the earth, like the star that led travellers to one place."],
   ["glory", "Glory", "The Astrael star set in a burst of fine rays, like the gilded glory behind an altar."],
   ["nimbus", "Nimbus", "A halo opens wherever the four great rays pass through it. The light is bigger than the circle drawn around it."],

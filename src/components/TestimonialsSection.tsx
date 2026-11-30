@@ -1,28 +1,90 @@
+import { useMemo, useRef, type CSSProperties, type PointerEvent } from "react";
 import { Link } from "react-router-dom";
-import { etsyReviews } from "@/data/etsySnapshot";
+import TwilightSky from "@/components/sky/TwilightSky";
+import ShootingStars from "@/components/sky/ShootingStars";
 import { reviewStats } from "@/data/reviews";
+import { featuredReviews } from "@/data/featuredReviews";
 
-// Verbatim Etsy buyer reviews; each links to the matching product in our own shop.
-const productId = (url: string) => url.match(/listing\/(\d+)/)?.[1] ?? "";
+type R = (typeof featuredReviews)[number];
+type Note = R & { style: CSSProperties };
 
+// Fisher–Yates: a fresh order on every visit, so the drift never reads the same twice.
+function shuffle<T>(list: T[]) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+const rand = (min: number, max: number) => min + Math.random() * (max - min);
+
+// Each review gets its own height and float rhythm, so the line feels loose and hand-placed.
+const place = (r: R): Note => ({
+  ...r,
+  style: {
+    "--rise": `${rand(-1.8, 1.8).toFixed(2)}rem`,
+    "--bob": `${rand(5, 8).toFixed(2)}s`,
+    "--bob-delay": `${(-rand(0, 8)).toFixed(2)}s`,
+  } as CSSProperties,
+});
+
+// A bank of grainy clouds, scattered differently on every visit.
+const makeClouds = () => Array.from({ length: 7 }, (_, i) => ({
+  left: `${(i / 7) * 100 + rand(-8, 4)}%`,
+  top: `${rand(-10, 45)}%`,
+  width: `${rand(34, 52)}%`,
+  height: `${rand(55, 85)}%`,
+  "--drift": `${rand(28, 46).toFixed(1)}s`,
+  "--drift-delay": `${(-rand(0, 40)).toFixed(1)}s`,
+  "--tone": i % 3 === 0 ? "#e9c9d8" : i % 3 === 1 ? "#c9b7de" : "#f1d6cf",
+} as CSSProperties));
+
+// Words always readable: each review sits in its own small clearing in the cloud.
+// Hovering a review widens its clearing, so the clouds seem to part around it.
+function Card({ r, copy }: { r: Note; copy?: boolean }) {
+  return (
+    <figure className="al-skynote" style={r.style} tabIndex={copy ? -1 : 0}>
+      <blockquote>“{r.text}”</blockquote>
+      <figcaption><span className="al-review-stars" aria-label="5 out of 5 stars">★★★★★</span> {r.name}</figcaption>
+    </figure>
+  );
+}
+
+// Reviews drift through a cloudy dusk sky. The cursor clears a hole in the clouds wherever it goes.
+// One line; the set is drawn twice so the loop has no seam (the copy is hidden from screen readers).
 export default function TestimonialsSection() {
   const { total, avg } = reviewStats();
+  const notes = useMemo(() => shuffle(featuredReviews).map(place), []);
+  const clouds = useMemo(makeClouds, []);
+  const sky = useRef<HTMLDivElement>(null);
+
+  const move = (e: PointerEvent<HTMLDivElement>) => {
+    const el = sky.current; if (!el) return;
+    const b = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${e.clientX - b.left}px`);
+    el.style.setProperty("--my", `${e.clientY - b.top}px`);
+  };
+
   return (
-    <section className="al-band">
-      <h2>From Nikita’s readers</h2>
-      <div className="al-reviews">
-        {etsyReviews.map((r) => (
-          <figure key={r.author}>
-            <span aria-label={`${r.rating} out of 5 stars`}>{"★".repeat(r.rating)}</span>
-            <blockquote>“{r.text}”</blockquote>
-            <figcaption>{r.author} · verified Etsy review · <Link to={"/shop/" + productId(r.url)}>{r.context}</Link></figcaption>
-          </figure>
-        ))}
+    <section className="al-band al-review-wall" aria-labelledby="reviews-title">
+      <header className="al-review-head">
+        <h2 id="reviews-title">From Nikita’s readers</h2>
+        <p className="al-reviews-more">
+          <span><b>{avg.toFixed(2)}</b> out of 5 from {total} verified reviews.</span>
+          <Link className="al-link" to="/reviews">Read every review</Link>
+        </p>
+      </header>
+      <div ref={sky} className="al-window al-review-sky" onPointerMove={move}>
+        <TwilightSky variant="dusk" />
+        <ShootingStars count={1} />
+        <div className="al-cloudbank" aria-hidden="true">
+          {clouds.map((style, i) => <span key={i} className="al-cloud" style={style} />)}
+        </div>
+        <div className="al-drift">
+          <div className="al-drift-track" style={{ animationDuration: notes.length * 8 + "s" }}>
+            <div className="al-drift-set">{notes.map(r => <Card key={r.name + r.text} r={r} />)}</div>
+            <div className="al-drift-set" aria-hidden="true">{notes.map(r => <Card key={r.name + r.text} r={r} copy />)}</div>
+          </div>
+        </div>
       </div>
-      <p className="al-reviews-more">
-        <span>{avg.toFixed(2)} out of 5 from {total} verified Etsy reviews.</span>{" "}
-        <Link className="al-link" to="/reviews">Read every review</Link>
-      </p>
     </section>
   );
 }

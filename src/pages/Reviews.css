@@ -1,60 +1,137 @@
-/* Review library: every Etsy review, verbatim. Built on the al- tokens in astrael.css. */
+/* Reviews: a night of voices. Built on the al- tokens; the sky windows are art and keep their own colours. */
 
-.rv { max-width: 72rem; margin: 0 auto; padding: clamp(2.5rem, 7vw, 5rem) var(--al-gutter) 5rem; }
+.rv { overflow-x: clip; }
+.rv h2 { font-size: clamp(1.9rem, 4.2vw, 3rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.06; }
+.rv .al-eyebrow { display: inline-flex; align-items: center; gap: .45rem; }
+.rv-wrap, .rv-summary, .rv-themes, .rv-library { max-width: 72rem; margin: 0 auto; padding-inline: var(--al-gutter); }
 
-/* ---------- Header + summary ---------- */
-.rv-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1rem 4rem; align-items: end; padding-bottom: clamp(2rem, 5vw, 3rem); border-bottom: 1px solid var(--al-line); }
-.rv-head > .al-eyebrow, .rv-head h1, .rv-intro { grid-column: 1; }
-.rv-head h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.04; }
-.rv-intro { color: var(--al-muted); font-size: 1.08rem; line-height: 1.55; max-width: 34rem; }
-.rv-summary { grid-column: 2; grid-row: 1 / span 3; display: grid; gap: 1.25rem; padding: 1.6rem; border: 1px solid var(--al-line); background: var(--al-card); }
-.rv-score { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .2rem 1rem; }
-.rv-score strong { grid-row: span 2; font-size: 3.2rem; font-weight: 800; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
-.rv-score > span:last-child { font-size: .85rem; color: var(--al-muted); }
-.rv-bars { display: grid; gap: .45rem; margin: 0; }
-.rv-bars > div { display: grid; grid-template-columns: 3.6rem 1fr; align-items: center; gap: .75rem; font-size: .82rem; }
+/* ---------- 1. The sky of voices ---------- */
+.rv-hero {
+  position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end;
+  min-height: clamp(34rem, 88svh, 52rem); margin: var(--al-window-gap) var(--al-window-gap) 0; border-radius: var(--al-r-window);
+  background: var(--al-night); color: #edf2ff; padding: clamp(2rem, 6vw, 4.5rem);
+}
+.rv-voices { position: absolute; inset: 0; z-index: 3; }
+.rv-voice {
+  position: absolute; translate: -50% -50%; display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0;
+  background: none; border: 0; color: #fbe9be; cursor: default; opacity: 0;
+  animation: rv-arrive .9s var(--al-ease) forwards var(--in, 0ms);
+}
+.rv-voice .al-star { opacity: .45; filter: drop-shadow(0 0 4px #fbe9be88); animation: rv-twinkle var(--tw, 4s) ease-in-out infinite var(--d, 0s); transition: transform .35s var(--al-ease); }
+.rv-voice.has-words { cursor: pointer; }
+.rv-voice.has-words .al-star { opacity: .85; }
+.rv-voice.has-words:hover .al-star, .rv-voice.is-on .al-star { transform: scale(2.1); opacity: 1; filter: drop-shadow(0 0 10px #fbe9be); animation-play-state: paused; }
+@keyframes rv-arrive { from { opacity: 0; scale: .2; } to { opacity: 1; scale: 1; } }
+@keyframes rv-twinkle { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+.rv-voice:not(.has-words) .al-star { animation-name: rv-twinkle-dim; }
+@keyframes rv-twinkle-dim { 0%, 100% { opacity: .2; } 50% { opacity: .55; } }
+
+.rv-voice-card {
+  position: absolute; z-index: 4; width: min(22rem, 70vw); margin: 1.4rem 0 0 -1rem; pointer-events: none;
+  padding: 1rem 1.15rem; border-radius: var(--al-r);
+  background: color-mix(in srgb, #121a3a 72%, transparent); border: 1px solid #fbe9be33;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 20px 50px -24px #000c;
+}
+.rv-voice-card.is-left { translate: calc(-100% + 2rem) 0; }
+.rv-voice-card blockquote { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.15rem; line-height: 1.4; color: #fff8f2; }
+.rv-voice-card figcaption { margin-top: .5rem; font-size: .76rem; letter-spacing: .04em; color: #c9d2ee; }
+
+.rv-hero-copy { position: relative; z-index: 3; max-width: 40rem; pointer-events: none; }
+.rv-hero .al-eyebrow { color: var(--al-star); }
+.rv-hero h1 { font-size: clamp(2.4rem, 5.6vw, 4.4rem); font-weight: 800; letter-spacing: -.045em; line-height: 1; margin: .6rem 0 1rem; text-shadow: 0 2px 30px #0a0f2499; }
+.rv-hero-sub { font-size: clamp(1rem, 1.5vw, 1.15rem); color: #c9d2ee; line-height: 1.5; }
+
+/* ---------- 2. The numbers ---------- */
+.rv-summary {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2rem clamp(2rem, 7vw, 6rem); align-items: center;
+  padding-block: clamp(3.5rem, 8vw, 6rem) clamp(2rem, 5vw, 3rem);
+}
+.rv-score { display: grid; grid-template-columns: auto auto; align-items: center; justify-content: start; gap: .3rem 1.1rem; }
+.rv-score strong { grid-row: span 2; font-size: clamp(4rem, 9vw, 6.5rem); font-weight: 800; letter-spacing: -.05em; line-height: .9; }
+.rv-score > span:last-child { font-size: .88rem; color: var(--al-muted); }
+.rv-bars { display: grid; gap: .55rem; margin: 0; }
+.rv-bars > div { display: grid; grid-template-columns: 3.6rem 1fr; align-items: center; gap: .75rem; font-size: .84rem; }
 .rv-bars dt { color: var(--al-muted); }
-.rv-bars dd { display: grid; grid-template-columns: 1fr 2.2rem; align-items: center; gap: .6rem; margin: 0; }
-.rv-bar { height: .45rem; background: var(--al-line); border-radius: 999px; overflow: hidden; }
-.rv-bar > span { display: block; height: 100%; background: var(--al-gold); border-radius: inherit; }
-.rv-count { text-align: right; font-variant-numeric: tabular-nums; color: var(--al-muted); }
-
+.rv-bars dd { display: grid; grid-template-columns: 1fr 2.4rem; align-items: center; gap: .6rem; margin: 0; }
+.rv-bar { height: .5rem; background: var(--al-line); border-radius: var(--al-r); overflow: hidden; }
+.rv-bar > span { display: block; width: 100%; height: 100%; background: var(--al-gold); border-radius: inherit; transform-origin: left; }
+.rv-count { text-align: right; color: var(--al-muted); }
 .rv-stars { color: var(--al-accent); letter-spacing: .15em; font-size: .95rem; }
 .rv-stars > span { color: var(--al-line); }
 
-/* ---------- Tools ---------- */
+/* ---------- 3. Themes ---------- */
+.rv-themes { padding-block: clamp(2.5rem, 6vw, 4rem); }
+.rv-themes header { margin-bottom: 1.6rem; }
+.rv-themes ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+.rv-themes button {
+  position: relative; width: 100%; height: 100%; display: grid; gap: .2rem; text-align: left; padding: 1.3rem 1.4rem; cursor: pointer;
+  background: var(--al-card); color: var(--al-ink); border: 1px solid var(--al-line); border-radius: var(--al-r); font: inherit;
+  transition: transform .3s var(--al-ease), border-color .2s, box-shadow .3s;
+}
+.rv-themes button:hover { transform: translateY(-3px); box-shadow: var(--al-lift); border-color: color-mix(in srgb, var(--al-ink) 22%, transparent); }
+.rv-themes button[aria-pressed="true"] { border-color: var(--al-ink); }
+.rv-themes strong { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+.rv-themes button > span { font-weight: 700; font-size: 1.02rem; }
+.rv-themes small { font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--al-gold); font-weight: 700; margin-top: .4rem; }
+
+/* ---------- 4. One review, read slowly ---------- */
+.rv-standout { max-width: 58rem; margin: 0 auto; padding: clamp(4rem, 10vw, 7.5rem) var(--al-gutter); }
+.rv-standout p:first-child { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.8rem, 4.2vw, 3.1rem); line-height: 1.18; letter-spacing: -.01em; }
+.rv-standout-by { display: flex; align-items: center; gap: .5rem; margin-top: 1.5rem; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--al-gold); font-weight: 700; }
+
+/* ---------- 5. The library ---------- */
+.rv-library { padding-bottom: clamp(4rem, 9vw, 6rem); }
+.rv-library header { max-width: 40rem; }
+.rv-library header p:last-child { color: var(--al-muted); line-height: 1.55; margin-top: .8rem; }
 .rv-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-top: 2rem; }
 .rv-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
 .rv-chips button, .rv-sort {
-  min-height: 2.5rem; padding: .45rem 1rem; border: 1px solid var(--al-line); border-radius: 999px;
+  min-height: 2.5rem; padding: .45rem 1rem; border: 1px solid var(--al-line); border-radius: var(--al-r);
   background: var(--al-card); color: var(--al-ink); font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer;
   transition: border-color .15s, background .15s, color .15s;
 }
 .rv-chips button:hover, .rv-sort:hover { border-color: var(--al-gold); }
 .rv-chips button[aria-pressed="true"] { background: var(--al-ink); border-color: var(--al-ink); color: var(--al-paper); }
 .rv-search { flex: 1 1 16rem; }
-.rv-search input { width: 100%; min-height: 2.5rem; padding: .5rem .9rem; border: 1px solid var(--al-line); background: var(--al-card); color: var(--al-ink); font: inherit; font-size: .95rem; }
-.rv-search input:focus-visible, .rv-tools button:focus-visible { outline: 2px solid var(--al-gold); outline-offset: 2px; }
+.rv-search input { width: 100%; min-height: 2.5rem; padding: .5rem .9rem; border: 1px solid var(--al-line); border-radius: var(--al-r); background: var(--al-card); color: var(--al-ink); font: inherit; font-size: .95rem; }
+.rv-search input:focus-visible, .rv-tools button:focus-visible, .rv-themes button:focus-visible { outline: 2px solid var(--al-gold); outline-offset: 2px; }
 .rv-status { margin: 1.25rem 0 1rem; font-size: .85rem; color: var(--al-muted); }
 
-/* ---------- Review cards (row order, so newest/oldest reads left to right) ---------- */
-.rv-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 1.25rem; align-items: start; }
-.rv-grid li { display: grid; gap: .8rem; align-content: start; padding: 1.5rem; border: 1px solid var(--al-line); background: var(--al-card); }
+/* Masonry: reviews settle at their own heights, like notes pinned to a board. */
+.rv-grid { list-style: none; margin: 0; padding: 0; columns: 3 18rem; column-gap: 1.1rem; }
+.rv-grid li {
+  break-inside: avoid; display: grid; gap: .8rem; margin-bottom: 1.1rem; padding: 1.5rem;
+  border: 1px solid var(--al-line); border-radius: var(--al-r); background: var(--al-card);
+  transition: border-color .2s, box-shadow .3s;
+}
+.rv-grid li:hover { border-color: color-mix(in srgb, var(--al-ink) 22%, transparent); box-shadow: var(--al-lift); }
 .rv-grid blockquote { display: grid; gap: .5rem; margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.28rem; line-height: 1.45; overflow-wrap: anywhere; }
+.rv-grid mark { background: color-mix(in srgb, var(--al-accent) 22%, transparent); color: inherit; border-radius: 3px; padding: 0 .1em; }
 .rv-grid footer { font-size: .8rem; color: var(--al-muted); }
 .rv-grid footer b { color: var(--al-ink); font-weight: 700; }
 .rv-grid li.is-quiet { padding-block: 1.1rem; }
 .rv-none { font-size: .92rem; color: var(--al-muted); font-style: italic; }
 .rv-more { display: flex; justify-content: center; margin-top: 1.5rem; }
 
-/* ---------- Closing CTA ---------- */
-.rv-cta { margin-top: clamp(3.5rem, 8vw, 5.5rem); padding-top: clamp(2.5rem, 6vw, 4rem); border-top: 1px solid var(--al-line); text-align: center; }
-.rv-cta h2 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); font-weight: 800; letter-spacing: -.025em; margin-bottom: .75rem; }
-.rv-cta p { color: var(--al-muted); line-height: 1.55; max-width: 32rem; margin: 0 auto; }
-.rv-cta div { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .75rem 1.5rem; margin-top: 1.75rem; }
+/* ---------- 6. Dusk ---------- */
+.rv-closing {
+  position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; text-align: center;
+  min-height: clamp(26rem, 64svh, 36rem); margin: 0 var(--al-window-gap); border-radius: var(--al-r-window);
+  padding: 4rem var(--al-gutter) 7rem; background: #2c3263; color: #fff8f2;
+}
+.rv-closing-copy { position: relative; z-index: 3; }
+.rv-closing h2 { text-shadow: 0 2px 30px #1a163066; }
+.rv-closing p { margin-top: 1rem; color: #f3e6ee; }
+.rv-closing-copy > div { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 2rem; }
 
 @media (max-width: 860px) {
-  .rv-head { grid-template-columns: 1fr; }
-  .rv-summary { grid-column: 1; grid-row: auto; margin-top: 1rem; }
+  .rv-summary { grid-template-columns: 1fr; }
+  .rv-themes ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rv-sort { margin-left: auto; }
+  .rv-voice-card { left: 50% !important; top: auto !important; bottom: 42%; translate: -50% 0 !important; margin: 0; }
 }
+@media (prefers-reduced-motion: reduce) {
+  .rv-voice, .rv-voice .al-star { animation: none; opacity: 1; }
+}
+.rv-count-up { font-variant-numeric: tabular-nums; }
