@@ -144,7 +144,7 @@
 }
 
 /* The painted atmosphere (src/components/sky/Atmosphere.tsx) */
-.al-atmos { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: var(--al-paper); }
+.al-atmos { position: absolute; inset: 0; z-index: 0; overflow: hidden; overflow: clip; pointer-events: none; background: var(--al-paper); }
 .al-atmos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .al-atmos-land { object-position: center bottom; z-index: 1; }
 .al-atmos--night .al-atmos-light { transform-origin: 40% 70%; animation: al-aurora 19s ease-in-out infinite alternate; mix-blend-mode: screen; }
@@ -158,6 +158,7 @@
 
 /* ---------- Home ---------- */
 .al-hero {
+  overflow: clip; /* crop the overscanned sky without making the hero scrollable */
   min-height: calc(100svh - 3.8rem); align-items: center; padding: clamp(3rem, 8vh, 6rem) clamp(1.5rem, 7vw, 7rem);
   background: var(--al-paper); color: var(--al-ink);
 }
@@ -655,9 +656,58 @@ html.al-star-cursor :is(button, input, select, textarea):disabled { cursor: not-
 .al-method-list li { border-top: 1px solid var(--al-line); padding-top: 1rem; }
 .al-method-list h3 { font-size: 1.05rem; font-weight: 750; margin-bottom: .35rem; }
 .al-method-list p { color: var(--al-muted); line-height: 1.55; font-size: .95rem; }
-.al-why-vedic { border-radius: var(--al-r); }
-.al-why-vedic h3 { font-size: 1.2rem; }
-.al-why-vedic p { color: var(--al-muted); }
+.al-method-title { margin: 2.5rem 0 1rem; }
+.al-method-list--row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.al-method-list--row h3 { font-size: .98rem; }
+.al-method-list--row p { font-size: .9rem; }
+
+/* Astrology explainer (AstrologyExplainer): tabs, a small animated diagram, short copy. Tokens only. */
+.al-explain-tabs { margin-bottom: 1rem; }
+.al-explain-tabs .al-num { color: var(--al-gold); font-size: .78rem; margin-right: .25rem; }
+.al-explain-tabs .al-tab[aria-selected="true"] .al-num { color: inherit; opacity: .7; }
+.al-explain-body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.25rem 2.5rem; align-items: center; }
+.al-explain-stage { margin: 0; padding: 1rem; border: 1px solid var(--al-line); border-radius: var(--al-r); background: var(--al-card); }
+.al-explain-scene { min-height: 12rem; animation: al-ex-in .45s var(--al-ease) both; }
+@keyframes al-ex-in { from { opacity: 0; } to { opacity: 1; } }
+.al-explain-copy h3 { font-size: clamp(1.3rem, 2.4vw, 1.6rem); font-weight: 800; letter-spacing: -.025em; line-height: 1.15; margin: .5rem 0 .6rem; }
+.al-explain-copy p:not(.al-label) { color: var(--al-muted); line-height: 1.6; max-width: 32rem; }
+
+.al-ex-svg { display: block; width: 100%; height: auto; font-family: var(--font-ui); overflow: visible; }
+.al-ex-svg .ln { fill: none; stroke: var(--al-line); }
+.al-ex-svg .ink { fill: none; stroke: var(--al-ink); }
+.al-ex-svg .dot { fill: var(--al-ink); }
+.al-ex-svg .sun { fill: var(--al-card); stroke: var(--al-ink); stroke-width: 1.4; }
+.al-ex-svg .moon-cut { fill: var(--al-card); }
+.al-ex-svg .card { fill: var(--al-paper); stroke: var(--al-ink); }
+.al-ex-svg .wash { fill: var(--al-ink); opacity: .07; }
+.al-ex-svg .acc { fill: none; stroke: var(--al-accent); }
+.al-ex-svg .acc-wash { fill: color-mix(in srgb, var(--al-accent) 22%, transparent); stroke: var(--al-accent); }
+.al-ex-svg .bar { fill: var(--al-line); }
+.al-ex-svg .bar-on { fill: var(--al-ink); }
+.al-ex-svg .t { fill: var(--al-muted); font-size: 15px; }
+.al-ex-svg .t-small { font-size: 13px; }
+.al-ex-svg .t-ink { fill: var(--al-ink); }
+.al-ex-svg .t-acc { fill: var(--al-accent); font-weight: 700; }
+.al-ex-svg .t-big { fill: var(--al-ink); font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+.al-ex-svg .t-gold { fill: var(--al-gold); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+
+.al-ex-caption { margin: .75rem 0 0; text-align: center; font-size: .9rem; color: var(--al-muted); }
+.al-ex-read { display: flex; justify-content: center; gap: .5rem 2rem; flex-wrap: wrap; margin: .75rem 0 0; font-size: .9rem; }
+.al-ex-read dt { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--al-gold); font-weight: 600; }
+.al-ex-read dd { margin: 0; color: var(--al-muted); }
+.al-ex-read b { color: var(--al-ink); font-weight: 700; }
+
+.al-ex-trio { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.al-ex-trio li { display: grid; gap: .25rem; align-content: start; padding: .75rem; border: 1px solid transparent; border-radius: var(--al-r); }
+.al-ex-trio li.is-ours { border-color: var(--al-line); }
+.al-ex-trio svg { max-width: 7.5rem; margin: 0 auto .5rem; }
+.al-ex-trio h4 { font-size: 1rem; font-weight: 800; letter-spacing: -.01em; }
+.al-ex-trio p { font-size: .85rem; line-height: 1.45; color: var(--al-muted); }
+
+.al-both { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 1rem 2rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--al-line); align-items: start; }
+.al-both h3 { font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; margin-top: .35rem; }
+.al-both h4 { font-size: 1rem; font-weight: 750; margin-bottom: .2rem; }
+.al-both p:not(.al-label) { color: var(--al-muted); line-height: 1.5; font-size: .95rem; }
 
 .al-founders { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 .al-founders li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.25rem; align-items: start; padding: 1.25rem; border: 1px solid var(--al-line); border-radius: var(--al-r); background: var(--al-card); }
@@ -678,8 +728,17 @@ html.al-star-cursor :is(button, input, select, textarea):disabled { cursor: not-
   .al-readings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .al-preview, .al-letters-home, .al-method, .al-founders { grid-template-columns: 1fr; }
 }
+@media (max-width: 900px) {
+  .al-explain-body, .al-both { grid-template-columns: 1fr; }
+  .al-method-list--row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 640px) {
-  .al-pillars, .al-method-list { grid-template-columns: 1fr; }
+  .al-pillars, .al-method-list, .al-method-list--row { grid-template-columns: 1fr; }
+  .al-explain-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .al-explain-tabs .al-tab { flex: none; }
+  .al-ex-trio { gap: .25rem; }
+  .al-ex-trio li { padding: .4rem; }
+  .al-ex-trio .al-label { display: none; }
   .al-pillars li { padding-right: 0; }
   .al-founders li { grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem; padding: 1rem; }
 }

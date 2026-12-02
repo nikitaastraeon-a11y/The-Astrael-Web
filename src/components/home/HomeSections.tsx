@@ -3,6 +3,7 @@ import { etsyListings } from "@/data/etsySnapshot";
 import { FOUNDERS } from "@/data/founders";
 import { formatPrice, letterPlans } from "@/lib/commerce";
 import { useRegion } from "@/hooks/useRegion";
+import AstrologyExplainer from "./AstrologyExplainer";
 
 // The home page sections below the fold. Each one answers one question a first-time
 // visitor has, in the order they tend to ask it. Copy only states what the site does.
@@ -10,7 +11,7 @@ import { useRegion } from "@/hooks/useRegion";
 /* What is The Astrael? Comprehension, in three plain parts. */
 const PILLARS = [
   { n: "01", title: "Calculated", text: "Your chart is computed from the exact minute and place you were born, never a sun-sign template." },
-  { n: "02", title: "Read by a person", text: "Nikita reads every personal chart herself, using classical Vedic methods." },
+  { n: "02", title: "Read by a person", text: "Nikita reads every personal chart herself, with Western and Vedic astrology side by side." },
   { n: "03", title: "Made to keep", text: "Your sky becomes readings, monthly letters and artwork you can return to." },
 ];
 
@@ -102,32 +103,27 @@ export function LettersTeaser() {
   );
 }
 
-/* The intelligence behind Astrael: method and why Vedic, for sceptics and Western readers. */
+/* Astrology, simply: what it is, Western vs Vedic, how it differs from tarot, and that we read both,
+   then the calculation facts in one slim row. */
 const METHOD = [
   { title: "Astronomical positions", text: "Planets are placed with the Swiss Ephemeris, a high-precision astronomical model, not rounded tables." },
-  { title: "The sidereal zodiac", text: "Signs are measured against the stars as they stand today, using the Lahiri ayanamsa, India’s standard." },
+  { title: "Both zodiacs", text: "The tropical zodiac for Western astrology, and the sidereal zodiac with the Lahiri ayanamsa for Vedic." },
   { title: "Your real birth time", text: "Time zones and daylight saving are resolved for the date and place you were born, including historic rule changes." },
   { title: "Timing, not just traits", text: "Vimshottari dasha periods and transits show which themes are active in your life now, with dates." },
 ];
-
 export function MethodSection() {
   return (
     <section className="al-section" aria-labelledby="method-title">
       <header className="al-section-head">
-        <p className="al-eyebrow">The intelligence behind The Astrael</p>
-        <h2 id="method-title">How your sky is calculated.</h2>
+        <p className="al-eyebrow">Astrology, simply</p>
+        <h2 id="method-title">Western and Vedic, read together.</h2>
+        <p className="al-section-lede">Two traditions, one sky. Here is the short version of how they differ, and why we use both for you.</p>
       </header>
-      <div className="al-method">
-        <ul className="al-method-list">
-          {METHOD.map((m) => <li key={m.title}><h3>{m.title}</h3><p>{m.text}</p></li>)}
-        </ul>
-        <aside className="al-panel al-why-vedic" aria-labelledby="why-vedic-title">
-          <h3 id="why-vedic-title">Why Vedic astrology?</h3>
-          <p>Most Western horoscopes use the tropical zodiac, which follows the seasons. Over the centuries it has drifted about 24° from the constellations it is named after.</p>
-          <p>Vedic astrology uses the sidereal zodiac, which follows the stars. That is why your Vedic sign is often one sign earlier than the one you know.</p>
-          <p>It also adds the 27 nakshatras, finer lunar divisions of the sky, and a timing system that maps the chapters of your life.</p>
-        </aside>
-      </div>
+      <AstrologyExplainer />
+      <p className="al-label al-method-title">How your sky is calculated</p>
+      <ul className="al-method-list al-method-list--row">
+        {METHOD.map((m) => <li key={m.title}><h3>{m.title}</h3><p>{m.text}</p></li>)}
+      </ul>
     </section>
   );
 }
@@ -167,7 +163,7 @@ const FAQ = [
   },
   {
     q: "Why is my sign different from the one I know?",
-    a: "Western horoscopes use the tropical zodiac; Vedic astrology uses the sidereal zodiac, which follows the actual stars. The two are about 24° apart, so many people find their Vedic Sun and Moon one sign earlier.",
+    a: "Western horoscopes use the tropical zodiac; Vedic astrology uses the sidereal zodiac, which follows the actual stars. The two are about 24° apart, so many people find their Vedic Sun and Moon one sign earlier. We show you both, so nothing you already know is lost.",
   },
   {
     q: "What if I don’t know my exact birth time?",

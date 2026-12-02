@@ -155,6 +155,13 @@
     @apply border-border;
   }
 
+  /* The page never scrolls sideways. Art (overscanned skies, drifting clouds, glows) may
+     reach past the edge; `clip` cuts it off without making a scroll container, so a
+     trackpad swipe, zoom or focus can't shift the page, and the sticky navbar keeps working. */
+  html, body {
+    overflow-x: clip;
+  }
+
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-body);
