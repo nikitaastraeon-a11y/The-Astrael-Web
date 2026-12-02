@@ -7,6 +7,7 @@ import NightSky from "@/components/sky/NightSky";
 import TwilightSky from "@/components/sky/TwilightSky";
 import ShootingStars from "@/components/sky/ShootingStars";
 import Star from "@/components/sky/Star";
+import { FOUNDERS } from "@/data/founders";
 import "./About.css";
 
 // About: the page is one day of sky. It opens on the visitor's own hour (SkyDial),
@@ -34,18 +35,7 @@ function Manifesto() {
 }
 
 /* ---------- 2. The people: arched windows, each onto that person's sky ---------- */
-const PEOPLE = [
-  {
-    name: "Nikita", role: "The astrologer", photo: "/about/nikita.jpg", sky: "dusk" as const,
-    bio: "Nikita is the astrologer behind The Astrael. Her Vedic readings use the birth chart, planetary periods and lunar cycles to help people reflect on patterns in their lives.",
-    looks: "Reads the chart", tags: ["Birth charts", "Planetary periods", "Lunar cycles"],
-  },
-  {
-    name: "Rounak", role: "The builder", photo: "/about/rounak.jpg", sky: "night" as const,
-    bio: "Rounak is the developer and data scientist behind The Astrael. He works on the tools that turn sky coordinates and chart data into maps, diagrams and personalized artwork.",
-    looks: "Maps the stars", tags: ["Sky coordinates", "Star maps", "Personal artwork"],
-  },
-];
+const PEOPLE = FOUNDERS;
 
 function PersonWindow({ p }: { p: (typeof PEOPLE)[number] }) {
   const [open, setOpen] = useState(false);

@@ -2,6 +2,7 @@ import { useEffect, useReducer, useState, type FormEvent, type ReactNode } from 
 import { Link, Navigate, NavLink, Outlet, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft, Check, ChevronRight, Plus } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
+import { PlacementCell } from "@/components/PlacementCell";
 import LocationAutocomplete, { type LocationData } from "@/components/birthsky/LocationAutocomplete";
 import {
   chartOrNull, deletePerson, fmtDate, fmtTime, formatOrderTotal, groupOf, initials, isReport, listingFor, orderRef, orderStatus,
@@ -25,7 +26,6 @@ function useStoreUpdates() {
 }
 
 const greeting = () => { const h = new Date().getHours(); return h < 5 ? "Good night" : h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"; };
-const fmtDeg = (d: number) => `${Math.floor(d)}° ${String(Math.floor((d % 1) * 60)).padStart(2, "0")}′`;
 const orderDate = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
 const orderTitle = (o: StoredOrder) => o.items.length > 1 ? `${o.items[0].title} + ${o.items.length - 1} more` : o.items[0]?.title ?? "Order";
 
@@ -147,17 +147,6 @@ function ChartCard({ profile }: { profile: DemoProfile }) {
         <Link className="al-link" to={"/zodiac/" + moon.sign.toLowerCase()}>Today’s horoscope for {moon.rashi} Moon</Link>
       </div>
     </section>
-  );
-}
-
-function PlacementCell({ p }: { p: Placement }) {
-  return (
-    <div>
-      <small>{p.label}</small>
-      <strong>{p.rashi}</strong>
-      <span>{p.uncertain ? p.sign : `${p.sign} ${fmtDeg(p.degree)}`}</span>
-      {p.nakshatra && <span>{p.nakshatra} nakshatra</span>}
-    </div>
   );
 }
 

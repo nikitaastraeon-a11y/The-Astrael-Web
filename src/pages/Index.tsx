@@ -1,22 +1,21 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import MuseumShowcase from "@/components/MuseumShowcase";
 import Atmosphere from "@/components/sky/Atmosphere";
 import DaySky from "@/components/sky/DaySky";
-import Grain from "@/components/sky/Grain";
+import FeatureBento from "@/components/home/FeatureBento";
+import SkyPreview from "@/components/home/SkyPreview";
+import InstallAppSection from "@/components/home/InstallAppSection";
+import { FaqSection, FoundersSection, LettersTeaser, MethodSection, ReadingsShowcase, WhatIsAstrael } from "@/components/home/HomeSections";
+import { reviewStats } from "@/data/reviews";
 import { WaitlistBenefits, WaitlistForm } from "./Community";
 
-// One recommended door (the birth chart, the most personal start) and three quieter ones.
-// A clear default beats four equal choices; the product name is the small label.
-const lead = { to: "/vedic-chart", glow: "blush", eyebrow: "Recommended first", title: "Understand yourself", copy: "Discover your birth chart and the patterns that make you, you.", cta: "Explore my chart", note: "Free. You’ll need your birth date, time and place." };
-const paths = [
-  { to: "/horoscope", glow: "ember", eyebrow: "Horoscope", title: "Navigate your day", copy: "Today’s influences and your supportive hours." },
-  { to: "/shop", glow: "blush", eyebrow: "Readings", title: "Understand what’s ahead", copy: "Your next chapter, read personally by Nikita." },
-  { to: "/star-map", glow: "aurora", eyebrow: "Star map", title: "Explore the universe", copy: "The sky from any meaningful time and place." },
-];
+// Home page order follows the visitor's questions: curiosity (hero),
+// then the tool bento sitting on the hero's edge, trust (reviews), comprehension (what is it),
+// a first personal result (preview), readings, museum, letters, method, founders, app waitlist, add-to-home-screen steps and the FAQ.
 
 export default function Index() {
+  const { total, avg } = reviewStats();
   return (
     <main className="al-home">
       <section className="al-hero" aria-labelledby="hero-title">
@@ -29,57 +28,42 @@ export default function Index() {
             <Link className="al-btn al-ghost" to="/star-map">Explore today’s sky</Link>
           </div>
           <p className="al-hero-note-free">Free to explore. Made personal to you.</p>
+          {total > 0 && <p className="al-hero-proof"><span aria-hidden="true">★★★★★</span> {avg.toFixed(2)} out of 5 from {total} verified reviews</p>}
         </div>
       </section>
 
-      <section className="al-section" aria-labelledby="start-title">
-        <header className="al-section-head">
-          <p className="al-eyebrow">Start here</p>
-          <h2 id="start-title">What would you like to understand?</h2>
-        </header>
-        <div className="al-doors">
-          <Link to={lead.to} className="al-door al-door--lead">
-            <span className={`al-glow al-glow--${lead.glow}`} aria-hidden="true"><Grain opacity={.35} seed={3} /></span>
-            <span className="al-door-body">
-              <small>{lead.eyebrow}</small>
-              <h3>{lead.title}</h3>
-              <p>{lead.copy}</p>
-              <span className="al-btn">{lead.cta}<ArrowRight size={18} strokeWidth={2} aria-hidden="true" /></span>
-              <em>{lead.note}</em>
-            </span>
-          </Link>
-          <ul className="al-door-list">
-            {paths.map((p, i) => (
-              <li key={p.to}>
-                <Link to={p.to} className="al-door al-door--row">
-                  <span className={`al-glow al-glow--${p.glow}`} aria-hidden="true"><Grain opacity={.35} seed={i + 7} /></span>
-                  <span className="al-door-body">
-                    <small>{p.eyebrow}</small>
-                    <h3>{p.title}</h3>
-                    <p>{p.copy}</p>
-                  </span>
-                  <span className="al-door-go" aria-hidden="true"><ArrowRight size={18} strokeWidth={1.8} /></span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <FeatureBento />
+
+      <TestimonialsSection />
+
+      <WhatIsAstrael />
+
+      <SkyPreview />
+
+      <ReadingsShowcase />
 
       <MuseumShowcase />
 
-      <TestimonialsSection />
+      <LettersTeaser />
+
+      <MethodSection />
+
+      <FoundersSection />
 
       <section className="al-wait al-window">
         <DaySky />
         <div>
+          <p className="al-eyebrow">App early access</p>
           <h2>A little universe in your pocket.</h2>
           <p>Meet The Astrael app: your personal space for daily astrology, self-discovery and living in rhythm with your sky.</p>
           <WaitlistBenefits />
-          <Link className="al-link" to="/about">Meet Nikita and Rounak</Link>
         </div>
         <WaitlistForm />
       </section>
+
+      <InstallAppSection />
+
+      <FaqSection />
     </main>
   );
 }

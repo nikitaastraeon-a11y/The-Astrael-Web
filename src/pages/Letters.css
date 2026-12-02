@@ -34,3 +34,14 @@
 @media (max-width: 900px) {
   .letters-spread { grid-template-columns: minmax(0, 1fr); }
 }
+
+.letters-choose { border: 0; padding: 0; margin: 0; display: grid; gap: .75rem; width: 100%; }
+.letters-card { position: relative; display: grid; gap: .35rem; padding: 1rem 1.1rem; background: var(--al-card); border: 1px solid var(--al-line); border-radius: var(--al-r); cursor: pointer; }
+.letters-card input { position: absolute; opacity: 0; }
+.letters-card.is-on { border-color: var(--al-accent); }
+.letters-card:focus-within { outline: 2px solid var(--al-accent); outline-offset: 2px; }
+.letters-card-head { display: flex; justify-content: space-between; gap: 1rem; }
+.letters-card em { font-style: normal; color: var(--al-muted); font-size: .9rem; }
+.letters-card ul, .letters-terms { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .9rem; line-height: 1.55; }
+.letters-terms { color: var(--al-muted); font-size: .85rem; }
+.letters-sample-note { display: block; color: var(--al-muted); }

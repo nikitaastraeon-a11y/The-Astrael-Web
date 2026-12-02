@@ -1,0 +1,16 @@
+{
+  "name": "The Astrael",
+  "short_name": "Astrael",
+  "description": "Your Vedic birth chart, today's horoscope by Moon sign, a live star map and letters from Nikita.",
+  "id": "/",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#203452",
+  "theme_color": "#203452",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

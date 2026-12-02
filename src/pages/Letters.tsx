@@ -8,7 +8,7 @@ import { Flatlay, Piece, editionSign, signName, type PieceId } from "@/component
 import "./Letters.css";
 
 const plans = {
-  "letters-monthly": { name: "Monthly letter", description: "A personal Vedic letter, a timing calendar, a daily hora guide, the month’s constellation print and digital stickers." },
+  "letters-monthly": { name: "Monthly letter", description: "A personal letter from your birth chart, your timing calendar, a daily hora guide and the month’s constellation print." },
   "letters-weekly": { name: "Weekly letters", description: "The monthly collection, plus a letter for the week ahead each Saturday." },
   "letters-nikita": { name: "Letters + Nikita", description: "The monthly and weekly letters, plus up to three personal questions each month." },
 };
@@ -23,14 +23,15 @@ const inside = (sign: string): { id: PieceId; title: string; body: string; plan:
   { id: "calendar", title: "Your timing calendar", plan: "Every plan", body: "The month at a glance: your favourable days for beginnings, contracts and conversations, and the days to keep soft." },
   { id: "hora", title: "Your hora guide", plan: "Every plan", body: "The supportive hours of each day, calculated for where you live." },
   { id: "print", title: "The month’s print", plan: "Every plan", body: `An engraved constellation print of the month’s sky, ${signName(sign)} this edition, to download and keep.` },
-  { id: "stickers", title: "A sticker sheet", plan: "Every plan", body: "A sheet of digital celestial stickers, new each month." },
+  { id: "stickers", title: "Your collectibles", plan: "Every plan", body: "Original celestial collectibles: your Moon and rising marks, the month’s planet and a reflection prompt, new each month." },
   { id: "weekly", title: "Your Saturday letter", plan: "Weekly letters and up", body: "Every Saturday, your week ahead on love, career and money, with an Action, Steady, Rest guide for each day." },
   { id: "question", title: "Your questions, answered", plan: "Letters + Nikita", body: "Up to three personal questions a month, answered by Nikita from your chart." },
 ];
-const stickers = [
-  ["einstein_sticker", "Einstein"], ["dua_lipa_sticker", "Dua Lipa"],
-  ["smart_hot_sticker", "Smart and hot"], ["jpmorgan_sticker", "J. P. Morgan"],
-];
+const forWho: Record<string, { tagline: string; bullets: string[] }> = {
+  "letters-monthly": { tagline: "For monthly clarity and planning", bullets: ["Personal monthly letter", "Timing calendar and hora guide", "Constellation art and collectibles"] },
+  "letters-weekly": { tagline: "For ongoing guidance", bullets: ["Everything in Monthly", "A personal letter every Saturday", "Weekly love, career and money themes", "Action, Steady and Rest guide"] },
+  "letters-nikita": { tagline: "For a closer, personal experience", bullets: ["Everything in Weekly", "Up to three personal questions a month", "Answers written by Nikita from your chart"] },
+};
 const planName = (id: string) => plans[id as keyof typeof plans];
 const IST = 5.5 * 3_600_000;
 
@@ -52,27 +53,35 @@ export function Letters() {
   const { cutoff, edition } = nextEdition();
   const formatDay = (date: Date | number) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", timeZone: "Asia/Kolkata" }).format(date);
 
-  return <PaperPage wide sky="day" title="Letters from The Astrael" intro="A digital letter from Nikita, a sky calendar for your month, and a few stickers to keep.">
+  return <PaperPage wide sky="day" title="Letters from The Astrael" intro="A little clarity for the month ahead. A personal letter written from your birth chart, with the dates that matter and your own timing calendar.">
     <div className="letters-spread">
       <Flatlay pieces={planPieces[plan.id]} edition={edition} label={`What arrives with ${planName(plan.id).name}: ${inside(editionSign(edition)).filter((x) => planPieces[plan.id].includes(x.id)).map((x) => x.title.toLowerCase()).join(", ")}`} />
       {active ? <section className="letters-plan" id="your-letters">
         <p className="al-eyebrow">{planName(plan.id).name}</p>
         <h2>Your digital collection</h2>
-        <p>Your demo subscription is saved in this browser. Choose a sticker to download.</p>
-        <div className="al-stickers">{stickers.map(([file, name]) =>
-          <a key={file} href={`/stickers/${file}.jpg`} download aria-label={`Download the ${name} sticker`}>
-            <img alt={name} src={`/stickers/${file}.jpg`} loading="lazy" />
-          </a>)}</div>
+        <p>Your demo subscription is saved in this browser. Your collectibles and print arrive with each edition.</p>
         <Link className="al-link" to="/moon-calendar">Open your sky calendar</Link>
       </section> : <section className="letters-plan" id="plans">
-        <label className="al-label" htmlFor="letters-plan">Choose your letters</label>
-        <select className="al-input" id="letters-plan" value={plan.id} onChange={(event) => setPlanId(event.target.value)}>
-          {letterPlans.map((item) => <option key={item.id} value={item.id}>{planName(item.id).name}</option>)}
-        </select>
-        <p>{planName(plan.id).description}</p>
-        <p><strong>{formatPrice(plan.priceUsd, region)}</strong> per month</p>
-        <Link className="al-btn" to={`/checkout?item=${plan.id}`}>Join Letters</Link>
+        <fieldset className="letters-choose">
+          <legend className="al-label">Choose your letters</legend>
+          {letterPlans.map((item) => {
+            const info = forWho[item.id];
+            return <label key={item.id} className={`letters-card${item.id === plan.id ? " is-on" : ""}`}>
+              <input type="radio" name="letters-plan" value={item.id} checked={item.id === plan.id} onChange={() => setPlanId(item.id)} />
+              <span className="letters-card-head"><strong>{planName(item.id).name}</strong><span className="al-num">{formatPrice(item.priceUsd, region)} / month</span></span>
+              <em>{info.tagline}</em>
+              <ul>{info.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
+            </label>;
+          })}
+        </fieldset>
+        <Link className="al-btn" to={`/checkout?item=${plan.id}`}>Join with {planName(plan.id).name}</Link>
         <small>Join by {formatDay(cutoff)} for the {formatDay(edition)} edition. Demo checkout uses a sample payment.</small>
+        <ul className="letters-terms">
+          <li><b>Billing:</b> once a month, the same amount, until you cancel.</li>
+          <li><b>Delivery:</b> the monthly edition on the 1st; weekly letters every Saturday.</li>
+          <li><b>Cancel:</b> any time from your account; you keep the month you paid for.</li>
+          <li><b>Who writes it:</b> your chart is calculated by our software; the letters and answers are written by Nikita.</li>
+        </ul>
       </section>}
     </div>
     <section className="letters-inside" aria-labelledby="letters-inside-title">
@@ -90,8 +99,11 @@ export function Letters() {
     <div className="letters-sample">
       <article className="al-letter">
         <p className="al-eyebrow">{active ? "Your demo edition" : "Inside a sample letter"}</p>
+        <small className="letters-sample-note">Sample only. Your letter uses your own placements.</small>
         <h2>Dear {active && profile ? profile.full_name.split(" ")[0] : "stargazer"},</h2>
-        <p>This month, find a window where you can see the Moon. Sketch its shape tonight, then come back to the same spot a week from now. What has changed in the sky? What has changed for you?</p>
+        <p>Mercury moves into your 10th house on the 9th, the part of your chart that governs work and reputation. Your Mercury sits in Virgo, so you do your best thinking when things are specific, not grand.</p>
+        <p>That makes the 9th to the 23rd a good window to send the proposal you have been polishing, and to ask for the conversation you have been postponing. Mornings in your Mercury hora are the strongest hours for it.</p>
+        <p>A question to carry: what would you start if you stopped waiting for it to feel finished?</p>
         <i>With love, Nikita</i>
       </article>
     </div>
