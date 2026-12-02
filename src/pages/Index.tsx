@@ -1,12 +1,14 @@
 import { Link } from "react-router-dom";
 import TestimonialsSection from "@/components/TestimonialsSection";
-import MuseumShowcase from "@/components/MuseumShowcase";
+// import MuseumShowcase from "@/components/MuseumShowcase"; // hidden for now
 import Atmosphere from "@/components/sky/Atmosphere";
 import DaySky from "@/components/sky/DaySky";
 import FeatureBento from "@/components/home/FeatureBento";
-import SkyPreview from "@/components/home/SkyPreview";
+// import SkyPreview from "@/components/home/SkyPreview"; // hidden for now
 import InstallAppSection from "@/components/home/InstallAppSection";
-import { FaqSection, FoundersSection, LettersTeaser, MethodSection, ReadingsShowcase, WhatIsAstrael } from "@/components/home/HomeSections";
+// ReadingsShowcase and WhatIsAstrael are hidden from the home page for now.
+import { FaqSection, FoundersSection, LettersTeaser, MethodSection } from "@/components/home/HomeSections";
+// import { ReadingsShowcase, WhatIsAstrael } from "@/components/home/HomeSections";
 import { reviewStats } from "@/data/reviews";
 import { WaitlistBenefits, WaitlistForm } from "./Community";
 
@@ -36,6 +38,7 @@ export default function Index() {
 
       <TestimonialsSection />
 
+      {/* Hidden for now: What is The Astrael?, Discover your personal sky, Personal readings, The Astrael Museum
       <WhatIsAstrael />
 
       <SkyPreview />
@@ -43,6 +46,7 @@ export default function Index() {
       <ReadingsShowcase />
 
       <MuseumShowcase />
+      */}
 
       <LettersTeaser />
 
