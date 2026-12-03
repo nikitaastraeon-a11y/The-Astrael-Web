@@ -1,5 +1,5 @@
 import { Component, type ReactNode } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "@/lib/router";
 import Navbar from "@/components/Navbar";
 
 // One page failing (for example a 3D view on a device without WebGL) must not blank the whole site.

@@ -6,8 +6,8 @@ import { ascendantMc, lahiriAyanamsa } from "@/lib/birthsky/astro";
 import { resolveUtcOffsetHours } from "@/lib/birthsky/geocode";
 import { readDemo, writeDemo, type BirthDetails, type DemoProfile } from "@/lib/demoStore";
 import { regions, type Region } from "@/lib/commerce";
-import { grahasAt } from "@/pages/SkyNow";
-import { rashiNames } from "@/pages/Horoscope";
+import { grahasAt } from "@/views/SkyNow";
+import { rashiNames } from "@/views/Horoscope";
 
 // ───────────────────────────── Orders ─────────────────────────────
 

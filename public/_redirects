@@ -1,10 +1,10 @@
 # Cloudflare Pages redirects. The build appends one 301 per product (old Etsy-id URLs).
-# dist/404.html turns off Pages' single-page fallback, so client-only paths are listed here.
+# out/404.html turns off Pages' single-page fallback, so client-only paths are listed here.
 
 # Account pages are rendered in the browser from the /dashboard document.
 /dashboard/* /dashboard 200
 
-# Old and short addresses (the same redirects as src/App.tsx, served before the app loads).
+# Old and short addresses (the same redirects as next.config.mjs uses in development).
 /aura /aura-studio 301
 /aura-generator /aura-studio 301
 /moodboard-studio /carousel-studio 301

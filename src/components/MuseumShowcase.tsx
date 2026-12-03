@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router";
 import { featuredExhibits } from "@/data/museum";
 
 const EVERY = 5000;   // ms per piece while the section is on screen

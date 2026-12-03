@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { useNow } from "@/hooks/useNow";
+import { Link } from "@/lib/router";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import Grain from "@/components/sky/Grain";
@@ -60,7 +61,7 @@ function Tile({ id, to, i, label, title, copy, children, lead }: {
 }
 
 export default function FeatureBento() {
-  const moon = moonPhase(new Date());
+  const moon = moonPhase(useNow());
   return (
     <section className="al-bento-wrap" aria-labelledby="bento-title">
       <header className="al-bento-head">
@@ -111,7 +112,9 @@ const SIGNS = [
   ["♑", "Capricorn", "Makara", "Saturn"], ["♒", "Aquarius", "Kumbha", "Saturn"], ["♓", "Pisces", "Meena", "Jupiter"],
 ] as const;
 const vs = (g: string) => g + "︎"; // text presentation, never emoji
-const polar = (r: number, deg: number) => [r * Math.sin((deg * Math.PI) / 180), -r * Math.cos((deg * Math.PI) / 180)];
+// Rounded: Math.sin/cos differ in the last digit between Node and the browser, which would break hydration.
+const round = (n: number) => Math.round(n * 1000) / 1000;
+const polar = (r: number, deg: number) => [round(r * Math.sin((deg * Math.PI) / 180)), round(-r * Math.cos((deg * Math.PI) / 180))];
 function sector(r1: number, r2: number, a: number, b: number) {
   const [x1, y1] = polar(r2, a), [x2, y2] = polar(r2, b), [x3, y3] = polar(r1, b), [x4, y4] = polar(r1, a);
   return `M${x1} ${y1} A${r2} ${r2} 0 0 1 ${x2} ${y2} L${x3} ${y3} A${r1} ${r1} 0 0 0 ${x4} ${y4} Z`;

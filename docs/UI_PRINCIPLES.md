@@ -177,7 +177,7 @@ hero's content box ever changes shape.
 
 As of 2026-07-30 the whole site scrolls through
 [Lenis](https://github.com/darkroomengineering/lenis), wired in
-`src/lib/smoothScroll.ts` and mounted once via `<SmoothScroll />` in `App.tsx`.
+`src/lib/smoothScroll.ts` and mounted once via `<SmoothScroll />` in `src/app/providers.tsx`.
 It interpolates the real window scroll position on a rAF loop instead of
 jumping frame-to-frame with the wheel delta — the "floaty" feel of Apple/
 Linear-style sites.

@@ -1,9 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /checkout
-Disallow: /login
-Disallow: /signup
-Disallow: /dashboard
-Disallow: /admin
-
-# sitemap.xml is generated at build time when VITE_SITE_URL is set.

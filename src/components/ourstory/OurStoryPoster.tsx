@@ -87,7 +87,7 @@ const OurStoryPoster = forwardRef<SVGSVGElement, OurStoryPosterProps>(function O
         return {
           label: m.label.trim(),
           dateLine: date
-            .toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })
+            .toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
             .toUpperCase(),
           fraction: ph.fraction,
           waxing: ph.waxing,

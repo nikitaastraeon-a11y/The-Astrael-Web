@@ -424,7 +424,7 @@
 .spin-slow { animation: spin-slow 60s linear infinite; }
 
 /* ── Sales scope ─────────────────────────────────────────────────────────────
-   Standalone offer pages (src/pages/ReadingCheckout.tsx) use their own
+   Standalone offer pages (src/views/ReadingCheckout.tsx) use their own
    black-on-white register rather than the site's warm paper/ink tokens.
    Everything is scoped under .sales so it cannot leak into the rest of the
    site, and it ignores dark mode on purpose: a checkout page reads as a

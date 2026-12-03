@@ -34,7 +34,8 @@ const ease = (x: number) => 1 - Math.pow(1 - x, 3);
 
 export default function SkyDial() {
   const now = () => { const d = new Date(); return d.getHours() + d.getMinutes() / 60; };
-  const [hour, setHour] = useState(now);
+  // 9pm in the server HTML and on the first browser render (they must match); the effect below sweeps in from the real hour.
+  const [hour, setHour] = useState(21);
   const [touched, setTouched] = useState(false);
   const tween = useRef(0);
 

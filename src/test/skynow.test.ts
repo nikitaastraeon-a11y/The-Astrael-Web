@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { grahasAt, tithiAt } from "../pages/SkyNow";
+import { grahasAt, tithiAt } from "../views/SkyNow";
 
 // Reference: live Astraeon Swiss Ephemeris API, /chart for 2026-11-29 12:00 UTC (Lahiri).
 const API: Record<string, [number, string, number]> = {

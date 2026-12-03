@@ -27,7 +27,9 @@ below, not to the page.
 **Rules**
 - Navigation: top links are Horoscope, Sky ▾, Studios ▾, Museum, Shop, Letters. New explore pages go
   into a menu group in `src/components/Navbar.tsx` with a one-line hint, not as another top link.
-- Every route goes inside `PaperLayout` in `src/App.tsx` (shared `Navbar` + `FooterSection`).
+- The site is Next.js (App Router, static export to `out/`). Every route lives under `src/app/(paper)/` so it gets
+  `PaperShell` (shared `Navbar` + `FooterSection`). A route file only imports its page from `src/views/` and sets
+  `metadata = metaFor(path)` (titles and descriptions live in `src/lib/seo.ts`).
   Pages never render their own `<Navbar />` or footer. The only exceptions are the
   full-screen immersive skies (`/star-map`, `/star-universe`).
 - Colours come from tokens only. In Tailwind use the token classes (`bg-background`,

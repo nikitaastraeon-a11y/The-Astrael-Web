@@ -1,6 +1,11 @@
-import { Navigate, useLocation } from "react-router-dom";
+"use client";
+import { Navigate, useLocation } from "@/lib/router";
 import { useAuth } from "@/contexts/AuthContext";
-export default function ProtectedRoute({children}: {children: React.ReactNode}) {
+
+/** Signed-in only. Waits for the browser's saved profile to be read before deciding. */
+export default function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const location = useLocation();
-  return useAuth().profile ? <>{children}</> : <Navigate to="/login" state={{from:location.pathname}} replace/>;
+  const { profile, ready } = useAuth();
+  if (!ready) return null;
+  return profile ? <>{children}</> : <Navigate to="/login" state={{ from: location.pathname }} replace />;
 }

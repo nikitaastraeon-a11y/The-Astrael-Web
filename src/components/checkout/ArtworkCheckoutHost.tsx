@@ -15,7 +15,7 @@ export default function ArtworkCheckoutHost() {
     const open = (event: Event) => {
       const request = (event as CustomEvent<ArtCheckout>).detail;
       setFirst(request);
-      import("@/pages/Checkout")
+      import("@/views/Checkout")
         .then((m) => setCheckout(() => m.ArtworkCheckout))
         .catch(() => request.finish(false));
     };

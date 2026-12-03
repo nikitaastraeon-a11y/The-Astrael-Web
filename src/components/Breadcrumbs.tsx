@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "@/lib/router";
 import { breadcrumbsFor } from "@/lib/seo";
 
 /** "Shop → Category → Product" and "Horoscope → Sign": the same trail as the BreadcrumbList JSON-LD. */

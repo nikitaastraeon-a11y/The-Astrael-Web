@@ -1,3 +1,4 @@
+import { BUILD_TIME } from "@/hooks/useNow";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Clock3, LocateFixed, MapPin, Minus, Plus, Search, SlidersHorizontal } from "lucide-react";
 import stars from "@/data/birthsky/stars.6.json";
@@ -161,7 +162,8 @@ function drawSky(ctx: CanvasRenderingContext2D, w: number, h: number, sky: Obser
 
 export interface PlanetariumProps { compact?: boolean }
 export default function Planetarium({ compact = false }: PlanetariumProps) {
-  const [instant, setInstant] = useState(() => new Date());
+  // Build time on the server and on the first browser render (they must match); the effect below moves it to now.
+  const [instant, setInstant] = useState(BUILD_TIME);
   const [live, setLive] = useState(true);
   const [cityIndex, setCityIndex] = useState(0);
   const [camera, setCamera] = useState(initialCamera);
@@ -183,6 +185,7 @@ export default function Planetarium({ compact = false }: PlanetariumProps) {
 
   useEffect(() => {
     if (!live) return;
+    setInstant(new Date());
     const timer = window.setInterval(() => setInstant(new Date()), 30000);
     return () => window.clearInterval(timer);
   }, [live]);

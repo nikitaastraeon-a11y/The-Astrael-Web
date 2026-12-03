@@ -38,9 +38,9 @@ export function browserRegion():Region {
   } catch { return "OTHER"; }
 }
 /** A future edge host may inject an IP country into the initial HTML. The demo uses
- * VITE_MOCK_IP_COUNTRY or the device region without sending an IP to a third party. */
+ * NEXT_PUBLIC_MOCK_IP_COUNTRY or the device region without sending an IP to a third party. */
 export function initialRegion(): Region {
-  const country = import.meta.env.VITE_MOCK_IP_COUNTRY ||
+  const country = process.env.NEXT_PUBLIC_MOCK_IP_COUNTRY ||
     (typeof document !== "undefined" && document.querySelector<HTMLMetaElement>('meta[name="astrael-country"]')?.content);
   return country ? regionForCountry(country) : browserRegion();
 }
@@ -55,8 +55,14 @@ export function priceMinorUnits(usd: number, region: Region): number {
   return Math.round(cents * rateHundredths * 10 ** fractionDigits(region) / 10000);
 }
 
+// Prices render on the server in a fixed locale, and in the visitor's own once the page has hydrated
+// (useRegion switches it on); otherwise the server HTML and the first browser render would differ.
+let numberLocale: string | undefined = "en-US";
+/** From now on, prices are formatted for the visitor's own locale. Not a hook: it only flips a flag. */
+export function useLocalNumberFormat() { numberLocale = undefined; }
+
 export function formatMinorUnits(amount: number, region: Region): string {
-  return new Intl.NumberFormat(undefined, { style: "currency", currency: regions[region].currency })
+  return new Intl.NumberFormat(numberLocale, { style: "currency", currency: regions[region].currency })
     .format(amount / 10 ** fractionDigits(region));
 }
 

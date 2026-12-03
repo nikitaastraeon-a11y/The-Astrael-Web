@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "@/lib/router";
 import { ChevronLeft, ChevronRight, Copy, EllipsisVertical, MonitorDown, Plus, Share, SquarePlus, Star, X } from "lucide-react";
 import { detectPlatform, isInstalled, useInstallPrompt, type Platform } from "@/lib/installApp";
 

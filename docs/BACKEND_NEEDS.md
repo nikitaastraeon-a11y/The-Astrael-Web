@@ -1,12 +1,12 @@
 # What The Astrael needs from a backend
 
 This repo is **frontend only**. Astrology calculations come from the existing
-**Render API** (`VITE_ASTRAEON_API_URL`, default `https://astraeon-astrology-api.onrender.com`).
+**Render API** (`NEXT_PUBLIC_ASTRAEON_API_URL`, default `https://astraeon-astrology-api.onrender.com`).
 Everything else (accounts, orders, payments, waitlist, memberships) is **mocked in the
 browser** through `src/lib/demoStore.ts` (localStorage, key prefix `the-astrael.demo.v1.`).
 Each item below is a mock that has to become a real service when the new backend replaces Render.
 
-Run fully offline with `VITE_ASTRO_DATA_MODE=mock` (all astrology data from `src/lib/mockAstrology.ts`).
+Run fully offline with `NEXT_PUBLIC_ASTRO_DATA_MODE=mock` (all astrology data from `src/lib/mockAstrology.ts`).
 
 ## 1. Astrology API (Render today, new backend later)
 
@@ -38,12 +38,12 @@ Mock: `src/contexts/AuthContext.tsx` stores profiles and the session in localSto
 Mock: `src/data/etsySnapshot.ts` (static catalog), `src/lib/commerce.ts` (cart in localStorage).
 - Product catalog API: id, title, category, description, price, **images hosted by us** (several items still show the logo placeholder, and some images load from Etsy's CDN).
 - Cart (optional server cart for cross-device), order creation, order status, order history in the account page.
-- **Account dashboard** (`/dashboard`, `src/pages/Dashboard.tsx`, readers in `src/lib/account.ts`) already shows order history, an order page and a library. It needs:
+- **Account dashboard** (`/dashboard`, `src/views/Dashboard.tsx`, readers in `src/lib/account.ts`) already shows order history, an order page and a library. It needs:
   - `GET /me/orders` and `GET /me/orders/:id`, matched by account, not by email in the browser (today `ordersFor()` filters localStorage by email).
   - An order **status** field set by Nikita: `received` → `preparing` → `delivered` (`complete` for instant digital items). The UI already prefers a stored `status`; without one every reading shows "Received".
   - Delivered reading PDFs attached to the order, so they can be downloaded from the library and not only from email.
   - `PATCH /me` (name), and account deletion that keeps order records for fulfilment and tax.
-- **Report intake is collected at checkout** (see `ReportCheckout` in `src/pages/Checkout.tsx`); the backend must store it with the order and route it to Nikita:
+- **Report intake is collected at checkout** (see `ReportCheckout` in `src/views/Checkout.tsx`); the backend must store it with the order and route it to Nikita:
   - who the reading is for (`gift` flag), name, birth date, birth time or "time unknown", birth place (label, lat/lng, timezone)
   - partner's birth details for the Synastry Reading
   - per-report answers: the question (Ask a Question), life events with dates (Birth Time Rectification), places being considered (Astrocartography Atlas). The list lives in `src/data/reportIntake.ts`.
@@ -60,7 +60,7 @@ Mock: "Complete demo payment" button and a non-payable sample UPI QR.
 
 ## 5. Country and currency (point 31)
 Visitors cannot choose a currency; it follows their location.
-Now (frontend only): `detectRegion()` in `commerce.ts` calls **https://api.country.is** (free, no key, returns `{ "country": "IN" }`) once per 12 hours and caches the result; until it answers, the device timezone and locale are used. `VITE_MOCK_IP_COUNTRY` forces a country for testing.
+Now (frontend only): `detectRegion()` in `commerce.ts` calls **https://api.country.is** (free, no key, returns `{ "country": "IN" }`) once per 12 hours and caches the result; until it answers, the device timezone and locale are used. `NEXT_PUBLIC_MOCK_IP_COUNTRY` forces a country for testing.
 - Note: this sends the visitor's IP address to country.is. Replace it with our own endpoint.
 - Backend: `GET /geo` → `{ "country": "IN" }`, read from the `x-vercel-ip-country` header (Vercel Edge Middleware or a function). Swap the URL in `detectRegion()`.
 - Backend: live exchange rates (`GET /rates`), or prices set per currency. Today `regions` has fixed demo rates.
@@ -83,9 +83,9 @@ Mock: `app-waitlist` in localStorage.
 - Store app waitlist sign-ups (dedupe by email), export, and send a confirmation email.
 
 ## 9. SEO and hosting
-Done in the frontend: per-route title, description, canonical, Open Graph and robots tags (`src/lib/seo.ts`, `src/components/RouteSeo.tsx`); private pages are `noindex`; `sitemap.xml` is generated at build when `VITE_SITE_URL` is set.
-- Set `VITE_SITE_URL` to the production domain in Vercel.
-- For crawlers that do not run JavaScript (and for rich link previews), add **prerendering or SSR** of public routes, plus per-page share images.
+Done in the frontend: per-route title, description, canonical, Open Graph and robots tags (`src/lib/seo.ts`, `src/lib/metadata.ts`); private pages are `noindex`; `sitemap.xml` is generated at build when `NEXT_PUBLIC_SITE_URL` is set.
+- Set `NEXT_PUBLIC_SITE_URL` to the production domain (GitHub environment variable).
+- Public routes are rendered to HTML at build time by Next.js (static export), with per-page share images.
 
 ## 10. Reviews
 Mock: two verbatim Etsy reviews in `etsySnapshot.ts`.

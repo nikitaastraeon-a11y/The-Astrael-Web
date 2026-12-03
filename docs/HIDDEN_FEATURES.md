@@ -7,7 +7,7 @@ navbar simple, most of the studio and tool pages are commented out in
 [`src/components/Navbar.tsx`](../src/components/Navbar.tsx).
 
 **Nothing was deleted.** Every route below still exists in
-[`src/App.tsx`](../src/App.tsx) and still works if you type the URL directly.
+the route folder under [`src/app/`](../src/app) and still works if you type the URL directly.
 The pages are simply not advertised in the navigation yet.
 
 ---
@@ -80,7 +80,7 @@ place (shop entry, landing page, or launch).
    "Still visible".
 
 If a page is meant to stay gone permanently, remove its `<Route>` from
-`src/App.tsx` and the page file too, otherwise leave both alone.
+its folder under `src/app/` and the page file too, otherwise leave both alone.
 
 ## Not affected by this change
 

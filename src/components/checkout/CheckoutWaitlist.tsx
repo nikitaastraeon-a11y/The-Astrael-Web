@@ -5,7 +5,7 @@ import { Turnstile } from "./Turnstile";
 type State = { kind: "idle" | "sending" } | { kind: "done"; email: string } | { kind: "error"; message: string };
 
 /**
- * Shown in place of the payment block while payments are closed (VITE_PAYMENTS_OPEN=false).
+ * Shown in place of the payment block while payments are closed (NEXT_PUBLIC_PAYMENTS_OPEN=false).
  * Not a <form>: it sits inside checkout's own form, so it submits on its button and on Enter.
  * POST /v1/waitlist always answers 202 {"status":"ok"}, also for an email already on the list.
  */
@@ -21,7 +21,7 @@ export function CheckoutWaitlist({ products, defaultEmail = "" }: { products: st
     if (TURNSTILE_SITE_KEY && !token) return setState({ kind: "error", message: "Please complete the check above the button first." });
     setState({ kind: "sending" });
     try {
-      if (!API_URL) throw new Error("VITE_API_URL is not set");
+      if (!API_URL) throw new Error("NEXT_PUBLIC_API_URL is not set");
       const res = await fetch(API_URL + "/v1/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

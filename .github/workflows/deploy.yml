@@ -1,4 +1,4 @@
-# Build → pre-render → deploy to Cloudflare Pages (Direct Upload).
+# Build (Next.js static export) → deploy to Cloudflare Pages (Direct Upload).
 #
 #   push to main            → production
 #   push to staging         → staging   (noindex)
@@ -6,12 +6,12 @@
 #   repository_dispatch     → "catalog-updated" from the API after catalogue edits,
 #                             client_payload.env = "production" | "staging"
 #
-# Pre-rendering runs here, not in Cloudflare's build image, which lacks Playwright's system libraries.
+# Every page is rendered to HTML by `next build` (output: "export"), so no browser is needed here.
 #
 # Repository secrets:   CLOUDFLARE_API_TOKEN (Pages: Edit only), CLOUDFLARE_ACCOUNT_ID
 # Repository variable:  CLOUDFLARE_PAGES_PROJECT (the Pages project name; default "the-astrael")
 # Environment variables (GitHub environments "production" and "staging"):
-#   VITE_SITE_URL, VITE_API_URL, VITE_ASTRAEON_API_URL, VITE_TURNSTILE_SITE_KEY, VITE_PAYMENTS_OPEN, VITE_APP_ENV
+#   NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_API_URL, NEXT_PUBLIC_ASTRAEON_API_URL, NEXT_PUBLIC_TURNSTILE_SITE_KEY, NEXT_PUBLIC_PAYMENTS_OPEN, NEXT_PUBLIC_APP_ENV
 name: Deploy
 
 on:
@@ -78,15 +78,6 @@ jobs:
 
       - run: npm ci
 
-      - name: Cache Playwright browsers
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-
-      - name: Install Chromium for the pre-render
-        run: npx playwright install --with-deps chromium
-
       - run: npm test
 
       # Only variables that are set are written, so an unset one keeps its .env.production value.
@@ -94,26 +85,23 @@ jobs:
       - name: Write build environment
         env:
           TARGET: ${{ needs.target.outputs.env }}
-          VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
-          VITE_API_URL: ${{ vars.VITE_API_URL }}
-          VITE_ASTRAEON_API_URL: ${{ vars.VITE_ASTRAEON_API_URL }}
-          VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
-          VITE_PAYMENTS_OPEN: ${{ vars.VITE_PAYMENTS_OPEN }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
+          NEXT_PUBLIC_ASTRAEON_API_URL: ${{ vars.NEXT_PUBLIC_ASTRAEON_API_URL }}
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+          NEXT_PUBLIC_PAYMENTS_OPEN: ${{ vars.NEXT_PUBLIC_PAYMENTS_OPEN }}
         run: |
           : > .env.production.local
-          for name in VITE_SITE_URL VITE_API_URL VITE_ASTRAEON_API_URL VITE_TURNSTILE_SITE_KEY VITE_PAYMENTS_OPEN; do
+          for name in NEXT_PUBLIC_SITE_URL NEXT_PUBLIC_API_URL NEXT_PUBLIC_ASTRAEON_API_URL NEXT_PUBLIC_TURNSTILE_SITE_KEY NEXT_PUBLIC_PAYMENTS_OPEN; do
             value="${!name}"
             if [ -n "$value" ]; then echo "$name=$value" >> .env.production.local; fi
           done
-          if [ "$TARGET" = production ]; then echo "VITE_APP_ENV=production" >> .env.production.local; else echo "VITE_APP_ENV=staging" >> .env.production.local; fi
-          if [ -z "$VITE_SITE_URL" ]; then echo "::error::Set VITE_SITE_URL for the $TARGET environment (canonical URLs, sitemap, share images)."; exit 1; fi
+          if [ "$TARGET" = production ]; then echo "NEXT_PUBLIC_APP_ENV=production" >> .env.production.local; else echo "NEXT_PUBLIC_APP_ENV=staging" >> .env.production.local; fi
+          if [ -z "$NEXT_PUBLIC_SITE_URL" ]; then echo "::error::Set NEXT_PUBLIC_SITE_URL for the $TARGET environment (canonical URLs, sitemap, share images)."; exit 1; fi
           sed 's/=.*/=…/' .env.production.local
 
       - name: Build
-        run: ./node_modules/.bin/vite build --mode production
-
-      - name: Pre-render
-        run: node scripts/prerender.mjs
+        run: npm run build
 
       - id: commit
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
@@ -124,7 +112,7 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: >-
-            pages deploy dist
+            pages deploy out
             --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT || 'the-astrael' }}
             --branch=${{ needs.target.outputs.branch }}
             --commit-hash=${{ steps.commit.outputs.sha }}

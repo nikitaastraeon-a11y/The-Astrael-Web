@@ -263,7 +263,7 @@ export function renderAuraPortrait(
   probe.width = srcW; probe.height = srcH;
   const pctx = probe.getContext("2d", { willReadFrequently: true })!;
 
-  let mask = new Float32Array(srcW * srcH);
+  let mask: Float32Array = new Float32Array(srcW * srcH);
   if (cutout) {
     pctx.clearRect(0, 0, srcW, srcH);
     pctx.drawImage(cutout as any, 0, 0, srcW, srcH);

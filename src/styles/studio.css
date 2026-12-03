@@ -8,7 +8,7 @@
 .al-studio { max-width: 80rem; margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) var(--al-gutter) 5rem; }
 .al-studio-head { max-width: 46rem; margin-bottom: 2.25rem; }
 .al-studio-head h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; margin-bottom: .9rem; color: var(--al-ink); }
-.al-studio-head > p:not(.al-eyebrow) { font-size: 1.1rem; color: var(--al-muted); line-height: 1.55; }
+.al-studio-head > p:not(.al-eyebrow), .al-studio-head > .al-studio-line { font-size: 1.1rem; color: var(--al-muted); line-height: 1.55; }
 .al-studio-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.5rem; }
 
 /* Two-column studio: tools on one side, the chart on the other. */

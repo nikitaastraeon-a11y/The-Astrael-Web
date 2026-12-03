@@ -1,5 +1,5 @@
-import { useMemo, useRef, type CSSProperties, type PointerEvent } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { Link } from "@/lib/router";
 import TwilightSky from "@/components/sky/TwilightSky";
 import ShootingStars from "@/components/sky/ShootingStars";
 import { reviewStats } from "@/data/reviews";
@@ -9,15 +9,23 @@ type R = (typeof featuredReviews)[number];
 type Note = R & { style: CSSProperties };
 
 // Fisher–Yates: a fresh order on every visit, so the drift never reads the same twice.
-function shuffle<T>(list: T[]) {
+// The server HTML and the first browser render use a fixed seed, so they match; the real
+// randomness starts once the page has hydrated.
+type Rng = () => number;
+const seeded = (seed: number): Rng => () => {
+  seed = (seed + 0x6d2b79f5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+function shuffle<T>(list: T[], rng: Rng) {
   const a = [...list];
-  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
-const rand = (min: number, max: number) => min + Math.random() * (max - min);
 
 // Each review gets its own height and float rhythm, so the line feels loose and hand-placed.
-const place = (r: R): Note => ({
+const place = (r: R, rand: (min: number, max: number) => number): Note => ({
   ...r,
   style: {
     "--rise": `${rand(-1.8, 1.8).toFixed(2)}rem`,
@@ -27,7 +35,7 @@ const place = (r: R): Note => ({
 });
 
 // A bank of grainy clouds, scattered differently on every visit.
-const makeClouds = () => Array.from({ length: 7 }, (_, i) => ({
+const makeClouds = (rand: (min: number, max: number) => number) => Array.from({ length: 7 }, (_, i) => ({
   left: `${(i / 7) * 100 + rand(-8, 4)}%`,
   top: `${rand(-10, 45)}%`,
   width: `${rand(34, 52)}%`,
@@ -36,6 +44,11 @@ const makeClouds = () => Array.from({ length: 7 }, (_, i) => ({
   "--drift-delay": `${(-rand(0, 40)).toFixed(1)}s`,
   "--tone": i % 3 === 0 ? "#e9c9d8" : i % 3 === 1 ? "#c9b7de" : "#f1d6cf",
 } as CSSProperties));
+
+const layout = (rng: Rng) => {
+  const rand = (min: number, max: number) => min + rng() * (max - min);
+  return { notes: shuffle(featuredReviews, rng).map((r) => place(r, rand)), clouds: makeClouds(rand) };
+};
 
 // Words always readable: each review sits in its own small clearing in the cloud.
 // Hovering a review widens its clearing, so the clouds seem to part around it.
@@ -52,8 +65,8 @@ function Card({ r, copy }: { r: Note; copy?: boolean }) {
 // One line; the set is drawn twice so the loop has no seam (the copy is hidden from screen readers).
 export default function TestimonialsSection() {
   const { total, avg } = reviewStats();
-  const notes = useMemo(() => shuffle(featuredReviews).map(place), []);
-  const clouds = useMemo(makeClouds, []);
+  const [{ notes, clouds }, setLayout] = useState(() => layout(seeded(7)));
+  useEffect(() => setLayout(layout(Math.random)), []);
   const sky = useRef<HTMLDivElement>(null);
 
   const move = (e: PointerEvent<HTMLDivElement>) => {

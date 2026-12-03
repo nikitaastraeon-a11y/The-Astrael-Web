@@ -4,13 +4,13 @@ import { searchCities } from "./birthsky/geocode";
  * astraeonApi — the single client for the Astraeon Vedic API (FastAPI / Swiss Ephemeris).
  *
  * Every call to the astrology backend goes through here, so the host lives in
- * exactly one place: VITE_ASTRAEON_API_URL. Point that env var at localhost in
+ * exactly one place: NEXT_PUBLIC_ASTRAEON_API_URL. Point that env var at localhost in
  * dev or at the deployed host in prod; migrating Render -> DigitalOcean is a
  * one-line change with no code edits.
  */
 
 export const ASTRAEON_API_URL =
-  (import.meta.env.VITE_ASTRAEON_API_URL as string | undefined)?.replace(/\/+$/, "") ||
+  (process.env.NEXT_PUBLIC_ASTRAEON_API_URL as string | undefined)?.replace(/\/+$/, "") ||
   "https://astraeon-astrology-api.onrender.com";
 
 /** Birth payload the API expects. tz_str "AUTO" lets the server detect the zone. */
@@ -73,9 +73,9 @@ export const renderApi = {
   humanDesign: (birth: BirthPayload) => post("human-design", { tz_str: "AUTO", ...birth }),
 };
 
-// Astrology data comes from the Render API by default. Set VITE_ASTRO_DATA_MODE=mock
+// Astrology data comes from the Render API by default. Set NEXT_PUBLIC_ASTRO_DATA_MODE=mock
 // to run fully offline on local mock data (see docs/BACKEND_NEEDS.md).
-export const mockMode = import.meta.env.VITE_ASTRO_DATA_MODE === "mock";
+export const mockMode = process.env.NEXT_PUBLIC_ASTRO_DATA_MODE === "mock";
 const mockApi: typeof renderApi = {
   health: async () => ({status:"demo"}),
   chart: async birth => demoChart(birth),

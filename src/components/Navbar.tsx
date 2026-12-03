@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ComponentType } from "react";
 import { createPortal } from "react-dom";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation } from "@/lib/router";
 import {
   Menu, X, ShoppingBag, ChevronDown, Telescope, Sunrise, MoonStar, Orbit, Map, Compass,
   ScrollText, Clock, Hexagon, HeartHandshake, Sparkles, CircleDot,
@@ -52,7 +52,9 @@ export default function Navbar({ glass = false }: { glass?: boolean } = {}) {
   const { profile } = useAuth();
   const { pathname } = useLocation();
   const bar = useRef<HTMLElement>(null);
-  const hoverTimer = useRef<number>();
+  const hoverTimer = useRef<number | undefined>(undefined);
+  const [mounted, setMounted] = useState(false);   // the sheet is portalled to <body>, which the server render has not got
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => { setOpen(false); setMenu(null); }, [pathname]);
   useEffect(() => {
@@ -106,7 +108,7 @@ export default function Navbar({ glass = false }: { glass?: boolean } = {}) {
 
       {/* Phones: one sheet, every group laid out, nothing nested. Portalled to <body>:
           the bar's backdrop blur would otherwise trap a fixed sheet inside the bar. */}
-      {createPortal(<div id="al-sheet" className="al-sheet" hidden={!open}>
+      {mounted && createPortal(<div id="al-sheet" className="al-sheet" hidden={!open}>
         <nav aria-label="Main navigation, mobile">
           <div className="al-sheet-top">{links.map(([to, label, hint]) => <NavLink key={to} to={to}><strong>{label}</strong><small>{hint}</small></NavLink>)}</div>
           {groups.map(g => (

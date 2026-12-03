@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router";
 import { findProductByEtsyId, productPath } from "@/lib/catalog";
 import { ProductImage } from "@/components/shop/ProductImage";
 import { FOUNDERS } from "@/data/founders";

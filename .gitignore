@@ -27,3 +27,8 @@ scripts/starmap-art/.cache/
 
 # Local Cloudflare Pages server state (wrangler pages dev)
 .wrangler/
+
+# Next.js
+.next
+out
+next-env.d.ts

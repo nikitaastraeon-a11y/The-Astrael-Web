@@ -1,9 +1,12 @@
+"use client";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { currentProfile, normalizeEmail, readDemo, writeDemo, type BirthDetails, type DemoProfile } from "@/lib/demoStore";
 
 interface Auth {
   profile: DemoProfile | null;
   user: DemoProfile | null;
+  /** False until the browser's saved profile has been read (the server render has none). */
+  ready: boolean;
   signUp(name: string, email: string): string | undefined;
   signIn(email: string): string | undefined;
   signOut(): void;
@@ -14,9 +17,13 @@ interface Auth {
 }
 const Context = createContext<Auth | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [profile, setProfile] = useState(currentProfile);
+  // Starts empty so the server render and the first client render match; the saved profile is read after mount.
+  const [profile, setProfile] = useState<DemoProfile | null>(null);
+  const [ready, setReady] = useState(false);
   useEffect(() => {
     const sync = () => setProfile(currentProfile());
+    sync();
+    setReady(true);
     window.addEventListener("storage", sync);
     return () => window.removeEventListener("storage", sync);
   }, []);
@@ -56,7 +63,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     writeDemo("checkout-draft", null);
     session(null);
   };
-  return <Context.Provider value={{ profile, user: profile, signUp, signIn, saveBirth, updateName, deleteAccount, signOut: () => session(null) }}>{children}</Context.Provider>;
+  return <Context.Provider value={{ profile, user: profile, ready, signUp, signIn, saveBirth, updateName, deleteAccount, signOut: () => session(null) }}>{children}</Context.Provider>;
 }
 export function useAuth() {
   const auth = useContext(Context);

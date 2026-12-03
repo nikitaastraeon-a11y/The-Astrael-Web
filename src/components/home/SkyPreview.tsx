@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router";
 import LocationAutocomplete, { type LocationData } from "@/components/birthsky/LocationAutocomplete";
 import { PlacementCell } from "@/components/PlacementCell";
 import { chartOrNull, type Placement } from "@/lib/account";

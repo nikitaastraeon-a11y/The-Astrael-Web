@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router";
 import ScrambleText from "./ScrambleText";
 import SkyStrip from "./SkyStrip";
 

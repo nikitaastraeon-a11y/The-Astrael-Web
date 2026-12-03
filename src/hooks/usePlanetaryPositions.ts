@@ -71,7 +71,7 @@ function eclipticToEquatorial(eclLon: number): { ra: number; dec: number } {
   return { ra, dec };
 }
 
-const CACHE_KEY = "the-astrael.positions.v2." + (import.meta.env.VITE_ASTRO_DATA_MODE || "live");
+const CACHE_KEY = "the-astrael.positions.v2." + (process.env.NEXT_PUBLIC_ASTRO_DATA_MODE || "live");
 const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes for near-real-time
 const REFRESH_INTERVAL = 5 * 60 * 1000; // auto-refresh every 5 minutes
 
