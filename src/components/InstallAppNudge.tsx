@@ -1,10 +1,23 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { ChevronLeft, ChevronRight, Copy, EllipsisVertical, MonitorDown, Plus, Share, SquarePlus, Star } from "lucide-react";
+import { useLocation } from "react-router-dom";
+import { ChevronLeft, ChevronRight, Copy, EllipsisVertical, MonitorDown, Plus, Share, SquarePlus, Star, X } from "lucide-react";
 import { detectPlatform, isInstalled, useInstallPrompt, type Platform } from "@/lib/installApp";
 
-// "Use it like an app": three drawn steps per device for adding The Astrael to the
-// home screen, opened on the visitor's own device. Where the browser offers a one-tap
-// install (Chrome, Edge, Android) a button does it directly. Hidden inside the app itself.
+// "Use it like an app": a small card that slides in from the side (a sheet from the
+// bottom on phones) with the three drawn steps for the visitor's own device. It waits
+// a while before showing, and comes back after a few days unless the visitor says
+// "Don't show again". Where the browser offers a one-tap install (Chrome, Edge,
+// Android) a button does it directly. Never shown inside the installed app.
+
+const SHOW_AFTER_MS = 25_000;           // time on the site before the card first slides in
+const SNOOZE_DAYS = { close: 2, ok: 7 }; // how long "x" and "OK" hide it
+const KEY = "astrael-install-nudge";    // localStorage: { until: number } or { never: true }
+const SKIP = /^\/(checkout|login|signup|dashboard)/; // keep quiet during focused tasks
+
+type Saved = { until?: number; never?: boolean };
+const read = (): Saved => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } };
+const save = (v: Saved) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* private mode */ } };
+const isDue = () => { const s = read(); return !s.never && (!s.until || Date.now() > s.until); };
 
 const ICON = "/icons/icon-192.png";
 
@@ -84,56 +97,72 @@ const STEPS: Record<Platform, Step[]> = {
   ],
 };
 
-const TABS: { id: Platform; label: string }[] = [
-  { id: "ios", label: "iPhone & iPad" },
-  { id: "android", label: "Android" },
-  { id: "desktop", label: "Computer" },
-];
-
-export default function InstallAppSection() {
-  const [platform, setPlatform] = useState<Platform>("ios");
-  const [installed, setInstalled] = useState(false);
+export default function InstallAppNudge() {
+  const { pathname } = useLocation();
+  const [platform, setPlatform] = useState<Platform>("desktop");
+  const [open, setOpen] = useState(false);
+  const [step, setStep] = useState(0);
   const [done, setDone] = useState(false);
   const { canInstall, install } = useInstallPrompt();
+  const quiet = SKIP.test(pathname);
 
-  // Read the device after mount so the server-built page and the first render agree.
-  useEffect(() => { setPlatform(detectPlatform()); setInstalled(isInstalled()); }, []);
+  // Decide on the device after mount, then wait before sliding in.
+  useEffect(() => {
+    if (open || quiet || isInstalled() || !isDue()) return;
+    setPlatform(detectPlatform());
+    const t = window.setTimeout(() => { if (isDue()) setOpen(true); }, SHOW_AFTER_MS);
+    return () => window.clearTimeout(t);
+  }, [open, quiet]);
 
-  if (installed) return null;
+  const dismiss = (how: "close" | "ok" | "never") => {
+    save(how === "never" ? { never: true } : { until: Date.now() + SNOOZE_DAYS[how] * 864e5 });
+    setOpen(false);
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") dismiss("close"); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  if (!open || quiet) return null;
+
+  const steps = STEPS[platform];
+  const s = steps[step];
+  const last = step === steps.length - 1;
 
   return (
-    <section className="al-section" id="install" aria-labelledby="install-title">
-      <header className="al-section-head al-section-head--row">
-        <div>
-          <p className="al-eyebrow">Use it like an app</p>
-          <h2 id="install-title">Keep your sky one tap away.</h2>
-          <p className="al-section-lede">Add The Astrael to your home screen. It opens full screen like an app, with nothing to download from a store. It takes about ten seconds.</p>
-        </div>
-        {canInstall && !done && (
-          <button type="button" className="al-btn" onClick={async () => setDone(await install())}>Install the app</button>
-        )}
-        {done && <p className="al-note" role="status">Installed. Find The Astrael with your other apps.</p>}
-      </header>
+    <aside className="al-nudge" role="dialog" aria-labelledby="install-nudge-title">
+      <button type="button" className="al-nudge-x" aria-label="Close" onClick={() => dismiss("close")}><X /></button>
+      <p className="al-eyebrow">Use it like an app</p>
+      <h2 id="install-nudge-title">Keep your sky one tap away.</h2>
 
-      <div className="al-install">
-        <div className="al-install-tabs" role="tablist" aria-label="Your device">
-          {TABS.map((t) => (
-            <button key={t.id} type="button" role="tab" id={"install-tab-" + t.id} aria-controls="install-steps" aria-selected={platform === t.id} className="al-tab" onClick={() => setPlatform(t.id)}>
-              {t.label}
-            </button>
-          ))}
+      {done ? (
+        <p className="al-note" role="status">Installed. Find The Astrael with your other apps.</p>
+      ) : canInstall ? (
+        <>
+          <p className="al-nudge-lede">Add The Astrael to your {platform === "desktop" ? "computer" : "home screen"}. It opens like an app, with nothing to download from a store.</p>
+          <button type="button" className="al-btn al-sm" onClick={async () => setDone(await install())}>Install the app</button>
+        </>
+      ) : (
+        <div className="al-nudge-step" key={platform + step}>
+          <div className="al-install-shot" aria-hidden="true">{s.shot}</div>
+          <p className="al-nudge-count al-num">Step {step + 1} of {steps.length}</p>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+          <div className="al-nudge-nav">
+            <button type="button" className="al-btn al-ghost al-sm" disabled={step === 0} onClick={() => setStep(step - 1)} aria-label="Previous step"><ChevronLeft /></button>
+            <span aria-hidden="true">{steps.map((_, i) => <i key={i} className={i === step ? "is-on" : ""} />)}</span>
+            <button type="button" className="al-btn al-ghost al-sm" disabled={last} onClick={() => setStep(step + 1)} aria-label="Next step"><ChevronRight /></button>
+          </div>
         </div>
-        <ol className="al-install-steps" id="install-steps" role="tabpanel" aria-labelledby={"install-tab-" + platform}>
-          {STEPS[platform].map((s, i) => (
-            <li key={platform + i}>
-              <div className="al-install-shot" aria-hidden="true">{s.shot}</div>
-              <span className="al-num">{i + 1}</span>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
+      )}
+
+      <footer className="al-nudge-foot">
+        <button type="button" className="al-link" onClick={() => dismiss("never")}>Don't show again</button>
+        <button type="button" className="al-btn al-ghost al-sm" onClick={() => dismiss("ok")}>OK</button>
+      </footer>
+    </aside>
   );
 }

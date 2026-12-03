@@ -5,7 +5,6 @@ import Atmosphere from "@/components/sky/Atmosphere";
 import DaySky from "@/components/sky/DaySky";
 import FeatureBento from "@/components/home/FeatureBento";
 // import SkyPreview from "@/components/home/SkyPreview"; // hidden for now
-import InstallAppSection from "@/components/home/InstallAppSection";
 // ReadingsShowcase and WhatIsAstrael are hidden from the home page for now.
 import { ContactSection, FaqSection, FoundersSection, LettersTeaser, MethodSection } from "@/components/home/HomeSections";
 // import { ReadingsShowcase, WhatIsAstrael } from "@/components/home/HomeSections";
@@ -64,8 +63,6 @@ export default function Index() {
         </div>
         <WaitlistForm />
       </section>
-
-      <InstallAppSection />
 
       <FaqSection />
 

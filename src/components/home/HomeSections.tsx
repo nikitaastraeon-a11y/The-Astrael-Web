@@ -205,7 +205,7 @@ export function FaqSection() {
 
 /* Contact: pick a topic, write a line, and it opens your own mail app with everything filled in.
    No backend yet, so nothing is stored; the copy button covers browsers without a mail app. */
-export const CONTACT_EMAIL = "hello@theastrael.com";
+export const CONTACT_EMAIL = "nikita@theastrael.com";
 
 const TOPICS = [
   { id: "reading", label: "A reading or order", hint: "Include your order number if you have one, and we’ll find it quickly." },

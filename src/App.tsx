@@ -10,6 +10,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import StarCursor from "@/components/sky/StarCursor";
 import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/FooterSection";
+import InstallAppNudge from "@/components/InstallAppNudge";
 import RouteSeo from "@/components/RouteSeo";
 import RouteErrorBoundary from "@/components/RouteErrorBoundary";
 import DesignLibrary from "./pages/DesignLibrary";
@@ -60,6 +61,7 @@ const PaperLayout = () => (
     <Navbar />
     <Outlet />
     <FooterSection />
+    <InstallAppNudge />
   </>
 );
 

@@ -744,24 +744,42 @@ html.al-star-cursor :is(button, input, select, textarea):disabled { cursor: not-
 }
 @media (max-width: 420px) { .al-readings { grid-template-columns: 1fr; } }
 
-/* Add to home screen: three drawn steps per device (InstallAppSection). Tokens only. */
-.al-install-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
-.al-install-tabs .al-tab { border-radius: var(--al-r); }
-.al-install-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; counter-reset: none; }
-.al-install-steps li { padding: 1rem 1rem 1.25rem; border: 1px solid var(--al-line); border-radius: var(--al-r); background: var(--al-card); animation: al-install-in .35s var(--al-ease) both; }
-.al-install-steps li:nth-child(2) { animation-delay: .06s; }
-.al-install-steps li:nth-child(3) { animation-delay: .12s; }
+/* Add to home screen: a card that slides in from the side, a sheet on phones (InstallAppNudge). Tokens only. */
+.al-nudge { position: fixed; z-index: 60; right: 1.25rem; bottom: 1.25rem; width: min(22rem, calc(100vw - 2.5rem)); max-height: calc(100dvh - 2.5rem); overflow-y: auto;
+  padding: 1.1rem 1.1rem .9rem; border: 1px solid var(--al-line); border-radius: var(--al-r); background: var(--al-card); color: var(--al-ink); box-shadow: var(--al-lift);
+  animation: al-nudge-in .45s var(--al-ease) both; }
+@keyframes al-nudge-in { from { opacity: 0; transform: translateX(1.5rem); } }
+.al-nudge h2 { font-size: 1.15rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; margin: .3rem 2rem .6rem 0; }
+.al-nudge-lede { color: var(--al-muted); font-size: .9rem; line-height: 1.5; margin-bottom: .9rem; }
+.al-nudge-x { position: absolute; top: .6rem; right: .6rem; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: var(--al-r); color: var(--al-muted); }
+.al-nudge-x:hover { color: var(--al-ink); background: var(--al-paper); }
+.al-nudge-x svg { width: 1.05rem; height: 1.05rem; }
+.al-nudge-step { animation: al-install-in .3s var(--al-ease) both; }
+.al-nudge-step .al-install-shot { height: 8rem; }
+.al-nudge-count { color: var(--al-gold); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin: .8rem 0 .2rem; }
+.al-nudge-step h3 { font-size: 1rem; font-weight: 750; letter-spacing: -.015em; margin-bottom: .2rem; }
+.al-nudge-step > p:not(.al-nudge-count) { color: var(--al-muted); font-size: .88rem; line-height: 1.5; }
+.al-nudge-nav { display: flex; align-items: center; justify-content: space-between; margin-top: .8rem; }
+.al-nudge-nav .al-btn { padding: .35rem .5rem; }
+.al-nudge-nav .al-btn:disabled { opacity: .35; pointer-events: none; }
+.al-nudge-nav svg { width: 1rem; height: 1rem; }
+.al-nudge-nav span { display: flex; gap: .35rem; }
+.al-nudge-nav i { width: .4rem; height: .4rem; border-radius: 50%; background: var(--al-line); }
+.al-nudge-nav i.is-on { background: var(--al-gold); }
+.al-nudge-foot { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: .9rem; padding-top: .75rem; border-top: 1px solid var(--al-line); font-size: .85rem; }
 @keyframes al-install-in { from { opacity: 0; transform: translateY(6px); } }
-.al-install-steps .al-num { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 1px solid var(--al-line); color: var(--al-gold); font-size: .8rem; font-weight: 700; margin: 1rem 0 .5rem; }
-.al-install-steps h3 { font-size: 1.1rem; font-weight: 750; letter-spacing: -.015em; margin-bottom: .3rem; }
-.al-install-steps p { color: var(--al-muted); line-height: 1.5; font-size: .93rem; }
+@media (max-width: 560px) {
+  .al-nudge { left: .75rem; right: .75rem; bottom: .75rem; width: auto; animation-name: al-nudge-up; }
+  @keyframes al-nudge-up { from { opacity: 0; transform: translateY(1.5rem); } }
+}
+@media (prefers-reduced-motion: reduce) { .al-nudge, .al-nudge-step { animation: none; } }
 
 /* The drawn screen: a small paper phone/browser fragment. */
 .al-install-shot { height: 9.5rem; display: flex; flex-direction: column; justify-content: center; gap: .6rem; padding: .9rem; border-radius: var(--al-r); background: var(--al-paper); border: 1px solid var(--al-line); overflow: hidden; color: var(--al-muted); font-size: .8rem; }
 .al-install-shot svg { width: 1.05rem; height: 1.05rem; stroke-width: 1.8; flex: none; }
 .al-install-shot .is-tap { color: var(--al-ink); outline: 2px solid var(--al-gold); outline-offset: 3px; border-radius: var(--al-r); animation: al-install-tap 2.4s var(--al-ease) infinite; }
 @keyframes al-install-tap { 0%, 60%, 100% { outline-offset: 3px; } 30% { outline-offset: 6px; } }
-@media (prefers-reduced-motion: reduce) { .al-install-steps li, .al-install-shot .is-tap { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .al-install-shot .is-tap { animation: none; } }
 
 .al-install-url { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .45rem .7rem; border-radius: var(--al-r); background: var(--al-card); border: 1px solid var(--al-line); }
 .al-install-url > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -785,10 +803,6 @@ html.al-star-cursor :is(button, input, select, textarea):disabled { cursor: not-
 .al-install-dock > span { width: 2.1rem; height: 2.1rem; border-radius: var(--al-r); background: var(--al-line); opacity: .7; }
 .al-install-dock img { outline-offset: 3px; }
 
-@media (max-width: 760px) {
-  .al-install-steps { grid-template-columns: 1fr; }
-  .al-install-shot { height: 8.5rem; }
-}
 
 /* Contact (ContactSection): intro + facts on the left, a topic-first form card on the right. Tokens only. */
 .al-contact { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 2rem 3rem; align-items: start; }
