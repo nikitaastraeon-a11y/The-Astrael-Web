@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import Script from "next/script";
 import { SITE_URL } from "@/lib/env";
 import Providers from "./providers";
 import "@/index.css";
@@ -31,7 +32,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* Web fonts never block the first paint: the stylesheet is added by script (not render-blocking);
             text shows in the system font until they arrive (display=swap). */}
         <link rel="preload" as="style" href={FONTS} />
-        <script dangerouslySetInnerHTML={{ __html: `(function(){var l=document.createElement("link");l.rel="stylesheet";l.href=${JSON.stringify(FONTS)};document.head.appendChild(l)})()` }} />
+        {/* next/script, not a bare <script>: React warns about raw script tags it renders on the client. */}
+        <Script id="load-fonts" strategy="beforeInteractive">
+          {`(function(){var l=document.createElement("link");l.rel="stylesheet";l.href=${JSON.stringify(FONTS)};document.head.appendChild(l)})()`}
+        </Script>
         <noscript><link rel="stylesheet" href={FONTS} /></noscript>
       </head>
       <body>

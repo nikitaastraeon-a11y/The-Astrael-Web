@@ -1,5 +1,5 @@
 import { useAuth } from "@/contexts/AuthContext";
-import { searchCities } from "@/lib/birthsky/geocode";
+import { searchCities, type GeoResult } from "@/lib/birthsky/geocode";
 import React, { useState } from "react";
 import { HumanDesignChartData } from "./humanDesignData";
 import { exampleChart, HUMAN_DESIGN_EXAMPLES } from "@/lib/humanDesign";
@@ -68,7 +68,7 @@ export const HumanDesignControls: React.FC<HumanDesignControlsProps> = ({
   const [placeQuery, setPlaceQuery] = useState(birth?.city || "");
 
   // Geocoding autocompletion state
-  const [geoResults, setGeoResults] = useState<any[]>([]);
+  const [geoResults, setGeoResults] = useState<GeoResult[]>([]);
   const [searchingGeo, setSearchingGeo] = useState(false);
   const [selectedCoords, setSelectedCoords] = useState<{
     lat: number;
@@ -96,7 +96,7 @@ export const HumanDesignControls: React.FC<HumanDesignControlsProps> = ({
     }
   };
 
-  const handleSelectLocation = (loc: any) => {
+  const handleSelectLocation = (loc: GeoResult) => {
     const label = `${loc.name}${loc.admin1 ? `, ${loc.admin1}` : ""}, ${loc.country || ""}`;
     setPlaceQuery(label);
     setSelectedCoords({

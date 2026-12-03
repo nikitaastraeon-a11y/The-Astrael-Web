@@ -2,7 +2,10 @@
 import { useTheme } from "next-themes";
 import { useAuth } from "@/contexts/AuthContext";
 import { studioBirth } from "@/lib/studioBirth";
-import { searchCities } from "@/lib/birthsky/geocode";
+import { searchCities, type GeoResult } from "@/lib/birthsky/geocode";
+
+/** Hooks the listing-video recorder (?listing=true) calls from the browser console. */
+type ListingWindow = Window & { __setListingProgress?: (tSec: number) => void; __startListingRecording?: () => void };
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { Link, useSearchParams } from "@/lib/router";
 import {
@@ -280,10 +283,10 @@ export default function RectificationStudio() {
       }
     };
 
-    (window as any).__setListingProgress = stepProgress;
+    (window as ListingWindow).__setListingProgress = stepProgress;
 
     // Real-time smooth 60fps screen recording loop
-    (window as any).__startListingRecording = () => {
+    (window as ListingWindow).__startListingRecording = () => {
       const startTime = performance.now();
       const loop = (now: number) => {
         const elapsedSec = (now - startTime) / 1000;
@@ -297,7 +300,7 @@ export default function RectificationStudio() {
 
     if (searchParams.get("autoplay") === "true") {
       const timer = setTimeout(() => {
-        (window as any).__startListingRecording();
+        (window as ListingWindow).__startListingRecording?.();
       }, 800);
       return () => {
         clearTimeout(timer);
@@ -312,7 +315,7 @@ export default function RectificationStudio() {
 
   // Geocoding city search
   const [cityQuery, setCityQuery] = useState("");
-  const [citySuggestions, setCitySuggestions] = useState<any[]>([]);
+  const [citySuggestions, setCitySuggestions] = useState<GeoResult[]>([]);
   const [showCityPicker, setShowCityPicker] = useState(false);
 
   // Run calculation
@@ -374,7 +377,7 @@ export default function RectificationStudio() {
     }
   };
 
-  const handleSelectCity = (res: any) => {
+  const handleSelectCity = (res: GeoResult) => {
     setCity(`${res.name}, ${res.country || ""}`);
     setLat(res.latitude);
     setLng(res.longitude);
@@ -905,7 +908,7 @@ export default function RectificationStudio() {
                 <span className="al-label mb-1">School</span>
                 <select
                   value={settings.school}
-                  onChange={(e) => setSettings({ ...settings, school: e.target.value as any })}
+                  onChange={(e) => setSettings({ ...settings, school: e.target.value as RectificationSettings["school"] })}
                   className="al-input !min-h-[2.25rem] !py-1 !text-sm"
                 >
                   <option value="mix">Mix</option>
