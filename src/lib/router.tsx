@@ -5,6 +5,7 @@
 // uses them still renders on the server (no CSR bail-out / Suspense boundary needed).
 import NextLink from "next/link";
 import { useParams as useNextParams, usePathname, useRouter } from "next/navigation";
+import type React from "react";
 import {
   createContext, forwardRef, useCallback, useContext, useEffect, useMemo, useSyncExternalStore,
   type AnchorHTMLAttributes, type MouseEvent, type ReactNode,
@@ -103,7 +104,16 @@ export interface LinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>,
   to: To; replace?: boolean; state?: unknown; end?: boolean; prefetch?: boolean;
 }
 
-export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link({ to, replace, state, onClick, end: _end, ...rest }, ref) {
+export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link({ to, replace, state, onClick, onMouseEnter, onFocus, onTouchStart, end: _end, prefetch, ...rest }, ref) {
+  const router = useRouter();
+  // Next would prefetch every link that scrolls into view (the code of each linked page). Here a page is
+  // fetched when the visitor shows intent (hover, focus, touch): still instant on click, far less data.
+  const warm = () => { if (!isDeepDashboard(to) && to.startsWith("/")) router.prefetch(to); };
+  const intent = {
+    onMouseEnter: (e: MouseEvent<HTMLAnchorElement>) => { onMouseEnter?.(e); warm(); },
+    onFocus: (e: React.FocusEvent<HTMLAnchorElement>) => { onFocus?.(e); warm(); },
+    onTouchStart: (e: React.TouchEvent<HTMLAnchorElement>) => { onTouchStart?.(e); warm(); },
+  };
   const handle = (event: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(event);
     if (event.defaultPrevented) return;
@@ -113,8 +123,8 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link({ to,
     queueMicrotask(notifyNav);
   };
   // A plain anchor: no prefetch of a document that does not exist. Outside the account area it is a normal page load.
-  if (isDeepDashboard(to)) return <a ref={ref} href={to} onClick={handle} {...rest} />;
-  return <NextLink ref={ref} href={to} replace={replace} onClick={handle} {...rest} />;
+  if (isDeepDashboard(to)) return <a ref={ref} href={to} onClick={handle} onMouseEnter={onMouseEnter} onFocus={onFocus} onTouchStart={onTouchStart} {...rest} />;
+  return <NextLink ref={ref} href={to} replace={replace} prefetch={prefetch ?? false} onClick={handle} {...intent} {...rest} />;
 });
 
 interface NavLinkProps extends Omit<LinkProps, "className"> { className?: string | ((s: { isActive: boolean; isPending: boolean }) => string) }

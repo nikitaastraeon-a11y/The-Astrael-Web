@@ -28,7 +28,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link rel="preconnect" href="https://i.etsystatic.com" />
-        <link rel="stylesheet" href={FONTS} />
+        {/* Web fonts never block the first paint: the stylesheet is added by script (not render-blocking);
+            text shows in the system font until they arrive (display=swap). */}
+        <link rel="preload" as="style" href={FONTS} />
+        <script dangerouslySetInnerHTML={{ __html: `(function(){var l=document.createElement("link");l.rel="stylesheet";l.href=${JSON.stringify(FONTS)};document.head.appendChild(l)})()` }} />
+        <noscript><link rel="stylesheet" href={FONTS} /></noscript>
       </head>
       <body>
         <Providers>{children}</Providers>
