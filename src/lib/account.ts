@@ -1,7 +1,7 @@
 // What a signed-in visitor owns: orders, unlocks, saved charts and their own Big Three.
 // Demo mode: everything is read from this browser (src/lib/demoStore.ts). The live
 // backend replaces these readers one for one (docs/BACKEND_NEEDS.md §2, §3, §6).
-import { etsyListings } from "@/data/etsySnapshot";
+import { findProduct } from "./catalog";
 import { ascendantMc, lahiriAyanamsa } from "@/lib/birthsky/astro";
 import { resolveUtcOffsetHours } from "@/lib/birthsky/geocode";
 import { readDemo, writeDemo, type BirthDetails, type DemoProfile } from "@/lib/demoStore";
@@ -30,8 +30,9 @@ export const fmtTime = (t: string) => { if (!t) return ""; const [h, m] = t.spli
 export const personLine = (p: { name: string; date: string; time: string; timeUnknown: boolean; place: { label: string } | null }) =>
   [p.name, fmtDate(p.date), p.timeUnknown ? "birth time unknown" : fmtTime(p.time), p.place?.label].filter(Boolean).join(" · ");
 
-export const isReport = (id: string) => etsyListings.some((l) => l.id === id);
-export const listingFor = (id: string) => etsyListings.find((l) => l.id === id);
+export const isReport = (id: string) => !!findProduct(id);
+/** The product for an order line: new orders store slugs, older ones Etsy ids. */
+export const listingFor = (id: string) => findProduct(id);
 
 /** Short, readable order number, stable for an order id. */
 export const orderRef = (o: Pick<StoredOrder, "id">) => "ASTR-" + o.id.replace(/-/g, "").slice(0, 6).toUpperCase();

@@ -146,6 +146,8 @@
 /* The painted atmosphere (src/components/sky/Atmosphere.tsx) */
 .al-atmos { position: absolute; inset: 0; z-index: 0; overflow: hidden; overflow: clip; pointer-events: none; background: var(--al-paper); }
 .al-atmos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* <picture> wrappers (theme picked by media query) add no box of their own. */
+.al-atmos-layer { display: contents; }
 .al-atmos-land { object-position: center bottom; z-index: 1; }
 .al-atmos--night .al-atmos-light { transform-origin: 40% 70%; animation: al-aurora 19s ease-in-out infinite alternate; mix-blend-mode: screen; }
 .al-atmos--dawn .al-atmos-light { animation: al-drift 34s ease-in-out infinite alternate; }
@@ -184,21 +186,18 @@
 .al-hero-copy > .al-btn { margin-top: clamp(1.4rem, 3vw, 2rem); }
 @media (prefers-reduced-motion: no-preference) {
   .al-hero .al-atmos--dawn .al-atmos-sky { animation: al-sky-pan 30s ease-in-out infinite alternate; }
-  /* The stars are painted into the sky plate. Overscan keeps its corners
-     outside the frame as it turns behind the separate spruce silhouette. */
+  /* The stars are painted into the sky plate. Overscan (scale) keeps its corners
+     outside the frame as it turns behind the separate spruce silhouette. It is done
+     with a transform, not a bigger box, so it never counts as a layout shift. */
   .al-hero .al-atmos--night .al-atmos-sky {
-    inset: -12vmax;
-    max-width: none; /* Allow the sky to extend past the global responsive image cap. */
-    width: calc(100% + 24vmax);
-    height: calc(100% + 24vmax);
     transform-origin: 55% 58%;
     animation: al-star-arc 24s ease-in-out -12s infinite alternate;
   }
   .al-hero .al-atmos--dawn .al-atmos-light { animation-duration: 23s; animation-delay: -6s; }
 }
 @keyframes al-star-arc {
-  from { transform: rotate(-8deg); }
-  to { transform: rotate(8deg); }
+  from { transform: rotate(-8deg) scale(1.32); }
+  to { transform: rotate(8deg) scale(1.32); }
 }
 @keyframes al-sky-pan {
   from { transform: scale(1.055) translate(-1.6%, .45%); }

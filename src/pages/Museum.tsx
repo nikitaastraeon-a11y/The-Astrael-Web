@@ -5,7 +5,7 @@ import { exhibits } from "@/data/museum";
 
 export default function Museum() {
   return (
-    <PaperPage wide sky="night" title="The Astrael Museum" intro="Explore your sky and design a keepsake. Artwork previews are free. A one-time demo checkout unlocks the clean download.">
+    <PaperPage wide sky="night" title="The Astrael Museum" intro="Explore your sky and design a keepsake. Artwork previews are free. A one-time purchase unlocks the clean download.">
       <div className="al-shop-grid">
         {exhibits.map(({ slug, title, copy }) => (
           <article key={slug} className="al-product">

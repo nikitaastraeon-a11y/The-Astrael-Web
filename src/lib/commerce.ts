@@ -1,4 +1,4 @@
-import { etsyListings } from "@/data/etsySnapshot";
+import { findProduct, type Product } from "./catalog";
 import { currentProfile, readDemo, writeDemo } from "./demoStore";
 
 // Currency follows the visitor's location. Visitors cannot change it.
@@ -73,17 +73,30 @@ export const letters:Item=letterPlans[0];
 /** `item=letters` (older links) means the monthly plan. */
 export const letterPlan=(id:string|null)=>id==="letters"?letterPlans[0]:letterPlans.find(p=>p.id===id);
 export const rectification:Item={id:"rectification",title:"Birth time rectification",priceUsd:12};
-export function cartItems(){
+/** A cart line in the shape checkout uses: the product plus its slug as `id`. */
+export type CartItem = Product & { id: string; imageUrl: string; quantity: number };
+/**
+ * The cart is stored by product slug. Carts saved before slugs hold Etsy listing ids:
+ * map them to slugs on load and save the cart back in the new form.
+ */
+export function cartItems(): CartItem[] {
   const stored=readDemo<CartLine[]>("cart",[]);
-  return stored.flatMap(line=>{
-    const item=etsyListings.find(l=>l.id===line.id);
-    return item && Number.isInteger(line.quantity) && line.quantity>0 ? [{...item,quantity:1}] : [];
+  const seen=new Set<string>();
+  const items=stored.flatMap(line=>{
+    const product=findProduct(line.id);
+    if(!product || !Number.isInteger(line.quantity) || line.quantity<=0 || seen.has(product.slug)) return [];
+    seen.add(product.slug);
+    return [{...product,id:product.slug,imageUrl:product.images[0]?.url ?? "/logo.svg",quantity:1}];
   });
+  if(items.length!==stored.length || items.some((item,i)=>stored[i].id!==item.id)) writeDemo("cart",items.map(i=>({id:i.id,quantity:1})));
+  return items;
 }
+/** `id` is a product slug (an Etsy id still works). */
 export function setQuantity(id:string,quantity:number) {
-  const cart=cartItems().filter(l=>l.id!==id).map(l=>({id:l.id,quantity:l.quantity}));
+  const product=findProduct(id);
+  const cart=cartItems().filter(l=>l.id!==product?.slug && l.id!==id).map(l=>({id:l.id,quantity:l.quantity}));
   // A report is prepared for one person, so each report is in the cart at most once.
-  if(quantity>0 && etsyListings.some(l=>l.id===id)) cart.push({id,quantity:1});
+  if(quantity>0 && product) cart.push({id:product.slug,quantity:1});
   writeDemo("cart",cart);
 }
 export const ownerKey=()=>currentProfile()?.id ?? "guest";

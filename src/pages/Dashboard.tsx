@@ -1,4 +1,5 @@
 import { useEffect, useReducer, useState, type FormEvent, type ReactNode } from "react";
+import { productPath } from "@/lib/catalog";
 import { Link, Navigate, NavLink, Outlet, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft, Check, ChevronRight, Plus } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
@@ -239,9 +240,9 @@ export function DashboardOrder() {
                 const listing = listingFor(i.id);
                 return (
                   <li key={i.id}>
-                    {listing && <img src={listing.imageUrl} alt="" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = "/logo.svg"; }} />}
+                    {listing && <img src={listing.images[0]?.url} width={listing.images[0]?.width} height={listing.images[0]?.height} loading="lazy" decoding="async" alt="" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = "/logo.svg"; }} />}
                     <div>
-                      {listing ? <Link to={"/shop/" + i.id}><strong>{i.title}</strong></Link> : <strong>{i.title}</strong>}
+                      {listing ? <Link to={productPath(listing)}><strong>{i.title}</strong></Link> : <strong>{i.title}</strong>}
                       {listing && <small>{listing.category}</small>}
                       {i.answer && <p><em>Your question:</em> {i.answer}</p>}
                     </div>
@@ -265,7 +266,7 @@ export function DashboardOrder() {
           <Block title="Sent to"><p>{order.name}<br />{order.email}</p></Block>
           <Block title="Payment">
             <div className="al-total"><span>Total</span><strong>{formatOrderTotal(order)}</strong></div>
-            <p className="al-fine">Paid in {order.currency}. Demo checkout: no money was collected.</p>
+            <p className="al-fine">Paid in {order.currency}.</p>
           </Block>
           {reports.length > 0 && <button type="button" className="al-btn al-ghost al-btn-block" onClick={orderAgain}>Order again</button>}
           {status === "received" && <p className="al-fine">Something wrong in the birth details? Reply to your confirmation email and Nikita will correct it before she begins.</p>}

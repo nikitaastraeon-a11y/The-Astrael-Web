@@ -1,0 +1,41 @@
+# Cloudflare Pages redirects. The build appends one 301 per product (old Etsy-id URLs).
+# dist/404.html turns off Pages' single-page fallback, so client-only paths are listed here.
+
+# Account pages are rendered in the browser from the /dashboard document.
+/dashboard/* /dashboard 200
+
+# Old and short addresses (the same redirects as src/App.tsx, served before the app loads).
+/aura /aura-studio 301
+/aura-generator /aura-studio 301
+/moodboard-studio /carousel-studio 301
+/full / 301
+/landing / 301
+/overview / 301
+/classic / 301
+/rectify /rectification 301
+/btr /rectification 301
+/chart /chart-studio 301
+/wheel /chart-studio 301
+/navamsa /charts 301
+/navamsa-studio /charts 301
+/navamsa-chart /charts 301
+/hd /human-design 301
+/human-design-studio /human-design 301
+/bodygraph /human-design 301
+/reading /shop 301
+/reading/* /shop 301
+/membership /letters 301
+/membership/* /letters 301
+/testimonials /reviews 301
+/waitlist /app-waitlist 301
+/founding /letters 301
+/join /checkout?item=letters 301
+/subscribe /checkout?item=letters 301
+/checkout/membership /checkout?item=letters 301
+/members /dashboard 301
+/my-astrology /dashboard 301
+/member-portal /dashboard 301
+/account /dashboard 301
+/orders /dashboard/orders 301
+/profile /dashboard/profile 301
+/admin /admin/newsletter 301

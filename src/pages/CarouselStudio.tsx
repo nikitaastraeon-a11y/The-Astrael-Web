@@ -2,6 +2,7 @@ import { useState, useRef } from "react";
 import { Download, ArrowRight } from "lucide-react";
 import html2canvas from "html2canvas";
 import { toast } from "sonner";
+import { Toaster } from "@/components/ui/sonner";
 
 interface ZodiacConfig {
   sign: string;
@@ -316,6 +317,7 @@ export default function CarouselStudio() {
 
   return (
     <div className="al-studio">
+      <Toaster />
       <header className="al-studio-head">
         <p className="al-eyebrow">Studio · 4:5 carousel</p>
         <h1>Carousel studio</h1>

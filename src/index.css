@@ -1,12 +1,7 @@
 /* Site UI type: one clean grotesque, Apple/NASA style. On Apple devices this
    resolves to the real SF Pro; everywhere else Inter is the metric-close stand-in.
-   Inter is loaded 400-900 because this system carries headings on weight, not on
-   a serif or an italic. Cormorant / Space Mono / Great Vibes are still imported
-   because the poster SVG artwork uses them by explicit fontFamily. */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
-@import url("https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap");
+   The web fonts (Inter 400-900, and Cormorant / Space Mono / Space Grotesk / Great Vibes
+   for the poster artwork) load from index.html without blocking the first paint. */
 
 @tailwind base;
 @tailwind components;

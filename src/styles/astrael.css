@@ -237,6 +237,34 @@
 .al-price { font-size: 1.8rem; font-weight: 800; }
 .al-qty-field { display: grid; gap: .4rem; font-size: .85rem; font-weight: 600; }
 @media (max-width: 760px) { .al-product-page { grid-template-columns: 1fr; } }
+/* Photos carry width/height attributes (space reserved before they load); CSS sets the shape. */
+.al-product img, .al-product-media img { height: auto; }
+/* Shop sections below the first: the browser skips their layout until they near the screen. */
+.al-shop-section.al-below { content-visibility: auto; contain-intrinsic-size: auto 420px; }
+/* Category chips are links to the category pages. */
+.al-chips a { display: inline-flex; align-items: center; min-height: 2.5rem; padding: .45rem .95rem; border: 1px solid var(--al-line); background: var(--al-card); color: var(--al-ink); font-size: .88rem; text-decoration: none; }
+.al-chips a[aria-current="page"] { background: var(--al-ink); color: var(--al-paper); border-color: var(--al-ink); }
+.al-search { display: grid; gap: .35rem; font-size: .85rem; font-weight: 600; flex: 1 1 14rem; max-width: 22rem; }
+.al-search input { min-height: 2.75rem; padding: .5rem .75rem; background: var(--al-card); color: var(--al-ink); border: 1px solid var(--al-line); font: inherit; font-weight: 400; }
+.al-search input:focus-visible { outline: 2px solid var(--al-gold); outline-offset: 1px; }
+/* Breadcrumbs: the small tracked label style. */
+.al-crumbs ol { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: .35rem .6rem; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--al-gold); }
+.al-crumbs li + li::before { content: "→"; margin-right: .6rem; color: var(--al-muted); }
+.al-crumbs a { color: inherit; text-decoration: none; }
+.al-crumbs a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.al-crumbs [aria-current] { color: var(--al-muted); }
+/* "What's inside this reading" on the product page. */
+.al-details { border-top: 1px solid var(--al-line); padding-top: .9rem; font-size: .92rem; }
+.al-details summary { cursor: pointer; font-weight: 700; }
+.al-details > p { margin-top: .6rem; color: var(--al-muted); line-height: 1.55; }
+/* Shop-wide reviews under a product. */
+.al-shop-reviews { margin-top: 3rem; }
+.al-shop-reviews > h2 { font-size: 1.5rem; font-weight: 800; letter-spacing: -.01em; padding-bottom: .6rem; border-bottom: 1px solid var(--al-line); }
+.al-shop-reviews > p { margin-top: .9rem; }
+.al-shop-reviews ul { list-style: none; padding: 0; margin: 1.25rem 0 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; }
+.al-shop-reviews li { border: 1px solid var(--al-line); background: var(--al-card); padding: 1rem 1.1rem; display: grid; gap: .5rem; align-content: start; }
+.al-shop-reviews blockquote { margin: 0; font-size: .95rem; line-height: 1.5; }
+.al-shop-reviews footer { font-size: .8rem; color: var(--al-muted); }
 
 
 /* ---------- The Astrael skies (src/components/sky) ---------- */

@@ -1,5 +1,6 @@
 // What Nikita needs for each report beyond the buyer's own birth details.
-// Keyed by shop listing id (src/data/etsySnapshot.ts).
+// Keyed by Etsy listing id; intakeFor() also accepts a product slug.
+import { findProduct } from "../lib/catalog";
 
 export interface IntakePrompt { label: string; placeholder: string; required: boolean }
 export interface Intake { partner?: boolean; prompt?: IntakePrompt }
@@ -15,4 +16,4 @@ const BY_ID: Record<string, Intake> = {
   "4537616717": { prompt: { label: "Places you are considering (optional)", placeholder: "For example: Lisbon, Bangalore, Toronto", required: false } },
 };
 
-export const intakeFor = (id: string): Intake => BY_ID[id] ?? {};
+export const intakeFor = (key: string): Intake => BY_ID[findProduct(key)?.etsyId ?? key] ?? {};

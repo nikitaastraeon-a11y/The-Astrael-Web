@@ -24,3 +24,6 @@ dist-ssr
 *.sw?
 .env*.local
 scripts/starmap-art/.cache/
+
+# Local Cloudflare Pages server state (wrangler pages dev)
+.wrangler/

@@ -75,7 +75,7 @@ export function Letters() {
           })}
         </fieldset>
         <Link className="al-btn" to={`/checkout?item=${plan.id}`}>Join with {planName(plan.id).name}</Link>
-        <small>Join by {formatDay(cutoff)} for the {formatDay(edition)} edition. Demo checkout uses a sample payment.</small>
+        <small>Join by {formatDay(cutoff)} for the {formatDay(edition)} edition.</small>
         <ul className="letters-terms">
           <li><b>Billing:</b> once a month, the same amount, until you cancel.</li>
           <li><b>Delivery:</b> the monthly edition on the 1st; weekly letters every Saturday.</li>

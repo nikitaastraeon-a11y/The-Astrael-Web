@@ -1,10 +1,12 @@
 import { zodiacSigns } from "../data/zodiacData";
-import { etsyListings } from "../data/etsySnapshot";
-// Per-route SEO: title, description and whether search engines may index it.
-// Used at runtime by <RouteSeo/> and at build time for sitemap.xml (vite.config.ts).
+import { categoryPath, findCategoryBySlug, findProductBySlug, listCategories, listProducts, productPath, type Product } from "./catalog";
+// Per-route SEO: title, description, index rule, share image, breadcrumbs and JSON-LD.
+// Used at runtime by <RouteSeo/> and <Breadcrumbs/>, and at build time for the route
+// documents, sitemap.xml and the pre-render (vite.config.ts, scripts/prerender.mjs).
 // No browser APIs here, so the build can import it.
 
-export interface Seo { title: string; description: string; index?: boolean }
+export interface Seo { title: string; description: string; index?: boolean; image?: string }
+export interface Crumb { name: string; path: string }
 
 const SITE = "The Astrael";
 const t = (page: string) => `${page} · ${SITE}`;
@@ -47,7 +49,7 @@ export const ROUTE_SEO: Record<string, Seo> = {
   "/admin/newsletter": { title: t("Newsletter"), description: "Newsletter", index: false },
 };
 
-const NOT_FOUND: Seo = { title: t("Page not found"), description: "This page does not exist.", index: false };
+export const NOT_FOUND: Seo = { title: t("Page not found"), description: "This page does not exist.", index: false };
 const privatePages: Record<string, [string, string]> = {
   "/star-universe": ["Star universe", "Explore the celestial sphere in three dimensions."],
   "/carousel-studio": ["Carousel studio", "Compose a series of artwork panels."],
@@ -62,21 +64,147 @@ for (const [path, [title, description]] of Object.entries(privatePages)) {
   ROUTE_SEO[path] = { title: t(title), description, index: false };
 }
 
+/** A unique title and description for each shop category page. */
+const CATEGORY_SEO: Record<string, [string, string]> = {
+  "birth-charts": ["Vedic birth chart readings", "Personal readings of your Vedic birth chart (Kundli) by Nikita: houses, planets, dashas and the question you bring."],
+  "forecasts": ["Vedic astrology forecasts", "Month-by-month and year-ahead Vedic forecasts read from your own chart: work, money, love and timing."],
+  "relationships": ["Love and compatibility readings", "Synastry, marriage timing and love readings that compare two charts and read your seventh house."],
+  "career-and-money": ["Career and money readings", "Vedic readings on career path, wealth, business timing and financial windows, from your birth chart."],
+  "personal-growth": ["Personal growth readings", "Readings on purpose, shadow work, wellness and life decisions, written from your chart."],
+  "places-and-maps": ["Astrocartography readings", "Where your planets cross the world map: personal, love, travel and business astrocartography readings."],
+  "aura-and-portraiture": ["Aura readings and portraits", "Aura readings, aura photos and hand-made aura portraits in the colours of your chart."],
+  "pet-readings": ["Pet astrology readings", "Birth chart readings and aura portraits for your pet."],
+};
+
+const clean = (path: string) => path.replace(/\/+$/, "") || "/";
+const productFromPath = (p: string) => (p.startsWith("/shop/") && !p.startsWith("/shop/category/") ? findProductBySlug(p.slice(6)) : undefined);
+const categoryFromPath = (p: string) => (p.startsWith("/shop/category/") ? findCategoryBySlug(p.slice(15)) : undefined);
+const signFromPath = (p: string) => (p.startsWith("/zodiac/") ? zodiacSigns.find((s) => p === "/zodiac/" + s.id) : undefined);
+
+// Share images: one per section of the site (rendered by scripts/og-images.mjs), product photos on product pages.
+const SECTION_IMAGE: [RegExp, string][] = [
+  [/^\/(horoscope|zodiac\/)/, "horoscope"],
+  [/^\/(sky-now|star-map|star-universe|today|transits|moon-calendar)$/, "sky"],
+  [/^\/shop(\/category\/|$)/, "shop"],
+  [/^\/(vedic-chart|charts|chart-studio|human-design|rectification|aura-studio|aura-claude|astrocartography|carousel-studio)$/, "studios"],
+  [/^\/(museum|birth-sky|first-sky|moon-phase|our-story|synastry|family-sky|zodiac-poster|astro-poster|design-library)$/, "museum"],
+  [/^\/letters$/, "letters"],
+];
+/** A path ("/og/shop.jpg") or an absolute URL (a product photo). */
+export function shareImageFor(path: string): string {
+  const p = clean(path);
+  const product = productFromPath(p);
+  if (product?.images[0]) return product.images[0].url;
+  return `/og/${SECTION_IMAGE.find(([re]) => re.test(p))?.[1] ?? "home"}.jpg`;
+}
+
 export function seoFor(path: string): Seo {
-  const p = path.replace(/\/+$/, "") || "/";
+  const p = clean(path);
   if (Object.prototype.hasOwnProperty.call(ROUTE_SEO, p)) return ROUTE_SEO[p];
-  if (p.startsWith("/shop/")) {
-    const product = etsyListings.find(item => p === "/shop/" + item.id);
-    if (product) return { title: t(product.title), description: product.description };
+  const product = productFromPath(p);
+  if (product) return { title: t(product.title), description: product.description };
+  const category = categoryFromPath(p);
+  if (category) {
+    const [title, description] = CATEGORY_SEO[category.slug] ?? [`${category.name} readings`, `Nikita's Vedic ${category.name.toLowerCase()} readings.`];
+    return { title: t(title), description };
   }
-  if (p.startsWith("/zodiac/")) {
-    const sign = zodiacSigns.find(item => p === "/zodiac/" + item.id);
-    if (sign) return { title: t(sign.name + " Moon sign horoscope"), description: `Read today’s Vedic horoscope for the Moon in ${sign.name}, ruled by ${sign.rulingPlanet}.` };
-  }
+  const sign = signFromPath(p);
+  if (sign) return { title: t(sign.name + " Moon sign horoscope"), description: `Read today’s Vedic horoscope for the Moon in ${sign.name}, ruled by ${sign.rulingPlanet}.` };
   if (/^\/dashboard\/people\/[^/]+$/.test(p)) return { title: t("Saved birth details"), description: "Review a saved person’s details.", index: false };
   if (/^\/dashboard\/orders\/[^/]+$/.test(p)) return { title: t("Order details"), description: "View the details of your order.", index: false };
   return NOT_FOUND;
 }
 
-export const SEO_PATHS = [...Object.keys(ROUTE_SEO), ...zodiacSigns.map(sign => "/zodiac/" + sign.id), ...etsyListings.map(item => "/shop/" + item.id)];
-export const SITEMAP_PATHS = SEO_PATHS.filter(path => seoFor(path).index !== false);
+/** The visible breadcrumb trail and the BreadcrumbList JSON-LD both come from here. */
+export function breadcrumbsFor(path: string): Crumb[] {
+  const p = clean(path);
+  const shop: Crumb = { name: "Shop", path: "/shop" };
+  const product = productFromPath(p);
+  if (product) {
+    const category = findCategoryBySlug(product.categorySlug);
+    return [shop, ...(category ? [{ name: category.name, path: categoryPath(category) }] : []), { name: product.title, path: productPath(product) }];
+  }
+  const category = categoryFromPath(p);
+  if (category) return [shop, { name: category.name, path: categoryPath(category) }];
+  const sign = signFromPath(p);
+  if (sign) return [{ name: "Horoscope", path: "/horoscope" }, { name: sign.name, path: p }];
+  return [];
+}
+
+/** Free tools: marked up as WebApplication with a zero-price offer. */
+const FREE_TOOLS = new Set(["/vedic-chart", "/charts", "/chart-studio", "/human-design", "/astrocartography", "/sky-now", "/today", "/transits", "/moon-calendar", "/star-map"]);
+
+const absolute = (origin: string, pathOrUrl: string) => (/^https?:\/\//.test(pathOrUrl) ? pathOrUrl : origin + pathOrUrl);
+const pageName = (seo: Seo) => seo.title.replace(` · ${SITE}`, "");
+
+function productLd(product: Product, origin: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.title,
+    description: product.description,
+    image: product.images.map((i) => i.url),
+    sku: product.slug,
+    category: product.category,
+    brand: { "@type": "Brand", name: SITE },
+    // No AggregateRating or Review: the reviews we hold are shop-wide, not about this product.
+    offers: {
+      "@type": "Offer",
+      price: product.priceUsd.toFixed(2),
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      url: origin + productPath(product),
+      seller: { "@type": "Organization", name: SITE },
+    },
+  };
+}
+
+/** The JSON-LD objects for a route. `origin` is the site's absolute origin, no trailing slash. */
+export function jsonLdFor(path: string, origin: string): object[] {
+  const p = clean(path);
+  const seo = seoFor(p);
+  if (seo.index === false) return [];
+  const out: object[] = [];
+  if (p === "/") {
+    out.push(
+      { "@context": "https://schema.org", "@type": "Organization", name: SITE, url: origin + "/", logo: origin + "/icons/icon-512.png" },
+      { "@context": "https://schema.org", "@type": "WebSite", name: SITE, url: origin + "/" },
+    );
+  }
+  const product = productFromPath(p);
+  if (product) out.push(productLd(product, origin));
+  if (FREE_TOOLS.has(p)) {
+    out.push({
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      name: pageName(seo),
+      description: seo.description,
+      url: origin + p,
+      applicationCategory: "LifestyleApplication",
+      operatingSystem: "Any",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    });
+  }
+  const crumbs = breadcrumbsFor(p);
+  if (crumbs.length) {
+    out.push({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: origin + c.path })),
+    });
+  }
+  return out;
+}
+
+/** Absolute share image URL for a route. */
+export const shareImageUrl = (path: string, origin: string) => absolute(origin, shareImageFor(path));
+
+export const SEO_PATHS = [
+  ...Object.keys(ROUTE_SEO),
+  ...zodiacSigns.map((sign) => "/zodiac/" + sign.id),
+  ...listCategories().map(categoryPath),
+  ...listProducts().map(productPath),
+];
+export const SITEMAP_PATHS = SEO_PATHS.filter((path) => seoFor(path).index !== false);
+/** Full-screen WebGL skies: they keep their title/description-only document and are not pre-rendered. */
+export const NO_PRERENDER = new Set(["/star-map", "/star-universe"]);

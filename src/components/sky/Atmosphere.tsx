@@ -7,15 +7,31 @@ import Grain from "./Grain";
 
 export type Scene = "dawn" | "night";
 
+/** An empty image: the night scene has no light layer when the aurora is off. */
+const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+
 export default function Atmosphere({ scene, land = true, aurora = true }: { scene?: Scene; land?: boolean; aurora?: boolean }) {
-  const { resolvedTheme } = useTheme();
+  const { theme, resolvedTheme } = useTheme();
   const s: Scene = scene ?? (resolvedTheme === "dark" ? "night" : "dawn");
-  const src = (layer: string) => `/atmosphere/${s}-${layer}.webp`;
+  const src = (sc: Scene, layer: string) => `/atmosphere/${sc}-${layer}.webp`;
+  // Following the system theme (the default, and every pre-rendered page): the browser picks
+  // dawn or night from the HTML itself, before any script runs, so the hero never waits on JS.
+  const followSystem = !scene && (!theme || theme === "system");
+  const layer = (name: "sky" | "light" | "land", nightToo: boolean, priority = false) => {
+    const props = { className: "al-atmos-" + name, alt: "", decoding: "async" as const, ...(priority ? { fetchPriority: "high" as const } : {}) };
+    if (!followSystem) return <img {...props} src={src(s, name)} />;
+    return (
+      <picture className="al-atmos-layer">
+        <source media="(prefers-color-scheme: dark)" srcSet={nightToo ? src("night", name) : BLANK} />
+        <img {...props} src={src("dawn", name)} />
+      </picture>
+    );
+  };
   return (
     <div className={`al-atmos al-atmos--${s}`} aria-hidden="true">
-      <img className="al-atmos-sky" src={src("sky")} alt="" decoding="async" fetchPriority="high" />
-      {(s === "dawn" || aurora) && <img className="al-atmos-light" src={src("light")} alt="" decoding="async" />}
-      {land && <img className="al-atmos-land" src={src("land")} alt="" decoding="async" />}
+      {layer("sky", true, true)}
+      {followSystem ? layer("light", aurora) : (s === "dawn" || aurora) && layer("light", aurora)}
+      {land && layer("land", true)}
       <Grain opacity={s === "night" ? .22 : .3} seed={s === "night" ? 7 : 19} />
     </div>
   );

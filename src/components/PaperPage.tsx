@@ -2,9 +2,10 @@ import type { ReactNode } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import NightSky from "@/components/sky/NightSky";
 import DaySky from "@/components/sky/DaySky";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 /** A clean paper page. `sky` opens the header onto one of The Astrael's skies. */
 export function PaperPage({title, intro, children, wide=false, sky}: {title:string; intro?:string; children?:ReactNode; wide?:boolean; sky?:"night"|"day"}) {
-  if (!sky) return <main className={"al-page"+(wide?" al-wide":"")}><h1>{title}</h1>{intro && <p className="al-intro">{intro}</p>}{children}</main>;
+  if (!sky) return <main className={"al-page"+(wide?" al-wide":"")}><Breadcrumbs /><h1>{title}</h1>{intro && <p className="al-intro">{intro}</p>}{children}</main>;
   return <>
     <header className={"al-skyband al-skyband--"+sky}>
       {sky==="night" ? <NightSky trees={false} density={0.8}/> : <DaySky birds={2} clouds={3}/>}

@@ -10,6 +10,8 @@ import { useRegion } from "@/hooks/useRegion";
 import { intakeFor } from "@/data/reportIntake";
 import { normalizeEmail, readDemo, writeDemo, type DemoProfile } from "@/lib/demoStore";
 import { groupOf, PEOPLE_GROUPS, peopleFor, personLine, relationLabel, type SavedPerson } from "@/lib/account";
+import { PAYMENTS_OPEN } from "@/lib/env";
+import { CheckoutWaitlist } from "@/components/checkout/CheckoutWaitlist";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Shared payment block. Currency is fixed by the visitor's location (useRegion).
@@ -31,12 +33,11 @@ function PayBlock({ region, amountUsd, label }: { region: Region; amountUsd: num
   return (
     <div className="al-pay">
       {region === "IN" ? (
-        <div className="al-qr">{qr && <img alt="Sample UPI QR code (demo, not payable)" src={qr} />}<span><strong>Pay with UPI</strong><br /><small>Scan with any UPI app, or tap Pay on your phone. Sample QR only.</small></span></div>
+        <div className="al-qr">{qr && <img alt="UPI QR code" src={qr} />}<span><strong>Pay with UPI</strong><br /><small>Scan with any UPI app, or tap Pay on your phone.</small></span></div>
       ) : (
         <div className="al-card-pay"><Lock size={16} /><span><strong>Card, Apple Pay or Google Pay</strong><br /><small>The live shop opens a secure card form here.</small></span></div>
       )}
       <button className="al-btn al-btn-block">{label ?? `Pay ${total}`}</button>
-      <p className="al-fine al-center"><Lock size={12} /> Demo checkout: no money is collected.</p>
     </div>
   );
 }
@@ -53,6 +54,15 @@ function SimpleCheckout({ item, onComplete }: { item: Item; onComplete: () => vo
     saveOrder({ email, name, items: [{ id: item.id, title: item.title }], totalUsd: item.priceUsd, region });
     grantAccess(item.id.startsWith("letters-") ? [item.id, "letters"] : [item.id]);
     onComplete();
+  }
+  if (!PAYMENTS_OPEN) {
+    return (
+      <div className="al-form">
+        <div className="al-line"><strong>{item.title}</strong><strong>{formatPrice(item.priceUsd, region)}</strong></div>
+        <PriceNote region={region} />
+        <CheckoutWaitlist products={[item.id]} defaultEmail={profile?.email} />
+      </div>
+    );
   }
   return (
     <form className="al-form" onSubmit={pay}>
@@ -208,6 +218,7 @@ function ReportCheckout({ onDone }: { onDone: (order: ReturnType<typeof saveOrde
     e.preventDefault();
     if (step === 1) return finishStep1();
     if (step === 2) return finishStep2();
+    if (!PAYMENTS_OPEN) return; // Payments are closed: step 3 collects a waitlist email instead.
     const p = draft.person;
     const order = saveOrder({
       name: draft.contactName.trim(), email: normalizeEmail(draft.email), region, totalUsd: total,
@@ -305,7 +316,9 @@ function ReportCheckout({ onDone }: { onDone: (order: ReturnType<typeof saveOrde
         )}
 
         <Step n={profile ? 2 : 3} title="Payment" state={step === 3 ? "open" : "next"}>
-          <PayBlock region={region} amountUsd={total} />
+          {PAYMENTS_OPEN
+            ? <PayBlock region={region} amountUsd={total} />
+            : <CheckoutWaitlist products={items.map((i) => i.id)} defaultEmail={profile?.email ?? draft.email} />}
         </Step>
       </form>
 
@@ -356,7 +369,6 @@ function OrderConfirmed({ order }: { order: Order }) {
         <li><strong>Your reading arrives</strong><span>Sent to the same email address.</span></li>
       </ol>
       {p && <p className="al-fine">Reading for: {personLine(p)}. If anything is wrong, reply to the confirmation email.</p>}
-      <p className="al-fine">Demo: no email is sent and no money was collected.</p>
       {!profile && saved !== "ok" && (
         <div className="al-save-card">
           <div><strong>Save your details for next time</strong><p>Keep your birth details so your next reading takes one tap.</p></div>
@@ -395,10 +407,10 @@ export default function Checkout() {
 }
 
 // Keep the studio mounted during checkout so the paid file matches the artwork on screen.
-export function ArtworkCheckout() {
-  const [request, setRequest] = useState<ArtCheckout | null>(null);
+export function ArtworkCheckout({ initial = null }: { initial?: ArtCheckout | null }) {
+  const [request, setRequest] = useState<ArtCheckout | null>(initial);
   const dialog = useRef<HTMLDialogElement>(null);
-  const current = useRef<ArtCheckout | null>(null);
+  const current = useRef<ArtCheckout | null>(initial);
   const finish = (paidOk: boolean) => { current.current?.finish(paidOk); current.current = null; dialog.current?.close(); setRequest(null); };
   useEffect(() => {
     const open = (event: Event) => { const req = (event as CustomEvent<ArtCheckout>).detail; current.current?.finish(false); current.current = req; setRequest(req); };

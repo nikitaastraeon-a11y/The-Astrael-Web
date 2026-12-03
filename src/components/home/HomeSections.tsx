@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { etsyListings } from "@/data/etsySnapshot";
+import { findProductByEtsyId, productPath } from "@/lib/catalog";
+import { ProductImage } from "@/components/shop/ProductImage";
 import { FOUNDERS } from "@/data/founders";
 import { formatPrice, letterPlans } from "@/lib/commerce";
 import { useRegion } from "@/hooks/useRegion";
@@ -42,7 +43,7 @@ const FEATURED_READINGS = ["4569890930", "4539195849", "4550457951", "4538246361
 
 export function ReadingsShowcase() {
   const region = useRegion();
-  const items = FEATURED_READINGS.map((id) => etsyListings.find((x) => x.id === id)).filter((x) => !!x);
+  const items = FEATURED_READINGS.map((id) => findProductByEtsyId(id)).filter((x) => !!x);
   return (
     <section className="al-section" aria-labelledby="readings-title">
       <header className="al-section-head al-section-head--row">
@@ -55,9 +56,9 @@ export function ReadingsShowcase() {
       </header>
       <ul className="al-readings">
         {items.map((item) => (
-          <li key={item.id}>
-            <Link to={"/shop/" + item.id} className="al-product">
-              <img loading="lazy" src={item.imageUrl} alt="" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = "/logo.svg"; }} />
+          <li key={item.slug}>
+            <Link to={productPath(item)} className="al-product">
+              <ProductImage product={item} alt="" />
               <small>{item.category}</small>
               <h3>{item.title}</h3>
               <p>{item.description}</p>

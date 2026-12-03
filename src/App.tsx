@@ -1,9 +1,6 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { lazy, Suspense } from "react";
 import { ThemeProvider } from "next-themes";
-import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, Outlet, matchPath } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -11,55 +8,116 @@ import StarCursor from "@/components/sky/StarCursor";
 import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/FooterSection";
 import InstallAppNudge from "@/components/InstallAppNudge";
-import RouteSeo from "@/components/RouteSeo";
 import RouteErrorBoundary from "@/components/RouteErrorBoundary";
-import DesignLibrary from "./pages/DesignLibrary";
-import Index from "./pages/Index";
-import AboutMe from "./pages/AboutMe";
-import ZodiacDetail from "./pages/ZodiacDetail";
-import NewsletterCreator from "./pages/NewsletterCreator";
-import VedicChart from "./pages/VedicChart";
-import StarUniverse from "./pages/StarUniverse";
-import TodaySky from "./pages/TodaySky";
-import Transits from "./pages/Transits";
-import AstroCartography from "./pages/AstroCartography";
-import AstroPoster from "./pages/AstroPoster";
-import MoonPhaseCalendar from "./pages/MoonPhaseCalendar";
-import LoginPage from "./pages/LoginPage";
-import SignupPage from "./pages/SignupPage";
-import Shop, { ProductPage } from "./pages/Shop";
-import SkyNow from "./pages/SkyNow";
-import BirthSky from "./pages/BirthSky";
-import FamilySky from "./pages/FamilySky";
-import SynastryStudio from "./pages/SynastryStudio";
-import OurStory from "./pages/OurStory";
-import FirstSky from "./pages/FirstSky";
-import ZodiacPoster from "./pages/ZodiacPoster";
-import MoonPhase from "./pages/MoonPhase";
-import AuraStudio from "./pages/AuraStudio";
-import AuraClaudeStudio from "./pages/AuraClaudeStudio";
-import CarouselStudio from "./pages/CarouselStudio";
-import RectificationStudio from "./pages/RectificationStudio";
-import ChartStudio from "./pages/ChartStudio";
-import NavamsaStudio from "./pages/NavamsaStudio";
-import HumanDesignStudio from "./pages/HumanDesignStudio";
-import Horoscope from "./pages/Horoscope";
-import Museum from "./pages/Museum";
-import StarMap from "./pages/StarMap";
-import Checkout, { ArtworkCheckout } from "./pages/Checkout";
-import { DashboardLayout, DashboardLibrary, DashboardOrder, DashboardOrders, DashboardOverview, DashboardPeople, DashboardPerson, DashboardProfile } from "./pages/Dashboard";
-import { Waitlist } from "./pages/Community";
-import Letters from "./pages/Letters";
-import Reviews from "./pages/Reviews";
-import NotFound from "./pages/NotFound";
+import ArtworkCheckoutHost from "@/components/checkout/ArtworkCheckoutHost";
+import { lazyPage, type LazyPage } from "@/lib/lazyPage";
 
-const queryClient = new QueryClient();
+// Title, description, share tags and JSON-LD for client-side navigation. The pre-render
+// already put them in each page's HTML, so this can arrive after the first paint.
+const RouteSeo = lazy(() => import("@/components/RouteSeo"));
+const NotFound = lazyPage(() => import("./pages/NotFound").then((m) => m.default));
 
-// Shell for the paper-style pages, which do not render their own Navbar.
+// Every page is its own chunk, so heavy libraries (three.js, chart and poster renderers)
+// load only with the routes that use them. main.tsx preloads the current route's chunk
+// before the first render (preloadRoute below).
+const Index = lazyPage(() => import("./pages/Index").then((m) => m.default));
+const Horoscope = lazyPage(() => import("./pages/Horoscope").then((m) => m.default));
+const Museum = lazyPage(() => import("./pages/Museum").then((m) => m.default));
+const Shop = lazyPage(() => import("./pages/Shop").then((m) => m.default));
+const CategoryPage = lazyPage(() => import("./pages/Shop").then((m) => m.CategoryPage));
+const ProductPage = lazyPage(() => import("./pages/Shop").then((m) => m.ProductPage));
+const Checkout = lazyPage(() => import("./pages/Checkout").then((m) => m.default));
+const Letters = lazyPage(() => import("./pages/Letters").then((m) => m.default));
+const Reviews = lazyPage(() => import("./pages/Reviews").then((m) => m.default));
+const DesignLibrary = lazyPage(() => import("./pages/DesignLibrary").then((m) => m.default));
+const Waitlist = lazyPage(() => import("./pages/Community").then((m) => m.Waitlist));
+const LoginPage = lazyPage(() => import("./pages/LoginPage").then((m) => m.default));
+const SignupPage = lazyPage(() => import("./pages/SignupPage").then((m) => m.default));
+const SkyNow = lazyPage(() => import("./pages/SkyNow").then((m) => m.default));
+const AboutMe = lazyPage(() => import("./pages/AboutMe").then((m) => m.default));
+const ZodiacDetail = lazyPage(() => import("./pages/ZodiacDetail").then((m) => m.default));
+const VedicChart = lazyPage(() => import("./pages/VedicChart").then((m) => m.default));
+const TodaySky = lazyPage(() => import("./pages/TodaySky").then((m) => m.default));
+const Transits = lazyPage(() => import("./pages/Transits").then((m) => m.default));
+const AstroCartography = lazyPage(() => import("./pages/AstroCartography").then((m) => m.default));
+const AstroPoster = lazyPage(() => import("./pages/AstroPoster").then((m) => m.default));
+const MoonPhaseCalendar = lazyPage(() => import("./pages/MoonPhaseCalendar").then((m) => m.default));
+const BirthSky = lazyPage(() => import("./pages/BirthSky").then((m) => m.default));
+const FamilySky = lazyPage(() => import("./pages/FamilySky").then((m) => m.default));
+const SynastryStudio = lazyPage(() => import("./pages/SynastryStudio").then((m) => m.default));
+const OurStory = lazyPage(() => import("./pages/OurStory").then((m) => m.default));
+const FirstSky = lazyPage(() => import("./pages/FirstSky").then((m) => m.default));
+const ZodiacPoster = lazyPage(() => import("./pages/ZodiacPoster").then((m) => m.default));
+const MoonPhase = lazyPage(() => import("./pages/MoonPhase").then((m) => m.default));
+const AuraStudio = lazyPage(() => import("./pages/AuraStudio").then((m) => m.default));
+const AuraClaudeStudio = lazyPage(() => import("./pages/AuraClaudeStudio").then((m) => m.default));
+const CarouselStudio = lazyPage(() => import("./pages/CarouselStudio").then((m) => m.default));
+const RectificationStudio = lazyPage(() => import("./pages/RectificationStudio").then((m) => m.default));
+const ChartStudio = lazyPage(() => import("./pages/ChartStudio").then((m) => m.default));
+const NavamsaStudio = lazyPage(() => import("./pages/NavamsaStudio").then((m) => m.default));
+const HumanDesignStudio = lazyPage(() => import("./pages/HumanDesignStudio").then((m) => m.default));
+const StarMap = lazyPage(() => import("./pages/StarMap").then((m) => m.default));
+const StarUniverse = lazyPage(() => import("./pages/StarUniverse").then((m) => m.default));
+const NewsletterCreator = lazyPage(() => import("./pages/NewsletterCreator").then((m) => m.default));
+const dashboard = (name: "DashboardLayout" | "DashboardOverview" | "DashboardPeople" | "DashboardPerson" | "DashboardOrders" | "DashboardOrder" | "DashboardLibrary" | "DashboardProfile") =>
+  lazyPage(() => import("./pages/Dashboard").then((m) => m[name]));
+const DashboardLayout = dashboard("DashboardLayout");
+const DashboardOverview = dashboard("DashboardOverview");
+const DashboardPeople = dashboard("DashboardPeople");
+const DashboardPerson = dashboard("DashboardPerson");
+const DashboardOrders = dashboard("DashboardOrders");
+const DashboardOrder = dashboard("DashboardOrder");
+const DashboardLibrary = dashboard("DashboardLibrary");
+const DashboardProfile = dashboard("DashboardProfile");
+
+// Paper pages: shared Navbar + footer. Studios and tools sit in the same shell as every
+// other page: one Navbar, one footer, one theme. A page here must never render its own
+// <Navbar /> or its own palette.
+const PAPER_ROUTES: [string, LazyPage][] = [
+  ["/", Index], ["/horoscope", Horoscope], ["/museum", Museum],
+  ["/shop", Shop], ["/shop/category/:categorySlug", CategoryPage], ["/shop/:slug", ProductPage],
+  ["/checkout", Checkout], ["/letters", Letters], ["/reviews", Reviews], ["/design-library", DesignLibrary],
+  ["/app-waitlist", Waitlist], ["/login", LoginPage], ["/signup", SignupPage], ["/sky-now", SkyNow], ["/about", AboutMe],
+  ["/zodiac/:id", ZodiacDetail], ["/vedic-chart", VedicChart], ["/today", TodaySky], ["/transits", Transits],
+  ["/astrocartography", AstroCartography], ["/astro-poster", AstroPoster], ["/moon-calendar", MoonPhaseCalendar],
+  ["/birth-sky", BirthSky], ["/family-sky", FamilySky], ["/synastry", SynastryStudio], ["/our-story", OurStory],
+  ["/first-sky", FirstSky], ["/zodiac-poster", ZodiacPoster], ["/moon-phase", MoonPhase],
+  ["/aura-claude", AuraClaudeStudio], ["/aura-studio", AuraStudio], ["/carousel-studio", CarouselStudio],
+  ["/rectification", RectificationStudio], ["/chart-studio", ChartStudio], ["/charts", NavamsaStudio], ["/human-design", HumanDesignStudio],
+];
+const DASHBOARD_ROUTES: [string, LazyPage][] = [
+  ["people", DashboardPeople], ["people/:id", DashboardPerson], ["orders", DashboardOrders],
+  ["orders/:id", DashboardOrder], ["library", DashboardLibrary], ["profile", DashboardProfile],
+];
+// Immersive full-screen skies (render their own glass Navbar).
+const IMMERSIVE_ROUTES: [string, LazyPage][] = [["/star-map", StarMap], ["/star-universe", StarUniverse]];
+
+/** Addresses that only redirect (the <Navigate> routes below). */
+const REDIRECTS = ["/aura", "/aura-generator", "/moodboard-studio", "/full", "/landing", "/overview", "/classic", "/rectify", "/btr", "/chart", "/wheel", "/navamsa", "/navamsa-studio", "/navamsa-chart", "/hd", "/human-design-studio", "/bodygraph", "/reading/*", "/reading", "/membership/*", "/membership", "/testimonials", "/waitlist", "/founding", "/join", "/subscribe", "/checkout/membership", "/members", "/my-astrology", "/member-portal", "/account", "/orders", "/profile", "/admin"];
+
+/** Loads the chunks the given path renders. main.tsx waits for this before the first render. */
+export function preloadRoute(pathname: string): Promise<unknown> {
+  const pages: LazyPage[] = [];
+  for (const [path, page] of [...PAPER_ROUTES, ...IMMERSIVE_ROUTES, ["/admin/newsletter", NewsletterCreator] as [string, LazyPage]]) {
+    if (matchPath({ path, end: true }, pathname)) pages.push(page);
+  }
+  if (matchPath({ path: "/dashboard", end: false }, pathname)) {
+    pages.push(DashboardLayout);
+    const child = DASHBOARD_ROUTES.find(([path]) => matchPath({ path: "/dashboard/" + path, end: true }, pathname));
+    pages.push(child ? child[1] : DashboardOverview);
+  }
+  // Nothing matched (and it is not a redirect address): the 404 page renders.
+  if (!pages.length && !REDIRECTS.some((path) => matchPath({ path, end: true }, pathname))) pages.push(NotFound);
+  return Promise.all(pages.map((page) => page.preload()));
+}
+
+/** While a page's chunk loads after a click, the old page stays (startTransition); this is only a floor. */
+const PageFallback = () => <main className="al-page" aria-busy="true" />;
+
 const PaperLayout = () => (
   <>
     <Navbar />
-    <Outlet />
+    <Suspense fallback={<PageFallback />}><Outlet /></Suspense>
     <FooterSection />
     <InstallAppNudge />
   </>
@@ -67,79 +125,32 @@ const PaperLayout = () => (
 
 const App = () => (
   <ThemeProvider attribute="class" defaultTheme="system" enableSystem storageKey="the-astrael-theme" disableTransitionOnChange>
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
       <SmoothScroll />
       <StarCursor />
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
+      <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <AuthProvider>
-          <RouteSeo />
-          <ArtworkCheckout />
+          <Suspense fallback={null}><RouteSeo /></Suspense>
+          <ArtworkCheckoutHost />
           <RouteErrorBoundary>
           <Routes>
-            {/* Paper pages: shared Navbar + footer */}
             <Route element={<PaperLayout />}>
-              <Route path="/" element={<Index />} />
-              <Route path="/horoscope" element={<Horoscope />} />
-              <Route path="/museum" element={<Museum />} />
-              <Route path="/shop" element={<Shop />} />
-              <Route path="/shop/:id" element={<ProductPage />} />
-              <Route path="/checkout" element={<Checkout />} />
-              <Route path="/letters" element={<Letters />} />
-              <Route path="/reviews" element={<Reviews />} />
-              <Route path="/design-library" element={<DesignLibrary />} />
-              <Route path="/app-waitlist" element={<Waitlist />} />
-              <Route path="/login" element={<LoginPage />} />
-              <Route path="/signup" element={<SignupPage />} />
+              {PAPER_ROUTES.map(([path, Page]) => <Route key={path} path={path} element={<Page />} />)}
               <Route path="/dashboard" element={<DashboardLayout />}>
                 <Route index element={<DashboardOverview />} />
-                <Route path="people" element={<DashboardPeople />} />
                 <Route path="people/new" element={<DashboardPerson key="new" />} />
-                <Route path="people/:id" element={<DashboardPerson />} />
-                <Route path="orders" element={<DashboardOrders />} />
-                <Route path="orders/:id" element={<DashboardOrder />} />
-                <Route path="library" element={<DashboardLibrary />} />
-                <Route path="profile" element={<DashboardProfile />} />
+                {DASHBOARD_ROUTES.map(([path, Page]) => <Route key={path} path={path} element={<Page />} />)}
               </Route>
-              <Route path="/sky-now" element={<SkyNow />} />
-              <Route path="/about" element={<AboutMe />} />
-              <Route path="*" element={<NotFound />} />
-
-              {/* Studios and tools. They sit inside the same shell as every
-                  other page: one Navbar, one footer, one theme. A page here
-                  must never render its own <Navbar /> or its own palette. */}
-              <Route path="/zodiac/:id" element={<ZodiacDetail />} />
-              <Route path="/vedic-chart" element={<VedicChart />} />
-              <Route path="/today" element={<TodaySky />} />
-              <Route path="/transits" element={<Transits />} />
-              <Route path="/astrocartography" element={<AstroCartography />} />
-              <Route path="/astro-poster" element={<AstroPoster />} />
-              <Route path="/moon-calendar" element={<MoonPhaseCalendar />} />
-              <Route path="/birth-sky" element={<BirthSky />} />
-              <Route path="/family-sky" element={<FamilySky />} />
-              <Route path="/synastry" element={<SynastryStudio />} />
-              <Route path="/our-story" element={<OurStory />} />
-              <Route path="/first-sky" element={<FirstSky />} />
-              <Route path="/zodiac-poster" element={<ZodiacPoster />} />
-              <Route path="/moon-phase" element={<MoonPhase />} />
               <Route path="/aura" element={<Navigate to="/aura-studio" replace />} />
-              <Route path="/aura-claude" element={<AuraClaudeStudio />} />
-              <Route path="/aura-studio" element={<AuraStudio />} />
               <Route path="/aura-generator" element={<Navigate to="/aura-studio" replace />} />
-              <Route path="/carousel-studio" element={<CarouselStudio />} />
               <Route path="/moodboard-studio" element={<Navigate to="/carousel-studio" replace />} />
-              <Route path="/rectification" element={<RectificationStudio />} />
-              <Route path="/chart-studio" element={<ChartStudio />} />
-              <Route path="/charts" element={<NavamsaStudio />} />
-              <Route path="/human-design" element={<HumanDesignStudio />} />
+              <Route path="*" element={<NotFound />} />
             </Route>
 
-            {/* Immersive full-screen skies (render their own glass Navbar) */}
-            <Route path="/star-map" element={<StarMap />} />
-            <Route path="/star-universe" element={<StarUniverse />} />
+            {IMMERSIVE_ROUTES.map(([path, Page]) => (
+              <Route key={path} path={path} element={<Suspense fallback={null}><Page /></Suspense>} />
+            ))}
 
+            {/* Old and short addresses. public/_redirects answers the same paths with a 301 first. */}
             <Route path="/full" element={<Navigate to="/" replace />} />
             <Route path="/landing" element={<Navigate to="/" replace />} />
             <Route path="/overview" element={<Navigate to="/" replace />} />
@@ -176,15 +187,13 @@ const App = () => (
             {/* Signed-in only */}
             <Route path="/admin" element={<Navigate to="/admin/newsletter" replace />} />
             <Route path="/admin/newsletter" element={
-              <ProtectedRoute><NewsletterCreator /></ProtectedRoute>
+              <ProtectedRoute><Suspense fallback={null}><NewsletterCreator /></Suspense></ProtectedRoute>
             } />
 
           </Routes>
           </RouteErrorBoundary>
         </AuthProvider>
       </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
   </ThemeProvider>
 );
 

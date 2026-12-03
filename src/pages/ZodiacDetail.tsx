@@ -1,30 +1,22 @@
 import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { zodiacSigns } from "@/data/zodiacData";
 import ConstellationSVG from "@/components/ConstellationSVG";
 import AstroSymbolSVG from "@/components/AstroSymbolSVG";
 import { rashiNames } from "./Horoscope";
 import DailyHoroscope from "@/components/DailyHoroscope";
+import NotFound from "./NotFound";
 
 const ZodiacDetail = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const sign = zodiacSigns.find((s) => s.id === id);
 
-  if (!sign) {
-    return (
-      <div className="al-studio">
-        <p className="text-muted-foreground text-sm">Sign not found</p>
-      </div>
-    );
-  }
+  if (!sign) return <NotFound />;
 
   return (
     <div className="al-studio">
-      <button type="button" onClick={() => navigate("/horoscope")} className="inline-flex items-center gap-2 text-sm mb-8">
-        <ArrowLeft size={15} />
-        <span className="al-link">Back to horoscope</span>
-      </button>
+      <Breadcrumbs />
 
       <div className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] gap-8 items-start mb-12">
         <header className="al-studio-head mb-0">

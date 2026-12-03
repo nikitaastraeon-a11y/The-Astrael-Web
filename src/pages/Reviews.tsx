@@ -5,8 +5,10 @@ import NightSky from "@/components/sky/NightSky";
 import TwilightSky from "@/components/sky/TwilightSky";
 import ShootingStars from "@/components/sky/ShootingStars";
 import Star from "@/components/sky/Star";
-import { reviews, reviewStats, type Review } from "@/data/reviews";
+import { listReviews, reviewStats, type Review } from "@/lib/catalog";
 import "./Reviews.css";
+
+const reviews = listReviews();
 
 // Reviews: a night of voices. Every review is a star in the opening sky; then the numbers,
 // the themes readers keep returning to, one review read slowly, the full library, and dusk.
