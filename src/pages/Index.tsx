@@ -11,9 +11,8 @@ import { ContactSection, FaqSection, FoundersSection, LettersTeaser, MethodSecti
 import { reviewStats } from "@/data/reviews";
 import { WaitlistBenefits, WaitlistForm } from "./Community";
 
-// Home page order follows the visitor's questions: curiosity (hero),
-// then the tool bento sitting on the hero's edge, trust (reviews), comprehension (what is it),
-// a first personal result (preview), readings, museum, letters, method, founders, app waitlist, add-to-home-screen steps, the FAQ and a contact form.
+// Home page order: hero, Start here (tool bento), Astrology simply (method),
+// Meet the founders, reviews, app early access, letters, then the FAQ and a contact form.
 
 export default function Index() {
   const { total, avg } = reviewStats();
@@ -35,6 +34,10 @@ export default function Index() {
 
       <FeatureBento />
 
+      <MethodSection />
+
+      <FoundersSection />
+
       <TestimonialsSection />
 
       {/* Hidden for now: What is The Astrael?, Discover your personal sky, Personal readings, The Astrael Museum
@@ -47,12 +50,6 @@ export default function Index() {
       <MuseumShowcase />
       */}
 
-      <LettersTeaser />
-
-      <MethodSection />
-
-      <FoundersSection />
-
       <section className="al-wait al-window">
         <DaySky />
         <div>
@@ -63,6 +60,8 @@ export default function Index() {
         </div>
         <WaitlistForm />
       </section>
+
+      <LettersTeaser />
 
       <FaqSection />
 
