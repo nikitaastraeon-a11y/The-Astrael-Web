@@ -1,3 +1,4 @@
+import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { etsyListings } from "@/data/etsySnapshot";
 import { FOUNDERS } from "@/data/founders";
@@ -197,6 +198,97 @@ export function FaqSection() {
             <p>{f.a}</p>
           </details>
         ))}
+      </div>
+    </section>
+  );
+}
+
+/* Contact: pick a topic, write a line, and it opens your own mail app with everything filled in.
+   No backend yet, so nothing is stored; the copy button covers browsers without a mail app. */
+export const CONTACT_EMAIL = "hello@theastrael.com";
+
+const TOPICS = [
+  { id: "reading", label: "A reading or order", hint: "Include your order number if you have one, and we’ll find it quickly." },
+  { id: "letters", label: "Letters membership", hint: "Questions about plans, changing your details, or pausing a month." },
+  { id: "birth-time", label: "My birth time", hint: "Not sure of the time? Tell us what you know and where it came from." },
+  { id: "app", label: "The app", hint: "Ideas, early access, or something you’d love the app to do." },
+  { id: "together", label: "Working together", hint: "Press, collaborations, wholesale prints or events." },
+  { id: "other", label: "Something else", hint: "Anything at all. A real person reads every message." },
+];
+
+export function ContactSection() {
+  const [topicId, setTopicId] = useState(TOPICS[0].id);
+  const [sent, setSent] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const topic = TOPICS.find((t) => t.id === topicId) ?? TOPICS[0];
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const f = new FormData(event.currentTarget);
+    const name = String(f.get("name") ?? "").trim();
+    const email = String(f.get("email") ?? "").trim();
+    const message = String(f.get("message") ?? "").trim();
+    const subject = `${topic.label}${name ? ` from ${name}` : ""}`;
+    const body = `${message}\n\n${name}${email ? `\n${email}` : ""}`;
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setSent(true);
+  }
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  return (
+    <section className="al-section" id="contact" aria-labelledby="contact-title">
+      <div className="al-contact">
+        <header>
+          <p className="al-eyebrow">Contact us</p>
+          <h2 id="contact-title">Write to us. A person reads it.</h2>
+          <p className="al-section-lede">Nikita and Rounak answer every message themselves, usually within two days.</p>
+          <dl className="al-contact-facts">
+            <div><dt className="al-label">Email</dt><dd><a className="al-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></dd></div>
+            <div><dt className="al-label">Replies</dt><dd>Within two days, Monday to Saturday</dd></div>
+          </dl>
+        </header>
+
+        <div className="al-contact-card">
+          {sent ? (
+            <div role="status" className="al-contact-done">
+              <p className="al-label">Almost there</p>
+              <h3>Your mail app should be open with your message.</h3>
+              <p>Press send there and it reaches us. If nothing opened, copy our address and write from any inbox.</p>
+              <div className="al-actions">
+                <button type="button" className="al-btn al-ghost" onClick={copy}>{copied ? "Copied" : "Copy email address"}</button>
+                <button type="button" className="al-link" onClick={() => setSent(false)}>Write another message</button>
+              </div>
+            </div>
+          ) : (
+            <form className="al-form" onSubmit={submit}>
+              <fieldset className="al-contact-topics">
+                <legend className="al-label">What’s it about?</legend>
+                <div className="al-chips">
+                  {TOPICS.map((t) => (
+                    <button key={t.id} type="button" aria-pressed={t.id === topicId} onClick={() => setTopicId(t.id)}>{t.label}</button>
+                  ))}
+                </div>
+                <small aria-live="polite">{topic.hint}</small>
+              </fieldset>
+              <div className="al-contact-row">
+                <label>Your name<input name="name" autoComplete="name" required /></label>
+                <label>Your email<input name="email" type="email" autoComplete="email" required /></label>
+              </div>
+              <label>Your message<textarea name="message" rows={5} required placeholder="Write as much or as little as you like." /></label>
+              <button className="al-btn" type="submit">Write to us</button>
+              <small>This opens your own mail app with your message ready to send. Nothing is stored on this site.</small>
+            </form>
+          )}
+        </div>
       </div>
     </section>
   );

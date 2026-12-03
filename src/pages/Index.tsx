@@ -7,14 +7,14 @@ import FeatureBento from "@/components/home/FeatureBento";
 // import SkyPreview from "@/components/home/SkyPreview"; // hidden for now
 import InstallAppSection from "@/components/home/InstallAppSection";
 // ReadingsShowcase and WhatIsAstrael are hidden from the home page for now.
-import { FaqSection, FoundersSection, LettersTeaser, MethodSection } from "@/components/home/HomeSections";
+import { ContactSection, FaqSection, FoundersSection, LettersTeaser, MethodSection } from "@/components/home/HomeSections";
 // import { ReadingsShowcase, WhatIsAstrael } from "@/components/home/HomeSections";
 import { reviewStats } from "@/data/reviews";
 import { WaitlistBenefits, WaitlistForm } from "./Community";
 
 // Home page order follows the visitor's questions: curiosity (hero),
 // then the tool bento sitting on the hero's edge, trust (reviews), comprehension (what is it),
-// a first personal result (preview), readings, museum, letters, method, founders, app waitlist, add-to-home-screen steps and the FAQ.
+// a first personal result (preview), readings, museum, letters, method, founders, app waitlist, add-to-home-screen steps, the FAQ and a contact form.
 
 export default function Index() {
   const { total, avg } = reviewStats();
@@ -68,6 +68,8 @@ export default function Index() {
       <InstallAppSection />
 
       <FaqSection />
+
+      <ContactSection />
     </main>
   );
 }
