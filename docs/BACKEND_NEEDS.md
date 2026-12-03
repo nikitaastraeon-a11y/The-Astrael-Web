@@ -62,7 +62,7 @@ Mock: "Complete demo payment" button and a non-payable sample UPI QR.
 Visitors cannot choose a currency; it follows their location.
 Now (frontend only): `detectRegion()` in `commerce.ts` calls **https://api.country.is** (free, no key, returns `{ "country": "IN" }`) once per 12 hours and caches the result; until it answers, the device timezone and locale are used. `NEXT_PUBLIC_MOCK_IP_COUNTRY` forces a country for testing.
 - Note: this sends the visitor's IP address to country.is. Replace it with our own endpoint.
-- Backend: `GET /geo` → `{ "country": "IN" }`, read from the `x-vercel-ip-country` header (Vercel Edge Middleware or a function). Swap the URL in `detectRegion()`.
+- Backend: `GET /geo` → `{ "country": "IN" }`, read from the `CF-IPCountry` header (a Cloudflare Worker or Pages Function). Swap the URL in `detectRegion()`.
 - Backend: live exchange rates (`GET /rates`), or prices set per currency. Today `regions` has fixed demo rates.
 - **Charge in the same currency that was shown**, and decide the country on the server too (the browser value can be changed).
 

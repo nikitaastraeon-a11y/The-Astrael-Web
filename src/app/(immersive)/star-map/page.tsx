@@ -10,7 +10,7 @@ export default function Route() {
   return (
     <>
       <JsonLd path="/star-map" />
-      <AfterHydration>
+      <AfterHydration fallback={<PageStub path="/star-map" />}>
         <Page />
       </AfterHydration>
     </>

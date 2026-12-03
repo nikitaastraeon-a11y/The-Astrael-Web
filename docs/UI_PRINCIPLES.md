@@ -80,25 +80,12 @@ The working budget is **four pieces of new information per viewport** (Cowan's
 
 ## Verifying a UI change
 
-**Build with the local binary, not `npx vite build`.** `npx vite build` was
-observed resolving to some other cached `vite@8.2.0` (rolldown-based) instead
-of this project's actual `vite@5.4.19`, and failing with
-`[UNRESOLVED_ENTRY] Cannot resolve entry module index.html` despite
-`index.html` existing right there in the project root. `npx which vite`
-still reported the correct local path, so the mismatch is somewhere in npx's
-own resolution, not a real project problem. Use:
-
-```bash
-./node_modules/.bin/vite build
-```
-
-which built cleanly on the first try when `npx vite build` failed on the
-same source tree.
+Build with `npm run build` (static site in `out/`), then serve it, e.g. `npx wrangler pages dev out`.
 
 Headless Chrome works for screenshots:
 
 ```bash
-cd dist && python3 -m http.server 4173 &
+cd out && python3 -m http.server 4173 &
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
   --disable-gpu --hide-scrollbars --window-size=1440,900 \
   --screenshot=out.png --virtual-time-budget=9000 http://localhost:4173/
@@ -108,7 +95,7 @@ Two gotchas that will waste your time:
 
 1. **Theme comes from `localStorage` and defaults to dark.** To capture light
    mode, inject `<script>localStorage.setItem("theme","light")</script>` into
-   `dist/index.html`, then rebuild afterwards to discard it.
+   `out/index.html`, then rebuild afterwards to discard it.
 2. **framer-motion entrance animations never settle under
    `--virtual-time-budget`.** Elements sit at `opacity: 0` and look missing when
    they are actually fine. Inject
