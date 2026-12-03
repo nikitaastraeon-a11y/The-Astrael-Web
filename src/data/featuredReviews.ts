@@ -1,8 +1,8 @@
 // Hand-picked from etsyReviews.json for the home page review wall.
 // Words are verbatim (only line breaks joined); all are 5-star. "Sign in with Apple user"
-// shows as "Verified buyer". To add one, copy it from etsyReviews.json unchanged.
+// shows as "Etsy buyer". To add one, copy it from etsyReviews.json unchanged.
 export const featuredReviews: { name: string; text: string }[] = [
-  { name: "Verified buyer", text: "Nikita responds so quickly and with such kindness to every question, even the silly ones! The report was thoughtful, detailed, and delivered very quickly. I’m really happy with the experience, and I’ve already recommended Nikita to some friends." },
+  { name: "Etsy buyer", text: "Nikita responds so quickly and with such kindness to every question, even the silly ones! The report was thoughtful, detailed, and delivered very quickly. I’m really happy with the experience, and I’ve already recommended Nikita to some friends." },
   { name: "Liliia", text: "So much of this felt incredibly accurate. I had so many “wow, that’s exactly me” moments while reading, especially with some of the more specific details. I really loved this reading." },
   { name: "Sarlascht", text: "Very insightful and helpful. It opened my eyes to aspects of myself I had not fully acknowledged before, and it encouraged me to honestly face some difficult truths. Highly recommended." },
   { name: "Crystal", text: "This chart gave me a much deeper understanding of myself. The insights were truly profound. Highly recommend it!" },

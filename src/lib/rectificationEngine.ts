@@ -648,7 +648,7 @@ export function runRectification(
 // ── Sample Presets ─────────────────────────────────────────────────────────
 
 export const SAMPLE_BELIZE_PRESET = {
-  name: "Belize 1994 Case Study",
+  name: "Example (Belize, 1994)",
   birth: {
     year: 1994,
     month: 6,

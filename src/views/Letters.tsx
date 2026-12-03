@@ -61,7 +61,7 @@ export function Letters() {
       {active ? <section className="letters-plan" id="your-letters">
         <p className="al-eyebrow">{planName(plan.id).name}</p>
         <h2>Your digital collection</h2>
-        <p>Your demo subscription is saved in this browser. Your collectibles and print arrive with each edition.</p>
+        <p>Your membership is active. Your collectibles and print arrive with each edition.</p>
         <Link className="al-link" to="/moon-calendar">Open your sky calendar</Link>
       </section> : <section className="letters-plan" id="plans">
         <fieldset className="letters-choose">
@@ -81,7 +81,7 @@ export function Letters() {
         <ul className="letters-terms">
           <li><b>Billing:</b> once a month, the same amount, until you cancel.</li>
           <li><b>Delivery:</b> the monthly edition on the 1st; weekly letters every Saturday.</li>
-          <li><b>Cancel:</b> any time from your account; you keep the month you paid for.</li>
+          <li><b>Cancel:</b> any time by writing to us; you keep the month you paid for. <Link className="al-link" to="/refund-policy">Refund policy</Link></li>
           <li><b>Who writes it:</b> your chart is calculated by our software; the letters and answers are written by Nikita.</li>
         </ul>
       </section>}
@@ -100,7 +100,7 @@ export function Letters() {
     </section>
     <div className="letters-sample">
       <article className="al-letter">
-        <p className="al-eyebrow">{active ? "Your demo edition" : "Inside a sample letter"}</p>
+        <p className="al-eyebrow">{active ? "Your edition" : "Inside a sample letter"}</p>
         <small className="letters-sample-note">Sample only. Your letter uses your own placements.</small>
         <h2>Dear {active && profile ? profile.full_name.split(" ")[0] : "stargazer"},</h2>
         <p>Mercury moves into your 10th house on the 9th, the part of your chart that governs work and reputation. Your Mercury sits in Virgo, so you do your best thinking when things are specific, not grand.</p>

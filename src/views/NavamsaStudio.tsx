@@ -1,4 +1,5 @@
 "use client";
+import { Link } from "@/lib/router";
 import React, { useState, useRef } from "react";
 import { unlockArtwork } from "@/lib/commerce";
 import { ChartLayoutPicker, type ChartLayout } from "@/components/vedic/ChartLayout";
@@ -157,8 +158,8 @@ export default function NavamsaStudio() {
         <p className="al-eyebrow">Navamsa · D9</p>
         <h1>The Navamsa studio</h1>
         <p>
-          Explore sample Vedic birth charts, trace a planet through its ninth division, and choose a
-          layout for your chart.
+          Explore example Vedic charts, trace a planet through its ninth division, and choose a
+          layout. To see your own Navamsa, <Link className="al-link" to="/vedic-chart">create your birth chart</Link>.
         </p>
       </header>
 
@@ -183,8 +184,8 @@ export default function NavamsaStudio() {
 
       {/* Sample chart picker */}
       <section className="al-panel mb-8">
-        <h2>Sample chart</h2>
-        <div className="al-tabs !mb-0 !border-b-0" role="group" aria-label="Sample chart">
+        <h2>Example charts</h2>
+        <div className="al-tabs !mb-0 !border-b-0" role="group" aria-label="Example charts">
           {NAVAMSA_PRESETS.map((p) => (
             <button
               key={p.id}

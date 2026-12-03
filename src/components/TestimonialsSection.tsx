@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { etsyShopUrl } from "@/data/etsySnapshot";
 import { Link } from "@/lib/router";
 import TwilightSky from "@/components/sky/TwilightSky";
 import ShootingStars from "@/components/sky/ShootingStars";
@@ -81,7 +82,7 @@ export default function TestimonialsSection() {
       <header className="al-review-head">
         <h2 id="reviews-title">From Nikita’s readers</h2>
         <p className="al-reviews-more">
-          <span><b>{avg.toFixed(2)}</b> out of 5 from {total} verified reviews.</span>
+          <span><b>{avg.toFixed(2)}</b> out of 5 from {total} reviews on <a className="al-link" href={etsyShopUrl} target="_blank" rel="noopener noreferrer">Etsy</a>.</span>
           <Link className="al-link" to="/reviews">Read every review</Link>
         </p>
       </header>

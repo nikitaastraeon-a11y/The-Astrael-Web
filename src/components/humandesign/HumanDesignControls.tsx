@@ -1,10 +1,15 @@
 import { useAuth } from "@/contexts/AuthContext";
 import { searchCities } from "@/lib/birthsky/geocode";
 import React, { useState } from "react";
-import {
-  HumanDesignChartData,
-  HUMAN_DESIGN_PRESETS,
-} from "./humanDesignData";
+import { HumanDesignChartData } from "./humanDesignData";
+import { exampleChart, HUMAN_DESIGN_EXAMPLES } from "@/lib/humanDesign";
+
+const typeLabel = (type: string) => type.charAt(0) + type.slice(1).toLowerCase();
+/** "Ra Uru Hu (5/1 Manifestor)", from the calculated chart so the label always matches it. */
+const EXAMPLE_OPTIONS = HUMAN_DESIGN_EXAMPLES.map((ex) => {
+  const chart = exampleChart(ex.id)!;
+  return { id: ex.id, label: `${ex.name} (${chart.profile} ${typeLabel(chart.type)})` };
+});
 import {
   Sparkles,
   Download,
@@ -38,6 +43,7 @@ interface HumanDesignControlsProps {
   onExportPDF: () => void;
   onCopyJSON: () => void;
   isCalculating?: boolean;
+  error?: string;
 }
 
 
@@ -50,14 +56,16 @@ export const HumanDesignControls: React.FC<HumanDesignControlsProps> = ({
   onExportPDF,
   onCopyJSON,
   isCalculating = false,
+  error = "",
 }) => {
   const { profile } = useAuth();
   const birth = profile?.birth;
   // Form fields
-  const [name, setName] = useState(profile?.full_name || currentData.name || "Aria Winter");
-  const [date, setDate] = useState(birth?.date || currentData.birthDate || "1994-11-18");
-  const [time, setTime] = useState(birth?.time || currentData.birthTime || "16:22");
-  const [placeQuery, setPlaceQuery] = useState(birth?.city || currentData.birthPlace || "New York, NY, USA");
+  // Prefilled only from the visitor's own saved details, never from an example chart.
+  const [name, setName] = useState(profile?.full_name || "");
+  const [date, setDate] = useState(birth?.date || "");
+  const [time, setTime] = useState(birth?.time || "");
+  const [placeQuery, setPlaceQuery] = useState(birth?.city || "");
 
   // Geocoding autocompletion state
   const [geoResults, setGeoResults] = useState<any[]>([]);
@@ -66,13 +74,14 @@ export const HumanDesignControls: React.FC<HumanDesignControlsProps> = ({
     lat: number;
     lng: number;
     tz?: string;
-  } | null>(birth ? { lat: birth.lat, lng: birth.lng, tz: birth.timezone } : currentData.coordinates ? { ...currentData.coordinates, tz: currentData.timezone } : null);
+  } | null>(birth ? { lat: birth.lat, lng: birth.lng, tz: birth.timezone } : null);
 
   const [copiedJson, setCopiedJson] = useState(false);
 
   // Search geocoding
   const handleSearchPlace = async (q: string) => {
     setPlaceQuery(q);
+    setSelectedCoords(null); // a typed place must be chosen again from the list
     if (q.trim().length < 3) {
       setGeoResults([]);
       return;
@@ -126,17 +135,16 @@ export const HumanDesignControls: React.FC<HumanDesignControlsProps> = ({
         </label>
         <select
           id="hd-preset"
-          value={currentData.id}
+          value={EXAMPLE_OPTIONS.some((o) => o.id === currentData.id) ? currentData.id : ""}
           onChange={(e) => onSelectPreset(e.target.value)}
-          aria-label="Quick Verified Presets"
           className="al-input"
         >
-          <option value="aria_winter">Aria Winter (2/5 Manifesting Generator)</option>
-          <option value="ra_uru_hu">Ra Uru Hu (5/1 Splenic Manifestor)</option>
-          <option value="carl_jung">Carl Gustav Jung (2/4 Emotional Generator)</option>
-          <option value="barack_obama">Barack Obama (6/2 Emotional Projector)</option>
-          <option value="sandra_bullock">Sandra Bullock (2/4 Lunar Reflector)</option>
+          <option value="" disabled>Choose an example…</option>
+          {EXAMPLE_OPTIONS.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
         </select>
+        {EXAMPLE_OPTIONS.some((o) => o.id === currentData.id) && (
+          <p className="al-fine mt-2">Showing an example. Enter your birth details below for your own bodygraph.</p>
+        )}
       </div>
 
       {/* Birth details */}
@@ -154,7 +162,7 @@ export const HumanDesignControls: React.FC<HumanDesignControlsProps> = ({
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. Aria Winter"
+              placeholder="Your name"
               className="al-input !pl-9 placeholder:text-muted-foreground"
             />
           </div>
@@ -168,6 +176,7 @@ export const HumanDesignControls: React.FC<HumanDesignControlsProps> = ({
             <input
               id="hd-date"
               type="date"
+              required
               value={date}
               onChange={(e) => setDate(e.target.value)}
               className="al-input !px-2 text-sm"
@@ -181,6 +190,7 @@ export const HumanDesignControls: React.FC<HumanDesignControlsProps> = ({
             <input
               id="hd-time"
               type="time"
+              required
               value={time}
               onChange={(e) => setTime(e.target.value)}
               className="al-input !px-2 text-sm"
@@ -231,6 +241,7 @@ export const HumanDesignControls: React.FC<HumanDesignControlsProps> = ({
         <button type="submit" disabled={isCalculating} className="al-btn w-full">
           {isCalculating ? "Calculating bodygraph..." : "Calculate bodygraph"}
         </button>
+        {error && <p role="alert" className="al-error text-sm">{error}</p>}
       </form>
 
       {/* Chart facts */}

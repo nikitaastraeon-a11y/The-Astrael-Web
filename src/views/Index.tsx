@@ -1,5 +1,6 @@
 "use client";
 import { Link } from "@/lib/router";
+import { etsyShopUrl } from "@/data/etsySnapshot";
 import TestimonialsSection from "@/components/TestimonialsSection";
 // import MuseumShowcase from "@/components/MuseumShowcase"; // hidden for now
 import Atmosphere from "@/components/sky/Atmosphere";
@@ -29,7 +30,7 @@ export default function Index() {
             <Link className="al-btn al-ghost" to="/star-map">Explore today’s sky</Link>
           </div>
           <p className="al-hero-note-free">Free to explore. Made personal to you.</p>
-          {total > 0 && <p className="al-hero-proof"><span aria-hidden="true">★★★★★</span> {avg.toFixed(2)} out of 5 from {total} verified reviews</p>}
+          {total > 0 && <p className="al-hero-proof"><span aria-hidden="true">★★★★★</span> {avg.toFixed(2)} out of 5 from {total} reviews on <a className="al-link" href={etsyShopUrl} target="_blank" rel="noopener noreferrer">Etsy</a></p>}
         </div>
       </section>
 

@@ -1,48 +1,27 @@
 "use client";
-import { useState, type FormEvent } from "react";
 import { Link } from "@/lib/router";
 import NightSky from "@/components/sky/NightSky";
 import { useAuth } from "@/contexts/AuthContext";
-import { normalizeEmail, readDemo, writeDemo } from "@/lib/demoStore";
+import { API_URL } from "@/lib/env";
+import { CONTACT_EMAIL } from "@/lib/contact";
+import { CheckoutWaitlist } from "@/components/checkout/CheckoutWaitlist";
 
-type Entry = { email: string };
-const getEntries = () => readDemo<Entry[]>("app-waitlist", []);
+const APP_COPY = {
+  intro: "Be among the first to explore The Astrael app.",
+  cta: "Get early access",
+  done: "when the app is ready",
+};
 
+/** App waitlist sign-up. Without the commerce API (NEXT_PUBLIC_API_URL) it offers email instead, so no sign-up is lost. */
 export function WaitlistForm() {
   const { profile } = useAuth();
-  const [joined, setJoined] = useState("");
-  const [error, setError] = useState("");
-  const saved = profile
-    ? getEntries().find(entry => normalizeEmail(entry.email) === normalizeEmail(profile.email))?.email
-    : joined;
-
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const fields = new FormData(event.currentTarget);
-    const email = normalizeEmail(profile?.email ?? String(fields.get("email")));
-    const entries = getEntries();
-    try {
-      if (!entries.some(entry => normalizeEmail(entry.email) === email)) {
-        writeDemo("app-waitlist", [...entries, { email }]);
-      }
-      setJoined(email);
-      setError("");
-    } catch {
-      setError("Your browser couldn’t save your entry. Allow site storage and try again.");
-    }
-  }
-
-  if (saved) {
-    return <p role="status" className="al-note">Your waitlist entry for <strong>{saved}</strong> is saved in this browser.</p>;
-  }
-
+  if (API_URL) return <CheckoutWaitlist source="app" copy={APP_COPY} defaultEmail={profile?.email} />;
+  const href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("The Astrael app waitlist")}`;
   return (
-    <form className="al-form" onSubmit={submit}>
-      <label>Your email address<input name="email" type="email" autoComplete="email" required defaultValue={profile?.email ?? ""} readOnly={!!profile} /></label>
-      <button className="al-btn" type="submit">Get early access</button>
-      <small>Be among the first to explore The Astrael. Waitlist entries are saved in this browser for now.</small>
-      {error && <p role="alert">{error}</p>}
-    </form>
+    <div className="al-form">
+      <a className="al-btn" href={href}>Get early access</a>
+      <small>Write to {CONTACT_EMAIL} and we’ll tell you when the app is ready.</small>
+    </div>
   );
 }
 

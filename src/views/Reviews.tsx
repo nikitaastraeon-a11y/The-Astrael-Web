@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { etsyShopUrl } from "@/data/etsySnapshot";
 import { Link } from "@/lib/router";
 import { animate, motion, useInView, useMotionValue, useScroll, useTransform, type MotionValue } from "framer-motion";
 import NightSky from "@/components/sky/NightSky";
@@ -109,7 +110,7 @@ function Summary({ stats }: { stats: ReturnType<typeof reviewStats> }) {
       <motion.div className="rv-score" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .7, ease }}>
         <strong><CountUp to={stats.avg} decimals={2} /></strong>
         <Stars rating={Math.round(stats.avg)} />
-        <span><CountUp to={stats.total} /> verified reviews since {fmtDate(stats.since).replace(/ \d+,/, "")}</span>
+        <span><CountUp to={stats.total} /> reviews on Etsy since {fmtDate(stats.since).replace(/ \d+,/, "")}</span>
       </motion.div>
       <dl className="rv-bars">
         {stats.byStar.map(({ star, count }, i) => (
@@ -222,7 +223,7 @@ function Library({ theme, setTheme }: { theme: ThemeKey | null; setTheme: (k: Th
       <header>
         <p className="al-eyebrow"><Star size={12} />Every review</p>
         <h2>Shown word for word, emoji and all</h2>
-        <p>Every review here was left by a buyer of Nikita’s readings. Nothing is edited or left out.</p>
+        <p>Every review here was left on Nikita’s <a className="al-link" href={etsyShopUrl} target="_blank" rel="noopener noreferrer">Etsy shop</a> by a buyer of her readings. None are left out.</p>
       </header>
 
       <div className="rv-tools" role="search">
@@ -254,7 +255,7 @@ function Library({ theme, setTheme }: { theme: ThemeKey | null; setTheme: (k: Th
             {r.text
               ? <blockquote>{r.text.split(/\n+/).map((line, j) => <p key={j}>{highlight(line, q)}</p>)}</blockquote>
               : <p className="rv-none">Left {r.rating} stars without a written review.</p>}
-            <footer><b>{r.name}</b> · <time dateTime={r.date}>{fmtDate(r.date)}</time> · verified buyer</footer>
+            <footer><b>{r.name}</b> · <time dateTime={r.date}>{fmtDate(r.date)}</time> · Etsy buyer</footer>
           </motion.li>
         ))}
       </ol>

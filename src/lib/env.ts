@@ -4,8 +4,14 @@ export type AppEnv = "production" | "staging" | "qa" | "dev";
 export const APP_ENV: AppEnv = (process.env.NEXT_PUBLIC_APP_ENV as AppEnv | undefined) ?? "dev";
 export const IS_PROD = APP_ENV === "production";
 
-/** Checkout takes payments only when this is "true". Until then checkout collects waitlist emails. */
-export const PAYMENTS_OPEN = process.env.NEXT_PUBLIC_PAYMENTS_OPEN === "true";
+/**
+ * Checkout takes payments only when this is "true". Until then every buy button leads to
+ * "Payments are coming soon" (PaymentsComingSoon).
+ * The pay step in views/Checkout.tsx is still a demo: no money moves, it only unlocks the item
+ * in this browser. So production keeps payments closed whatever the env says, until the real
+ * provider (Dodo Payments) is wired in. Remove `!IS_PROD &&` in that same change.
+ */
+export const PAYMENTS_OPEN = !IS_PROD && process.env.NEXT_PUBLIC_PAYMENTS_OPEN === "true";
 /** The Astrael commerce API (waitlist, catalogue, orders). No trailing slash. */
 export const API_URL = ((process.env.NEXT_PUBLIC_API_URL as string | undefined) || "").replace(/\/+$/, "");
 /**

@@ -374,8 +374,8 @@ export interface NavamsaChartPreset {
 export const NAVAMSA_PRESETS: NavamsaChartPreset[] = [
   {
     id: "krishna_mystic",
-    title: "The Mystic Sage & Artist",
-    subtitle: "Lord Sri Krishna Archetype · Pure Transcendental Grace",
+    title: "The sage and artist",
+    subtitle: "A spiritual, creative Navamsa",
     archetype: "Spiritual Devotion & Creative Enlightenment",
     birthSummary: "Taurus Ascendant · Rohini Nakshatra · Vargottama Moon",
     d1AscendantSignId: 2, // Taurus
@@ -570,8 +570,8 @@ export const NAVAMSA_PRESETS: NavamsaChartPreset[] = [
 
   {
     id: "sovereign_leader",
-    title: "The Sovereign Empress / Leader",
-    subtitle: "Royal Raj Yoga · Leo to Aries Dharma Alignment",
+    title: "The leader",
+    subtitle: "A Raj yoga chart, Leo to Aries",
     archetype: "Visionary Leadership & High Governance",
     birthSummary: "Leo Ascendant D1 · Aries Navamsa Lagna · Exalted Sun & Mars",
     d1AscendantSignId: 5, // Leo
@@ -766,8 +766,8 @@ export const NAVAMSA_PRESETS: NavamsaChartPreset[] = [
 
   {
     id: "sacred_union",
-    title: "The Sacred Union & Kalyana",
-    subtitle: "D9 Marriage Harmony & Soul Mirror · Venusian Balance",
+    title: "The partnership",
+    subtitle: "A Navamsa read for marriage, with a strong Venus",
     archetype: "Divine Partnership & Aesthetic Grace",
     birthSummary: "Libra Navamsa Lagna · Venus & Jupiter in Harmonious Aspect",
     d1AscendantSignId: 7, // Libra
@@ -962,8 +962,8 @@ export const NAVAMSA_PRESETS: NavamsaChartPreset[] = [
 
   {
     id: "modern_visionary",
-    title: "The Modern Cyber-Visionary",
-    subtitle: "Aquarius Innovation · Sasa Yoga & Cryptographic Mind",
+    title: "The innovator",
+    subtitle: "Aquarius emphasis with Sasa yoga",
     archetype: "System Architect & Humanitarian Tech Pioneer",
     birthSummary: "Aquarius Navamsa Lagna · Saturn in 1st · Mercury Exalted in 8th",
     d1AscendantSignId: 11, // Aquarius

@@ -2,7 +2,6 @@
 import React, { useState, useRef } from "react";
 import { unlockArtwork } from "@/lib/commerce";
 import {
-  HUMAN_DESIGN_PRESETS,
   HumanDesignChartData,
   CENTER_MEANINGS,
   GATE_NAMES,
@@ -26,12 +25,33 @@ import {
   Copy,
   Download,
 } from "lucide-react";
-import { astraeonApi } from "@/lib/astraeonApi";
+import { calculateHumanDesign, exampleChart } from "@/lib/humanDesign";
+import { resolveUtcOffsetHours } from "@/lib/birthsky/geocode";
+import { useAuth } from "@/contexts/AuthContext";
+
+/** Local wall-clock birth time in an IANA time zone, as a UTC instant. */
+function birthUtc(date: string, time: string, timeZone: string): Date {
+  const offsetHours = resolveUtcOffsetHours(date, time, timeZone);
+  const [y, m, d] = date.split("-").map(Number);
+  const [hh, mm] = time.split(":").map(Number);
+  return new Date(Date.UTC(y, m - 1, d, hh, mm) - offsetHours * 3600000);
+}
 
 export default function HumanDesignStudio() {
-  const [currentChart, setCurrentChart] = useState<HumanDesignChartData>(
-    HUMAN_DESIGN_PRESETS.aria_winter
-  );
+  const { profile } = useAuth();
+  // Start from the visitor's saved birth details; otherwise show a labelled example chart.
+  const [currentChart, setCurrentChart] = useState<HumanDesignChartData>(() => {
+    const b = profile?.birth;
+    if (profile && b?.timezone) {
+      try {
+        return calculateHumanDesign(birthUtc(b.date, b.time, b.timezone), {
+          id: "mine", name: profile.full_name, birthDate: b.date, birthTime: b.time, birthPlace: b.city, lat: b.lat, lng: b.lng, timezone: b.timezone,
+        });
+      } catch { /* fall through to the example */ }
+    }
+    return exampleChart("ra_uru_hu")!;
+  });
+  const [formError, setFormError] = useState("");
   const [selectedCenter, setSelectedCenter] = useState<string | null>("Throat");
   const [selectedGate, setSelectedGate] = useState<number | null>(null);
 
@@ -95,7 +115,7 @@ export default function HumanDesignStudio() {
 
   // ── Preset Selector ──
   const handleSelectPreset = (presetId: string) => {
-    const preset = HUMAN_DESIGN_PRESETS[presetId];
+    const preset = exampleChart(presetId);
     if (preset) {
       setCurrentChart(preset);
       setSelectedCenter(preset.definedCenters[0] || "Throat");
@@ -114,62 +134,17 @@ export default function HumanDesignStudio() {
     timezone?: string;
   }) => {
     setIsCalculating(true);
+    setFormError("");
     try {
-      // Parse birth date and time
-      const [year, month, day] = formData.birthDate.split("-").map(Number);
-      const [hour, minute] = formData.birthTime.split(":").map(Number);
-
-      // Attempt calculation via The Astrael API if available
-      try {
-        const res = await astraeonApi.humanDesign({
-          name: formData.name,
-          year,
-          month,
-          day,
-          hour,
-          minute,
-          lat: formData.lat ?? 40.7128,
-          lng: formData.lng ?? -74.006,
-          tz_str: formData.timezone || "AUTO",
-        });
-
-        if (res && res.chart) {
-          setCurrentChart(res.chart);
-          setIsCalculating(false);
-          return;
-        }
-      } catch (apiErr) {
-        // Fallback to client-side derivation if local dev server or offline
+      // Calculated in the browser from the site's ephemeris (lib/humanDesign.ts).
+      if (!formData.timezone) {
+        setFormError("Choose the birth place from the list, so the birth time can be read in its local time zone.");
+        return;
       }
-
-      // Client-side fallback derivation
-      // Uses the entered details and creates a clean, personalized Human Design chart object
-      const customChart: HumanDesignChartData = {
-        id: `custom_${Date.now()}`,
-        name: formData.name || "Client Chart",
-        birthDate: formData.birthDate,
-        birthTime: formData.birthTime,
-        birthPlace: formData.birthPlace,
-        coordinates: {
-          lat: formData.lat ?? 40.7128,
-          lng: formData.lng ?? -74.006,
-        },
-        timezone: formData.timezone || "UTC",
-        utcTime: `${formData.birthDate} ${formData.birthTime}:00 UTC`,
-        type: currentChart.type,
-        strategy: currentChart.strategy,
-        authority: currentChart.authority,
-        profile: currentChart.profile,
-        profileName: currentChart.profileName,
-        definition: currentChart.definition,
-        incarnationCross: currentChart.incarnationCross,
-        definedCenters: currentChart.definedCenters,
-        undefinedCenters: currentChart.undefinedCenters,
-        activeGates: currentChart.activeGates,
-        activeChannels: currentChart.activeChannels,
-      };
-
-      setCurrentChart(customChart);
+      setCurrentChart(calculateHumanDesign(birthUtc(formData.birthDate, formData.birthTime, formData.timezone), {
+        id: `custom_${Date.now()}`, name: formData.name.trim() || "Your chart", birthDate: formData.birthDate, birthTime: formData.birthTime,
+        birthPlace: formData.birthPlace, lat: formData.lat, lng: formData.lng, timezone: formData.timezone,
+      }));
     } finally {
       setIsCalculating(false);
     }
@@ -283,6 +258,7 @@ export default function HumanDesignStudio() {
           onExportPDF={handleExportPDF}
           onCopyJSON={handleCopyJSON}
           isCalculating={isCalculating}
+          error={formError}
         />
 
         {/* Bodygraph */}

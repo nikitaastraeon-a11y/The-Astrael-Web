@@ -54,6 +54,10 @@
 .al-page > h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; margin-bottom: .9rem; }
 .al-page > h2 { font-size: 1.35rem; font-weight: 700; margin: 2.5rem 0 .6rem; }
 .al-page > p { line-height: 1.6; margin-bottom: 1rem; }
+/* Long-form pages (terms, privacy, refunds): plain lists and a small "last updated" line. */
+.al-page > ul { list-style: disc; padding-left: 1.25rem; margin-bottom: 1rem; line-height: 1.6; }
+.al-page > ul li + li { margin-top: .35rem; }
+.al-page > h3 { font-size: 1.05rem; font-weight: 700; margin: 1.6rem 0 .4rem; }
 .al-intro { font-size: 1.1rem; color: var(--al-muted); line-height: 1.55; margin-bottom: 2.25rem; max-width: 38rem; }
 .al-page > .al-link { display: inline-block; margin-top: 1.5rem; }
 
@@ -175,7 +179,7 @@
 /* ---------- Footer: the site ends under the night sky, with the trees ---------- */
 .al-footer {
   position: relative; isolation: isolate; overflow: hidden;
-  display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 2rem;
+  display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 2rem;
   padding: 4.5rem var(--al-gutter) 5rem; font-size: .9rem;
   background: var(--al-night); color: #edf2ff;
 }
@@ -385,6 +389,10 @@ body::after {
 .al-add { justify-self: start; font-size: .9rem; }
 .al-btn-block { width: 100%; min-height: 3.1rem; font-size: 1rem; }
 .al-fine { font-size: .8rem; color: var(--al-muted); line-height: 1.45; }
+/* "Payments coming soon": stands in for the payment step while checkout is closed. */
+.al-soon { display: grid; gap: .7rem; padding: 1.1rem 1.2rem; background: var(--al-card); border: 1px solid var(--al-line); border-radius: var(--al-r); }
+.al-soon .al-eyebrow { margin: 0; }
+.al-soon p { line-height: 1.55; }
 .al-center { text-align: center; display: flex; align-items: center; justify-content: center; gap: .35rem; }
 .al-pay { display: grid; gap: 1rem; }
 .al-card-pay { display: flex; align-items: center; gap: .9rem; padding: 1rem; border: 1px dashed var(--al-line); }

@@ -32,14 +32,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signUp = (name: string, address: string) => {
     const email = normalizeEmail(address);
     if (!name.trim()) return "Enter your name.";
-    if (accounts().some(p => p.email === email)) return "This email already has a demo profile. Sign in below.";
+    if (accounts().some(p => p.email === email)) return "An account with this email already exists on this device. Sign in below.";
     const p: DemoProfile = { id: crypto.randomUUID(), email, full_name: name.trim(), created_at: new Date().toISOString() };
     writeDemo("profiles", [...accounts(), p]);
     session(p);
   };
   const signIn = (email: string) => {
     const p = accounts().find(p => p.email === normalizeEmail(email));
-    if (!p) return "No profile with this email exists in this browser. Create an account below.";
+    if (!p) return "We couldn’t find an account with this email on this device. Create one below.";
     session(p);
   };
   const update = (patch: Partial<DemoProfile>) => {

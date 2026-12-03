@@ -12,7 +12,7 @@ import { intakeFor } from "@/data/reportIntake";
 import { normalizeEmail, readDemo, writeDemo, type DemoProfile } from "@/lib/demoStore";
 import { groupOf, PEOPLE_GROUPS, peopleFor, personLine, relationLabel, type SavedPerson } from "@/lib/account";
 import { PAYMENTS_OPEN } from "@/lib/env";
-import { CheckoutWaitlist } from "@/components/checkout/CheckoutWaitlist";
+import { PaymentsComingSoon } from "@/components/checkout/PaymentsComingSoon";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Shared payment block. Currency is fixed by the visitor's location (useRegion).
@@ -61,7 +61,7 @@ function SimpleCheckout({ item, onComplete }: { item: Item; onComplete: () => vo
       <div className="al-form">
         <div className="al-line"><strong>{item.title}</strong><strong>{formatPrice(item.priceUsd, region)}</strong></div>
         <PriceNote region={region} />
-        <CheckoutWaitlist products={[item.id]} defaultEmail={profile?.email} />
+        <PaymentsComingSoon products={[item.id]} defaultEmail={profile?.email} />
       </div>
     );
   }
@@ -219,7 +219,7 @@ function ReportCheckout({ onDone }: { onDone: (order: ReturnType<typeof saveOrde
     e.preventDefault();
     if (step === 1) return finishStep1();
     if (step === 2) return finishStep2();
-    if (!PAYMENTS_OPEN) return; // Payments are closed: step 3 collects a waitlist email instead.
+    if (!PAYMENTS_OPEN) return; // Payments are closed: step 3 shows "Payments coming soon" instead.
     const p = draft.person;
     const order = saveOrder({
       name: draft.contactName.trim(), email: normalizeEmail(draft.email), region, totalUsd: total,
@@ -319,7 +319,7 @@ function ReportCheckout({ onDone }: { onDone: (order: ReturnType<typeof saveOrde
         <Step n={profile ? 2 : 3} title="Payment" state={step === 3 ? "open" : "next"}>
           {PAYMENTS_OPEN
             ? <PayBlock region={region} amountUsd={total} />
-            : <CheckoutWaitlist products={items.map((i) => i.id)} defaultEmail={profile?.email ?? draft.email} />}
+            : <PaymentsComingSoon products={items.map((i) => i.id)} defaultEmail={profile?.email ?? draft.email} />}
         </Step>
       </form>
 
@@ -383,6 +383,29 @@ function OrderConfirmed({ order }: { order: Order }) {
   );
 }
 
+/**
+ * While payments are closed the checkout steps are switched off: the page lists what the
+ * visitor chose, with prices, and says payments are coming soon. Set PAYMENTS_OPEN (lib/env.ts)
+ * to bring the full checkout back.
+ */
+function ClosedCheckout({ special }: { special?: Item }) {
+  const { profile } = useAuth();
+  const region = useRegion();
+  const [lines] = useState<Item[]>(() => (special ? [special] : cartItems()));
+  const back = special ? (special.id === "rectification" ? "/rectification" : "/letters") : "/shop";
+  if (!lines.length) return <div className="al-empty"><p>Your cart is empty.</p><Link className="al-btn" to="/shop">Explore the shop</Link></div>;
+  const total = lines.reduce((sum, line) => sum + line.priceUsd, 0);
+  return (
+    <div className="al-form">
+      {lines.map((line) => <div key={line.id} className="al-line"><span>{line.title}</span><strong>{formatPrice(line.priceUsd, region)}</strong></div>)}
+      {lines.length > 1 && <div className="al-line"><strong>Total</strong><strong>{formatPrice(total, region)}</strong></div>}
+      <PriceNote region={region} />
+      <PaymentsComingSoon products={lines.map((line) => line.id)} defaultEmail={profile?.email} />
+      <p><Link className="al-btn al-ghost" to={back}>{special ? "Go back" : "Back to the shop"}</Link></p>
+    </div>
+  );
+}
+
 export default function Checkout() {
   const [params] = useSearchParams();
   const [simpleDone, setSimpleDone] = useState(false);
@@ -391,11 +414,15 @@ export default function Checkout() {
   const special = letterPlan(id) ?? (id === "rectification" ? rectification : undefined);
   const paid = useMemo(() => special && hasAccess(special.id), [special, simpleDone]);
 
+  if (!PAYMENTS_OPEN) {
+    return <PaperPage title="Payments are coming soon"><ClosedCheckout special={special} /></PaperPage>;
+  }
+
   if (special) {
     return (
       <PaperPage title={simpleDone || paid ? "Order confirmed" : "Checkout"}>
         {simpleDone || paid
-          ? <><p>Your demo purchase is saved in this browser.</p><Link className="al-btn" to={id === "rectification" ? "/rectification" : "/letters"}>{id === "rectification" ? "Reveal birth time" : "Open your membership"}</Link></>
+          ? <><p>Your purchase is complete.</p><Link className="al-btn" to={id === "rectification" ? "/rectification" : "/letters"}>{id === "rectification" ? "Reveal birth time" : "Open your membership"}</Link></>
           : <SimpleCheckout item={special} onComplete={() => setSimpleDone(true)} />}
       </PaperPage>
     );

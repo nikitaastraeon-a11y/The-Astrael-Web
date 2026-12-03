@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "@/lib/router";
+import { CONTACT_EMAIL } from "@/lib/contact";
 import { findProductByEtsyId, productPath } from "@/lib/catalog";
 import { ProductImage } from "@/components/shop/ProductImage";
 import { FOUNDERS } from "@/data/founders";
@@ -161,7 +162,7 @@ export function FoundersSection() {
 const FAQ = [
   {
     q: "What happens to my birth details?",
-    a: "The sky preview on this page is calculated in your browser, so nothing you type there is sent or saved. When you order a reading, your details are used only to prepare it. Accounts, orders and waitlist entries are currently kept in this browser.",
+    a: "The sky preview on this page is calculated in your browser, so nothing you type there is sent or saved. When you order a reading, your details are used only to prepare it. Your account and saved charts stay on your own device.",
   },
   {
     q: "Why is my sign different from the one I know?",
@@ -206,7 +207,7 @@ export function FaqSection() {
 
 /* Contact: pick a topic, write a line, and it opens your own mail app with everything filled in.
    No backend yet, so nothing is stored; the copy button covers browsers without a mail app. */
-export const CONTACT_EMAIL = "nikita@theastrael.com";
+export { CONTACT_EMAIL };
 
 const TOPICS = [
   { id: "reading", label: "A reading or order", hint: "Include your order number if you have one, and we’ll find it quickly." },

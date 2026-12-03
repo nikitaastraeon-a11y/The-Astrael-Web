@@ -52,7 +52,7 @@ export default function RectificationStudio() {
   const isLight = resolvedTheme !== "dark";
 
   // Native profile state
-  const [clientName, setClientName] = useState(profile?.full_name ?? "Belize Case Study");
+  const [clientName, setClientName] = useState(profile?.full_name ?? SAMPLE_BELIZE_PRESET.name);
   const [year, setYear] = useState(savedBirth?.birthDate.year ?? SAMPLE_BELIZE_PRESET.birth.year);
   const [month, setMonth] = useState(savedBirth?.birthDate.month ?? SAMPLE_BELIZE_PRESET.birth.month);
   const [day, setDay] = useState(savedBirth?.birthDate.day ?? SAMPLE_BELIZE_PRESET.birth.day);
@@ -703,14 +703,14 @@ export default function RectificationStudio() {
     <div className="al-studio">
       <header className="al-studio-head">
         <p className="al-eyebrow">Birth time rectification</p>
-        <h1>Never wonder about your birth time again. Rectified to the exact second.</h1>
+        <h1>Find your true birth time from the events of your life.</h1>
         <p>
-          A 4-minute hospital clock difference alters an entire rising sign and misaligns predictive transits.
-          The Astrael reverses the clock from your verified life events (marriages, moves, promotions, surgeries)
-          using symbolic solar arc directions and house event formulas.
+          A few minutes on a hospital clock can change your rising sign and throw off every transit date.
+          The Astrael works back from the dates of real events in your life (marriages, moves, promotions, surgeries)
+          using solar arc directions and house event rules.
         </p>
         <div className="al-studio-actions">
-          {/* Reset to Belize Demo */}
+          {/* Load the worked example */}
           <button
             type="button"
             className="al-btn al-ghost"
@@ -728,9 +728,12 @@ export default function RectificationStudio() {
               setActiveSeconds(parseTimeToSeconds(SAMPLE_BELIZE_PRESET.birth.timeStr));
             }}
           >
-            Belize 1994 preset
+            Load the example
           </button>
         </div>
+        {clientName === SAMPLE_BELIZE_PRESET.name && (
+          <p className="al-fine">This is a worked example so you can see how it works. Replace it with your own birth details and life events.</p>
+        )}
       </header>
 
       {/* 2-Column Studio Grid */}

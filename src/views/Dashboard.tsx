@@ -402,7 +402,7 @@ export function DashboardProfile() {
         <div className="al-danger">
           {confirmDelete ? (
             <>
-              <p><strong>Delete your account?</strong> This removes your profile, saved birth details, saved Kundli and unlocks from this browser. Order records stay so Nikita can finish readings in progress.</p>
+              <p><strong>Delete your account?</strong> This removes your profile, saved birth details, saved Kundli and unlocked downloads from this device.</p>
               <div className="al-actions">
                 <button type="button" className="al-btn al-danger-btn" onClick={() => { deleteAccount(); navigate("/"); }}>Delete account</button>
                 <button type="button" className="al-link" onClick={() => setConfirmDelete(false)}>Keep my account</button>
